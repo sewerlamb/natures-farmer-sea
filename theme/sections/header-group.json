@@ -63,7 +63,8 @@
         "social"
       ],
       "settings": {
-        "menu": "menu-2025"
+        "menu": "menu-2025",
+        "search_collection": "all-products"
       }
     }
   },
