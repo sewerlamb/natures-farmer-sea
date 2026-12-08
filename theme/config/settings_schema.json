@@ -100,13 +100,6 @@
     ]
   },
   {
-    "name": "Search",
-    "settings": [
-      { "type": "checkbox", "id": "predictive_search_enabled", "label": "Show suggestions while typing", "default": true },
-      { "type": "checkbox", "id": "predictive_search_show_price", "label": "Show price in suggestions", "default": true }
-    ]
-  },
-  {
     "name": "Social media",
     "settings": [
       { "type": "text", "id": "social_instagram_link", "label": "Instagram" },

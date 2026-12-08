@@ -63,12 +63,8 @@
       "cart_items": "items in cart",
       "show_submenu": "Show {{ title }} submenu",
       "view_all": "View all",
-      "back": "Back",
-      "search_close": "Close search",
-      "search_clear": "Clear",
-      "search_range": "Our range",
-      "search_needs": "Shop by need",
-      "search_popular": "Popular searches"
+      "shop_all": "Shop all",
+      "back": "Back"
     },
     "tabs": {
       "label": "Filter products"
@@ -117,17 +113,7 @@
     "count": {
       "one": "{{ count }} result",
       "other": "{{ count }} results"
-    },
-    "suggestions": "Suggestions",
-    "collections": "Collections",
-    "learn": "Articles and pages",
-    "closest": "Closest matches",
-    "no_match": "Nothing matched. Try one of these",
-    "results_count": {
-      "one": "{{ count }} product found",
-      "other": "{{ count }} products found"
-    },
-    "need_link": "Shop {{ need }}"
+    }
   },
   "products": {
     "product": {

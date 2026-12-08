@@ -1,0 +1,205 @@
+{%- comment -%}
+  Tabbed dropdown for one top-level menu item, laid out like Huel's Shop menu: a tinted rail of tabs on
+  the left with a "Shop all" button at the bottom, and the hovered (or focused) tab's content on the right.
+  The tabs are the header's "Menu tab" blocks set to this menu item, in block order:
+  - collections: a card for each link under the menu item in the menu
+  - goals: up to four photo cards
+  - help: a list of links and up to two promo cards
+  Accepts: link (the top-level menu link), blocks (the header's blocks), item_key (the link's title, lower case),
+  panel_index (the menu item's position)
+{%- endcomment -%}
+{%- capture tabs -%}
+  {%- assign tab_count = 0 -%}
+  {%- for block in blocks -%}
+    {%- liquid
+      unless block.type contains 'mega_tab_'
+        continue
+      endunless
+      assign block_key = block.settings.menu_item | downcase | strip
+      if block_key != item_key
+        continue
+      endif
+      assign tab_count = tab_count | plus: 1
+      assign pane_id = panel_index | append: '-' | append: forloop.index
+    -%}
+    <li>
+      <button
+        type="button"
+        class="mega-tabs__tab"
+        data-pane="{{ pane_id }}"
+        aria-controls="MegaPane-{{ pane_id }}"
+        {% if tab_count == 1 %}data-pane-current{% endif %}
+      >
+        {{- block.settings.label | escape -}}
+      </button>
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+
+<div class="mega__grid mega-tabs">
+  <div class="mega-tabs__rail">
+    <ul class="mega-tabs__list" role="list">{{ tabs }}</ul>
+    <a href="{{ link.url }}" class="button button--small mega-tabs__all">
+      <span>{{ 'sections.header.shop_all' | t }}</span>
+      <span class="button__chip">{% render 'icon', icon: 'arrow' %}</span>
+    </a>
+  </div>
+
+  <div class="mega-tabs__panes">
+    {%- assign tab_count = 0 -%}
+    {%- for block in blocks -%}
+      {%- liquid
+        unless block.type contains 'mega_tab_'
+          continue
+        endunless
+        assign block_key = block.settings.menu_item | downcase | strip
+        if block_key != item_key
+          continue
+        endif
+        assign tab_count = tab_count | plus: 1
+        assign pane_id = panel_index | append: '-' | append: forloop.index
+      -%}
+      <div
+        class="mega__pane mega-tabs__pane"
+        id="MegaPane-{{ pane_id }}"
+        data-pane-id="{{ pane_id }}"
+        {% if tab_count == 1 %}data-active{% else %}inert{% endif %}
+        {{ block.shopify_attributes }}
+      >
+        {%- case block.type -%}
+          {%- when 'mega_tab_collections' -%}
+            {%- assign design_lines = block.settings.design_images | newline_to_br | split: '<br />' -%}
+            <ul class="mega-cards" role="list">
+              {%- for child in link.links -%}
+                {%- liquid
+                  assign child_key = child.title | downcase | strip
+                  assign design = ''
+                  for line in design_lines
+                    assign parts = line | split: '|'
+                    assign line_key = parts[0] | downcase | strip
+                    if line_key == child_key
+                      assign design = parts[1] | strip
+                    endif
+                  endfor
+                  assign photo = nil
+                  if child.type == 'product_link'
+                    assign photo = child.object.featured_image
+                  elsif child.type == 'collection_link'
+                    assign photo = child.object.featured_image
+                  endif
+                -%}
+                <li>
+                  <a href="{{ child.url }}" class="mega-card mega-card--tile">
+                    <span class="mega-card__title">{{ child.title | escape }}</span>
+                    <span class="mega-card__media{% if design == blank %} mega-card__media--photo{% endif %}">
+                      {%- if design != blank -%}
+                        {%- assign files = design | split: ',' -%}
+                        {%- for file in files limit: 3 -%}
+                          <img src="{{ file | strip | asset_url }}" alt="" width="456" height="800" loading="lazy" class="mega-card__cutout">
+                        {%- endfor -%}
+                      {%- elsif photo -%}
+                        {{ photo | image_url: width: 480 | image_tag: loading: 'lazy', alt: '', widths: '240, 360, 480', sizes: '160px' }}
+                      {%- endif -%}
+                    </span>
+                    <span class="mega-card__arrow" aria-hidden="true">{% render 'icon', icon: 'arrow' %}</span>
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+
+          {%- when 'mega_tab_goals' -%}
+            <ul class="mega-cards" role="list">
+              {%- for i in (1..4) -%}
+                {%- liquid
+                  assign title_key = 'title_' | append: i
+                  assign card_title = block.settings[title_key]
+                  if card_title == blank
+                    continue
+                  endif
+                  assign collection_key = 'collection_' | append: i
+                  assign link_key = 'link_' | append: i
+                  assign image_key = 'image_' | append: i
+                  assign design_key = 'design_image_' | append: i
+                  assign card_collection = block.settings[collection_key]
+                  assign card_link = block.settings[link_key] | default: card_collection.url | default: link.url
+                  assign card_image = block.settings[image_key]
+                  assign card_design = block.settings[design_key] | strip
+                  if card_image == blank and card_design == blank
+                    assign card_image = card_collection.featured_image
+                  endif
+                -%}
+                <li>
+                  <a href="{{ card_link }}" class="mega-card mega-card--photo">
+                    <span class="mega-card__media">
+                      {%- if card_image != blank -%}
+                        {{ card_image | image_url: width: 640 | image_tag: loading: 'lazy', alt: '', widths: '320, 480, 640', sizes: '220px' }}
+                      {%- elsif card_design != blank -%}
+                        <img src="{{ card_design | asset_url }}" alt="" width="1000" height="1250" loading="lazy">
+                      {%- endif -%}
+                    </span>
+                    <span class="mega-card__title">{{ card_title | escape }}</span>
+                    <span class="mega-card__arrow" aria-hidden="true">{% render 'icon', icon: 'arrow' %}</span>
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+
+          {%- when 'mega_tab_help' -%}
+            {%- assign help_lines = block.settings.links | newline_to_br | split: '<br />' -%}
+            <div class="mega-help">
+              <div class="mega-help__links">
+                {%- if block.settings.links_heading != blank -%}
+                  <p class="mega__eyebrow">{{ block.settings.links_heading | escape }}</p>
+                {%- endif -%}
+                <ul role="list">
+                  {%- for line in help_lines -%}
+                    {%- liquid
+                      assign parts = line | split: '|'
+                      assign help_label = parts[0] | strip
+                      assign help_url = parts[1] | strip
+                      if help_label == blank or help_url == blank
+                        continue
+                      endif
+                    -%}
+                    <li><a href="{{ help_url }}">{{ help_label | escape }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+              <div class="mega-help__promos">
+                {%- for i in (1..2) -%}
+                  {%- liquid
+                    assign heading_key = 'heading_' | append: i
+                    assign button_key = 'button_' | append: i
+                    assign link_key = 'link_' | append: i
+                    assign image_key = 'image_' | append: i
+                    assign design_key = 'design_image_' | append: i
+                    assign promo_heading = block.settings[heading_key]
+                    assign promo_image = block.settings[image_key]
+                    assign promo_design = block.settings[design_key] | strip
+                    if promo_heading == blank and promo_image == blank and promo_design == blank
+                      continue
+                    endif
+                  -%}
+                  <a href="{{ block.settings[link_key] | default: link.url }}" class="mega-promo">
+                    <span class="mega-promo__media">
+                      {%- if promo_image != blank -%}
+                        {{ promo_image | image_url: width: 800 | image_tag: loading: 'lazy', alt: '', widths: '400, 600, 800', sizes: '320px' }}
+                      {%- elsif promo_design != blank -%}
+                        <img src="{{ promo_design | asset_url }}" alt="" width="1000" height="1110" loading="lazy">
+                      {%- endif -%}
+                    </span>
+                    {%- if promo_heading != blank -%}
+                      <span class="mega-promo__heading">{{ promo_heading | escape }}</span>
+                    {%- endif -%}
+                    {%- if block.settings[button_key] != blank -%}
+                      <span class="mega-promo__button">{{ block.settings[button_key] | escape }}</span>
+                    {%- endif -%}
+                  </a>
+                {%- endfor -%}
+              </div>
+            </div>
+        {%- endcase -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
