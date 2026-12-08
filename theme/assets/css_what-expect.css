@@ -1,0 +1,133 @@
+.nfs-titles {
+    text-align: center;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 1245px;
+    padding: 0 40px;
+
+    h2 {
+        font-size: 1.08rem;
+        padding-bottom: .75rem;
+    }
+    @media (min-width: 767px) {
+        h2 {
+            font-size: 1.8rem;
+            padding-bottom: 2rem;
+        }
+    }
+}
+
+.nfs-what-expect .nfswe {
+    overflow: auto;
+    padding-bottom: 40px
+}
+
+.nfs-what-expect .nfswe {
+    white-space: nowrap;
+    position: relative
+}
+
+.nfs-what-expect .nfswe-wrap {
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto
+}
+
+.nfs-what-expect .nfswe-sets {
+    display: flex;
+    min-width: 100%;
+    justify-content: space-between;
+    position: relative
+}
+
+.nfs-what-expect .nfswe-sets .line {
+    content: "";
+    width: calc(100% - 351px);
+    display: block;
+    border-bottom: 1px solid #efa988;
+    height: 2px;
+    position: absolute;
+    top: 382px;
+    left: 175px
+}
+
+@media only screen and (max-width:768px) {
+    .nfs-what-expect .nfswe-sets .line {
+        top: 265px;
+        left: 131px
+    }
+}
+
+.nfs-what-expect .nfswe-sets .nfswe-set {
+    white-space: normal;
+    display: inline-block
+}
+
+.nfs-what-expect .nfswe-sets .nfswe-set .set {
+    width: 352px
+}
+
+@media only screen and (max-width:768px) {
+    .nfs-what-expect .nfswe-sets .nfswe-set .set {
+        width: 260px
+    }
+}
+
+.nfs-what-expect .nfswe-sets .nfswe-set .set .img {
+    padding: 0 20px;
+    margin-bottom: 56px
+}
+
+.nfs-what-expect .nfswe-sets .nfswe-set .set .img .obj-fit, .nfs-what-expect .nfswe-sets .nfswe-set .set .img .obj-fit img {
+    border-radius: 12px
+}
+
+@media only screen and (max-width:768px) {
+    .nfs-what-expect .nfswe-sets .nfswe-set .set .img {
+        margin-bottom: 30px
+    }
+}
+
+.nfs-what-expect .nfswe-sets .nfswe-set .set .txt-box {
+    text-align: center;
+    font-size: 14px;
+    padding: 0 20px
+}
+
+@media only screen and (max-width:768px) {
+    .nfs-what-expect .nfswe-sets .nfswe-set .set .txt-box {
+        font-size: 11px
+    }
+}
+
+.nfs-what-expect .nfswe-sets .nfswe-set .set .txt-box .spot {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    background-color: #efa988;
+    border-radius: 100px;
+    margin-bottom: 15px
+}
+
+@media only screen and (max-width:768px) {
+    .nfs-what-expect .nfswe-sets .nfswe-set .set .txt-box .spot {
+        margin-bottom: 10px
+    }
+}
+
+.nfs-what-expect .nfswe-sets .nfswe-set .set .txt-box .title {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.3;
+    
+    @media (min-width: 767px) {
+        font-size: 1.1rem;
+    }
+}
+
+/* @media only screen and (max-width:768px) {
+    .nfs-what-expect .nfswe-sets .nfswe-set .set .txt-box .title {
+        font-size: 26px
+    }
+} */

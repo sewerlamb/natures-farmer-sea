@@ -33,7 +33,9 @@
         "main",
         "hydrate"
       ],
-      "settings": {}
+      "settings": {
+        "main_heading": true
+      }
     },
     "ranges": {
       "type": "range-list",

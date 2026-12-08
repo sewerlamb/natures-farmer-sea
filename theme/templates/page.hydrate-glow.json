@@ -1,0 +1,99 @@
+{
+  "sections": {
+    "nfs_sale_hero_WzAzRt": {
+      "type": "hero",
+      "settings": {}
+    },
+    "custom_liquid_wrPyiq": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div class=\"klaviyo-form-WP9wfc\"></div>"
+      }
+    },
+    "rich_text_zmxmbz": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_gG7JWR": {
+          "type": "heading",
+          "settings": {
+            "heading": "A year in the making and it's nearly time...",
+            "as_h1": false
+          }
+        },
+        "text_hbnHD8": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We’re so excited to introduce a brand new addition to the Nature’s Farmer Sea family.</p><p>You asked for clean, everyday hydration to complement your Sea Moss routine - something simple, beautiful, and easy to reach for every day.</p><p><strong>So we created it.</strong></p><p>Something completely new from us, designed for women who want to take care of themselves in a way that feels easy, consistent, and real.</p><p>This is more than a launch. It’s the beginning of a new daily ritual.</p><p>Sign up for early access and be first to experience our most exciting release yet.</p><p>Launching <strong>28.04.2026</strong></p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_gG7JWR",
+        "text_hbnHD8"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "media_gallery_GL9nXk": {
+      "type": "image-gallery",
+      "blocks": {
+        "media_eNAcTL": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/3.webp",
+            "wide": true
+          }
+        },
+        "media_DKChkx": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/1.webp",
+            "wide": false
+          }
+        },
+        "media_JgemBf": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/2.webp",
+            "wide": false
+          }
+        }
+      },
+      "block_order": [
+        "media_eNAcTL",
+        "media_DKChkx",
+        "media_JgemBf"
+      ],
+      "settings": {
+        "columns": "3"
+      }
+    },
+    "17453079128b277af8": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_homepage_jaWAw3": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget_homepage/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "product": "sea-moss-gel-the-og",
+            "review_data": "sample_data",
+            "max_width": 1200
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_homepage_jaWAw3"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "nfs_sale_hero_WzAzRt",
+    "custom_liquid_wrPyiq",
+    "rich_text_zmxmbz",
+    "media_gallery_GL9nXk",
+    "17453079128b277af8"
+  ]
+}

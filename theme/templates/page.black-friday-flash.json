@@ -1,0 +1,113 @@
+{
+  "sections": {
+    "slideshow_kNM7d3": {
+      "type": "hero",
+      "blocks": {
+        "slide_GkcG4j": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/BF-Flash-Banner-Edited.webp",
+            "image_mobile": "shopify://shop_images/BF-Flash-Banner-Edited2.webp",
+            "show_stars": false,
+            "heading": "",
+            "proof": "",
+            "button_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_GkcG4j"
+      ],
+      "settings": {
+        "main_heading": false
+      }
+    },
+    "rich_text_7Hxttr": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_Kqgqfd": {
+          "type": "heading",
+          "settings": {
+            "heading": "Set Your Reminders: 30% off for 3 Hours Only",
+            "as_h1": false
+          }
+        },
+        "text_XPTfiG": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Launching <strong>Friday 28 November, 4pm AEST</strong></p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_Kqgqfd",
+        "text_XPTfiG"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "custom_liquid_LNxNjX": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<style>\n#shopify-section-{{ section.id }} {\n  background-color: #E4FFB7;\n}\n</style>\n\n<div class=\"klaviyo-form-XrxzPt\"></div>"
+      }
+    },
+    "promotion_banner_ztDdMa": {
+      "type": "hero",
+      "blocks": {
+        "slide": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Flash-Shutdown-02.webp",
+            "image_mobile": "shopify://shop_images/Flash-Shutdown-02.webp",
+            "show_stars": false,
+            "heading": "",
+            "proof": "",
+            "button_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide"
+      ],
+      "settings": {
+        "main_heading": false
+      }
+    },
+    "1764141304927116e4": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_5c78288_yJAWTj": {
+          "type": "ai_gen_block_5c78288",
+          "settings": {
+            "image": "shopify://shop_images/Flash_Edu_Banner-2.png",
+            "image_fit": "cover",
+            "fixed_height": false,
+            "desktop_height": 600,
+            "mobile_height": 400
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_5c78288_yJAWTj"
+      ],
+      "settings": {}
+    },
+    "custom_liquid_ViGmcW": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<style>\n#shopify-section-{{ section.id }} {\n  background-color: #E4FFB7;\n}\n  .yt-wrap {\n    position: relative;\n    max-width: 100%;\n  }\n\n  .yt-track {\n    display: grid;\n    grid-auto-flow: column;\n    grid-auto-columns: 80%;\n    gap: 16px;\n    overflow-x: auto;\n    overscroll-behavior-x: contain;\n    scroll-snap-type: x mandatory;\n    -webkit-overflow-scrolling: touch;\n    padding: 8px 48px; /* room for arrows */\n  }\n\n  /* Desktop: show smaller slides but still swipeable */\n  @media (min-width: 769px) {\n    .yt-track { grid-auto-columns: min(32%, 380px); }\n  }\n\n  .yt-slide {\n    scroll-snap-align: start;\n    position: relative;\n    border-radius: 12px;\n    background: #E4FFB7;\n    overflow: hidden;\n  }\n\n  /* 9:16 aspect for Shorts = 177.78% */\n  .yt-slide::before {\n    content: \"\";\n    display: block;\n    padding-top: 177.78%;\n  }\n\n  .yt-slide iframe {\n    position: absolute;\n    inset: 0;\n    width: 100%;\n    height: 100%;\n    border: 0;\n  }\n\n  .yt-nav {\n    position: absolute;\n    top: 50%;\n    translate: 0 -50%;\n    width: 40px;\n    height: 40px;\n    border: 0;\n    border-radius: 999px;\n    background: rgba(0,0,0,.6);\n    color: #fff;\n    display: grid;\n    place-items: center;\n    cursor: pointer;\n    z-index: 2;\n  }\n\n  .yt-prev { left: 4px; }\n  .yt-next { right: 4px; }\n\n  .yt-nav:disabled { opacity: .4; cursor: default; }\n</style>\n\n<div class=\"yt-wrap\" data-yt-carousel>\n  <button class=\"yt-nav yt-prev\" aria-label=\"Previous video\">‹</button>\n  <button class=\"yt-nav yt-next\" aria-label=\"Next video\">›</button>\n\n  <div class=\"yt-track\" role=\"region\" aria-label=\"Shorts carousel\">\n    {% assign ids = \"\n    iFKNS2nYZ4M,\n    cWuVbmV1ooM,\n    biIhzUSOiv4,\n    GA1uAwD-Cj4,\n    _TPuwFUCvBY,\n    4fnQTfBTZHU,\n    es2PKqT0lEc,\n    740M1qjpMVY,\n    n2wyWXgJr5A,\n    VI_ZnIvWyL0,\n    M2GtqpTcDf0,\n    2_wdD8oPUes,\n    arIbo-68Z0g,\n    SXgfvgzL8vc,\n    t_OZUEG7IkE,\n    nplxds68dmY,\n    Ae6-CdwocmI,\n    KQq77bHQTHk,\n    J-h4VQ79-OY,\n    NRV0Sa9VVZk,\n    VXgC0cr_ErA,\n    qjOLIEB0Bo4\n    \" | strip | split: \",\" %}\n\n    {% for id in ids %}\n      {% assign vid = id | strip %}\n      <div class=\"yt-slide\">\n        <iframe\n          src=\"https://www.youtube.com/embed/{{ vid }}?rel=0&modestbranding=1&playsinline=1\"\n          title=\"YouTube video {{ forloop.index }}\"\n          loading=\"lazy\"\n          allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\"\n          allowfullscreen\n          referrerpolicy=\"strict-origin-when-cross-origin\">\n        </iframe>\n      </div>\n    {% endfor %}\n  </div>\n</div>\n\n<script>\n  (() => {\n    const wrap = document.querySelector('[data-yt-carousel]');\n    if (!wrap) return;\n    const track = wrap.querySelector('.yt-track');\n    const prev = wrap.querySelector('.yt-prev');\n    const next = wrap.querySelector('.yt-next');\n\n    const getStep = () => {\n      // one slide width plus gap\n      const slide = track.querySelector('.yt-slide');\n      if (!slide) return track.clientWidth * 0.8;\n      const style = getComputedStyle(track);\n      const gap = parseFloat(style.columnGap || style.gap || 16);\n      return slide.getBoundingClientRect().width + gap;\n    };\n\n    const updateButtons = () => {\n      prev.disabled = track.scrollLeft <= 0;\n      const max = track.scrollWidth - track.clientWidth - 2;\n      next.disabled = track.scrollLeft >= max;\n    };\n\n    prev.addEventListener('click', () => {\n      track.scrollBy({ left: -getStep(), behavior: 'smooth' });\n    });\n    next.addEventListener('click', () => {\n      track.scrollBy({ left: getStep(), behavior: 'smooth' });\n    });\n    track.addEventListener('scroll', updateButtons);\n    window.addEventListener('resize', updateButtons);\n    updateButtons();\n\n    // Click-drag for desktop\n    let isDown = false, startX = 0, startLeft = 0;\n    const startDrag = (e) => {\n      isDown = true;\n      startX = (e.touches ? e.touches[0].pageX : e.pageX);\n      startLeft = track.scrollLeft;\n      track.classList.add('dragging');\n    };\n    const moveDrag = (e) => {\n      if (!isDown) return;\n      const x = (e.touches ? e.touches[0].pageX : e.pageX);\n      track.scrollLeft = startLeft - (x - startX);\n    };\n    const endDrag = () => { isDown = false; track.classList.remove('dragging'); };\n\n    track.addEventListener('mousedown', startDrag);\n    track.addEventListener('mousemove', moveDrag);\n    track.addEventListener('mouseleave', endDrag);\n    track.addEventListener('mouseup', endDrag);\n\n    track.addEventListener('touchstart', startDrag, { passive: true });\n    track.addEventListener('touchmove', moveDrag, { passive: true });\n    track.addEventListener('touchend', endDrag);\n\n    // Snap to nearest slide on drag end\n    const snap = () => {\n      const step = getStep();\n      const idx = Math.round(track.scrollLeft / step);\n      track.scrollTo({ left: idx * step, behavior: 'smooth' });\n    };\n    track.addEventListener('mouseup', snap);\n    track.addEventListener('touchend', snap);\n  })();\n</script>"
+      }
+    }
+  },
+  "order": [
+    "slideshow_kNM7d3",
+    "rich_text_7Hxttr",
+    "custom_liquid_LNxNjX",
+    "promotion_banner_ztDdMa",
+    "1764141304927116e4",
+    "custom_liquid_ViGmcW"
+  ]
+}

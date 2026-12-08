@@ -1,16 +1,76 @@
 {
   "sections": {
-    "main": {
-      "type": "main-page",
-      "settings": {}
+    "promotion_banner": {
+      "type": "hero",
+      "blocks": {
+        "slide": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Rebrand-Web-Banner_08cbdd53-e1e2-4e9d-9b8b-6a3c904c7a61.webp",
+            "image_mobile": "shopify://shop_images/Rebrand-Mobile-Banner_4_2890d2e6-bf52-4d1a-b32b-792d13a6ab58.webp",
+            "heading": "Contact Us",
+            "show_stars": false,
+            "proof": "",
+            "button_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide"
+      ],
+      "settings": {
+        "main_heading": true
+      }
     },
-    "form": {
-      "type": "contact-form",
-      "settings": {}
+    "multicolumn_YQ4Aqy": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_Mcb4c7": {
+          "type": "column",
+          "settings": {
+            "title": "We want to hear from you!",
+            "text": "<p>We mean it. We love our Natures Farmer Sea community and want to know how Sea Moss has been a game changer for you! On the flip side, we’re open to feedback too. </p><p><br/>Get in touch and let us know all the good stuff (or not-so-good stuff) – we’re here to be the best we can be, so we can help you do the same. In case you want to know a little more about us while you wait for our reply, please <a href=\"https://www.naturesfarmersea.com/pages/faqs\" title=\"Read our FAQs\">take a read through our FAQs</a>.</p><p></p>"
+          }
+        },
+        "column_Jzin8i": {
+          "type": "column",
+          "settings": {
+            "title": "Contact Us",
+            "text": "<p>4/12 Hampton Road Burleigh Heads, QLD 4220</p><p><a href=\"mailto:info@naturesfarmersea.com\">info@naturesfarmersea.com</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_Mcb4c7",
+        "column_Jzin8i"
+      ],
+      "settings": {
+        "image_style": "photo",
+        "swipe_on_mobile": false,
+        "heading": ""
+      }
+    },
+    "174944070658911328": {
+      "type": "apps",
+      "blocks": {
+        "powerful_form_builder_app_block_aCen4j": {
+          "type": "shopify://apps/powerful-form-builder/blocks/app-block/e4bcb1eb-35b2-42e6-bc37-bfe0e1542c9d",
+          "settings": {
+            "shortcode": "<div class=\"globo-formbuilder nfs-contact-form\" data-id=\"MTAzNzE1\"></div>"
+          }
+        }
+      },
+      "block_order": [
+        "powerful_form_builder_app_block_aCen4j"
+      ],
+      "settings": {
+        "include_margins": true
+      }
     }
   },
   "order": [
-    "main",
-    "form"
+    "promotion_banner",
+    "multicolumn_YQ4Aqy",
+    "174944070658911328"
   ]
 }

@@ -1,0 +1,350 @@
+{
+  "sections": {
+    "slideshow_xUK7Lt": {
+      "type": "hero",
+      "blocks": {
+        "slide_zTCR3P": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Web-Banner-01.webp",
+            "image_mobile": "shopify://shop_images/Mobile-Banner-01.webp",
+            "heading": "Kids Sea Moss Gels",
+            "text": "Crafted with nutrient-rich Sea Moss and gentle probiotics, perfect for happy little tummies.",
+            "show_stars": false,
+            "proof": "",
+            "button_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_zTCR3P"
+      ],
+      "settings": {
+        "main_heading": false
+      }
+    },
+    "1768347799fe669ef0": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_5a0b31a_yBbeRH": {
+          "type": "ai_gen_block_5a0b31a",
+          "settings": {
+            "heading": "",
+            "heading_alignment": "center",
+            "product_1": "kids-sea-moss-gel-gut-buddy",
+            "product_2": "kids-sea-moss-gel-immune-hero",
+            "show_description": true,
+            "button_text": "View product",
+            "section_padding": 50,
+            "grid_gap": 30,
+            "card_padding": 20,
+            "card_border_radius": 8,
+            "background_color": "#FFFFFF",
+            "card_background": "#ffffff",
+            "heading_color": "#000000",
+            "product_title_color": "#000000",
+            "link_hover_color": "#FB8500",
+            "product_price_color": "#525151",
+            "sale_price_color": "#CE021E",
+            "description_color": "#525151",
+            "button_color": "#bff5f2",
+            "button_text_color": "#424143",
+            "button_hover_color": "#FB8500",
+            "button_hover_text_color": "#000000",
+            "button_border_radius": 4,
+            "button_text_size": 16,
+            "heading_size": 32,
+            "product_title_size": 18,
+            "product_price_size": 16,
+            "description_size": 14
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_5a0b31a_yBbeRH"
+      ],
+      "settings": {}
+    },
+    "rich_text_zmxmbz": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_gG7JWR": {
+          "type": "heading",
+          "settings": {
+            "heading": "Science-Backed Key Ingredients",
+            "as_h1": false
+          }
+        },
+        "text_hbnHD8": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Gut Buddy and Immune Hero are simple, fresh daily rituals made for growing days.</strong></p><p>Created with the same high quality, nutrient-rich Sea Moss you know and love, plus an added 1 billion CFU live culture probiotics, each gel is designed to support everyday wellbeing as part of a healthy, varied diet. With no artificial ingredients and gentle, kid-friendly flavours, they fit easily into real family routines. </p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_gG7JWR",
+        "text_hbnHD8"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "flow_Lz7Wyf": {
+      "type": "steps",
+      "blocks": {
+        "media_wPrXwL": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/1.png",
+            "title": "Sea Moss",
+            "text": "<p>A nutrient-rich wholefood that naturally contains minerals and dietary fibre. Used as the foundational ingredient across our gels.</p>"
+          }
+        },
+        "media_UXjLFz": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/close-up-young-womans-hands-slim-belly.jpg",
+            "title": "Bacillus Subtilis",
+            "text": "<p>A gentle probiotic chosen for its natural stability and suitability for everyday, food-based routines.</p>"
+          }
+        },
+        "media_Jx7DXA": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/Blue_Spirulina.jpg",
+            "title": "Blue Spirulina",
+            "text": "<p>A plant-based ingredient naturally rich in pigments and nutrients.</p>"
+          }
+        },
+        "media_DQePKU": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/bottom-view-black-currant-bowl-dried-flowers-isolated-surface.jpg",
+            "title": "Blackcurrant Powder",
+            "text": "<p>A naturally derived berry ingredient known for its deep colour and gentle sweetness. Added to give the gel a familiar, fruity taste kids enjoy.</p>"
+          }
+        },
+        "media_dekkCM": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/Ingredient-Images-2.png",
+            "title": "Hibiscus",
+            "text": "<p>A botanical ingredient naturally rich in plant compounds, including antioxidants.</p>"
+          }
+        },
+        "media_LKyCq7": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/pexels-karola-g-5852208-2.jpg",
+            "title": "Turmeric",
+            "text": "<p>A warm, golden root ingredient used in gentle amounts for kids.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "media_wPrXwL",
+        "media_UXjLFz",
+        "media_Jx7DXA",
+        "media_DQePKU",
+        "media_dekkCM",
+        "media_LKyCq7"
+      ],
+      "settings": {
+        "show_numbers": false,
+        "heading": ""
+      }
+    },
+    "multicolumn_hBqt3H": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_8zmBf7": {
+          "type": "column",
+          "settings": {
+            "title": "Added Probiotics",
+            "text": "<p>Added 1 billion CFU live culture probiotics</p>"
+          }
+        },
+        "column_KyAiED": {
+          "type": "column",
+          "settings": {
+            "title": "Dietary Fibre",
+            "text": "<p>An excellent source of dietary fibre^</p>"
+          }
+        },
+        "column_nFPqmr": {
+          "type": "column",
+          "settings": {
+            "title": "Nothing Artificial",
+            "text": "<p>No artificial ingredients, colours or preservatives.</p>"
+          }
+        },
+        "column_Tnk7La": {
+          "type": "column",
+          "settings": {
+            "title": "Growing Days",
+            "text": "<p>Designed to support normal growth and development^</p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_8zmBf7",
+        "column_KyAiED",
+        "column_nFPqmr",
+        "column_Tnk7La"
+      ],
+      "settings": {
+        "heading": "Why Our Kids Range is Different",
+        "image_style": "photo",
+        "swipe_on_mobile": true
+      }
+    },
+    "promotion_banner_6aGhEW": {
+      "type": "hero",
+      "blocks": {
+        "slide": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Kids-Support-Banner-Web.webp",
+            "image_mobile": "shopify://shop_images/Kids-Support-Banner-Mobile.webp",
+            "show_stars": false,
+            "heading": "",
+            "proof": "",
+            "button_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide"
+      ],
+      "settings": {
+        "main_heading": false
+      }
+    },
+    "faq_6NqKhR": {
+      "type": "faq",
+      "blocks": {
+        "frequently_asked_question_iyeEHP": {
+          "type": "question",
+          "settings": {
+            "question": "What are the benefits of Sea Moss?",
+            "answer": "<p>Sea Moss is a nutrient-rich whole food, naturally containing a range of vitamins, minerals and is an excellent source of dietary fibre. </p><p>We use high-quality Sea Moss sourced from generational farmers in St Lucia in the Caribbean. We make our Sea Moss Gels fresh to order, every day in our Burleigh Heads warehouse on the Gold Coast. </p><p>Nature's Farmer Sea Moss Gels are a simple, delicious way to support your daily intake of nutrients as part of a healthy, varied diet.</p>"
+          }
+        },
+        "frequently_asked_question_dgJnC8": {
+          "type": "question",
+          "settings": {
+            "question": "Can kids eat Sea Moss Gel?",
+            "answer": "<p>Yes, all our Sea Moss gels are suitable for children - and we now have our kids range with extra special flavors and added 1 billion CFU probiotics! </p><p>They are gluten-free, dairy-free, synthetic-free, preservative-free, and all-natural. It is important to exercise caution when introducing Sea Moss to young children. We recommend the following serving sizes:</p><p>Children aged 3+ years: 1 teaspoon daily<br/>Children aged 4+ years: 1–2 teaspoons daily<br/><br/>Introduce gradually and adjust based on individual tolerance. Enjoy as part of a healthy, varied diet.</p><p>We don't recommend our Irish Sea Moss Capsules for children.</p>"
+          }
+        },
+        "frequently_asked_question_NHwqrJ": {
+          "type": "question",
+          "settings": {
+            "question": "Does it taste like Sea Moss?",
+            "answer": "<p>All of our gels have zero ocean flavour. From citrus to a unique floral blend, there are subtle hints of the all-natural superfood ingredients within our gels. Immune Hero has a sweet citrus-berry taste, while Gut Buddy is a gentle sherbet. </p>"
+          }
+        },
+        "frequently_asked_question_PKpcUq": {
+          "type": "question",
+          "settings": {
+            "question": "How do I use it?",
+            "answer": "<p>We recommend 2 tablespoons per day for adults and 1-2 teaspoons a day for kids 3+ depending on their age (please see further guidance on our product pages).</p><p>Introduce gradually and adjust based on individual tolerance. Enjoy as part of a healthy, varied diet.</p><p>You can have your Sea Moss gel straight off the spoon, mix it in smoothies, dips, salads, ice blocks! Anything; get creative and tag us on social media @naturesfarmersea! We will reshare your stories! 🙌🏼 </p>"
+          }
+        },
+        "frequently_asked_question_G97wnJ": {
+          "type": "question",
+          "settings": {
+            "question": "Is it vegan? Gluten-free?",
+            "answer": "<p>All of our Sea Moss Gels contain No Dairy, Gluten, GMO's or Synthetics. Our gels are all plant-based. </p>"
+          }
+        },
+        "frequently_asked_question_YXNRHH": {
+          "type": "question",
+          "settings": {
+            "question": "What type of probiotic do we use?",
+            "answer": "<p>We chose <em>Bacillus subtilis </em>because it’s a naturally stable, spore-forming probiotic that works well in food-based products and everyday routines.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "frequently_asked_question_iyeEHP",
+        "frequently_asked_question_dgJnC8",
+        "frequently_asked_question_NHwqrJ",
+        "frequently_asked_question_PKpcUq",
+        "frequently_asked_question_G97wnJ",
+        "frequently_asked_question_YXNRHH"
+      ],
+      "settings": {
+        "heading": "Frequently Asked Questions",
+        "use_product_faqs": false
+      }
+    },
+    "media_gallery_GL9nXk": {
+      "type": "image-gallery",
+      "blocks": {
+        "media_eNAcTL": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/DSC_9551.jpg",
+            "image_mobile": "shopify://shop_images/DSC_9794.jpg",
+            "wide": true
+          }
+        },
+        "media_DKChkx": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/DSC_0342-2.jpg",
+            "wide": false
+          }
+        },
+        "media_JgemBf": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/DSC_9385.jpg",
+            "wide": false
+          }
+        }
+      },
+      "block_order": [
+        "media_eNAcTL",
+        "media_DKChkx",
+        "media_JgemBf"
+      ],
+      "settings": {
+        "columns": "3"
+      }
+    },
+    "17453079128b277af8": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_homepage_jaWAw3": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget_homepage/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "product": "sea-moss-gel-the-og",
+            "review_data": "sample_data",
+            "max_width": 1200
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_homepage_jaWAw3"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "slideshow_xUK7Lt",
+    "1768347799fe669ef0",
+    "rich_text_zmxmbz",
+    "flow_Lz7Wyf",
+    "multicolumn_hBqt3H",
+    "promotion_banner_6aGhEW",
+    "faq_6NqKhR",
+    "media_gallery_GL9nXk",
+    "17453079128b277af8"
+  ]
+}

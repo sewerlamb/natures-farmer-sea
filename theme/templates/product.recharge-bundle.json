@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "image_with_text_waJACk": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_7DXDra": {
+          "type": "heading",
+          "settings": {
+            "heading": "Build Your Own Sea Moss Bundle"
+          }
+        },
+        "heading_7DXDra_text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Your wellness, your way. Build your own bundle and save up to 15% off. Mix, match, and make the ritual that fits your rhythm - all while unlocking that everyday glow.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_7DXDra",
+        "heading_7DXDra_text"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Rebrand-Mobile-Banner_4_copy.webp",
+        "image_position": "left"
+      }
+    },
+    "recharge_bundles_widget": {
+      "type": "apps",
+      "blocks": {
+        "recharge-bundles-widget-block": {
+          "type": "shopify://apps/recharge-subscriptions/blocks/bundles-widget/371eed76-0b44-4869-9813-730372ea378e",
+          "settings": {
+            "product": "{{ product }}",
+            "rb_theme_color": "#e3ffb5",
+            "rb_theme_text": "#6b757d",
+            "rb_theme_other_text": "#6b757d",
+            "rb_theme_bg": "#ffffff",
+            "rb_text_size": "16px",
+            "rb_spacing_width": 1220,
+            "rb_spacing_margins": "15px",
+            "rb_buttons_size": "15px",
+            "rb_buttons_corners": "0",
+            "rb_builder_items_per_row_ns": 4,
+            "rb_builder_items_per_row": "2",
+            "rb_builder_aspect_ratio": "100%",
+            "rb_builder_radius": "0"
+          }
+        }
+      },
+      "block_order": [
+        "recharge-bundles-widget-block"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "image_with_text_waJACk",
+    "recharge_bundles_widget"
+  ]
+}

@@ -1,0 +1,709 @@
+{% comment %}
+  ============================================================
+  FIND YOUR GEL — Homepage Section
+  Theme: Eurus 8.x by Omni Themes (OS 2.0)
+  Install: Shopify Admin → Online Store → Themes → Edit code
+           → sections/ → Add a new file → paste this file
+  Usage:   Add to your homepage template via the Theme Editor
+           (Customize → Home page → Add section → Find Your Gel – Homepage)
+
+  Changes from product-page version:
+  - Card grid layout (all gels visible above the fold)
+  - Card click → product page  |  Button click → Ajax add to cart
+  - Display name override per card (show a short punchy name
+    instead of the full Shopify product title)
+  - Optional image override per card (falls back to featured image)
+  - NFS brand palette applied via colour settings
+  ============================================================
+{% endcomment %}
+
+{%- liquid
+  assign section_bg     = section.settings.background_color
+  assign sage_bg        = section.settings.sage_background_color
+  assign heading_col    = section.settings.heading_color
+  assign text_col       = section.settings.text_color
+  assign border_col     = section.settings.border_color
+  assign chip_active    = section.settings.chip_active_color
+  assign chip_text      = section.settings.chip_active_text_color
+  assign badge_bg       = section.settings.badge_bg_color
+  assign badge_text     = section.settings.badge_text_color
+  assign btn_bg         = section.settings.button_bg
+  assign btn_text       = section.settings.button_text_color
+  assign match_bg       = section.settings.match_bg_color
+  assign match_border   = section.settings.match_border_color
+  assign match_tag_bg   = section.settings.match_tag_bg_color
+  assign match_tag_text = section.settings.match_tag_text_color
+-%}
+
+<style>
+  #fYG-hp-{{ section.id }} {
+    background: {{ section_bg }};
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+    border-bottom: 1px solid {{ border_col }};
+  }
+  #fYG-hp-{{ section.id }} .fyg-inner {
+    max-width: {{ section.settings.max_width }}px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  #fYG-hp-{{ section.id }} .fyg-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 16px;
+  }
+  #fYG-hp-{{ section.id }} .fyg-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: {{ text_col }};
+    margin-bottom: 4px;
+    font-family: var(--font-body-family, inherit);
+  }
+  #fYG-hp-{{ section.id }} .fyg-heading {
+    font-size: 26px;
+    font-weight: 800;
+    color: {{ heading_col }};
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin: 0;
+    font-family: var(--font-heading-family, inherit);
+  }
+  #fYG-hp-{{ section.id }} .fyg-subheading {
+    font-size: 13px;
+    color: {{ text_col }};
+    margin: 4px 0 0;
+    font-family: var(--font-body-family, inherit);
+  }
+  #fYG-hp-{{ section.id }} .fyg-viewall {
+    font-size: 12px;
+    font-weight: 600;
+    color: {{ text_col }};
+    text-decoration: none;
+    border-bottom: 1px solid {{ border_col }};
+    padding-bottom: 1px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-family: var(--font-body-family, inherit);
+  }
+  #fYG-hp-{{ section.id }} .fyg-viewall:hover {
+    color: {{ heading_col }};
+    border-color: {{ heading_col }};
+  }
+  #fYG-hp-{{ section.id }} .fyg-chips {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 24px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  #fYG-hp-{{ section.id }} .fyg-chips::-webkit-scrollbar { display: none; }
+  #fYG-hp-{{ section.id }} .fyg-chip {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1.5px solid #BFF5F2;
+    background: #BFF5F2;
+    color: #424143;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+    font-family: var(--font-body-family, inherit);
+    line-height: 1;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #fYG-hp-{{ section.id }} .fyg-chip[aria-pressed="true"] {
+    background: {{ chip_active }};
+    color: {{ chip_text }};
+    border-color: {{ chip_active }};
+  }
+  #fYG-hp-{{ section.id }} .fyg-chip:hover:not([aria-pressed="true"]) {
+    border-color: {{ text_col }};
+    color: {{ heading_col }};
+  }
+
+  /* ── Single-row swipe track (desktop + mobile) ── */
+  #fYG-hp-{{ section.id }} .fyg-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 10px;
+    padding: 16px 20px 12px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  #fYG-hp-{{ section.id }} .fyg-grid::-webkit-scrollbar { display: none; }
+  #fYG-hp-{{ section.id }} .fyg-card {
+    flex: 0 0 {{ section.settings.card_width_desktop }}px;
+    scroll-snap-align: start;
+    position: relative;
+    border: 1px solid {{ border_col }};
+    border-radius: 12px;
+    background: {{ section_bg }};
+    padding: 16px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  #fYG-hp-{{ section.id }} .fyg-card:hover {
+    border-color: {{ text_col }};
+    transform: translateY(-2px);
+  }
+  #fYG-hp-{{ section.id }} .fyg-card:hover .fyg-card-hint { opacity: 1; }
+  #fYG-hp-{{ section.id }} .fyg-card[data-match="true"] {
+    border: 2px solid {{ match_border }};
+    background: {{ match_bg }};
+  }
+  #fYG-hp-{{ section.id }} .fyg-card[data-hidden="true"] { display: none; }
+  #fYG-hp-{{ section.id }} .fyg-card-hint {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 9px;
+    font-weight: 600;
+    color: {{ text_col }};
+    opacity: 0;
+    transition: opacity 0.15s;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    font-family: var(--font-body-family, inherit);
+  }
+  #fYG-hp-{{ section.id }} .fyg-match-tag {
+    display: none;
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: {{ match_tag_bg }};
+    color: {{ match_tag_text }};
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    font-family: var(--font-body-family, inherit);
+  }
+  #fYG-hp-{{ section.id }} .fyg-card[data-match="true"] .fyg-match-tag { display: block; }
+  #fYG-hp-{{ section.id }} .fyg-thumb {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    align-self: center;
+    background: {{ sage_bg }};
+    border: 1px solid {{ border_col }};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #fYG-hp-{{ section.id }} .fyg-thumb img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    object-position: center top;
+  }
+  #fYG-hp-{{ section.id }} .fyg-badge {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: {{ badge_bg }};
+    color: {{ badge_text }};
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    font-family: var(--font-body-family, inherit);
+  }
+  #fYG-hp-{{ section.id }} .fyg-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: {{ heading_col }};
+    line-height: 1.25;
+    margin: 0;
+    font-family: var(--font-heading-family, inherit);
+  }
+  #fYG-hp-{{ section.id }} .fyg-desc {
+    font-size: 11px;
+    color: {{ text_col }};
+    line-height: 1.4;
+    margin: 0;
+    flex: 1;
+    font-family: var(--font-body-family, inherit);
+  }
+  #fYG-hp-{{ section.id }} .fyg-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    margin-top: 2px;
+  }
+  #fYG-hp-{{ section.id }} .fyg-pill {
+    font-size: 9px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: {{ badge_bg }};
+    color: {{ badge_text }};
+    font-weight: 600;
+    font-family: var(--font-body-family, inherit);
+  }
+  #fYG-hp-{{ section.id }} .fyg-pill--dim {
+    background: {{ sage_bg }};
+    color: {{ text_col }};
+    font-weight: 500;
+  }
+  #fYG-hp-{{ section.id }} .fyg-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding-top: 8px;
+    margin-top: auto;
+    border-top: 1px solid {{ border_col }};
+  }
+  #fYG-hp-{{ section.id }} .fyg-price {
+    font-size: 13px;
+    font-weight: 700;
+    color: {{ heading_col }};
+    font-family: var(--font-body-family, inherit);
+  }
+  #fYG-hp-{{ section.id }} .fyg-atc-btn {
+    position: relative;
+    z-index: 2;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: {{ btn_bg }};
+    color: {{ btn_text }};
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-body-family, inherit);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+  #fYG-hp-{{ section.id }} .fyg-atc-btn:hover { opacity: 0.85; }
+  #fYG-hp-{{ section.id }} .fyg-atc-btn:active { transform: scale(0.96); }
+  #fYG-hp-{{ section.id }} .fyg-atc-btn.fyg-added {
+    background: {{ badge_bg }};
+    color: {{ badge_text }};
+    pointer-events: none;
+  }
+  #fYG-hp-{{ section.id }} .fyg-footer {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 12px;
+    color: {{ text_col }};
+    font-family: var(--font-body-family, inherit);
+  }
+  #fYG-hp-{{ section.id }} .fyg-footer a {
+    color: {{ heading_col }};
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid {{ border_col }};
+    padding-bottom: 1px;
+  }
+  #fYG-hp-toast-{{ section.id }} {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: {{ chip_active }};
+    color: {{ chip_text }};
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 8px;
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 1000;
+    font-family: var(--font-body-family, inherit);
+  }
+  #fYG-hp-toast-{{ section.id }}.fyg-toast-show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    #fYG-hp-{{ section.id }} .fyg-inner {
+      padding: 0;
+    }
+    #fYG-hp-{{ section.id }} .fyg-header,
+    #fYG-hp-{{ section.id }} .fyg-chips,
+    #fYG-hp-{{ section.id }} .fyg-footer {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+    #fYG-hp-{{ section.id }} .fyg-grid {
+      gap: 10px;
+    padding: 16px 20px 12px;
+    }
+    #fYG-hp-{{ section.id }} .fyg-card {
+      flex: 0 0 62vw;
+      max-width: 240px;
+      min-width: 180px;
+      padding: 12px 10px 10px;
+    }
+    #fYG-hp-{{ section.id }} .fyg-heading { font-size: 22px; }
+    #fYG-hp-{{ section.id }} .fyg-header {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 8px;
+    }
+    #fYG-hp-{{ section.id }} .fyg-thumb { width: 48px; height: 48px; }
+    #fYG-hp-{{ section.id }} .fyg-card-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    #fYG-hp-{{ section.id }} .fyg-atc-btn {
+      width: 100%;
+      text-align: center;
+      padding: 8px 10px;
+    }
+  }
+</style>
+
+<div id="fYG-hp-{{ section.id }}">
+  <div class="fyg-inner">
+
+    <div class="fyg-header">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="fyg-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="fyg-heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subheading != blank -%}
+          <p class="fyg-subheading">{{ section.settings.subheading | escape }}</p>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.view_all_label != blank and section.settings.view_all_url != blank -%}
+        <a href="{{ section.settings.view_all_url }}" class="fyg-viewall">
+          {{ section.settings.view_all_label | escape }} &rarr;
+        </a>
+      {%- endif -%}
+    </div>
+
+    <div class="fyg-chips" role="group" aria-label="Filter by benefit">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'benefit_filter' -%}
+          <button
+            class="fyg-chip"
+            data-goal="{{ block.settings.goal_key | handle }}"
+            aria-pressed="false"
+            {{ block.shopify_attributes }}
+          >{{ block.settings.label | escape }}</button>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="fyg-grid" id="fyg-hp-grid-{{ section.id }}">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'gel_product' -%}
+          {%- assign prod = block.settings.product -%}
+          {%- if prod != blank -%}
+            {%- assign goals_raw = block.settings.goal_keys | strip -%}
+            {%- assign primary   = block.settings.primary_goal | handle -%}
+            {%- assign pills_raw = block.settings.benefit_pills | strip -%}
+            {%- assign variant   = prod.selected_or_first_available_variant -%}
+
+            {%- comment %} Display name: override field, else product title {% endcomment -%}
+            {%- if block.settings.display_name != blank -%}
+              {%- assign card_name = block.settings.display_name -%}
+            {%- else -%}
+              {%- assign card_name = prod.title -%}
+            {%- endif -%}
+
+            {%- comment %} Card image: override field, else featured image {% endcomment -%}
+            {%- if block.settings.card_image != blank -%}
+              {%- assign card_image = block.settings.card_image -%}
+            {%- elsif prod.featured_image != blank -%}
+              {%- assign card_image = prod.featured_image -%}
+            {%- else -%}
+              {%- assign card_image = nil -%}
+            {%- endif -%}
+
+            {%- comment %}
+              filter_only: if checked, the card is hidden in the default "All gels"
+              view and only appears when a matching benefit filter is selected.
+            {% endcomment -%}
+            {%- if block.settings.filter_only -%}
+              {%- assign card_goals = goals_raw -%}
+              {%- assign card_initial_hidden = 'true' -%}
+            {%- else -%}
+              {%- assign card_goals = 'all ' | append: goals_raw -%}
+              {%- assign card_initial_hidden = 'false' -%}
+            {%- endif -%}
+
+            <div
+              class="fyg-card"
+              data-goals="{{ card_goals }}"
+              data-primary="{{ primary }}"
+              data-match="false"
+              data-hidden="{{ card_initial_hidden }}"
+              data-url="{{ prod.url }}"
+              data-variant-id="{{ variant.id }}"
+              data-name="{{ card_name | escape }}"
+              {{ block.shopify_attributes }}
+            >
+              <span class="fyg-match-tag">{{ section.settings.match_tag_label | default: 'Best match' | escape }}</span>
+              <span class="fyg-card-hint">View &nearr;</span>
+
+              <div class="fyg-thumb">
+                {%- if card_image != nil -%}
+                  <img
+                    src="{{ card_image | image_url: width: 144 }}"
+                    alt="{{ card_image.alt | default: card_name | escape }}"
+                    width="72"
+                    height="72"
+                    loading="lazy"
+                  >
+                {%- endif -%}
+              </div>
+
+              {%- if block.settings.badge_label != blank -%}
+                <span class="fyg-badge">{{ block.settings.badge_label | escape }}</span>
+              {%- endif -%}
+
+              <p class="fyg-name">{{ card_name | escape }}</p>
+
+              {%- if block.settings.short_description != blank -%}
+                <p class="fyg-desc">{{ block.settings.short_description | escape }}</p>
+              {%- endif -%}
+
+              {%- if pills_raw != blank -%}
+                <div class="fyg-pills">
+                  {%- assign pills = pills_raw | split: ',' -%}
+                  {%- for pill in pills -%}
+                    <span class="fyg-pill fyg-pill--dim">{{ pill | strip | escape }}</span>
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+
+              <div class="fyg-card-bottom">
+                <span class="fyg-price">
+                  {%- if prod.price_varies -%}
+                    From {{ prod.price_min | money }}
+                  {%- else -%}
+                    {{ prod.price | money }}
+                  {%- endif -%}
+                </span>
+                <button
+                  class="fyg-atc-btn"
+                  data-variant-id="{{ variant.id }}"
+                  data-name="{{ card_name | escape }}"
+                  aria-label="Add {{ card_name | escape }} to cart"
+                >{{ section.settings.atc_label | default: 'Add to cart' | escape }}</button>
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.footer_note != blank -%}
+      <p class="fyg-footer">{{ section.settings.footer_note }}</p>
+    {%- endif -%}
+
+  </div>
+</div>
+
+<div id="fYG-hp-toast-{{ section.id }}" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var sid     = {{ section.id | json }};
+  var section = document.getElementById('fYG-hp-' + sid);
+  var toast   = document.getElementById('fYG-hp-toast-' + sid);
+  if (!section) return;
+
+  var chips = section.querySelectorAll('.fyg-chip');
+  var cards = section.querySelectorAll('.fyg-card');
+  var toastTimer;
+
+  function showToast(msg) {
+    clearTimeout(toastTimer);
+    toast.textContent = msg;
+    toast.classList.add('fyg-toast-show');
+    toastTimer = setTimeout(function () {
+      toast.classList.remove('fyg-toast-show');
+    }, 2400);
+  }
+
+  function applyFilter(goal) {
+    chips.forEach(function (c) {
+      c.setAttribute('aria-pressed', c.dataset.goal === goal ? 'true' : 'false');
+    });
+    cards.forEach(function (card) {
+      var goals   = (card.dataset.goals || '').split(' ');
+      var primary = card.dataset.primary || '';
+      var visible = goals.indexOf(goal) > -1;
+      var isMatch = goal !== 'all' && primary === goal;
+      card.setAttribute('data-hidden', visible ? 'false' : 'true');
+      card.setAttribute('data-match',  isMatch  ? 'true'  : 'false');
+      card.querySelectorAll('.fyg-pill').forEach(function (pill, i) {
+        if (goal !== 'all' && i === 0) pill.classList.remove('fyg-pill--dim');
+        else pill.classList.add('fyg-pill--dim');
+      });
+    });
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () { applyFilter(this.dataset.goal); });
+  });
+
+  cards.forEach(function (card) {
+    var productUrl  = card.dataset.url;
+    var productName = card.dataset.name;
+
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('.fyg-atc-btn')) return;
+      if (productUrl) window.location.href = productUrl;
+    });
+
+    var btn = card.querySelector('.fyg-atc-btn');
+    if (!btn) return;
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var variantId = parseInt(this.dataset.variantId, 10);
+      if (!variantId) return;
+      var originalLabel = this.textContent;
+      btn.textContent = '...';
+      btn.disabled = true;
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+        body: JSON.stringify({ id: variantId, quantity: 1 })
+      })
+      .then(function (res) {
+        if (!res.ok) throw new Error('Cart error');
+        return res.json();
+      })
+      .then(function () {
+        btn.textContent = '\u2713 Added';
+        btn.classList.add('fyg-added');
+        showToast(productName + ' added to cart');
+        // ── FIXED: Reload drawer contents then open (confirmed on live site) ──
+        if (typeof Alpine !== 'undefined') {
+          Alpine.store('xMiniCart').reLoad();
+          setTimeout(function () { Alpine.store('xMiniCart').openCart(); }, 100);
+        }
+        setTimeout(function () {
+          btn.textContent = originalLabel;
+          btn.classList.remove('fyg-added');
+          btn.disabled = false;
+        }, 2200);
+      })
+      .catch(function () {
+        btn.textContent = 'Error \u2014 retry';
+        btn.disabled = false;
+        setTimeout(function () { btn.textContent = originalLabel; }, 2000);
+      });
+    });
+  });
+
+  applyFilter('all');
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Find Your Gel \u2013 Homepage",
+  "tag": "section",
+  "class": "fyg-homepage-section",
+  "settings": [
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow label", "default": "Shop by benefit" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Find your gel" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Pick your goal \u2014 we\u2019ll show you the right one." },
+    { "type": "text", "id": "view_all_label", "label": "View all link label", "default": "View all products", "info": "Leave blank to hide" },
+    { "type": "url",  "id": "view_all_url",   "label": "View all link URL" },
+    { "type": "text", "id": "match_tag_label", "label": "Best match tag text", "default": "Best match" },
+    { "type": "text", "id": "atc_label", "label": "Add to cart button label", "default": "Add to cart" },
+    { "type": "text", "id": "footer_note", "label": "Footer note", "default": "Free shipping over $60 \u00b7 Save 15% with subscription \u00b7 <a href='/collections/all'>See all products \u2192</a>", "info": "Supports basic HTML e.g. anchor links" },
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "card_width_desktop", "label": "Card width \u2013 desktop (px)", "min": 160, "max": 320, "step": 10, "default": 210, "info": "Controls how many cards are visible at once. Smaller = more cards visible." },
+    { "type": "range", "id": "max_width", "label": "Section max width (px)", "min": 960, "max": 1600, "step": 40, "default": 1280 },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top",    "label": "Padding top",    "min": 0, "max": 100, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 48 },
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "background_color",      "label": "Section background",              "default": "#FFFFFF" },
+    { "type": "color", "id": "sage_background_color", "label": "Sage \/ secondary background",    "default": "#F3F6EF" },
+    { "type": "color", "id": "heading_color",         "label": "Heading & product name",          "default": "#424143" },
+    { "type": "color", "id": "text_color",            "label": "Body text & descriptions",        "default": "#6B757D" },
+    { "type": "color", "id": "border_color",          "label": "Borders & dividers",              "default": "#E1E3E1" },
+    { "type": "color", "id": "chip_active_color",     "label": "Active filter chip background",   "default": "#424143" },
+    { "type": "color", "id": "chip_active_text_color","label": "Active filter chip text",         "default": "#BFF5F2" },
+    { "type": "color", "id": "badge_bg_color",        "label": "Badge & active pill background",  "default": "#BFF5F2" },
+    { "type": "color", "id": "badge_text_color",      "label": "Badge & active pill text",        "default": "#424143" },
+    { "type": "color", "id": "button_bg",             "label": "Add to cart button background",   "default": "#424143" },
+    { "type": "color", "id": "button_text_color",     "label": "Add to cart button text",         "default": "#BFF5F2" },
+    { "type": "color", "id": "match_bg_color",        "label": "Best match card background",      "default": "#F3F6EF" },
+    { "type": "color", "id": "match_border_color",    "label": "Best match card border",          "default": "#424143" },
+    { "type": "color", "id": "match_tag_bg_color",    "label": "Best match tag background",       "default": "#424143" },
+    { "type": "color", "id": "match_tag_text_color",  "label": "Best match tag text",             "default": "#BFF5F2" }
+  ],
+  "blocks": [
+    {
+      "type": "benefit_filter",
+      "name": "Benefit filter chip",
+      "settings": [
+        { "type": "text", "id": "label",    "label": "Button label",        "default": "Gut + digestion" },
+        { "type": "text", "id": "goal_key", "label": "Goal key (internal)", "default": "gut", "info": "Short lowercase word \u2014 must match the Goal keys field on each product card." }
+      ]
+    },
+    {
+      "type": "gel_product",
+      "name": "Gel product card",
+      "settings": [
+        { "type": "product",      "id": "product",           "label": "Product" },
+        { "type": "text",         "id": "display_name",      "label": "Display name (optional)",  "info": "Leave blank to use the Shopify product title." },
+        { "type": "image_picker", "id": "card_image",        "label": "Card image (optional)",    "info": "Leave blank to use the featured image." },
+        { "type": "text",         "id": "short_description", "label": "Short description",        "default": "Supports gut health and digestion" },
+        { "type": "text",         "id": "goal_keys",         "label": "Goal keys (space-separated)", "default": "gut value" },
+        { "type": "text",         "id": "primary_goal",      "label": "Primary goal key",         "default": "gut" },
+        { "type": "text",         "id": "benefit_pills",     "label": "Benefit pills (comma-separated)", "default": "Gut, Fibre, Citrus-lime" },
+        { "type": "text",         "id": "badge_label",       "label": "Badge label (optional)",   "default": "Best seller" },
+        { "type": "checkbox",     "id": "filter_only",       "label": "Hide until filtered",      "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Find Your Gel \u2013 Homepage",
+      "blocks": [
+        { "type": "benefit_filter", "settings": { "label": "Gut + digestion",   "goal_key": "gut"    } },
+        { "type": "benefit_filter", "settings": { "label": "Skin + glow",       "goal_key": "skin"   } },
+        { "type": "benefit_filter", "settings": { "label": "Energy + immunity", "goal_key": "energy" } },
+        { "type": "benefit_filter", "settings": { "label": "Kids",              "goal_key": "kids"   } },
+        { "type": "benefit_filter", "settings": { "label": "Best value",        "goal_key": "value"  } },
+        { "type": "gel_product", "settings": { "display_name": "Gut Gel",      "short_description": "Gut + digestion support. Refreshing citrus-lime.", "goal_keys": "gut value", "primary_goal": "gut",    "benefit_pills": "Gut, Fibre, Citrus-lime", "badge_label": "Best seller" } },
+        { "type": "gel_product", "settings": { "display_name": "Skin Gel",     "short_description": "Skin + collagen formation. Smooth citrus-berry.",  "goal_keys": "skin",      "primary_goal": "skin",   "benefit_pills": "Skin, Collagen, Berry",   "badge_label": "Best seller" } },
+        { "type": "gel_product", "settings": { "display_name": "Immunity Gel", "short_description": "Immunity + antioxidants. Naturally blue.",          "goal_keys": "energy",    "primary_goal": "energy", "benefit_pills": "Immunity, Antioxidants",  "badge_label": "" } },
+        { "type": "gel_product", "settings": { "display_name": "Ginger Gel",   "short_description": "Gut + anti-inflammatory. Warming ginger kick.",     "goal_keys": "gut energy","primary_goal": "gut",    "benefit_pills": "Gut, Ginger, Energy",     "badge_label": "" } },
+        { "type": "gel_product", "settings": { "display_name": "Kids Gel",     "short_description": "Gentle formula designed for kids.",                  "goal_keys": "kids",      "primary_goal": "kids",   "benefit_pills": "Kids, Mild, Gut",         "badge_label": "" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

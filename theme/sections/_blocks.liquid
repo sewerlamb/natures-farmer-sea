@@ -1,0 +1,15 @@
+{%- comment -%} Holder for theme blocks, including the store's existing generated blocks. {%- endcomment -%}
+<section class="section">
+  <div class="page-width">
+    {% content_for 'blocks' %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blocks",
+  "tag": "div",
+  "blocks": [{ "type": "@theme" }, { "type": "@app" }],
+  "presets": [{ "name": "Blocks" }]
+}
+{% endschema %}

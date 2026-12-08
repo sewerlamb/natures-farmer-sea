@@ -1,0 +1,43 @@
+{
+  "sections": {
+    "rich_text_8QeJPk": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_LzqKzi": {
+          "type": "heading",
+          "settings": {
+            "heading": "Wholesale Order",
+            "as_h1": false
+          }
+        },
+        "text_knHGRi": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Select the items you want to order below and then add to cart. If you have any questions please email us at <a href=\"mailto:orders@naturesfarmersea.com\" target=\"_blank\">orders@naturesfarmersea.com </a>or call on +61 402 591 965 on weekdays from 6am-2.30pm (1.30pm on Fridays).</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_LzqKzi",
+        "text_knHGRi"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "product_grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 18,
+        "columns_desktop": "4",
+        "enable_filtering": true,
+        "enable_sorting": true,
+        "show_count": true
+      }
+    }
+  },
+  "order": [
+    "rich_text_8QeJPk",
+    "product_grid"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "sections": {
+    "rich_text_3BW6FX": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_8tFtre": {
+          "type": "heading",
+          "settings": {
+            "heading": "Sea Moss Gel Recipes",
+            "as_h1": true
+          }
+        },
+        "text_Vt4VVf": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Make your healthy recipes extra nutritious when adding <a href=\"/collections/all\" target=\"_blank\" title=\"Buy Sea Moss Gels\">Sea Moss</a>!</p><p>Packed with nearly all the 102 Minerals our bodies need, Sea Moss is the perfect addition to nourish your gut and strenghten your immune system.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_8tFtre",
+        "text_Vt4VVf"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "main": {
+      "type": "main-blog",
+      "settings": {
+        "show_tags": true,
+        "show_excerpt": true
+      }
+    }
+  },
+  "order": [
+    "rich_text_3BW6FX",
+    "main"
+  ]
+}

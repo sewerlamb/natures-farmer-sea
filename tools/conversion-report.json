@@ -1,0 +1,2684 @@
+[
+ {
+  "template": "page.about",
+  "section": "main-page",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.about",
+  "section": "image-with-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.about",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.about",
+  "section": "image-with-text",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.about",
+  "section": "image-with-text",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.about",
+  "section": "image-with-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.about",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.about",
+  "section": "multicolumn",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.about",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.about",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.about",
+  "section": "custom-liquid",
+  "status": "kept",
+  "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "page.about",
+  "section": "video",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.about-sea-moss",
+  "section": "main-page",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.about-sea-moss",
+  "section": "video",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.about-sea-moss",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.about-sea-moss",
+  "section": "image-with-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.about-sea-moss",
+  "section": "image-with-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.about-sea-moss",
+  "section": "image-with-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.about-sea-moss",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.about-sea-moss",
+  "section": "slideshow",
+  "status": "changed",
+  "note": "Slides no longer auto-rotate; shoppers swipe between them"
+ },
+ {
+  "template": "page.about-sea-moss",
+  "section": "rich-text",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.about-sea-moss",
+  "section": "multicolumn",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.about-sea-moss",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.about-sea-moss",
+  "section": "text-column-with-image",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.about-sea-moss",
+  "section": "image-with-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.about-sea-moss",
+  "section": "image-with-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.about-sea-moss",
+  "section": "collection-list",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.about-sea-moss",
+  "section": "featured-blog",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.about-sea-moss",
+  "section": "rich-text",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.about-sea-moss",
+  "section": "custom-liquid",
+  "status": "kept",
+  "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "page.black-friday-flash",
+  "section": "main-page",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.black-friday-flash",
+  "section": "slideshow",
+  "status": "changed",
+  "note": "Slides no longer auto-rotate; shoppers swipe between them"
+ },
+ {
+  "template": "page.black-friday-flash",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.black-friday-flash",
+  "section": "custom-liquid",
+  "status": "kept",
+  "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "page.black-friday-flash",
+  "section": "promotion-banner",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.black-friday-flash",
+  "section": "_blocks",
+  "status": "carried",
+  "note": "Generated block copied across as written"
+ },
+ {
+  "template": "page.black-friday-flash",
+  "section": "custom-liquid",
+  "status": "kept",
+  "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "page.collabs",
+  "section": "main-page",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.collabs",
+  "section": "apps",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.educational-landing-page",
+  "section": "main-page",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.educational-landing-page",
+  "section": "nfs-sale-hero",
+  "status": "changed",
+  "note": "Rotating headline words show the first word only; the sale countdown (deadline already passed) is not carried"
+ },
+ {
+  "template": "page.educational-landing-page",
+  "section": "discount-code-strip",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.educational-landing-page",
+  "section": "nfs-find-your-gel-homepage",
+  "status": "carried",
+  "note": "Copied across as written, with its own styling"
+ },
+ {
+  "template": "page.educational-landing-page",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.educational-landing-page",
+  "section": "custom-liquid",
+  "status": "kept",
+  "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "page.educational-landing-page",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.educational-landing-page",
+  "section": "image-with-text",
+  "status": "changed",
+  "note": "Video beside text is now a video with the text under it"
+ },
+ {
+  "template": "page.educational-landing-page",
+  "section": "featured-collection",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.educational-landing-page",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.educational-landing-page",
+  "section": "promotion-banner",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.educational-landing-page",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.extended-shelf-life-2",
+  "section": "nfs-extended-shelf-life",
+  "status": "carried",
+  "note": "Copied across as written, with its own styling"
+ },
+ {
+  "template": "page.extended-shelf-life-2",
+  "section": "main-page",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.free-sea-moss-gel",
+  "section": "main-page",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.free-sea-moss-gel",
+  "section": "promotion-banner",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.free-sea-moss-gel",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.free-sea-moss-gel",
+  "section": "custom-liquid",
+  "status": "kept",
+  "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "page.free-sea-moss-gel",
+  "section": "custom-liquid",
+  "status": "kept",
+  "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "page.help-dessk",
+  "section": "main-page",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.help-dessk",
+  "section": "custom-liquid",
+  "status": "kept",
+  "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "page.hydrate-glow",
+  "section": "main-page",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.hydrate-glow",
+  "section": "nfs-sale-hero",
+  "status": "changed",
+  "note": "Rotating headline words show the first word only; the sale countdown (deadline already passed) is not carried"
+ },
+ {
+  "template": "page.hydrate-glow",
+  "section": "video-with-text",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.hydrate-glow",
+  "section": "custom-liquid",
+  "status": "kept",
+  "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "page.hydrate-glow",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.hydrate-glow",
+  "section": "flow",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.hydrate-glow",
+  "section": "rich-text",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.hydrate-glow",
+  "section": "multicolumn",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.hydrate-glow",
+  "section": "promotion-banner",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.hydrate-glow",
+  "section": "faq",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.hydrate-glow",
+  "section": "media-gallery",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.hydrate-glow",
+  "section": "apps",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.kids-range",
+  "section": "main-page",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.kids-range",
+  "section": "slideshow",
+  "status": "changed",
+  "note": "Slides no longer auto-rotate; shoppers swipe between them"
+ },
+ {
+  "template": "page.kids-range",
+  "section": "_blocks",
+  "status": "carried",
+  "note": "Generated block copied across as written"
+ },
+ {
+  "template": "page.kids-range",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.kids-range",
+  "section": "flow",
+  "status": "changed",
+  "note": "Was a hover-to-reveal list; now every item shows at once"
+ },
+ {
+  "template": "page.kids-range",
+  "section": "multicolumn",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.kids-range",
+  "section": "promotion-banner",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.kids-range",
+  "section": "faq",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.kids-range",
+  "section": "media-gallery",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.kids-range",
+  "section": "apps",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.lab-reports",
+  "section": "image-with-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.lab-reports",
+  "section": "promotion-banner",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.lab-reports",
+  "section": "main-page",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.magnet-info-page",
+  "section": "main-page",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.magnet-info-page",
+  "section": "image-with-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.magnet-info-page",
+  "section": "video-with-text",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.magnet-info-page",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.magnet-info-page",
+  "section": "flow",
+  "status": "changed",
+  "note": "Was a hover-to-reveal list; now every item shows at once"
+ },
+ {
+  "template": "page.magnet-info-page",
+  "section": "multicolumn",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.magnet-info-page",
+  "section": "promotion-banner",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.magnet-info-page",
+  "section": "faq",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.magnet-info-page",
+  "section": "media-gallery",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.magnet-info-page",
+  "section": "featured-blog",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.magnet-info-page",
+  "section": "contact-form",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.magnet-info-page",
+  "section": "apps",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.make-sea-moss",
+  "section": "main-page",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.make-sea-moss",
+  "section": "promotion-banner",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.make-sea-moss",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.make-sea-moss",
+  "section": "video",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.make-sea-moss",
+  "section": "multicolumn",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.make-sea-moss",
+  "section": "text-column-with-image",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.make-sea-moss",
+  "section": "featured-collection",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.make-sea-moss",
+  "section": "collection-list",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.make-sea-moss",
+  "section": "featured-blog",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.make-sea-moss",
+  "section": "text-column-with-image",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.naturally-good-2025",
+  "section": "main-page",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.naturally-good-2025",
+  "section": "image-with-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.naturally-good-2025",
+  "section": "video-with-text",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.naturally-good-2025",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.naturally-good-2025",
+  "section": "rich-text",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.naturally-good-2025",
+  "section": "featured-collection",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.naturally-good-2025",
+  "section": "multicolumn",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.naturally-good-2025",
+  "section": "flow",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.naturally-good-2025",
+  "section": "promotion-banner",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.naturally-good-2025",
+  "section": "media-gallery",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.naturally-good-2025",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.naturally-good-2025",
+  "section": "contact-form",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.naturally-good-2025",
+  "section": "apps",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.naturally-good-2025",
+  "section": "apps",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.new-zealand-info",
+  "section": "main-page",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.new-zealand-info",
+  "section": "slideshow",
+  "status": "changed",
+  "note": "Slides no longer auto-rotate; shoppers swipe between them"
+ },
+ {
+  "template": "page.new-zealand-info",
+  "section": "image-with-text",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.new-zealand-info",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.new-zealand-info",
+  "section": "custom-liquid",
+  "status": "kept",
+  "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "page.new-zealand-info",
+  "section": "scrolling-banner",
+  "status": "changed",
+  "note": "Scrolling text now shows as one still line (V7 has no tickers); awaiting your decision"
+ },
+ {
+  "template": "page.new-zealand-info",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.new-zealand-info",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.new-zealand-info",
+  "section": "custom-liquid",
+  "status": "kept",
+  "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "page.new-zealand-info",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.new-zealand-info",
+  "section": "image-with-text",
+  "status": "changed",
+  "note": "Video beside text is now a video with the text under it"
+ },
+ {
+  "template": "page.our-ingredients",
+  "section": "main-page",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.our-ingredients",
+  "section": "image-with-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.our-ingredients",
+  "section": "faq",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.our-ingredients",
+  "section": "image-with-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.our-ingredients",
+  "section": "faq",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.our-results",
+  "section": "main-page",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.our-results",
+  "section": "image-with-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.our-results",
+  "section": "custom-liquid",
+  "status": "kept",
+  "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "page.sale-sms",
+  "section": "main-page",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.sale-sms",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.sale-sms",
+  "section": "custom-liquid",
+  "status": "kept",
+  "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "page.sale-sms",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.sale-sms",
+  "section": "flow",
+  "status": "changed",
+  "note": "Was a hover-to-reveal list; now every item shows at once"
+ },
+ {
+  "template": "page.sale-sms",
+  "section": "media-gallery",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.sale-sms",
+  "section": "faq",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.sale-sms",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.sale-sms",
+  "section": "apps",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.sustainability",
+  "section": "main-page",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.sustainability",
+  "section": "video",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.sustainability",
+  "section": "promotion-banner",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.sustainability",
+  "section": "clickable-popup",
+  "status": "not carried",
+  "note": "No match in the new theme yet"
+ },
+ {
+  "template": "page.sustainability",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.sustainability",
+  "section": "image-with-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.sustainability",
+  "section": "image-with-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.sustainability",
+  "section": "image-with-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.sustainability",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.sustainability",
+  "section": "multicolumn",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.sustainability",
+  "section": "text-column-with-image",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.sustainability",
+  "section": "text-column-with-image",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.welcome-to-nfs-email",
+  "section": "main-page",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.welcome-to-nfs-email",
+  "section": "image-with-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.welcome-to-nfs-email",
+  "section": "video-with-text",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.welcome-to-nfs-email",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.welcome-to-nfs-email",
+  "section": "flow",
+  "status": "changed",
+  "note": "Was a hover-to-reveal list; now every item shows at once"
+ },
+ {
+  "template": "page.welcome-to-nfs-email",
+  "section": "multicolumn",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.welcome-to-nfs-email",
+  "section": "promotion-banner",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.welcome-to-nfs-email",
+  "section": "contact-form",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.welcome-to-nfs-email",
+  "section": "faq",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.welcome-to-nfs-email",
+  "section": "media-gallery",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.welcome-to-nfs-email",
+  "section": "featured-blog",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.welcome-to-nfs-email",
+  "section": "contact-form",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.welcome-to-nfs-email",
+  "section": "apps",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.welcome-to-nfs-sub-email",
+  "section": "main-page",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.welcome-to-nfs-sub-email",
+  "section": "image-with-text",
+  "status": "changed",
+  "note": "Video beside text is now a video with the text under it"
+ },
+ {
+  "template": "page.welcome-to-nfs-sub-email",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.welcome-to-nfs-sub-email",
+  "section": "flow",
+  "status": "changed",
+  "note": "Was a hover-to-reveal list; now every item shows at once"
+ },
+ {
+  "template": "page.welcome-to-nfs-sub-email",
+  "section": "product-tabs",
+  "status": "changed",
+  "note": "Tabs now show as stacked image and text rows"
+ },
+ {
+  "template": "page.welcome-to-nfs-sub-email",
+  "section": "faq",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.welcome-to-nfs-sub-email",
+  "section": "media-gallery",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.welcome-to-nfs-sub-email",
+  "section": "featured-blog",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.welcome-to-nfs-sub-email",
+  "section": "contact-form",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.welcome-to-nfs-sub-email",
+  "section": "apps",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.wholesale",
+  "section": "promotion-banner",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.wholesale",
+  "section": "main-page",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.wholesale",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.wholesale",
+  "section": "promotion-banner",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.wholesale",
+  "section": "contact-form",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.wholesale",
+  "section": "promotion-banner",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.wholesale",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.wholesale",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.wholesale",
+  "section": "apps",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.wholesale-interest",
+  "section": "main-page",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.wholesale-interest",
+  "section": "nfs-sale-hero",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.wholesale-interest",
+  "section": "video-with-text",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.wholesale-interest",
+  "section": "custom-liquid",
+  "status": "kept",
+  "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "page.wholesale-interest",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.wholesale-interest",
+  "section": "flow",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.wholesale-interest",
+  "section": "rich-text",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.wholesale-interest",
+  "section": "multicolumn",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.wholesale-interest",
+  "section": "promotion-banner",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.wholesale-interest",
+  "section": "faq",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.wholesale-interest",
+  "section": "media-gallery",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.wholesale-interest",
+  "section": "apps",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.sea-moss-quiz",
+  "section": "main-page",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.sea-moss-quiz",
+  "section": "custom-liquid",
+  "status": "kept",
+  "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "page.sea-moss-quiz",
+  "section": "featured-collection",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.sea-moss-quiz",
+  "section": "flow",
+  "status": "changed",
+  "note": "Was a hover-to-reveal list; now every item shows at once"
+ },
+ {
+  "template": "page.sea-moss-quiz",
+  "section": "multicolumn",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.sea-moss-quiz",
+  "section": "promotion-banner",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.sea-moss-quiz",
+  "section": "faq",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.sea-moss-quiz",
+  "section": "media-gallery",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.sea-moss-quiz",
+  "section": "apps",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.subscription",
+  "section": "main-page",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.subscription",
+  "section": "comparison-table",
+  "status": "not carried",
+  "note": "No match in the new theme yet"
+ },
+ {
+  "template": "page.subscription",
+  "section": "flow",
+  "status": "changed",
+  "note": "Was a hover-to-reveal list; now every item shows at once"
+ },
+ {
+  "template": "page.subscription",
+  "section": "highlight-text-with-image",
+  "status": "not carried",
+  "note": "No match in the new theme yet"
+ },
+ {
+  "template": "page.subscription",
+  "section": "products-bundle",
+  "status": "not carried",
+  "note": "No match in the new theme yet"
+ },
+ {
+  "template": "page.subscription",
+  "section": "faq",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.faq",
+  "section": "promotion-banner",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.faq",
+  "section": "main-page",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.faq",
+  "section": "faq",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.contact",
+  "section": "promotion-banner",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.contact",
+  "section": "main-page",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.contact",
+  "section": "multicolumn",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.contact",
+  "section": "apps",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "page.contact",
+  "section": "image-with-text",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.contact",
+  "section": "rich-text",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "page.contact",
+  "section": "contact-form",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.og-sea-moss",
+  "section": "main-product",
+  "status": "kept",
+  "note": "Size options, quantity and add to cart are one block now."
+ },
+ {
+  "template": "product.og-sea-moss",
+  "section": "nfs-usp",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.og-sea-moss",
+  "section": "custom-liquid",
+  "status": "kept",
+  "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "product.og-sea-moss",
+  "section": "promotion-banner",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.og-sea-moss",
+  "section": "faq",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.og-sea-moss",
+  "section": "custom-liquid",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.og-sea-moss",
+  "section": "promotion-banner",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.og-sea-moss",
+  "section": "featured-collection",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.og-sea-moss",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.og-sea-moss",
+  "section": "promotion-banner",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.og-sea-moss",
+  "section": "video",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.og-sea-moss",
+  "section": "faq",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.og-sea-moss",
+  "section": "product-recommendations",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.og-sea-moss",
+  "section": "apps",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.og-sea-moss",
+  "section": "multicolumn",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.og-sea-moss",
+  "section": "logo-list",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.og-sea-moss",
+  "section": "custom-liquid",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.green-warrior-sea-moss",
+  "section": "main-product",
+  "status": "kept",
+  "note": "Size options, quantity and add to cart are one block now."
+ },
+ {
+  "template": "product.green-warrior-sea-moss",
+  "section": "nfs-usp",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.green-warrior-sea-moss",
+  "section": "custom-liquid",
+  "status": "kept",
+  "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "product.green-warrior-sea-moss",
+  "section": "promotion-banner",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.green-warrior-sea-moss",
+  "section": "faq",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.green-warrior-sea-moss",
+  "section": "custom-liquid",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.green-warrior-sea-moss",
+  "section": "custom-liquid",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.green-warrior-sea-moss",
+  "section": "promotion-banner",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.green-warrior-sea-moss",
+  "section": "featured-collection",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.green-warrior-sea-moss",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.green-warrior-sea-moss",
+  "section": "video",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.green-warrior-sea-moss",
+  "section": "promotion-banner",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.green-warrior-sea-moss",
+  "section": "faq",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.green-warrior-sea-moss",
+  "section": "product-recommendations",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.green-warrior-sea-moss",
+  "section": "apps",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.green-warrior-sea-moss",
+  "section": "multicolumn",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.green-warrior-sea-moss",
+  "section": "logo-list",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.green-warrior-sea-moss",
+  "section": "custom-liquid",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.purple-butterfly-sea-moss",
+  "section": "main-product",
+  "status": "kept",
+  "note": "Size options, quantity and add to cart are one block now."
+ },
+ {
+  "template": "product.purple-butterfly-sea-moss",
+  "section": "nfs-usp",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.purple-butterfly-sea-moss",
+  "section": "custom-liquid",
+  "status": "kept",
+  "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "product.purple-butterfly-sea-moss",
+  "section": "promotion-banner",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.purple-butterfly-sea-moss",
+  "section": "custom-liquid",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.purple-butterfly-sea-moss",
+  "section": "promotion-banner",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.purple-butterfly-sea-moss",
+  "section": "featured-collection",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.purple-butterfly-sea-moss",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.purple-butterfly-sea-moss",
+  "section": "video",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.purple-butterfly-sea-moss",
+  "section": "promotion-banner",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.purple-butterfly-sea-moss",
+  "section": "faq",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.purple-butterfly-sea-moss",
+  "section": "product-recommendations",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.purple-butterfly-sea-moss",
+  "section": "apps",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.purple-butterfly-sea-moss",
+  "section": "multicolumn",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.purple-butterfly-sea-moss",
+  "section": "logo-list",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.purple-butterfly-sea-moss",
+  "section": "custom-liquid",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.blue-tongue-sea-moss",
+  "section": "main-product",
+  "status": "kept",
+  "note": "Size options, quantity and add to cart are one block now."
+ },
+ {
+  "template": "product.blue-tongue-sea-moss",
+  "section": "nfs-usp",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.blue-tongue-sea-moss",
+  "section": "custom-liquid",
+  "status": "kept",
+  "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "product.blue-tongue-sea-moss",
+  "section": "promotion-banner",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.blue-tongue-sea-moss",
+  "section": "faq",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.blue-tongue-sea-moss",
+  "section": "custom-liquid",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.blue-tongue-sea-moss",
+  "section": "promotion-banner",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.blue-tongue-sea-moss",
+  "section": "featured-collection",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.blue-tongue-sea-moss",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.blue-tongue-sea-moss",
+  "section": "video",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.blue-tongue-sea-moss",
+  "section": "promotion-banner",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.blue-tongue-sea-moss",
+  "section": "faq",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.blue-tongue-sea-moss",
+  "section": "product-recommendations",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.blue-tongue-sea-moss",
+  "section": "apps",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.blue-tongue-sea-moss",
+  "section": "multicolumn",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.blue-tongue-sea-moss",
+  "section": "logo-list",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.blue-tongue-sea-moss",
+  "section": "custom-liquid",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.glow-state-sea-moss",
+  "section": "main-product",
+  "status": "kept",
+  "note": "Size options, quantity and add to cart are one block now."
+ },
+ {
+  "template": "product.glow-state-sea-moss",
+  "section": "nfs-usp",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.glow-state-sea-moss",
+  "section": "custom-liquid",
+  "status": "kept",
+  "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "product.glow-state-sea-moss",
+  "section": "promotion-banner",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.glow-state-sea-moss",
+  "section": "faq",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.glow-state-sea-moss",
+  "section": "custom-liquid",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.glow-state-sea-moss",
+  "section": "custom-liquid",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.glow-state-sea-moss",
+  "section": "promotion-banner",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.glow-state-sea-moss",
+  "section": "featured-collection",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.glow-state-sea-moss",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.glow-state-sea-moss",
+  "section": "video",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.glow-state-sea-moss",
+  "section": "promotion-banner",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.glow-state-sea-moss",
+  "section": "faq",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.glow-state-sea-moss",
+  "section": "product-recommendations",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.glow-state-sea-moss",
+  "section": "apps",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.glow-state-sea-moss",
+  "section": "multicolumn",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.glow-state-sea-moss",
+  "section": "logo-list",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.glow-state-sea-moss",
+  "section": "custom-liquid",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.beauty-biome",
+  "section": "main-product",
+  "status": "kept",
+  "note": "Size options, quantity and add to cart are one block now."
+ },
+ {
+  "template": "product.beauty-biome",
+  "section": "custom-liquid",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.beauty-biome",
+  "section": "nfs-usp",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.beauty-biome",
+  "section": "custom-liquid",
+  "status": "kept",
+  "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "product.beauty-biome",
+  "section": "promotion-banner",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.beauty-biome",
+  "section": "faq",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.beauty-biome",
+  "section": "custom-liquid",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.beauty-biome",
+  "section": "promotion-banner",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.beauty-biome",
+  "section": "featured-collection",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.beauty-biome",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.beauty-biome",
+  "section": "video",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.beauty-biome",
+  "section": "promotion-banner",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.beauty-biome",
+  "section": "faq",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.beauty-biome",
+  "section": "product-recommendations",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.beauty-biome",
+  "section": "apps",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.beauty-biome",
+  "section": "multicolumn",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.beauty-biome",
+  "section": "logo-list",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.beauty-biome",
+  "section": "custom-liquid",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.hydrate-glow",
+  "section": "main-product",
+  "status": "kept",
+  "note": "Size options, quantity and add to cart are one block now."
+ },
+ {
+  "template": "product.hydrate-glow",
+  "section": "text-column-with-image",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.hydrate-glow",
+  "section": "nfs-image-with-details",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.hydrate-glow",
+  "section": "custom-liquid",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.hydrate-glow",
+  "section": "nfs-what-expect",
+  "status": "carried",
+  "note": "Copied across as written, with its own styling"
+ },
+ {
+  "template": "product.hydrate-glow",
+  "section": "media-gallery",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.hydrate-glow",
+  "section": "faq",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.hydrate-glow",
+  "section": "promotion-banner",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.hydrate-glow",
+  "section": "featured-collection",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.hydrate-glow",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.hydrate-glow",
+  "section": "faq",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.hydrate-glow",
+  "section": "product-recommendations",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.hydrate-glow",
+  "section": "apps",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.hydrate-glow",
+  "section": "multicolumn",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.hydrate-glow",
+  "section": "logo-list",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.hydrate-glow",
+  "section": "custom-liquid",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.ginger-ninja-sea-moss",
+  "section": "main-product",
+  "status": "kept",
+  "note": "Size options, quantity and add to cart are one block now."
+ },
+ {
+  "template": "product.ginger-ninja-sea-moss",
+  "section": "nfs-usp",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.ginger-ninja-sea-moss",
+  "section": "custom-liquid",
+  "status": "kept",
+  "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "product.ginger-ninja-sea-moss",
+  "section": "promotion-banner",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.ginger-ninja-sea-moss",
+  "section": "faq",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.ginger-ninja-sea-moss",
+  "section": "custom-liquid",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.ginger-ninja-sea-moss",
+  "section": "custom-liquid",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.ginger-ninja-sea-moss",
+  "section": "promotion-banner",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.ginger-ninja-sea-moss",
+  "section": "featured-collection",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.ginger-ninja-sea-moss",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.ginger-ninja-sea-moss",
+  "section": "video",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.ginger-ninja-sea-moss",
+  "section": "promotion-banner",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.ginger-ninja-sea-moss",
+  "section": "faq",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.ginger-ninja-sea-moss",
+  "section": "product-recommendations",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.ginger-ninja-sea-moss",
+  "section": "apps",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.ginger-ninja-sea-moss",
+  "section": "multicolumn",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.ginger-ninja-sea-moss",
+  "section": "logo-list",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.ginger-ninja-sea-moss",
+  "section": "custom-liquid",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.holy-cacao-sea-moss",
+  "section": "main-product",
+  "status": "kept",
+  "note": "Size options, quantity and add to cart are one block now."
+ },
+ {
+  "template": "product.holy-cacao-sea-moss",
+  "section": "custom-liquid",
+  "status": "kept",
+  "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "product.holy-cacao-sea-moss",
+  "section": "custom-liquid",
+  "status": "kept",
+  "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "product.holy-cacao-sea-moss",
+  "section": "promotion-banner",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.holy-cacao-sea-moss",
+  "section": "featured-collection",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.holy-cacao-sea-moss",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.holy-cacao-sea-moss",
+  "section": "video",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.holy-cacao-sea-moss",
+  "section": "promotion-banner",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.holy-cacao-sea-moss",
+  "section": "faq",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.holy-cacao-sea-moss",
+  "section": "product-recommendations",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.holy-cacao-sea-moss",
+  "section": "apps",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.holy-cacao-sea-moss",
+  "section": "multicolumn",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.holy-cacao-sea-moss",
+  "section": "logo-list",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.holy-cacao-sea-moss",
+  "section": "custom-liquid",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.ever-bloom-sea-moss",
+  "section": "main-product",
+  "status": "kept",
+  "note": "Size options, quantity and add to cart are one block now."
+ },
+ {
+  "template": "product.ever-bloom-sea-moss",
+  "section": "promotion-banner",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.ever-bloom-sea-moss",
+  "section": "custom-liquid",
+  "status": "kept",
+  "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "product.ever-bloom-sea-moss",
+  "section": "faq",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.ever-bloom-sea-moss",
+  "section": "custom-liquid",
+  "status": "kept",
+  "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "product.ever-bloom-sea-moss",
+  "section": "promotion-banner",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.ever-bloom-sea-moss",
+  "section": "featured-collection",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.ever-bloom-sea-moss",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.ever-bloom-sea-moss",
+  "section": "video",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.ever-bloom-sea-moss",
+  "section": "promotion-banner",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.ever-bloom-sea-moss",
+  "section": "faq",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.ever-bloom-sea-moss",
+  "section": "product-recommendations",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.ever-bloom-sea-moss",
+  "section": "apps",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.ever-bloom-sea-moss",
+  "section": "multicolumn",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.ever-bloom-sea-moss",
+  "section": "logo-list",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.ever-bloom-sea-moss",
+  "section": "custom-liquid",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.recharge-bundle",
+  "section": "main-product",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.recharge-bundle",
+  "section": "image-with-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.recharge-bundle",
+  "section": "apps",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.recharge-bundle",
+  "section": "product-recommendations",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.mystery-box",
+  "section": "main-product",
+  "status": "kept",
+  "note": "Size options, quantity and add to cart are one block now."
+ },
+ {
+  "template": "product.mystery-box",
+  "section": "product-recommendations",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.mystery-box",
+  "section": "apps",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.mystery-box",
+  "section": "multicolumn",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.mystery-box",
+  "section": "logo-list",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.mystery-box",
+  "section": "custom-liquid",
+  "status": "kept",
+  "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "product.mystery-box",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.mystery-box",
+  "section": "featured-collection",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.mini",
+  "section": "main-product",
+  "status": "kept",
+  "note": "Size options, quantity and add to cart are one block now."
+ },
+ {
+  "template": "product.mini",
+  "section": "promotion-banner",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.mini",
+  "section": "custom-liquid",
+  "status": "kept",
+  "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "product.mini",
+  "section": "faq",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.mini",
+  "section": "custom-liquid",
+  "status": "kept",
+  "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "product.mini",
+  "section": "promotion-banner",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.mini",
+  "section": "featured-collection",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.mini",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.mini",
+  "section": "video",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.mini",
+  "section": "promotion-banner",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.mini",
+  "section": "faq",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.mini",
+  "section": "product-recommendations",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.mini",
+  "section": "apps",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "product.mini",
+  "section": "multicolumn",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.mini",
+  "section": "logo-list",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.mini",
+  "section": "custom-liquid",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "collection.sea-moss-no-claims",
+  "section": "image-with-text",
+  "status": "changed",
+  "note": "Video beside text is now a video with the text under it"
+ },
+ {
+  "template": "collection.sea-moss-no-claims",
+  "section": "custom-liquid",
+  "status": "empty",
+  "note": ""
+ },
+ {
+  "template": "collection.sea-moss-no-claims",
+  "section": "main-collection-product-grid",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "collection.sea-moss-no-claims",
+  "section": "rich-text",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "collection.sea-moss-gels-kids",
+  "section": "image-with-text",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "collection.sea-moss-gels-kids",
+  "section": "main-collection-banner",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "collection.sea-moss-gels-kids",
+  "section": "rich-text",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "collection.sea-moss-gels-kids",
+  "section": "main-collection-product-grid",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "collection.sea-moss-gels-kids",
+  "section": "rich-text",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "collection.wholesale",
+  "section": "main-collection-banner",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "collection.wholesale",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "collection.wholesale",
+  "section": "main-collection-product-grid",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "article.apple-crumble-breakfast",
+  "section": "main-article",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "article.apple-crumble-breakfast",
+  "section": "collection-list",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "article.monk-fruit-benefits",
+  "section": "main-article",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "article.monk-fruit-benefits",
+  "section": "collection-list",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "article.sustainable-superfood",
+  "section": "main-article",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "article.sustainable-superfood",
+  "section": "collection-list",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "blog.recipes",
+  "section": "promotion-banner",
+  "status": "off",
+  "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "blog.recipes",
+  "section": "rich-text",
+  "status": "kept",
+  "note": ""
+ },
+ {
+  "template": "blog.recipes",
+  "section": "main-blog",
+  "status": "changed",
+  "note": "Infinite scroll is now numbered pages"
+ }
+]

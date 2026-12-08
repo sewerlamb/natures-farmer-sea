@@ -1,0 +1,194 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "rating_AeRdFJ": {
+          "type": "rating",
+          "settings": {}
+        },
+        "product_name_xkPbAa": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "product_sibling_in6Jjz": {
+          "type": "sibling_picker",
+          "settings": {
+            "label": "Choose your gel",
+            "save_property": true
+          }
+        },
+        "text_QeMrtf": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Choose your size<strong> 30% OFF </strong>box<strong>:</strong></p><ul><li><strong>2 Week Supply</strong> – 2 x 375ml Sea Moss Gels</li><li><strong>4 Week Supply</strong> – 2 x 500ml Sea Moss Gels</li><li><strong>Friends & Family Pack</strong> – 2 x 1L Sea Moss Gels <em>(must be shared – 1L = 4 week supply for one person)</em></li></ul>"
+          }
+        },
+        "recharge_subscriptions_subscription_widget_v2_9zPaUF": {
+          "type": "shopify://apps/recharge-subscriptions/blocks/subscription-widget-v2/371eed76-0b44-4869-9813-730372ea378e",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
+        "buy_buttons_adv": {
+          "type": "advisory",
+          "settings": {}
+        },
+        "icon_text_FLDfAE": {
+          "type": "icon_text",
+          "settings": {
+            "icon": "check",
+            "text": "<p>Pickup available at Natures Farmer Sea Warehouse</p><p>Usually ready in 24 hours</p>"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "heading": "Description"
+          }
+        },
+        "collapsible-row-1": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Ingredients",
+            "content": "<p>{{ product.metafields.custom.ingredients | metafield_tag }}</p>"
+          }
+        },
+        "collapsible-row-0": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Benefits",
+            "content": "<p>{{ product.metafields.custom.benefits | metafield_tag }}</p>"
+          }
+        },
+        "collapsible_tab_BYAF97": {
+          "type": "accordion",
+          "settings": {
+            "heading": "How to Enjoy",
+            "content": "<p>{{ product.metafields.custom.how_to_enjoy | metafield_tag }}</p>"
+          }
+        }
+      },
+      "block_order": [
+        "rating_AeRdFJ",
+        "product_name_xkPbAa",
+        "price",
+        "product_sibling_in6Jjz",
+        "text_QeMrtf",
+        "recharge_subscriptions_subscription_widget_v2_9zPaUF",
+        "buy_buttons",
+        "buy_buttons_adv",
+        "icon_text_FLDfAE",
+        "description",
+        "collapsible-row-1",
+        "collapsible-row-0",
+        "collapsible_tab_BYAF97"
+      ],
+      "settings": {
+        "sticky_atc": true
+      }
+    },
+    "1743934202e9e48d56": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_qzCUh6": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_qzCUh6"
+      ],
+      "settings": {
+        "include_margins": true,
+        "anchor": "Reviews"
+      }
+    },
+    "331e6fca_2947_4a19_89c5_9396be0d666a": {
+      "type": "multicolumn",
+      "blocks": {
+        "template--21918975852859__331e6fca-2947-4a19-89c5-9396be0d666a-column-1": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Sustainably-source-transparent_2.png",
+            "title": "Responsible Ingredient Sourcing",
+            "text": "<p>Our Sea Moss varieties are sustainably ocean grown and harvested from the pristine and tropical unpolluted waters of St. Lucia in the Caribbean and the cooler waters of the North Atlantic Ocean in Ireland. The purity of these waters, combined with the love and care that goes into harvesting each Sea Moss variety, means you’ll get a high-quality, nutrition-packed product you can feel good about - every time!</p>"
+          }
+        },
+        "template--21918975852859__331e6fca-2947-4a19-89c5-9396be0d666a-column-2": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Plant_based_75c05871-e964-4fad-90ef-db7d65c87c6d.png",
+            "title": "Plant Based",
+            "text": "<p>Sea Moss is a 100% natural edible sea plant reported to contain 92 out of 102 minerals our bodies need to feel their best. Our Sea Moss is entirely free from all animal products (yup, this includes our Irish Sea Moss capsule casing too!)</p>"
+          }
+        },
+        "template--21918975852859__331e6fca-2947-4a19-89c5-9396be0d666a-column-4": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Sustainably_Packed.png",
+            "title": "Sustainable Packaging",
+            "text": "<p>Our packaging is eco-friendly too! We use a combination of recyclable, compostable, degradable, and dissolvable materials to keep the planet (and your palate) happy throughout every step of the process.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "template--21918975852859__331e6fca-2947-4a19-89c5-9396be0d666a-column-1",
+        "template--21918975852859__331e6fca-2947-4a19-89c5-9396be0d666a-column-2",
+        "template--21918975852859__331e6fca-2947-4a19-89c5-9396be0d666a-column-4"
+      ],
+      "settings": {
+        "image_style": "icon",
+        "swipe_on_mobile": false,
+        "heading": ""
+      }
+    },
+    "custom_liquid_Qnpr7J": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<img src=\"{{ 'NFSRethemeJarRotation-2-ezgif.com-video-to-webp-converter.webp' | file_url }}\">"
+      }
+    },
+    "rich_text_cBiRGY": {
+      "type": "rich-text",
+      "blocks": {
+        "button_j9rRLz_btn": {
+          "type": "button",
+          "settings": {
+            "label": "SHOP ALL",
+            "link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "button_j9rRLz_btn"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "featured_collection_gitXG3": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "all",
+        "heading": "You may also like",
+        "layout": "rail",
+        "limit": 8
+      }
+    }
+  },
+  "order": [
+    "main",
+    "1743934202e9e48d56",
+    "331e6fca_2947_4a19_89c5_9396be0d666a",
+    "custom_liquid_Qnpr7J",
+    "rich_text_cBiRGY",
+    "featured_collection_gitXG3"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "sections": {
+    "image_with_text_hDMhBd_0": {
+      "type": "video",
+      "settings": {
+        "video_url": "https://youtu.be/OL7DvAaXstM",
+        "description": "Video"
+      }
+    },
+    "image_with_text_hDMhBd_1": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_aNVwQT": {
+          "type": "heading",
+          "settings": {
+            "heading": "Discover Our Award Winning Sea Moss Gels"
+          }
+        },
+        "heading_aNVwQT_text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Freshly made in Brisbane. Simple to use and easy to keep in your routine. Eat it straight from the spoon.</p><p><em>New to Sea Moss? Learn what it is and why it's a game changer.</em></p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_aNVwQT",
+        "heading_aNVwQT_text"
+      ],
+      "settings": {
+        "align": "left"
+      }
+    },
+    "product_grid": {
+      "type": "main-collection-product-grid",
+      "blocks": {
+        "promotion_block_xCcTxT": {
+          "type": "promo",
+          "settings": {
+            "position": 4,
+            "video": "shopify://files/videos/Nature Farmer Sea - Social Clip 2.mov",
+            "wide": false,
+            "heading": ""
+          }
+        }
+      },
+      "block_order": [
+        "promotion_block_xCcTxT"
+      ],
+      "settings": {
+        "products_per_page": 18,
+        "columns_desktop": "3",
+        "enable_filtering": true,
+        "enable_sorting": true,
+        "show_count": true
+      }
+    }
+  },
+  "order": [
+    "image_with_text_hDMhBd_0",
+    "image_with_text_hDMhBd_1",
+    "product_grid"
+  ]
+}
