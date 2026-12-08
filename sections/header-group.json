@@ -55,16 +55,58 @@
         },
         "social": {
           "type": "drawer_social"
+        },
+        "shop_collections": {
+          "type": "mega_tab_collections",
+          "settings": {
+            "menu_item": "Shop",
+            "label": "Shop by collection",
+            "design_images": "All Products | v7-jar-purple-butterfly.webp, v7-tub-hydrate-glow.webp, v7-jar-green-warrior.webp\nSea Moss Gels | v7-jar-og.webp, v7-jar-glow-state.webp, v7-jar-blue-tongue-wizard.webp\nHydrate & Glow | v7-tub-hydrate-glow.webp"
+          }
+        },
+        "shop_goals": {
+          "type": "mega_tab_goals",
+          "settings": {
+            "menu_item": "Shop",
+            "label": "Shop by goal",
+            "title_1": "Gut",
+            "design_image_1": "v7-way-water.webp",
+            "title_2": "Skin",
+            "design_image_2": "v7-way-off-the-spoon.webp",
+            "title_3": "Energy",
+            "design_image_3": "v7-way-smoothie.webp",
+            "title_4": "Hydration",
+            "collection_4": "hydration"
+          }
+        },
+        "shop_help": {
+          "type": "mega_tab_help",
+          "settings": {
+            "menu_item": "Shop",
+            "label": "Help me choose",
+            "links_heading": "Learn",
+            "links": "What is sea moss? | /pages/about-sea-moss\nThe science | /pages/lab-reports\nResults | /pages/our-results\nRecipes | /blogs/recipes",
+            "image_1": "shopify://shop_images/Mini_Taster_Pack.png",
+            "heading_1": "Not sure which gel is right for you?",
+            "button_1": "Try the taster pack",
+            "link_1": "shopify://products/mini-taster-pack",
+            "design_image_2": "v7-hero-jars-rock.webp",
+            "heading_2": "Can't decide? Try our bestsellers",
+            "button_2": "Bestsellers",
+            "link_2": "shopify://collections/most-popular"
+          }
         }
       },
       "block_order": [
+        "shop_collections",
+        "shop_goals",
+        "shop_help",
         "account",
         "promo",
         "social"
       ],
       "settings": {
-        "menu": "menu-2025",
-        "search_collection": "all-products"
+        "menu": "menu-2025"
       }
     }
   },

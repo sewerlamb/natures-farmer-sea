@@ -284,7 +284,7 @@
       item and closes 150ms after the pointer leaves it, unless it comes back. The item label is a link;
       the caret beside it toggles the dropdown for clicks and the keyboard. Escape closes it and puts
       focus back on the caret; focus leaving the item closes it too. The page dims behind an open dropdown.
-    - Inside a dropdown, resting on (or focusing) a link on the left shows its pane. A pointer that is
+    - Inside a dropdown, resting on (or focusing) a link or tab on the left shows its pane. A pointer that is
       only passing over links on its way across to the pane doesn't switch it. Up and down arrows move
       between the links; right arrow steps into the pane.
     - Over the home page hero the header is a floating card. As soon as the page scrolls it expands
@@ -298,347 +298,6 @@
   const PANE_PASSING_DWELL = 260;
   const MEGA_SLIDE = 600;
   const DRAWER_SPEED = 200;
-
-  /*
-    Header search, matching the Deck the Halls search and tuned for a small range.
-    - Wide screens with a mouse: the header field is real. Focusing it slides a panel down from under the
-      bar, like a menu dropdown, over the same dimmed page. The search icon turns into a close button.
-      Escape, the close button, or a click or focus anywhere else closes it. Opening a menu dropdown closes it.
-    - Phones and touch tablets: the search icon opens the same search as a sheet over the header. It closes
-      from its close button, the dimmed page, Escape or the back gesture, and fits above the keyboard.
-    - Before anyone types it shows the range, the needs it's shopped by, popular searches and a help link.
-    - While they type it searches titles, types, tags and descriptions, so a need like "digestion" finds the
-      gel that helps with it. A typed word that matches a need puts that need first in the suggestions.
-    - A search that matches no products never shows an empty panel: it loosens the search (each word on its
-      own, then shorter beginnings of the longest word) and failing that shows the range.
-  */
-  const SEARCH_FIELDS = 'title,product_type,variants.title,tag,body';
-  const SEARCH_SLIDE = 600;
-  const MIN_PREFIX = 3;
-  const searchCache = new Map();
-
-  class SearchSurface {
-    constructor(input, body, onResults) {
-      this.input = input;
-      this.body = body;
-      this.start = body.querySelector('[data-search-start]');
-      this.results = body.querySelector('[data-search-results]');
-      this.onResults = onResults;
-    }
-
-    queue() {
-      window.clearTimeout(this.timer);
-      this.timer = window.setTimeout(() => this.search(this.input.value.trim()), 200);
-    }
-
-    cancel() {
-      window.clearTimeout(this.timer);
-      this.controller?.abort();
-    }
-
-    async search(query) {
-      this.cancel();
-      if (!query || window.theme.predictiveSearch === false) return this.show(null);
-      const cached = searchCache.get(query);
-      if (cached) return this.show(cached);
-
-      const controller = new AbortController();
-      this.controller = controller;
-      const { signal } = controller;
-      this.body.toggleAttribute('data-busy', true);
-      try {
-        const content = await this.fetch(query, 'product,collection,query,article,page', signal);
-        if (!content) return;
-        const products = content.querySelector('[data-search-products]');
-        const heading = content.querySelector('[data-search-products-heading]');
-        if (products?.dataset.count === '0') {
-          const closest = await this.findClosest(query, signal);
-          const replacement = closest?.querySelector('[data-search-products]') ?? this.start?.querySelector('[data-search-products]')?.cloneNode(true);
-          if (replacement) products.replaceWith(replacement);
-          if (heading) heading.textContent = closest ? heading.dataset.closest : heading.dataset.noMatch;
-          content.setAttribute('data-announce', heading?.textContent ?? '');
-        } else {
-          content.setAttribute('data-announce', products?.dataset.countLabel ?? '');
-        }
-        this.addNeeds(content, query);
-        this.fillAside(content);
-        searchCache.set(query, content.outerHTML);
-        if (!signal.aborted) this.show(content.outerHTML);
-      } catch (error) {
-        if (error.name !== 'AbortError') console.error(error);
-      } finally {
-        if (this.controller === controller) this.body.removeAttribute('data-busy');
-      }
-    }
-
-    async fetch(query, types, signal) {
-      const params = new URLSearchParams({
-        q: query,
-        section_id: 'predictive-search',
-        'resources[type]': types,
-        'resources[limit]': '4',
-        'resources[limit_scope]': 'each',
-        'resources[options][prefix]': 'last',
-        'resources[options][fields]': SEARCH_FIELDS,
-      });
-      const response = await fetch(`${routes.predictiveSearch}?${params}`, { signal });
-      if (!response.ok) throw new Error(`Search failed: ${response.status}`);
-      const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
-      return doc.querySelector('[data-search-results-content]');
-    }
-
-    async findClosest(query, signal) {
-      const words = query.toLowerCase().split(/\s+/).filter(Boolean).sort((a, b) => b.length - a.length);
-      const longest = words[0] ?? '';
-      const candidates = words.length > 1 ? [...words] : [];
-      for (let length = longest.length - 1; length >= MIN_PREFIX; length--) candidates.push(longest.slice(0, length));
-      for (const candidate of new Set(candidates)) {
-        if (signal.aborted) return null;
-        const content = await this.fetch(candidate, 'product', signal);
-        const products = content?.querySelector('[data-search-products]');
-        if (products && products.dataset.count !== '0') return content;
-      }
-      return null;
-    }
-
-    /* A typed word that matches one of the needs (its name or its words) puts that need first */
-    addNeeds(content, query) {
-      const list = content.querySelector('[data-search-suggestions]');
-      if (!list || !this.start) return;
-      const words = query.toLowerCase().split(/\s+/).filter((word) => word.length >= MIN_PREFIX);
-      const matches = [...this.start.querySelectorAll('[data-search-need]')].filter((need) => {
-        const keywords = need.dataset.keywords.split(',').map((keyword) => keyword.trim()).filter(Boolean);
-        return words.some((word) => keywords.some((keyword) => keyword.startsWith(word) || word.startsWith(keyword)));
-      });
-      matches.reverse().forEach((need) => {
-        const item = document.createElement('li');
-        const link = document.createElement('a');
-        link.className = 'search-link search-link--need';
-        link.href = need.getAttribute('href');
-        link.textContent = need.dataset.label;
-        item.append(link);
-        list.prepend(item);
-      });
-      if (list.children.length) list.closest('[data-search-suggestions-group]')?.removeAttribute('hidden');
-    }
-
-    /* With nothing else matched, the side column keeps the needs and popular searches so it never sits empty */
-    fillAside(content) {
-      const aside = content.querySelector('.search-layout__aside');
-      const startAside = this.start?.querySelector('.search-layout__aside');
-      if (!aside || !startAside || [...aside.children].some((group) => !group.hidden)) return;
-      aside.replaceChildren(...[...startAside.children].map((group) => group.cloneNode(true)));
-    }
-
-    show(markup) {
-      if (!this.start || !this.results) return;
-      if (markup === null) {
-        this.results.hidden = true;
-        this.results.replaceChildren();
-        this.start.hidden = false;
-        return;
-      }
-      this.results.innerHTML = markup;
-      this.results.hidden = false;
-      this.start.hidden = true;
-      const message = this.results.firstElementChild?.getAttribute('data-announce');
-      if (message) announce(message);
-      this.onResults?.();
-    }
-
-    firstLink() {
-      return [...this.body.querySelectorAll('a')].find((link) => link.offsetParent !== null);
-    }
-  }
-
-  class HeaderSearch {
-    constructor(header) {
-      this.header = header;
-      this.desktop = header.desktop;
-      this.form = header.querySelector('[data-search-form]');
-      this.input = this.form?.querySelector('input[name="q"]');
-      this.toggle = this.form?.querySelector('[data-search-toggle]');
-      this.panel = header.querySelector('[data-search-panel]');
-      this.sheet = header.querySelector('[data-search-sheet]');
-      if (!this.form || !this.panel || !this.sheet) return;
-      this.sheetForm = this.sheet.querySelector('[data-search-sheet-form]');
-      this.sheetInput = this.sheet.querySelector('input[name="q"]');
-      this.clearButton = this.sheet.querySelector('[data-search-clear]');
-      this.sheetBody = this.sheet.querySelector('[data-search-body]');
-      this.panelSurface = new SearchSurface(this.input, this.panel.querySelector('[data-search-body]'));
-      this.sheetSurface = new SearchSurface(this.sheetInput, this.sheetBody);
-
-      // Desktop panel
-      this.input.addEventListener('focus', () => {
-        if (!this.refocusing) this.open();
-      });
-      this.input.addEventListener('click', () => this.open());
-      this.input.addEventListener('input', () => {
-        this.open();
-        this.panelSurface.queue();
-      });
-      this.input.addEventListener('keydown', (event) => this.onInputKeydown(event, this.panelSurface, this.form));
-      this.toggle.addEventListener('click', (event) => {
-        event.preventDefault();
-        if (!this.desktop.matches) return this.openSheet();
-        if (this.isOpen) {
-          this.close({ blur: true });
-          this.toggle.blur();
-        } else {
-          this.input.focus();
-        }
-      });
-      const outside = (event) => {
-        if (!this.isOpen) return;
-        if (this.panel.contains(event.target) || this.form.contains(event.target)) return;
-        this.close();
-      };
-      document.addEventListener('pointerdown', outside);
-      document.addEventListener('focusin', outside);
-      document.addEventListener('keydown', (event) => {
-        if (event.key !== 'Escape' || !this.isOpen) return;
-        const fromPanel = this.panel.contains(document.activeElement);
-        this.close({ blur: !fromPanel });
-        if (!fromPanel) return;
-        // Back to the field without opening the panel again
-        this.refocusing = true;
-        this.input.focus({ preventScroll: true });
-        this.refocusing = false;
-      });
-
-      // Phone sheet
-      this.sheet.addEventListener('cancel', (event) => {
-        event.preventDefault();
-        this.closeSheet();
-      });
-      // Escape slides the sheet away too, even where the browser doesn't send `cancel` for it
-      this.sheet.addEventListener('keydown', (event) => {
-        if (event.key !== 'Escape') return;
-        event.preventDefault();
-        this.closeSheet();
-      });
-      this.sheet.addEventListener('close', () => this.onSheetClosed());
-      this.sheet.addEventListener('click', (event) => {
-        if (event.target === this.sheet || event.target.closest('[data-search-sheet-close]')) return this.closeSheet();
-        if (event.target.closest('[data-search-clear]')) {
-          this.sheetInput.value = '';
-          this.sheetInput.focus({ preventScroll: true });
-          this.updateClear();
-          this.sheetSurface.search('');
-        }
-      });
-      this.sheetInput.addEventListener('input', () => {
-        this.updateClear();
-        this.sheetBody.scrollTop = 0;
-        this.sheetSurface.queue();
-      });
-      this.sheetInput.addEventListener('keydown', (event) => this.onInputKeydown(event, this.sheetSurface, this.sheetForm));
-      // Dragging the results up or down lowers the keyboard, so there's room to browse
-      this.sheetBody.addEventListener('touchstart', (event) => (this.touchY = event.touches[0]?.clientY ?? null), { passive: true });
-      this.sheetBody.addEventListener('touchmove', (event) => {
-        const touch = event.touches[0];
-        if (this.touchY == null || !touch || document.activeElement !== this.sheetInput) return;
-        if (Math.abs(touch.clientY - this.touchY) < 10) return;
-        this.touchY = null;
-        this.sheetInput.blur();
-      }, { passive: true });
-      const fit = () => {
-        const viewport = window.visualViewport;
-        if (!viewport?.height) return;
-        this.sheet.style.setProperty('--sheet-viewport', `${Math.round(viewport.height)}px`);
-        this.sheet.style.setProperty('--sheet-top', `${Math.max(0, Math.round(viewport.offsetTop))}px`);
-      };
-      this.fit = fit;
-      window.visualViewport?.addEventListener('resize', fit);
-      window.visualViewport?.addEventListener('scroll', fit);
-    }
-
-    get isOpen() {
-      return this.header.classList.contains('is-search-open');
-    }
-
-    open() {
-      if (this.isOpen || !this.desktop.matches) return;
-      if (this.header.activeItem) this.header.deactivate(this.header.activeItem);
-      window.clearTimeout(this.header.closingTimer);
-      this.header.classList.remove('is-closing');
-      this.header.classList.add('is-search-open');
-      this.panel.inert = false;
-      this.input.setAttribute('aria-expanded', 'true');
-      this.toggle.setAttribute('aria-label', this.toggle.dataset.labelClose);
-      document.documentElement.classList.add('search-open');
-    }
-
-    close({ blur = false } = {}) {
-      if (!this.isOpen) return;
-      this.header.classList.remove('is-search-open');
-      this.header.classList.add('is-closing');
-      window.clearTimeout(this.header.closingTimer);
-      this.header.closingTimer = window.setTimeout(() => this.header.classList.remove('is-closing'), SEARCH_SLIDE);
-      this.panel.inert = true;
-      this.input.setAttribute('aria-expanded', 'false');
-      this.toggle.setAttribute('aria-label', this.toggle.dataset.labelOpen);
-      document.documentElement.classList.remove('search-open');
-      if (blur) this.input.blur();
-    }
-
-    onInputKeydown(event, surface, form) {
-      // Enter searches straight away; an empty field goes nowhere
-      if (event.key === 'Enter' && !event.isComposing) {
-        event.preventDefault();
-        if (event.currentTarget.value.trim()) form.submit();
-        return;
-      }
-      if (event.key !== 'ArrowDown') return;
-      const link = surface.firstLink();
-      if (!link) return;
-      event.preventDefault();
-      link.focus();
-    }
-
-    openSheet() {
-      window.clearTimeout(this.sheetTimer);
-      if (!this.sheet.open) {
-        this.returnFocus = document.activeElement;
-        this.fit();
-        this.sheet.showModal();
-        // Lay the sheet out closed first, so it slides from there
-        this.sheet.getBoundingClientRect();
-      }
-      this.sheet.classList.add('is-open');
-      // Focus within the tap, so phones raise the keyboard
-      this.sheetInput.focus({ preventScroll: true });
-      document.documentElement.classList.add('search-open');
-    }
-
-    closeSheet() {
-      if (!this.sheet.open || !this.sheet.classList.contains('is-open')) return;
-      this.sheet.classList.remove('is-open');
-      this.sheetInput.blur();
-      this.sheetTimer = window.setTimeout(() => this.sheet.close(), reducedMotion.matches ? 0 : SEARCH_SLIDE);
-    }
-
-    onSheetClosed() {
-      if (this.sheet.open) return;
-      this.sheet.classList.remove('is-open');
-      document.documentElement.classList.remove('search-open');
-      if (this.returnFocus?.isConnected) this.returnFocus.focus({ preventScroll: true });
-      this.returnFocus = null;
-    }
-
-    updateClear() {
-      this.clearButton.hidden = !this.sheetInput.value;
-    }
-
-    onBreakpoint() {
-      if (!this.form) return;
-      if (this.desktop.matches && this.sheet.open) {
-        window.clearTimeout(this.sheetTimer);
-        this.sheet.close();
-      }
-      if (!this.desktop.matches && this.isOpen) this.close({ blur: true });
-    }
-  }
 
   class HeaderMenu extends HTMLElement {
     connectedCallback() {
@@ -689,7 +348,6 @@
       this.setUpPanes();
       this.setUpDrawer();
       this.setUpScroll();
-      this.search = new HeaderSearch(this);
 
       // Dropdown images load up front so a panel never opens half empty
       const preload = () => this.querySelectorAll('[data-mega-panel] img[loading="lazy"]').forEach((img) => img.removeAttribute('loading'));
@@ -700,14 +358,12 @@
       this.desktop.addEventListener('change', () => {
         if (!this.desktop.matches && this.activeItem) this.deactivate(this.activeItem);
         if (this.desktop.matches && this.menuDrawer.open) this.closeDrawer();
-        this.search.onBreakpoint();
       });
     }
 
     activate(item) {
       window.clearTimeout(this.leaveTimer);
       if (!item || item === this.activeItem) return;
-      if (this.search?.isOpen) this.search.close({ blur: true });
       const previous = this.activeItem;
       if (previous) this.setExpanded(previous, false);
       this.activeItem = item;
@@ -785,10 +441,10 @@
     }
 
     onPaneKeydown(event) {
-      const link = event.target.closest?.('[data-mega-panel] .mega__link');
+      const link = event.target.closest?.('[data-mega-panel] :is(.mega__link, .mega-tabs__tab)');
       if (!link) return;
       const panel = link.closest('[data-mega-panel]');
-      const links = [...panel.querySelectorAll('.mega__link')];
+      const links = [...panel.querySelectorAll('.mega__link, .mega-tabs__tab')];
       const position = links.indexOf(link);
       let target = null;
       if (event.key === 'ArrowDown') target = links[position + 1];

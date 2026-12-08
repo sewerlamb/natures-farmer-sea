@@ -5,15 +5,7 @@
   if section.settings.overlap_home and template.name == 'index'
     assign overlap = true
   endif
-  assign search_placeholder = 'sections.header.search_placeholder' | t
-  assign search_collection = section.settings.search_collection
-  if search_collection == blank
-    assign search_collection = collections.all
-  endif
 -%}
-{%- capture search_start -%}
-  {% render 'search-start', header_settings: section.settings, range: search_collection, limit: section.settings.search_limit %}
-{%- endcapture -%}
 <header-menu class="header{% if overlap %} header--overlap{% endif %}">
   {%- comment -%} Dims the page while a menu dropdown is open. Lets the pointer through, so leaving the header still closes the menu. {%- endcomment -%}
   <div class="header__scrim" aria-hidden="true"></div>
@@ -32,8 +24,19 @@
               else
                 assign link_title = link.title | escape
               endif
+              # A menu item with "Menu tab" blocks gets the tabbed dropdown (see the mega-tabs snippet)
+              assign item_key = link.title | downcase | strip
+              assign has_tabs = false
+              for block in section.blocks
+                if block.type contains 'mega_tab_'
+                  assign block_key = block.settings.menu_item | downcase | strip
+                  if block_key == item_key
+                    assign has_tabs = true
+                  endif
+                endif
+              endfor
             -%}
-            {%- if link.links.size > 0 -%}
+            {%- if link.links.size > 0 or has_tabs -%}
               {%- liquid
                 assign panel_id = 'MegaPanel-' | append: forloop.index
                 assign panel_index = forloop.index
@@ -70,6 +73,9 @@
                 </span>
                 <div class="mega" data-mega-panel inert>
                   <div class="mega__sheet" id="{{ panel_id }}">
+                    {%- if has_tabs -%}
+                      {% render 'mega-tabs', link: link, blocks: section.blocks, item_key: item_key, panel_index: panel_index %}
+                    {%- else -%}
                     <div class="mega__grid{% if has_panes %} mega__grid--panes{% endif %}{% if has_promo %} mega__grid--promo{% endif %}">
                       <ul class="mega__links" role="list">
                         {%- for child in link.links -%}
@@ -177,6 +183,7 @@
                         {%- endcase -%}
                       {%- endfor -%}
                     </div>
+                    {%- endif -%}
                   </div>
                 </div>
               </li>
@@ -204,35 +211,6 @@
       </div>
 
       <div class="header__icons">
-        <form action="{{ routes.search_url }}" method="get" role="search" class="header__search" data-search-form>
-          <label for="HeaderSearchInput" class="visually-hidden">{{ 'sections.header.search_label' | t }}</label>
-          <input
-            id="HeaderSearchInput"
-            class="header__search-input"
-            type="search"
-            name="q"
-            placeholder="{{ section.settings.search_prompt | default: search_placeholder | escape }}"
-            autocomplete="off"
-            autocorrect="off"
-            autocapitalize="off"
-            spellcheck="false"
-            enterkeyhint="search"
-            aria-controls="SearchPanel"
-            aria-expanded="false"
-          >
-          <input type="hidden" name="options[prefix]" value="last">
-          <button
-            type="button"
-            class="icon-button header__search-toggle"
-            data-search-toggle
-            aria-label="{{ 'sections.header.search_label' | t }}"
-            data-label-open="{{ 'sections.header.search_label' | t }}"
-            data-label-close="{{ 'sections.header.search_close' | t }}"
-          >
-            <span class="header__search-icon header__search-icon--open">{% render 'icon', icon: 'search' %}</span>
-            <span class="header__search-icon header__search-icon--close">{% render 'icon', icon: 'close' %}</span>
-          </button>
-        </form>
         {%- if shop.customer_accounts_enabled -%}
           <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="icon-button header__account" aria-label="{{ 'sections.header.account' | t }}">
             {% render 'icon', icon: 'account' %}
@@ -243,15 +221,6 @@
           <span class="cart-count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
           <span class="visually-hidden">{{ 'sections.header.cart_items' | t }}</span>
         </a>
-      </div>
-    </div>
-
-    {%- comment -%} Slides down from under the bar while the header search field has focus, like a menu dropdown {%- endcomment -%}
-    <div class="search-panel" id="SearchPanel" data-search-panel role="region" aria-label="{{ 'sections.header.search_label' | t }}" inert>
-      <div class="search-panel__sheet">
-        <div class="search-panel__body" data-search-body>
-          {{ search_start }}
-        </div>
       </div>
     </div>
   </div>
@@ -328,37 +297,6 @@
       </div>
     </div>
   </dialog>
-
-  {%- comment -%} Phones and touch tablets: the same search as a sheet over the header {%- endcomment -%}
-  <dialog class="search-sheet" data-search-sheet aria-label="{{ 'sections.header.search_label' | t }}">
-    <form action="{{ routes.search_url }}" method="get" role="search" class="search-sheet__bar" data-search-sheet-form>
-      <div class="search-sheet__field">
-        {% render 'icon', icon: 'search' %}
-        <label for="SheetSearchInput" class="visually-hidden">{{ 'sections.header.search_label' | t }}</label>
-        <input
-          id="SheetSearchInput"
-          class="search-sheet__input"
-          type="search"
-          name="q"
-          placeholder="{{ section.settings.search_prompt | default: search_placeholder | escape }}"
-          autocomplete="off"
-          autocorrect="off"
-          autocapitalize="off"
-          spellcheck="false"
-          enterkeyhint="search"
-          aria-controls="SheetSearchBody"
-        >
-        <button type="button" class="search-sheet__clear" data-search-clear hidden>{{ 'sections.header.search_clear' | t }}</button>
-      </div>
-      <input type="hidden" name="options[prefix]" value="last">
-      <button type="button" class="icon-button" data-search-sheet-close aria-label="{{ 'sections.header.search_close' | t }}">{% render 'icon', icon: 'close' %}</button>
-    </form>
-    <div class="search-sheet__window">
-      <div class="search-sheet__body" id="SheetSearchBody" data-search-body>
-        {{ search_start }}
-      </div>
-    </div>
-  </dialog>
 </header-menu>
 
 {% schema %}
@@ -368,21 +306,74 @@
     { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Use a light logo. The header bar is Deep Sea." },
     { "type": "text", "id": "design_logo", "label": "Design logo file", "default": "v7-logo-white.png", "info": "Shows until a logo is picked above. A file name from the theme's assets." },
     { "type": "checkbox", "id": "sentence_case", "label": "Show menu links in sentence case", "default": true, "info": "SHOP shows as Shop." },
-    { "type": "text", "id": "search_prompt", "label": "Search prompt on large screens", "default": "What are you looking for?" },
-    { "type": "header", "content": "Search" },
-    { "type": "paragraph", "content": "What the search panel shows before anyone types. The range is small, so it can show most of it." },
-    { "type": "collection", "id": "search_collection", "label": "Products to show", "info": "Leave empty to show all products." },
-    { "type": "range", "id": "search_limit", "min": 2, "max": 12, "step": 1, "label": "Number of products", "default": 8 },
-    { "type": "text", "id": "search_range_heading", "label": "Products heading", "default": "Our range" },
-    { "type": "textarea", "id": "search_needs", "label": "Shop by need", "default": "Gut | | gut, digestion, digestive\nSkin | | skin, collagen\nEnergy | | energy\nMetabolism | | metabolism\nHydration | /collections/hydration | hydration, hydrate, electrolytes", "info": "One need a line: name | link | words people might search for it. Leave the link empty to search for the name. When someone types one of the words, the need shows first in suggestions." },
-    { "type": "textarea", "id": "search_popular", "label": "Popular searches", "default": "Sea moss gel\nSea moss capsules\nKids sea moss\nHow to use sea moss", "info": "One search a line." },
-    { "type": "text", "id": "search_help_heading", "label": "Help link heading", "default": "Not sure where to start?" },
-    { "type": "text", "id": "search_help_label", "label": "Help link label", "default": "Find your gel" },
-    { "type": "url", "id": "search_help_link", "label": "Help link", "info": "For example the Find your gel page. Hidden until a link is set." },
     { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
     { "type": "checkbox", "id": "overlap_home", "label": "Float over the first section on the home page", "default": true }
   ],
   "blocks": [
+    {
+      "type": "mega_tab_collections",
+      "name": "Menu tab: collections",
+      "settings": [
+        { "type": "text", "id": "menu_item", "label": "Show under menu item", "default": "Shop", "info": "Type the menu item's title, for example Shop. Its dropdown shows these tabs in block order instead of its usual panes." },
+        { "type": "text", "id": "label", "label": "Tab label", "default": "Shop by collection" },
+        { "type": "paragraph", "content": "Shows a card for each link under the menu item in the menu. Edit the menu to change the cards." },
+        { "type": "textarea", "id": "design_images", "label": "Cut-out images", "info": "One card a line: the link's title | up to three image files from the theme's assets, separated by commas. Cards without a line show the collection's or product's image." }
+      ]
+    },
+    {
+      "type": "mega_tab_goals",
+      "name": "Menu tab: goals",
+      "settings": [
+        { "type": "text", "id": "menu_item", "label": "Show under menu item", "default": "Shop", "info": "Type the menu item's title, for example Shop. Its dropdown shows these tabs in block order instead of its usual panes." },
+        { "type": "text", "id": "label", "label": "Tab label", "default": "Shop by goal" },
+        { "type": "header", "content": "Card 1" },
+        { "type": "text", "id": "title_1", "label": "Title", "info": "Leave empty to hide the card." },
+        { "type": "image_picker", "id": "image_1", "label": "Image" },
+        { "type": "text", "id": "design_image_1", "label": "Design image file", "info": "Shows until an image is picked. A file name from the theme's assets." },
+        { "type": "collection", "id": "collection_1", "label": "Collection", "info": "Links the card here, and gives it the collection's image when it has none." },
+        { "type": "url", "id": "link_1", "label": "Link", "info": "Overrides the collection. With neither, the card links to the menu item." },
+        { "type": "header", "content": "Card 2" },
+        { "type": "text", "id": "title_2", "label": "Title", "info": "Leave empty to hide the card." },
+        { "type": "image_picker", "id": "image_2", "label": "Image" },
+        { "type": "text", "id": "design_image_2", "label": "Design image file", "info": "Shows until an image is picked. A file name from the theme's assets." },
+        { "type": "collection", "id": "collection_2", "label": "Collection", "info": "Links the card here, and gives it the collection's image when it has none." },
+        { "type": "url", "id": "link_2", "label": "Link", "info": "Overrides the collection. With neither, the card links to the menu item." },
+        { "type": "header", "content": "Card 3" },
+        { "type": "text", "id": "title_3", "label": "Title", "info": "Leave empty to hide the card." },
+        { "type": "image_picker", "id": "image_3", "label": "Image" },
+        { "type": "text", "id": "design_image_3", "label": "Design image file", "info": "Shows until an image is picked. A file name from the theme's assets." },
+        { "type": "collection", "id": "collection_3", "label": "Collection", "info": "Links the card here, and gives it the collection's image when it has none." },
+        { "type": "url", "id": "link_3", "label": "Link", "info": "Overrides the collection. With neither, the card links to the menu item." },
+        { "type": "header", "content": "Card 4" },
+        { "type": "text", "id": "title_4", "label": "Title", "info": "Leave empty to hide the card." },
+        { "type": "image_picker", "id": "image_4", "label": "Image" },
+        { "type": "text", "id": "design_image_4", "label": "Design image file", "info": "Shows until an image is picked. A file name from the theme's assets." },
+        { "type": "collection", "id": "collection_4", "label": "Collection", "info": "Links the card here, and gives it the collection's image when it has none." },
+        { "type": "url", "id": "link_4", "label": "Link", "info": "Overrides the collection. With neither, the card links to the menu item." }
+      ]
+    },
+    {
+      "type": "mega_tab_help",
+      "name": "Menu tab: help me choose",
+      "settings": [
+        { "type": "text", "id": "menu_item", "label": "Show under menu item", "default": "Shop", "info": "Type the menu item's title, for example Shop. Its dropdown shows these tabs in block order instead of its usual panes." },
+        { "type": "text", "id": "label", "label": "Tab label", "default": "Help me choose" },
+        { "type": "text", "id": "links_heading", "label": "Links heading", "default": "Learn" },
+        { "type": "textarea", "id": "links", "label": "Links", "info": "One link a line: label | link, for example What is sea moss? | /pages/about-sea-moss" },
+        { "type": "header", "content": "Promo 1" },
+        { "type": "image_picker", "id": "image_1", "label": "Image" },
+        { "type": "text", "id": "design_image_1", "label": "Design image file", "info": "Shows until an image is picked. A file name from the theme's assets." },
+        { "type": "text", "id": "heading_1", "label": "Heading" },
+        { "type": "text", "id": "button_1", "label": "Button label" },
+        { "type": "url", "id": "link_1", "label": "Link" },
+        { "type": "header", "content": "Promo 2" },
+        { "type": "image_picker", "id": "image_2", "label": "Image" },
+        { "type": "text", "id": "design_image_2", "label": "Design image file", "info": "Shows until an image is picked. A file name from the theme's assets." },
+        { "type": "text", "id": "heading_2", "label": "Heading" },
+        { "type": "text", "id": "button_2", "label": "Button label" },
+        { "type": "url", "id": "link_2", "label": "Link" }
+      ]
+    },
     {
       "type": "mega_products",
       "name": "Menu panel: products",
