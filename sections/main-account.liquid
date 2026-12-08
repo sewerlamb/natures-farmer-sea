@@ -1,0 +1,64 @@
+<section class="section">
+  <div class="page-width account">
+    <div class="section__header">
+      <h1>{{ 'customer.account.title' | t }}</h1>
+      <a href="{{ routes.account_logout_url }}" class="text-link">{{ 'customer.account.log_out' | t }}</a>
+    </div>
+    {%- for block in section.blocks -%}{% render block %}{%- endfor -%}
+    <div class="account__grid">
+      <div>
+        <h2 class="h3">{{ 'customer.account.orders' | t }}</h2>
+        {%- paginate customer.orders by 20 -%}
+          {%- if customer.orders.size > 0 -%}
+            <div class="account__table-wrap" role="region" aria-label="{{ 'customer.account.orders' | t }}" tabindex="0">
+              <table class="account__table">
+                <thead><tr>
+                  <th scope="col">{{ 'customer.orders.order' | t }}</th><th scope="col">{{ 'customer.orders.date' | t }}</th><th scope="col">{{ 'customer.orders.payment' | t }}</th><th scope="col">{{ 'customer.orders.fulfillment' | t }}</th><th scope="col">{{ 'customer.orders.total' | t }}</th>
+                </tr></thead>
+                <tbody>
+                  {%- for order in customer.orders -%}
+                    <tr>
+                      <td><a href="{{ order.customer_url }}">{{ order.name }}</a></td>
+                      <td>{{ order.created_at | time_tag: format: 'date' }}</td>
+                      <td>{{ order.financial_status_label }}</td>
+                      <td>{{ order.fulfillment_status_label }}</td>
+                      <td>{{ order.total_net_amount | money_with_currency }}</td>
+                    </tr>
+                  {%- endfor -%}
+                </tbody>
+              </table>
+            </div>
+            {% render 'pagination', paginate: paginate %}
+          {%- else -%}
+            <p class="text-secondary">{{ 'customer.account.no_orders' | t }}</p>
+          {%- endif -%}
+        {%- endpaginate -%}
+      </div>
+      <div class="account__details">
+        <h2 class="h3">{{ 'customer.account.details' | t }}</h2>
+        <p>{{ customer.name | escape }}<br>{{ customer.email | escape }}</p>
+        {{ customer.default_address | format_address }}
+        <a href="{{ routes.account_addresses_url }}" class="text-link">{{ 'customer.account.view_addresses' | t: count: customer.addresses_count }}</a>
+        {%- if section.settings.subscriptions_link != blank -%}
+          <a href="{{ section.settings.subscriptions_link }}" class="button button--outline">{{ 'customer.account.subscriptions' | t }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+{% stylesheet %}
+  .account__grid { display: grid; gap: var(--space-7); }
+  .account__details { display: grid; gap: var(--space-3); justify-items: start; align-content: start; }
+  .account__table-wrap { overflow-x: auto; }
+  .account__table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .account__table th, .account__table td { text-align: left; padding: var(--space-3) var(--space-3) var(--space-3) 0; border-bottom: 1px solid var(--color-border); white-space: nowrap; }
+  @media (min-width: 1024px) { .account__grid { grid-template-columns: 2fr 1fr; gap: var(--space-8); } }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Account",
+  "tag": "div",
+  "settings": [{ "type": "url", "id": "subscriptions_link", "label": "Manage subscriptions link", "info": "The subscription app's customer portal page." }],
+  "blocks": [{ "type": "@app" }]
+}
+{% endschema %}

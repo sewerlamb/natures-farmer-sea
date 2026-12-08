@@ -1,0 +1,23 @@
+<section class="section">
+  <div class="page-width main-page main-page--{{ section.settings.width }}">
+    {% render 'breadcrumbs' %}
+    {%- if section.settings.show_title -%}<h1>{{ page.title | escape }}</h1>{%- endif -%}
+    <div class="rte">{{ page.content }}</div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .main-page { display: grid; gap: var(--space-5); }
+  .main-page--narrow > * { max-width: 760px; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Page",
+  "tag": "div",
+  "settings": [
+    { "type": "checkbox", "id": "show_title", "label": "Show page title", "default": true, "info": "Turn off only when another section on the page carries the main heading." },
+    { "type": "select", "id": "width", "label": "Text width", "default": "narrow", "options": [{ "value": "narrow", "label": "Narrow, for reading" }, { "value": "full", "label": "Full" }] }
+  ]
+}
+{% endschema %}

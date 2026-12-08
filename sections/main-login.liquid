@@ -1,0 +1,45 @@
+<section class="section">
+  <div class="page-width account-form">
+    <div id="recover" class="account-form__panel account-form__panel--recover">
+      <h1 class="h2">{{ 'customer.login.recover_title' | t }}</h1>
+      <p class="text-secondary">{{ 'customer.login.recover_text' | t }}</p>
+      {%- form 'recover_customer_password' -%}
+        {%- if form.posted_successfully? -%}<p role="status">{{ 'customer.login.recover_success' | t }}</p>{%- endif -%}
+        {%- if form.errors -%}<div class="form-error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <div class="field"><label for="RecoverEmail">{{ 'customer.login.email' | t }}</label><input class="field__input" type="email" id="RecoverEmail" name="email" autocomplete="email" autocapitalize="off" required></div>
+        <button type="submit" class="button"><span>{{ 'customer.login.recover_submit' | t }}</span><span class="button__chip">{% render 'icon', icon: 'arrow' %}</span></button>
+        <a href="#login" class="text-link">{{ 'customer.login.cancel' | t }}</a>
+      {%- endform -%}
+    </div>
+    <div id="login" class="account-form__panel account-form__panel--login">
+      <h1 class="h2">{{ 'customer.login.title' | t }}</h1>
+      {%- form 'customer_login', novalidate: 'novalidate' -%}
+        {%- if form.errors -%}<div class="form-error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <div class="field"><label for="CustomerEmail">{{ 'customer.login.email' | t }}</label><input class="field__input" type="email" id="CustomerEmail" name="customer[email]" autocomplete="email" autocapitalize="off" required></div>
+        {%- if form.password_needed -%}
+          <div class="field"><label for="CustomerPassword">{{ 'customer.login.password' | t }}</label><input class="field__input" type="password" id="CustomerPassword" name="customer[password]" autocomplete="current-password" required></div>
+          <a href="#recover" class="text-link">{{ 'customer.login.forgot' | t }}</a>
+        {%- endif -%}
+        <button type="submit" class="button"><span>{{ 'customer.login.submit' | t }}</span><span class="button__chip">{% render 'icon', icon: 'arrow' %}</span></button>
+        <a href="{{ routes.account_register_url }}" class="text-link">{{ 'customer.login.create' | t }}</a>
+      {%- endform -%}
+      {%- if shop.checkout.guest_login -%}
+        {%- form 'guest_login' -%}
+          <button type="submit" class="button button--outline">{{ 'customer.login.guest' | t }}</button>
+        {%- endform -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{% stylesheet %}
+  .account-form { max-width: 520px; }
+  .account-form__panel, .account-form form { display: grid; gap: var(--space-4); justify-items: start; }
+  .account-form form, .account-form .field { width: 100%; }
+  .account-form .field { margin: 0; }
+  .account-form__panel--recover { display: none; }
+  .account-form__panel--recover:target { display: grid; }
+  .account-form__panel--recover:target ~ .account-form__panel--login { display: none; }
+{% endstylesheet %}
+{% schema %}
+{ "name": "Login", "tag": "div" }
+{% endschema %}

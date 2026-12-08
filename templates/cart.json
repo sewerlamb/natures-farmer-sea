@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "settings": {}
+    },
+    "apps": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true,
+        "flush": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "apps"
+  ]
+}

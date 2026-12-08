@@ -22,7 +22,8 @@
   {%- endif -%}
   <span class="price__current">
     {%- if from -%}
-      {{ 'products.product.price.from_price_html' | t: price: price | money }}
+      {%- assign price_money = price | money -%}
+      {{ 'products.product.price.from_price_html' | t: price: price_money }}
     {%- else -%}
       {{ price | money }}
     {%- endif -%}

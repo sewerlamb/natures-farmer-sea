@@ -1,0 +1,125 @@
+{%- comment -%} Article. The "On this page" list is built from the article's own H2 headings. {%- endcomment -%}
+<article class="section article" id="Article-{{ section.id }}">
+  <div class="page-width article__inner">
+    <header class="article__header">
+      {% render 'breadcrumbs' %}
+      <h1>{{ article.title | escape }}</h1>
+      <p class="text-secondary article__meta">
+        {%- if section.settings.show_date -%}<time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | time_tag: format: 'date' }}</time>{%- endif -%}
+        {%- if section.settings.show_author -%}<span>{{ 'blogs.article.by' | t: author: article.author }}</span>{%- endif -%}
+      </p>
+    </header>
+    {%- if section.settings.show_image and article.image -%}
+      <div class="article__image">{% render 'image', image: article.image, sizes: '(min-width: 1320px) 1256px, 100vw', priority: true, widths: '480, 828, 1200, 1600, 2400' %}</div>
+    {%- endif -%}
+    <div class="article__body">
+      {%- if section.settings.show_contents -%}
+        <nav class="article__toc" aria-labelledby="Toc-{{ section.id }}" data-toc hidden>
+          <h2 class="label" id="Toc-{{ section.id }}">{{ 'blogs.article.contents' | t }}</h2>
+          <ol data-toc-list></ol>
+        </nav>
+      {%- endif -%}
+      <div class="rte article__content" data-article-content>{{ article.content }}</div>
+    </div>
+    <footer class="article__footer">
+      {%- if article.tags.size > 0 and section.settings.show_tags -%}
+        <ul class="blog__tags" role="list">
+          {%- for tag in article.tags -%}
+            <li><a href="{{ blog.url }}/tagged/{{ tag | handleize }}" class="pill pill--outline">{{ tag | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      <a href="{{ blog.url }}" class="text-link">{% render 'icon', icon: 'chevron-left' %} {{ 'blogs.article.back' | t: blog: blog.title }}</a>
+    </footer>
+
+    {%- if blog.comments_enabled? -%}
+      <section class="article__comments" id="comments" aria-labelledby="Comments-{{ section.id }}">
+        <h2 class="h3" id="Comments-{{ section.id }}">{{ 'blogs.article.comments' | t }} ({{ article.comments_count }})</h2>
+        {%- paginate article.comments by 10 -%}
+          {%- for comment in article.comments -%}
+            <div class="article__comment" id="{{ comment.id }}">
+              <div class="rte">{{ comment.content }}</div>
+              <p class="caption text-secondary">{{ comment.author | escape }} · {{ comment.created_at | time_tag: format: 'date' }}</p>
+            </div>
+          {%- endfor -%}
+          {% render 'pagination', paginate: paginate %}
+        {%- endpaginate -%}
+        {%- form 'new_comment', article, class: 'article__comment-form' -%}
+          {%- if form.posted_successfully? -%}
+            <p role="status" tabindex="-1" autofocus>{% if blog.moderated? %}{{ 'blogs.article.comment_moderated' | t }}{% else %}{{ 'blogs.article.comment_success' | t }}{% endif %}</p>
+          {%- elsif form.errors -%}
+            <div class="form-error" role="alert">{{ form.errors | default_errors }}</div>
+          {%- endif -%}
+          <div class="field"><label for="Comment-name">{{ 'blogs.article.comment_name' | t }}</label><input class="field__input" type="text" id="Comment-name" name="comment[author]" autocomplete="name" required value="{{ form.author }}"></div>
+          <div class="field"><label for="Comment-email">{{ 'blogs.article.comment_email' | t }}</label><input class="field__input" type="email" id="Comment-email" name="comment[email]" autocomplete="email" autocapitalize="off" required value="{{ form.email }}"></div>
+          <div class="field"><label for="Comment-body">{{ 'blogs.article.comment_body' | t }}</label><textarea class="field__input" id="Comment-body" name="comment[body]" rows="5" required>{{ form.body }}</textarea></div>
+          <button type="submit" class="button"><span>{{ 'blogs.article.comment_submit' | t }}</span><span class="button__chip">{% render 'icon', icon: 'arrow' %}</span></button>
+        {%- endform -%}
+      </section>
+    {%- endif -%}
+  </div>
+</article>
+
+{%- unless settings.seo_app_outputs_meta -%}
+  <script type="application/ld+json">{{ article | structured_data }}</script>
+{%- endunless -%}
+
+<script>
+  (function () {
+    var root = document.getElementById('Article-{{ section.id }}');
+    var toc = root && root.querySelector('[data-toc]');
+    if (!toc) return;
+    var headings = root.querySelectorAll('[data-article-content] h2');
+    if (headings.length < 2) return;
+    var list = toc.querySelector('[data-toc-list]');
+    headings.forEach(function (heading, index) {
+      if (!heading.id) heading.id = 'section-' + (index + 1);
+      var item = document.createElement('li');
+      var link = document.createElement('a');
+      link.href = '#' + heading.id;
+      link.textContent = heading.textContent;
+      item.appendChild(link);
+      list.appendChild(item);
+    });
+    toc.hidden = false;
+  })();
+</script>
+
+{% stylesheet %}
+  .article__inner { display: grid; gap: var(--space-6); }
+  .article__header { display: grid; gap: var(--space-3); max-width: 880px; }
+  .article__meta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0; font-size: 14px; }
+  .article__image { border-radius: var(--radius-card); overflow: hidden; aspect-ratio: 16 / 9; }
+  .article__image img { width: 100%; height: 100%; object-fit: cover; }
+  .article__body { display: grid; gap: var(--space-6); }
+  .article__content { max-width: 760px; min-width: 0; }
+  .article__content h2 { scroll-margin-top: calc(var(--header-height) + var(--space-6)); }
+  .article__toc { padding: var(--space-5); border-radius: var(--radius-panel); background: var(--color-surface-warm); align-self: start; }
+  .article__toc ol { margin: var(--space-3) 0 0; padding-left: 1.2em; display: grid; gap: var(--space-2); }
+  .article__toc a { text-underline-offset: 4px; }
+  .article__footer { display: grid; gap: var(--space-4); justify-items: start; }
+  .article__footer .pill { text-decoration: none; }
+  .article__comments { display: grid; gap: var(--space-5); max-width: 760px; padding-top: var(--space-6); border-top: 1px solid var(--color-border); }
+  .article__comment { padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-border); }
+  .article__comment-form { display: grid; justify-items: start; }
+  .article__comment-form .field { width: 100%; }
+  @media (min-width: 1024px) {
+    .article__body { grid-template-columns: 280px minmax(0, 1fr); gap: var(--space-8); }
+    .article__body:not(:has(.article__toc:not([hidden]))) { grid-template-columns: minmax(0, 1fr); }
+    .article__toc { position: sticky; top: calc(var(--header-height) + var(--space-6)); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Blog post",
+  "tag": "div",
+  "settings": [
+    { "type": "checkbox", "id": "show_image", "label": "Show featured image", "default": true },
+    { "type": "checkbox", "id": "show_date", "label": "Show date", "default": true },
+    { "type": "checkbox", "id": "show_author", "label": "Show author", "default": false },
+    { "type": "checkbox", "id": "show_contents", "label": "Show the \"On this page\" list", "default": true },
+    { "type": "checkbox", "id": "show_tags", "label": "Show tags", "default": true }
+  ]
+}
+{% endschema %}
