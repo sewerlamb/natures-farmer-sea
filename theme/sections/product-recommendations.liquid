@@ -1,0 +1,35 @@
+{%- comment -%} Shopify's own recommendations, loaded after the page so it never slows the buy area. {%- endcomment -%}
+<product-recommendations class="section" data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}&intent={{ section.settings.intent }}">
+  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    <div class="page-width">
+      {%- if section.settings.heading != blank -%}<div class="section__header"><h2>{{ section.settings.heading }}</h2></div>{%- endif -%}
+      <ul class="rail" role="list">
+        {%- for product in recommendations.products -%}
+          <li>{% render 'card-product', card_product: product %}</li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+</product-recommendations>
+<script>
+  (function () {
+    var el = document.currentScript.previousElementSibling;
+    if (!el || !el.dataset.url || el.children.length) return;
+    fetch(el.dataset.url).then(function (r) { return r.text(); }).then(function (html) {
+      var next = new DOMParser().parseFromString(html, 'text/html').querySelector('product-recommendations');
+      if (next && next.innerHTML.trim()) el.innerHTML = next.innerHTML; else el.hidden = true;
+    }).catch(function () { el.hidden = true; });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Product recommendations",
+  "tag": "div",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "You may also like" },
+    { "type": "range", "id": "limit", "min": 2, "max": 10, "step": 1, "label": "Products to show", "default": 4 },
+    { "type": "select", "id": "intent", "label": "Type", "default": "related", "options": [{ "value": "related", "label": "Related" }, { "value": "complementary", "label": "Goes well with" }] }
+  ]
+}
+{% endschema %}

@@ -21,6 +21,14 @@
     window.setTimeout(() => (region.textContent = message), 50);
   };
 
+  /* Any [data-open-dialog="id"] opens that dialog as a modal. */
+  document.addEventListener('click', (event) => {
+    const opener = event.target.closest('[data-open-dialog]');
+    if (!opener) return;
+    const dialog = document.getElementById(opener.dataset.openDialog);
+    if (dialog && !dialog.open) dialog.showModal();
+  });
+
   /* Dialogs: any [data-close] closes its dialog, and a click on the backdrop closes too. */
   document.addEventListener('click', (event) => {
     const closer = event.target.closest('[data-close]');
@@ -479,6 +487,7 @@
     }
     submit() {
       const params = new URLSearchParams(new FormData(this.form));
+      [...params.entries()].forEach(([key, value]) => { if (value === '') params.delete(key); });
       this.load(`${window.location.pathname}?${params}`);
     }
     async load(url, push = true) {

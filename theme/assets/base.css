@@ -362,3 +362,18 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* Product form (product page, quick view, featured product) */
+.product-form, .product-form__form { display: grid; gap: var(--space-4); width: 100%; }
+.variant-picker { display: grid; gap: var(--space-4); }
+.variant-picker__group { border: 0; padding: 0; margin: 0; min-width: 0; }
+.variant-picker__group legend { padding: 0; margin-bottom: var(--space-2); }
+.variant-picker__options { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.product-form__buy { display: flex; gap: var(--space-2); align-items: stretch; }
+.product-form__buy .button { flex: 1; }
+.product-form__dynamic:empty { display: none; }
+.form-error { color: var(--color-error); font-size: 14px; margin: 8px 0 0; }
+.recipient { display: grid; gap: var(--space-3); }
+.recipient__toggle { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; }
+.recipient__fields { display: grid; gap: var(--space-3); }
+.recipient__fields .field { margin: 0; }

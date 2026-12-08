@@ -9,16 +9,31 @@
       {%- endif -%}
     </div>
     <div class="faq__list">
+      {%- liquid
+        assign product_faqs = blank
+        if section.settings.use_product_faqs and product
+          assign product_faqs = product.metafields.custom.faqs.value
+        endif
+      -%}
+      {%- if product_faqs != blank -%}
+        {%- for item in product_faqs -%}
+          <details class="accordion">
+            <summary><h3 class="h5">{{ item.question.value | escape }}</h3>{% render 'icon', icon: 'plus' %}</summary>
+            <div class="accordion__content rte">{{ item.answer | metafield_tag }}</div>
+          </details>
+        {%- endfor -%}
+      {%- else -%}
       {%- for block in section.blocks -%}
         <details class="accordion" {{ block.shopify_attributes }}>
           <summary><h3 class="h5">{{ block.settings.question | escape }}</h3>{% render 'icon', icon: 'plus' %}</summary>
           <div class="accordion__content rte">{{ block.settings.answer }}</div>
         </details>
       {%- endfor -%}
+      {%- endif -%}
     </div>
   </div>
 </section>
-{%- if section.settings.structured_data and section.blocks.size > 0 -%}
+{%- if section.settings.structured_data and section.blocks.size > 0 and product_faqs == blank -%}
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -49,6 +64,7 @@
     { "type": "richtext", "id": "text", "label": "Text" },
     { "type": "text", "id": "button_label", "label": "Link label" },
     { "type": "url", "id": "button_link", "label": "Link" },
+    { "type": "checkbox", "id": "use_product_faqs", "label": "On product pages, use the product's own FAQs", "default": false, "info": "Reads the product's FAQs field. The questions below show when a product has none." },
     { "type": "checkbox", "id": "structured_data", "label": "Add FAQ structured data for search engines", "default": false, "info": "Leave off if your SEO app already adds FAQ data to this page." }
   ],
   "blocks": [

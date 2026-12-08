@@ -142,7 +142,8 @@
         "name": "Recipient name (optional)",
         "message": "Message (optional)",
         "send_on": "Send on (optional)"
-      }
+      },
+      "tax_included": "Tax included."
     }
   },
   "cart": {

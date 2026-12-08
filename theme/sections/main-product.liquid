@@ -1,0 +1,360 @@
+{%- comment -%}
+  Product page. One template for every product and range: differences come from product data.
+  The buy buttons block is a standard product form, so subscription apps (Appstle) can attach to it.
+  App blocks placed directly above the buy buttons block are rendered inside that form.
+{%- endcomment -%}
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign form_id = 'ProductForm-' | append: section.id
+  assign range = product.metafields.custom.range.value
+  assign tile_colour = product.metafields.custom.tile_colour.value
+-%}
+<section class="section product" id="MainProduct-{{ section.id }}">
+  <div class="page-width">
+    {% render 'breadcrumbs' %}
+    <product-info class="product__grid" data-section="{{ section.id }}" data-url="{{ product.url }}" data-update-url="true">
+      <div class="product__media-column">
+        <div class="product__media" role="region" aria-label="{{ 'products.product.media_label' | t }}" tabindex="0" data-gallery>
+          {%- for media in product.media -%}
+            <div class="product__media-item" data-media-id="{{ media.id }}" {% if tile_colour != blank and media.media_type == 'image' %}style="--tile: {{ tile_colour }}"{% endif %}>
+              {%- case media.media_type -%}
+                {%- when 'image' -%}
+                  {%- if forloop.first -%}
+                    {% render 'image', image: media.preview_image, sizes: '(min-width: 1024px) 50vw, 100vw', priority: true, widths: '480, 720, 960, 1280, 1600, 2000' %}
+                  {%- else -%}
+                    {% render 'image', image: media.preview_image, sizes: '(min-width: 1024px) 50vw, 100vw', widths: '480, 720, 960, 1280, 1600, 2000' %}
+                  {%- endif -%}
+                {%- when 'video' -%}
+                  {{ media | video_tag: controls: true, preload: 'none', playsinline: true, image_size: '1280x' }}
+                {%- when 'external_video' -%}
+                  {{ media | external_video_tag: loading: 'lazy' }}
+                {%- else -%}
+                  {{ media | media_tag }}
+              {%- endcase -%}
+            </div>
+          {%- else -%}
+            <div class="product__media-item">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+          {%- endfor -%}
+        </div>
+        {%- if product.media.size > 1 -%}
+          <ul class="product__thumbs" role="list">
+            {%- for media in product.media -%}
+              <li>
+                <button type="button" class="product__thumb" data-thumb="{{ media.id }}" aria-label="{{ 'products.product.media_item' | t: index: forloop.index, count: product.media.size }}">
+                  {{ media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', width: 80, height: 80 }}
+                </button>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+
+      <div class="product__info">
+        {%- assign pending_apps = '' -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == '@app' -%}
+            {%- capture app_html -%}{% render block %}{%- endcapture -%}
+            {%- assign pending_apps = pending_apps | append: app_html -%}
+            {%- continue -%}
+          {%- endif -%}
+          {%- if block.type != 'buy_buttons' and pending_apps != '' -%}
+            {{ pending_apps }}
+            {%- assign pending_apps = '' -%}
+          {%- endif -%}
+          {%- case block.type -%}
+            {%- when 'badge' -%}
+              {%- if block.settings.text != blank -%}
+                <p class="pill pill--accent" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</p>
+              {%- endif -%}
+
+            {%- when 'title' -%}
+              <div {{ block.shopify_attributes }}>
+                {%- if block.settings.show_range and range != blank -%}
+                  <p class="label text-secondary"><a href="{{ range.collection.value.url }}">{{ range.name.value | escape }}</a></p>
+                {%- endif -%}
+                <h1 class="product__title h2">{{ product.title | escape }}</h1>
+              </div>
+
+            {%- when 'rating' -%}
+              <a href="#reviews" class="product__rating" {{ block.shopify_attributes }}>{% render 'rating', product: product %}</a>
+
+            {%- when 'taste' -%}
+              {%- assign taste = product.metafields.custom.taste.value -%}
+              {%- assign proposition = product.metafields.custom.selling_proposition.value -%}
+              {%- if taste != blank or proposition != blank -%}
+                <div class="product__taste" {{ block.shopify_attributes }}>
+                  {%- if proposition != blank -%}<p class="lead">{{ proposition | escape }}</p>{%- endif -%}
+                  {%- if taste != blank -%}<p class="pill pill--outline">{{ 'products.product.taste' | t: taste: taste }}</p>{%- endif -%}
+                </div>
+              {%- endif -%}
+
+            {%- when 'bullets' -%}
+              {%- liquid
+                assign bullets = product.metafields.custom.bullets.value
+                if bullets == blank
+                  assign bullets = block.settings.fallback | newline_to_br | split: '<br />'
+                endif
+              -%}
+              {%- if bullets.size > 0 -%}
+                <ul class="product__bullets" role="list" {{ block.shopify_attributes }}>
+                  {%- for bullet in bullets -%}
+                    {%- assign line = bullet | strip -%}
+                    {%- if line != blank -%}<li>{% render 'icon', icon: 'check' %}<span>{{ line | escape }}</span></li>{%- endif -%}
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+
+            {%- when 'icon_text' -%}
+              <div class="product__icon-text" {{ block.shopify_attributes }}>
+                {% render 'icon', icon: block.settings.icon %}
+                <div class="rte">{{ block.settings.text }}</div>
+              </div>
+
+            {%- when 'price' -%}
+              <div class="product__price" {{ block.shopify_attributes }}>
+                <div class="h4" data-price>{% render 'price', product: product, variant: current_variant %}</div>
+                {%- if block.settings.show_tax_note and cart.taxes_included -%}
+                  <p class="caption text-secondary">{{ 'products.product.tax_included' | t }}</p>
+                {%- endif -%}
+              </div>
+
+            {%- when 'inventory' -%}
+              {%- if current_variant.inventory_management == 'shopify' and current_variant.inventory_policy == 'deny' and current_variant.inventory_quantity > 0 and current_variant.inventory_quantity <= settings.low_stock_threshold -%}
+                <p class="pill pill--outline" {{ block.shopify_attributes }}>{{ 'products.product.low_stock' | t: count: current_variant.inventory_quantity }}</p>
+              {%- endif -%}
+
+            {%- when 'sibling_picker' -%}
+              {%- liquid
+                assign sibling_handle = product.metafields.custom.sibling_collection.value
+                assign sibling_collection = collections[sibling_handle]
+                if sibling_handle.products
+                  assign sibling_collection = sibling_handle
+                endif
+                assign sibling_label = range.sibling_label.value | default: block.settings.label
+                assign sibling_name = product.metafields.custom.sibling_name.value
+              -%}
+              {%- if sibling_collection.products.size > 1 and sibling_name != blank -%}
+                <div class="product__siblings" {{ block.shopify_attributes }}>
+                  <p class="label">{{ sibling_label | escape }}: <span class="text-secondary">{{ sibling_name | escape }}</span></p>
+                  {%- if block.settings.save_property and sibling_label != blank -%}
+                    <input type="hidden" form="{{ form_id }}" name="properties[{{ sibling_label | escape }}]" value="{{ sibling_name | escape }}">
+                  {%- endif -%}
+                  <ul class="variant-picker__options" role="list">
+                    {%- for sibling in sibling_collection.products limit: 50 -%}
+                      {%- assign name = sibling.metafields.custom.sibling_name.value -%}
+                      {%- if name != blank -%}
+                        <li><a href="{{ sibling.url }}" class="pill pill--select" {% if sibling.id == product.id %}aria-current="true"{% endif %}>{{ name | escape }}</a></li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              {%- endif -%}
+
+            {%- when 'buy_buttons' -%}
+              <div class="product__buy" {{ block.shopify_attributes }}>
+                {%- capture extra_fields -%}
+                  {%- if product.gift_card? and block.settings.show_gift_card_recipient -%}
+                    <div class="recipient">
+                      <label class="recipient__toggle">
+                        <input type="checkbox" name="properties[__shopify_send_gift_card_to_recipient]" data-recipient-toggle>
+                        <span>{{ 'products.product.recipient.checkbox' | t }}</span>
+                      </label>
+                      <div class="recipient__fields" data-recipient-fields hidden>
+                        <div class="field"><label for="Recipient-email-{{ section.id }}">{{ 'products.product.recipient.email' | t }}</label><input class="field__input" type="email" id="Recipient-email-{{ section.id }}" name="properties[Recipient email]" autocomplete="off" disabled></div>
+                        <div class="field"><label for="Recipient-name-{{ section.id }}">{{ 'products.product.recipient.name' | t }}</label><input class="field__input" type="text" id="Recipient-name-{{ section.id }}" name="properties[Recipient name]" autocomplete="off" disabled></div>
+                        <div class="field"><label for="Recipient-message-{{ section.id }}">{{ 'products.product.recipient.message' | t }}</label><textarea class="field__input" id="Recipient-message-{{ section.id }}" name="properties[Message]" maxlength="200" rows="3" disabled></textarea></div>
+                        <div class="field"><label for="Recipient-date-{{ section.id }}">{{ 'products.product.recipient.send_on' | t }}</label><input class="field__input" type="date" id="Recipient-date-{{ section.id }}" name="properties[Send on]" disabled></div>
+                        <input type="hidden" name="properties[__shopify_offset]" data-recipient-offset disabled>
+                      </div>
+                    </div>
+                  {%- endif -%}
+                {%- endcapture -%}
+                {% render 'product-form', product: product, form_id: form_id, show_dynamic_checkout: block.settings.show_dynamic_checkout, show_quantity: block.settings.show_quantity, context: 'main', extra_fields: extra_fields, app_blocks: pending_apps %}
+                {%- assign pending_apps = '' -%}
+              </div>
+
+            {%- when 'image' -%}
+              {%- if block.settings.image != blank -%}
+                <div class="product__image-block" {{ block.shopify_attributes }}>
+                  {% render 'image', image: block.settings.image, sizes: '(min-width: 1024px) 40vw, 100vw', widths: '360, 480, 720, 960, 1280' %}
+                </div>
+              {%- endif -%}
+
+            {%- when 'description' -%}
+              {%- if product.description != blank -%}
+                {%- if block.settings.collapsible -%}
+                  <details class="accordion" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
+                    <summary><h2 class="h5">{{ block.settings.heading | default: 'Description' | escape }}</h2>{% render 'icon', icon: 'plus' %}</summary>
+                    <div class="accordion__content rte">{{ product.description }}</div>
+                  </details>
+                {%- else -%}
+                  <div class="rte" {{ block.shopify_attributes }}>{{ product.description }}</div>
+                {%- endif -%}
+              {%- endif -%}
+
+            {%- when 'accordion' -%}
+              {%- if block.settings.content != blank and block.settings.content != '<p></p>' -%}
+                <details class="accordion" {{ block.shopify_attributes }}>
+                  <summary><h2 class="h5">{{ block.settings.heading | escape }}</h2>{% render 'icon', icon: 'plus' %}</summary>
+                  <div class="accordion__content rte">{{ block.settings.content }}</div>
+                </details>
+              {%- endif -%}
+
+            {%- when 'advisory' -%}
+              <div {{ block.shopify_attributes }}>{% render 'advisory', product: product %}</div>
+
+            {%- when 'text' -%}
+              <div class="rte text-secondary" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+
+            {%- when 'custom_liquid' -%}
+              <div {{ block.shopify_attributes }}>{{ block.settings.custom_liquid }}</div>
+          {%- endcase -%}
+        {%- endfor -%}
+        {{ pending_apps }}
+      </div>
+    </product-info>
+  </div>
+
+  {%- if section.settings.sticky_atc and product.available -%}
+    <sticky-atc class="sticky-atc" data-target="#MainProduct-{{ section.id }} [data-add-button]">
+      <div class="sticky-atc__inner page-width">
+        {%- if product.featured_media -%}
+          {{ product.featured_media.preview_image | image_url: width: 96 | image_tag: loading: 'lazy', alt: '', width: 48, height: 48, class: 'sticky-atc__image' }}
+        {%- endif -%}
+        <div class="sticky-atc__text">
+          <span class="sticky-atc__title">{{ product.title | escape }}</span>
+          <span class="caption text-secondary" data-sticky-variant>{% unless product.has_only_default_variant %}{{ current_variant.title | escape }}{% endunless %}</span>
+        </div>
+        <button type="button" class="button button--inverse sticky-atc__button" data-sticky-add {% unless current_variant.available %}disabled{% endunless %}>
+          <span>{{ 'products.product.add_to_cart' | t }}</span>
+          <span class="button__chip">{% render 'icon', icon: 'plus' %}</span>
+        </button>
+      </div>
+    </sticky-atc>
+  {%- endif -%}
+</section>
+
+{%- unless settings.seo_app_outputs_meta -%}
+  <script type="application/ld+json">{{ product | structured_data }}</script>
+{%- endunless -%}
+
+<script>
+  (function () {
+    var root = document.getElementById('MainProduct-{{ section.id }}');
+    if (!root) return;
+    var gallery = root.querySelector('[data-gallery]');
+    root.querySelectorAll('[data-thumb]').forEach(function (thumb) {
+      thumb.addEventListener('click', function () {
+        var slide = gallery.querySelector('[data-media-id="' + thumb.dataset.thumb + '"]');
+        if (slide) gallery.scrollTo({ left: slide.offsetLeft - gallery.offsetLeft, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      });
+    });
+    var toggle = root.querySelector('[data-recipient-toggle]');
+    if (toggle) {
+      var fields = root.querySelector('[data-recipient-fields]');
+      var offset = root.querySelector('[data-recipient-offset]');
+      if (offset) offset.value = new Date().getTimezoneOffset();
+      toggle.addEventListener('change', function () {
+        fields.hidden = !toggle.checked;
+        fields.querySelectorAll('input, textarea').forEach(function (el) { el.disabled = !toggle.checked; });
+        var email = fields.querySelector('[type="email"]');
+        if (email) email.required = toggle.checked;
+      });
+    }
+  })();
+</script>
+
+{% stylesheet %}
+  .product__grid { display: grid; gap: var(--space-5); }
+  .product__media-column { min-width: 0; }
+  .product__media { display: flex; gap: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--margin) * -1); padding-inline: var(--margin); scroll-padding-inline: var(--margin); }
+  .product__media::-webkit-scrollbar { display: none; }
+  .product__media-item { flex: 0 0 88%; scroll-snap-align: start; aspect-ratio: 1; border-radius: var(--radius-card); overflow: hidden; background: var(--tile, var(--color-surface-cool)); }
+  .product__media-item:only-child { flex-basis: 100%; }
+  .product__media-item img, .product__media-item video, .product__media-item iframe, .product__media-item svg, .product__media-item model-viewer { width: 100%; height: 100%; object-fit: cover; display: block; border: 0; }
+  .product__thumbs { display: none; }
+  .product__info { display: grid; gap: var(--space-4); align-content: start; justify-items: start; min-width: 0; }
+  .product__info > * { width: 100%; }
+  .product__info > .pill { width: auto; }
+  .product__title { margin: 4px 0 0; }
+  .product__rating { display: inline-flex; min-height: 24px; text-decoration: none; width: auto; }
+  .product__rating:empty { display: none; }
+  .product__taste { display: grid; gap: var(--space-2); justify-items: start; }
+  .product__taste p { margin: 0; }
+  .product__bullets { display: grid; gap: var(--space-2); }
+  .product__bullets li, .product__icon-text { display: flex; gap: var(--space-3); align-items: flex-start; }
+  .product__bullets .icon, .product__icon-text .icon { flex: none; width: 20px; height: 20px; margin-top: 2px; }
+  .product__icon-text p { margin: 0; }
+  .product__price .caption { margin: 4px 0 0; }
+  .product__siblings { display: grid; gap: var(--space-2); }
+  .product__siblings .pill { text-decoration: none; }
+  .product__image-block img { width: 100%; height: auto; border-radius: var(--radius-panel); }
+  .product__info .accordion + .accordion { border-top: 0; margin-top: calc(var(--space-4) * -1); }
+  .sticky-atc { position: fixed; inset: auto 0 0; z-index: 25; background: var(--color-surface-inverse); color: var(--color-text-inverse); transform: translateY(110%); transition: transform var(--dur-mid) var(--ease); padding-bottom: env(safe-area-inset-bottom); }
+  .sticky-atc.is-visible { transform: none; }
+  .sticky-atc__inner { display: flex; align-items: center; gap: var(--space-3); padding-block: var(--space-2); }
+  .sticky-atc__image { width: 48px; height: 48px; object-fit: contain; border-radius: var(--radius-thumb); background: var(--color-surface-cool); flex: none; }
+  .sticky-atc__text { display: none; flex-direction: column; min-width: 0; flex: 1; }
+  .sticky-atc__title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sticky-atc__text .caption { color: var(--color-text-inverse-secondary); }
+  .sticky-atc__button { flex: 1; }
+  @media (min-width: 480px) { .sticky-atc__text { display: flex; } .sticky-atc__button { flex: none; } }
+  @media (min-width: 1024px) {
+    .product__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-8); align-items: start; }
+    .product__media-column { position: sticky; top: calc(var(--header-height) + var(--space-6)); display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: var(--space-3); }
+    .product__media { grid-column: 2; grid-row: 1; margin: 0; padding: 0; scroll-padding: 0; }
+    .product__media-item { flex-basis: 100%; }
+    .product__thumbs { display: grid; gap: var(--space-2); grid-column: 1; grid-row: 1; align-content: start; }
+    .product__thumb { display: block; width: 80px; height: 80px; padding: 0; border: 1px solid var(--color-border); border-radius: var(--radius-thumb); overflow: hidden; background: var(--color-surface-cool); }
+    .product__thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .product__media-column:has(.product__media-item:only-child) { display: block; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product",
+  "tag": "div",
+  "settings": [
+    { "type": "checkbox", "id": "sticky_atc", "label": "Show the sticky add to cart bar", "default": true, "info": "Appears once the main button scrolls out of view." }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    { "type": "badge", "name": "Badge", "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "Save up to 20% with a subscription" }] },
+    { "type": "title", "name": "Title", "limit": 1, "settings": [{ "type": "checkbox", "id": "show_range", "label": "Show the range name above the title", "default": true }] },
+    { "type": "rating", "name": "Star rating", "limit": 1, "settings": [{ "type": "paragraph", "content": "Reads the review rating saved on the product by your reviews app. Hidden when there are no reviews." }] },
+    { "type": "taste", "name": "Taste and one-liner", "limit": 1, "settings": [{ "type": "paragraph", "content": "Reads the product's Taste and Selling proposition fields." }] },
+    { "type": "bullets", "name": "Benefit bullets", "limit": 1, "settings": [{ "type": "textarea", "id": "fallback", "label": "Bullets for products with none of their own", "info": "One per line. A product's own Bullets field wins." }] },
+    { "type": "icon_text", "name": "Icon with text", "settings": [
+      { "type": "select", "id": "icon", "label": "Icon", "default": "check", "options": [{ "value": "check", "label": "Tick" }, { "value": "truck", "label": "Truck" }, { "value": "shield", "label": "Shield" }, { "value": "card", "label": "Card" }, { "value": "star", "label": "Star" }] },
+      { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Tell shoppers something useful.</p>" }
+    ] },
+    { "type": "price", "name": "Price", "limit": 1, "settings": [{ "type": "checkbox", "id": "show_tax_note", "label": "Show a tax included note", "default": false }] },
+    { "type": "inventory", "name": "Low stock note", "limit": 1, "settings": [{ "type": "paragraph", "content": "Shows when stock is at or under the low stock number in Theme settings." }] },
+    { "type": "sibling_picker", "name": "Sibling picker", "limit": 1, "settings": [
+      { "type": "paragraph", "content": "Links to the other products in this product's sibling collection, such as the other gel flavours." },
+      { "type": "text", "id": "label", "label": "Label", "default": "Choose your gel", "info": "A range's own picker label wins when the product has a range." },
+      { "type": "checkbox", "id": "save_property", "label": "Save the choice on the cart line", "default": true }
+    ] },
+    { "type": "buy_buttons", "name": "Buy buttons", "limit": 1, "settings": [
+      { "type": "paragraph", "content": "Size options, quantity and add to cart. Put a subscription app block directly above this block and it is placed inside the form." },
+      { "type": "checkbox", "id": "show_quantity", "label": "Show quantity", "default": true },
+      { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout buttons", "default": true },
+      { "type": "checkbox", "id": "show_gift_card_recipient", "label": "Show the gift card recipient form", "default": true }
+    ] },
+    { "type": "image", "name": "Image", "settings": [{ "type": "image_picker", "id": "image", "label": "Image" }] },
+    { "type": "description", "name": "Description", "limit": 1, "settings": [
+      { "type": "checkbox", "id": "collapsible", "label": "Show as an accordion", "default": true },
+      { "type": "checkbox", "id": "open", "label": "Open by default", "default": true },
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Description" }
+    ] },
+    { "type": "accordion", "name": "Accordion", "settings": [
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Accordion" },
+      { "type": "richtext", "id": "content", "label": "Content", "info": "Connect a product field with the dynamic source button. Hidden when empty." }
+    ] },
+    { "type": "advisory", "name": "Advisory note", "limit": 1, "settings": [{ "type": "paragraph", "content": "Shows the product's Advisory note field, for example pregnancy and breastfeeding advice." }] },
+    { "type": "text", "name": "Text", "settings": [{ "type": "richtext", "id": "text", "label": "Text" }] },
+    { "type": "custom_liquid", "name": "Custom Liquid", "settings": [{ "type": "liquid", "id": "custom_liquid", "label": "Liquid code" }] }
+  ]
+}
+{% endschema %}
