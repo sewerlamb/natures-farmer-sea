@@ -122,7 +122,7 @@ In the Appstle app, add the new products to a subscription plan (or make a new p
 
 **Content, Menus, Menu 2025.** Add the collection under Shop.
 
-To show the range's products as tinted tiles inside the desktop dropdown, open the theme editor, select **Header**, add a **Menu products** block, type the menu item it belongs to (for example "Shop") and pick the collection.
+To show the range's products as tinted tiles inside the desktop dropdown, open the theme editor, select **Header**, add a **Menu panel: products** block, type the menu item it belongs to (for example "Shop") and pick the collection.
 
 Add it to the footer Shop menu (`shop-25`) as well if you want it there.
 
