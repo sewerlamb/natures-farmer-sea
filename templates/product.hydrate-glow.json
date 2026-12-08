@@ -1,0 +1,331 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "product_name_xkPbAa": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "icon_text_eUph3C": {
+          "type": "icon_text",
+          "settings": {
+            "icon": "check",
+            "text": "<ul><li>Essential minerals to support hydration</li><li>Collagen Amino Acids for collagen formation</li><li>With Vitamin C to support healthy skin^</li><li>Refreshing watermelon flavour</li></ul>"
+          }
+        },
+        "product_sibling_in6Jjz": {
+          "type": "sibling_picker",
+          "settings": {
+            "label": "Choose your gel",
+            "save_property": true
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
+        "buy_buttons_adv": {
+          "type": "advisory",
+          "settings": {}
+        },
+        "html_GJHqGL": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<div class=\"props-section\">\n  <div class=\"image-item\" style=\"width: 100%; display: block;\">\n    <img \n      src=\"https://cdn.shopify.com/s/files/1/0537/2405/3697/files/PDP_Hydrate_Icons_d1fe1887-898e-48c6-b840-7b7ac15b3c69.png?v=1777318818\" \n      alt=\"Image 1\" \n      style=\"width: 100%; height: auto; display: block;\"\n    >\n  </div>\n</div>"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "heading": "Description"
+          }
+        },
+        "collapsible-row-1": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Ingredients",
+            "content": "<p>{{ product.metafields.custom.ingredients | metafield_tag }}</p>"
+          }
+        },
+        "collapsible-row-0": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Benefits",
+            "content": "<p>{{ product.metafields.custom.benefits | metafield_tag }}</p>"
+          }
+        },
+        "collapsible_tab_BYAF97": {
+          "type": "accordion",
+          "settings": {
+            "heading": "How to Enjoy",
+            "content": "<p>{{ product.metafields.custom.how_to_enjoy | metafield_tag }}</p>"
+          }
+        }
+      },
+      "block_order": [
+        "product_name_xkPbAa",
+        "price",
+        "icon_text_eUph3C",
+        "product_sibling_in6Jjz",
+        "buy_buttons",
+        "buy_buttons_adv",
+        "html_GJHqGL",
+        "description",
+        "collapsible-row-1",
+        "collapsible-row-0",
+        "collapsible_tab_BYAF97"
+      ],
+      "settings": {
+        "sticky_atc": true
+      }
+    },
+    "text_column_with_image_RFQR7L": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_qkAAWz": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/1-2.webp",
+            "title": "Every SURF",
+            "text": ""
+          }
+        },
+        "column_eJBRpX": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/4.webp",
+            "title": "Every MORNING",
+            "text": ""
+          }
+        },
+        "column_t7f7eD": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/2-2.webp",
+            "title": "Every CLASS",
+            "text": ""
+          }
+        },
+        "column_Cmw9jV": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Hydration_PDP_Images.webp",
+            "title": "Every SWIM",
+            "text": ""
+          }
+        },
+        "column_6erp4b": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/3-2.webp",
+            "title": "Every MEETING",
+            "text": ""
+          }
+        },
+        "column_DkDBYK": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/6_2102770b-351b-4938-bf87-b2e9734bea8b.webp",
+            "title": "Every RUN",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_qkAAWz",
+        "column_eJBRpX",
+        "column_t7f7eD",
+        "column_Cmw9jV",
+        "column_6erp4b",
+        "column_DkDBYK"
+      ],
+      "settings": {
+        "heading": "Hydration for Every Moment",
+        "image_style": "photo",
+        "swipe_on_mobile": true
+      }
+    },
+    "nfs_image_with_details_KAAk9h": {
+      "type": "image-with-text",
+      "blocks": {
+        "text_block_M4RjWc": {
+          "type": "detail",
+          "settings": {
+            "title": "Everyday hydration support",
+            "text": "Essential minerals help support hydration as part of a balanced diet. Formulated to support electrolyte balance."
+          }
+        },
+        "text_block_NUATdK": {
+          "type": "detail",
+          "settings": {
+            "title": "Collagen amino acids",
+            "text": "With Vitamin C to support healthy skin^ and contribute to normal collagen formation. An easy way to support your glow, from within."
+          }
+        },
+        "text_block_7zDAiJ": {
+          "type": "detail",
+          "settings": {
+            "title": "Mineral hydration blend",
+            "text": "Includes glycine and L-proline, key amino acids associated with collagen formation. Designed to complement your daily inside-out routine."
+          }
+        },
+        "text_block_iGb8hH": {
+          "type": "detail",
+          "settings": {
+            "title": "Clean, easy daily ritual",
+            "text": "A refreshing watermelon blend that mixes easily into water. No artificial flavours or colours. Just a simple habit you’ll actually stick to."
+          }
+        }
+      },
+      "block_order": [
+        "text_block_M4RjWc",
+        "text_block_NUATdK",
+        "text_block_7zDAiJ",
+        "text_block_iGb8hH"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Hydrate-powder2.png",
+        "scheme": "sand"
+      }
+    },
+    "nfs_what_expect_CDAUyn": {
+      "type": "nfs-what-expect",
+      "blocks": {
+        "step_Qf63FX": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/1-3.webp",
+            "title": "Mix one scoop with 300–500ml of cold water",
+            "text": ""
+          }
+        },
+        "step_GNnVjU": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/2-3.webp",
+            "title": "Shake or stir well until dissolved",
+            "text": ""
+          }
+        },
+        "step_QTwi3U": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/3-3.webp",
+            "title": "Sip to reset your body",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "step_Qf63FX",
+        "step_GNnVjU",
+        "step_QTwi3U"
+      ],
+      "settings": {
+        "heading": "Your Daily Hydration Reset",
+        "bg_color": "#f8ebe1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "media_gallery_bXYNBj": {
+      "type": "image-gallery",
+      "blocks": {
+        "media_PweR9M": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/5.webp",
+            "wide": true
+          }
+        },
+        "media_iHNfiQ": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/arianagillrie_017A3414.jpg",
+            "wide": false
+          }
+        },
+        "media_MiNVRU": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/arianagillrie_017A3503.jpg",
+            "wide": false
+          }
+        }
+      },
+      "block_order": [
+        "media_PweR9M",
+        "media_iHNfiQ",
+        "media_MiNVRU"
+      ],
+      "settings": {
+        "columns": "3"
+      }
+    },
+    "promotion_banner_bjfMqa": {
+      "type": "hero",
+      "blocks": {
+        "slide": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/NZ_Banner-2.webp",
+            "image_mobile": "shopify://shop_images/NZ_Banner-2.webp",
+            "heading": "Glow Starts with Hydration",
+            "text": "1 in 4 of us are chronically dehydrated. Here's a simple way back.",
+            "show_stars": false,
+            "proof": "",
+            "button_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide"
+      ],
+      "settings": {
+        "main_heading": false
+      }
+    },
+    "featured_collection_gitXG3": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "sea-moss-gels",
+        "heading": "You may also like",
+        "layout": "rail",
+        "limit": 8
+      }
+    },
+    "rich_text_cBiRGY": {
+      "type": "rich-text",
+      "blocks": {
+        "button_j9rRLz_btn": {
+          "type": "button",
+          "settings": {
+            "label": "SHOP ALL",
+            "link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "button_j9rRLz_btn"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "text_column_with_image_RFQR7L",
+    "nfs_image_with_details_KAAk9h",
+    "nfs_what_expect_CDAUyn",
+    "media_gallery_bXYNBj",
+    "promotion_banner_bjfMqa",
+    "featured_collection_gitXG3",
+    "rich_text_cBiRGY"
+  ]
+}

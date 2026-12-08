@@ -1,0 +1,295 @@
+{
+  "sections": {
+    "promotion_banner_Fj3reg": {
+      "type": "hero",
+      "blocks": {
+        "slide": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Rebrand-Web-Banner_copy_6b874e2c-3f80-4a7a-857f-05bce3dbcd50.webp",
+            "image_mobile": "shopify://shop_images/Rebrand-Mobile-Banner_3.webp",
+            "badge": "Nature's Farmer Sea",
+            "heading": "Sustainability Promise",
+            "show_stars": false,
+            "proof": "",
+            "button_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide"
+      ],
+      "settings": {
+        "main_heading": true
+      }
+    },
+    "rich_text_RQcwLB": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_AUGYgj": {
+          "type": "heading",
+          "settings": {
+            "heading": "We take the well-being of our community and this beautiful Earth seriously",
+            "as_h1": false
+          }
+        },
+        "text_88RKc4": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We are committed to making greener choices for our customers and the planet. As we continue to learn and improve, we discover better ways to work alongside nature by using sustainable packaging, trading sustainably sourced products that are natural, nourishing and of high quality, as well as supporting organisations that are helping grow coral reefs to support the health of the sea.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_AUGYgj",
+        "text_88RKc4"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "image_with_text_bm8RPV": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_hqnenJ": {
+          "type": "heading",
+          "settings": {
+            "heading": "Our Products are Always"
+          }
+        },
+        "heading_hqnenJ_text": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Powerful</strong></p><p>Our <a href=\"/pages/about-sea-moss\" target=\"_blank\" title=\"About Sea Moss\">Sea Moss is 100% natural</a>, premium quality and ethically harvested from the beautiful waters of Ireland and Saint Lucia in the Caribbean. We get our Sea Moss straight from the source and use additional antioxidant-rich powders like spirulina or turmeric to amplify the benefits of our gel blends. </p><p>Each Natures Farmer Sea product is loaded with all the nutrients Mother Nature can offer, ensuring you receive a powerhouse of nourishment with every spoonful or capsule! </p><p><strong>Pure</strong></p><p>We pride ourselves on providing you with the cleanest, most natural products containing NO fillers, synthetics, or GMOs; meaning you get all the benefits of <a href=\"https://www.naturesfarmersea.com/\" title=\"100% pure Sea Moss\">100% pure Sea Moss</a> without unnecessary exposure to harmful chemicals or preservatives. Better for you, better for the planet.<br/></p><p><strong>Proven</strong></p><p>All of our products are lab-tested for bacteria and heavy metals, ensuring our Sea Moss is safe for consumption every time. Any additional goodness we add to our gel blends is heavily researched to provide you with the most beneficial product known to be good for the mind and body.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_hqnenJ",
+        "heading_hqnenJ_text"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Natures_Farmer_Sea_OG_Product_5.jpg",
+        "image_position": "left"
+      }
+    },
+    "image_with_text_UhrfEz": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_gwYJ7e": {
+          "type": "heading",
+          "settings": {
+            "heading": "We Give Back"
+          }
+        },
+        "heading_gwYJ7e_text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Natures Farmer Sea is passionate about the health of our planet; we proudly support organisations that are on the same journey. That is why we have teamed up with <a href=\"https://reefrestorationfoundation.org/\" target=\"_blank\"><span style=\"text-decoration:underline\">Reef Restoration Foundation</span></a> to be a part of the solution for a healthy Great Barrier Reef. </p><p>The RRF is an independent, not-for-profit social enterprise who are actively working hard to make a difference, establishing ocean-based coral nurseries on the Great Barrier Reef. </p><p>They have implemented nurseries that assist in building reef resilience in the good times and turbo charging reef recovery in the bad times. They do this by attaching mature coral pieces, salvaged from loose colonies on the reef, to their nurseries where they grow faster and are healthier than those on the reef. The corals remain in the nurseries suspended in the water column to reproduce in the annual spawning, adding millions of new corals to the reef every year.  </p><p>The inspiring team at the Reef Restoration Foundation are on a mission of <em><strong>Resilience & Recovery</strong></em> on the Great Barrier Reef – a mighty goal that requires all hands on deck. </p><p>Natures Farmer Sea has joined the Coral Crusade by adopting <em><strong>10 corals per month</strong></em> to help this incredible organisation and our reefs. These corals will add more than half a million fertilised larvae to the Great Barrier Reef every year.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_gwYJ7e",
+        "heading_gwYJ7e_text"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/IMG_20210702_205652.jpg",
+        "image_position": "left"
+      }
+    },
+    "image_with_text_jMmfye": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_YPpWWX": {
+          "type": "heading",
+          "settings": {
+            "heading": "Our Goal for 2025"
+          }
+        },
+        "heading_YPpWWX_text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>This year, we’re aiming high – our goal is to create a powerfully positive impact on the planet by <em><strong>adopting 120 new corals</strong></em> on the Great Barrier Reef nurseries. That’s at least 6,000,000 coral larvae that is additional to that produced by the reef itself.</p><p>We will continue to support and work with organisations that share our vision of protecting this planet and allowing it to be naturally abundant in pure and nutritional resources for everyone. </p><p><em><strong>Keen to be a part of a movement that helps protect an Australian treasure and restore our reefs?</strong></em> </p><p>Check out <a href=\"https://reefrestorationfoundation.org/\" target=\"_blank\"><span style=\"text-decoration:underline\">Reef Restoration Foundation</span></a> and find out how you can get involved! Together, we can keep our oceans thriving and grow healthy, vibrant coral gardens on the Great Barrier Reef. </p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_YPpWWX",
+        "heading_YPpWWX_text"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/reef_restoration_foundation_40216447_223921461810748_2437355152630349824_n.jpg",
+        "image_position": "left"
+      }
+    },
+    "rich_text_k4LTtY": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_fCQVmk": {
+          "type": "heading",
+          "settings": {
+            "heading": "Corals Adopted",
+            "as_h1": false
+          }
+        },
+        "heading_x4nexr": {
+          "type": "heading",
+          "settings": {
+            "heading": "320",
+            "as_h1": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_fCQVmk",
+        "heading_x4nexr"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "multicolumn_Y6z7D7": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_xLfKEM": {
+          "type": "column",
+          "settings": {
+            "text": "<h2>Responsibly Sourced Ingredients</h2><p>Our Sea Moss varieties are sustainably ocean grown and harvested from the pristine and tropical unpolluted waters of Saint Lucia in the Caribbean and the cooler waters of the North Atlantic Ocean in Ireland. </p><p>The purity of these waters, combined with the love and care that goes into harvesting each variety, means you’ll get a high-quality, nutrition-packed product you can feel good about!</p>",
+            "title": ""
+          }
+        },
+        "column_E9QNNU": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Plant_based_75c05871-e964-4fad-90ef-db7d65c87c6d.png",
+            "text": "<h2>Plant-Based</h2><p>Sea Moss is a 100% natural edible sea plant reported to contain a multitude of essential vitamins & minerals our bodies need to feel their best. Our Sea Moss is 100% plant-based; Including our Irish Sea Moss capsule casing.</p>",
+            "title": ""
+          }
+        },
+        "column_aAMktr": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Sustainably_Packed.png",
+            "text": "<h2>Responsible Packaging</h2><p>Our packaging is eco-friendly too! We use a combination of recyclable, compostable, degradable and dissolvable materials to keep the planet (and your palate) happy throughout every step of the process.</p>",
+            "title": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_xLfKEM",
+        "column_E9QNNU",
+        "column_aAMktr"
+      ],
+      "settings": {
+        "heading": "Our Commitment",
+        "image_style": "icon",
+        "swipe_on_mobile": false
+      }
+    },
+    "text_column_with_image_EzyrNP": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_bcLmH3": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/1_2.jpg",
+            "title": "Glass Jars",
+            "text": "<p>All of our Sea Moss Gels come packaged in 100% recyclable glass jars. Using glass over plastic reduces emissions, saves precious natural minerals & energy, and doesn’t leak toxic chemicals into the environment. </p><p>Another reason we love these jars is that there are so many ways to reuse them. You can store bulk dried goods, fresh juices, craft supplies, or make pickled veg – the possibilities are endless. </p>"
+          }
+        },
+        "column_wrdLCA": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Bio_Fill_Bio_Degradable_Void_Fill.jpg",
+            "title": "Void Fill Packaging",
+            "text": "<p>We use 100% biodegradable starch-based loose fill material made from corn, which is completely compostable and fully dissolves in water. </p>"
+          }
+        },
+        "column_eCgCd7": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/P10_Eco_Friendly_Bubblewrap.jpg",
+            "title": "Eco-Friendly Bubble Wrap",
+            "text": "<p>Our bubble wrap contains <em>Ecopure</em>, an organic additive that makes polymer plastics completely biodegradable within 3-5 years. This material is recyclable, non-toxic, safe to use in food contact applications and leaves behind ZERO environmental harmful residues.</p>"
+          }
+        },
+        "column_xeXYXd": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Small_Regular_Cartons.jpg",
+            "title": "Shipping Boxes & Compostable Mailers",
+            "text": "<p>All of our cardboard shipping boxes are Australian-made, eco-friendly, and 100% recyclable.</p><p>We use compostable mailers made from corn starch and other plant materials, making them able to break down in a home compost within 180 days!</p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_bcLmH3",
+        "column_wrdLCA",
+        "column_eCgCd7",
+        "column_xeXYXd"
+      ],
+      "settings": {
+        "image_style": "photo",
+        "swipe_on_mobile": true,
+        "heading": ""
+      }
+    },
+    "text_column_with_image_BeYLMd": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_zVbLmV": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/DSC_6062_1.jpg",
+            "title": "Shop Sea Moss",
+            "link_label": "Shop Now",
+            "link": "shopify://collections/all",
+            "text": ""
+          }
+        },
+        "column_e3UhGV": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/arianagillrie_017A2435.webp",
+            "title": "About Natures Farmer Sea",
+            "link_label": "Our Story",
+            "link": "shopify://pages/about-us",
+            "text": ""
+          }
+        },
+        "column_LrdHUz": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/DSC_1798.jpg",
+            "title": "About Sea Moss",
+            "link_label": "About Sea Moss",
+            "link": "shopify://pages/about-sea-moss",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_zVbLmV",
+        "column_e3UhGV",
+        "column_LrdHUz"
+      ],
+      "settings": {
+        "image_style": "photo",
+        "swipe_on_mobile": false,
+        "heading": ""
+      }
+    }
+  },
+  "order": [
+    "promotion_banner_Fj3reg",
+    "rich_text_RQcwLB",
+    "image_with_text_bm8RPV",
+    "image_with_text_UhrfEz",
+    "image_with_text_jMmfye",
+    "rich_text_k4LTtY",
+    "multicolumn_Y6z7D7",
+    "text_column_with_image_EzyrNP",
+    "text_column_with_image_BeYLMd"
+  ]
+}

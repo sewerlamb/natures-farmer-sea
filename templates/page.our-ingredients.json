@@ -1,0 +1,161 @@
+{
+  "sections": {
+    "image_with_text_fFPKVK": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_VxKHHQ": {
+          "type": "heading",
+          "settings": {
+            "heading": "Ingredients We Use"
+          }
+        },
+        "heading_VxKHHQ_text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Every ingredient we use is chosen with intention - selected to complement the purpose and experience of each gel. From botanicals to superfoods, everything has its place, working together to create blends that are effective, fresh, and enjoyable.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_VxKHHQ",
+        "heading_VxKHHQ_text"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Beauty-Biome-Mobile-Banner.webp",
+        "image_position": "left"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "frequently_asked_question_EQTRh8": {
+          "type": "question",
+          "settings": {
+            "question": "The OG Sea Moss Gel",
+            "answer": "<p><strong>Sea Moss</strong><br/>The hero of it all. Ocean-harvested from the pristine waters of St Lucia in the Caribbean, our Sea Moss is naturally rich in minerals, fibre, and plant compounds. It’s carefully washed, sun-dried, and prepared to preserve its integrity before we turn it into gel.</p><p><strong>Alkaline Filtered Water</strong><br/>Used to blend and activate the Sea Moss, creating its smooth, gel-like texture. We keep it pure, clean, and simple.</p><p><strong>Fresh Lime Juice</strong><br/>Adds a crisp citrus note while helping to balance flavour and freshness. We use real lime, nothing artificial.</p><p><strong>Organic Monk Fruit Powder</strong><br/>A plant-based sweetener derived from monk fruit. It adds a subtle sweetness without sugar or artificial additives.</p>"
+          }
+        },
+        "frequently_asked_question_mKHeNr": {
+          "type": "question",
+          "settings": {
+            "question": "Glow State Sea Moss Gel",
+            "answer": "<p><strong>Sea Moss</strong><br/>The hero of it all. Wild-harvested from the pristine waters of St Lucia, our Sea Moss is naturally rich in minerals, fibre, and plant compounds. It’s carefully washed, sun-dried, and prepared to preserve its integrity before we turn it into gel.</p><p><strong>Alkaline Filtered Water</strong><br/>Used to blend and activate the Sea Moss, creating its smooth, gel-like texture. We keep it pure, clean, and simple.</p><p><strong>Fresh Lime Juice</strong><br/>Adds a crisp citrus note while helping to balance flavour and freshness. We use real lime, nothing artificial.</p><p><strong>Shatavari Root</strong><br/>Shatavari is a root traditionally used in Ayurveda, where it has been valued for centuries as a balancing, adaptogenic plant. It has a naturally earthy, slightly sweet flavour that blends well with other botanicals.</p><p><strong>Organic Monk Fruit Powder</strong><br/>A plant-based sweetener derived from monk fruit. It adds a subtle sweetness without sugar or artificial additives.</p><p><strong>Rosella</strong><br/>Rosella is a hibiscus flower variety known for its tart, cranberry-like taste and vibrant ruby-red colour. It adds both flavour and natural brightness to blends.</p><p><strong>Hibiscus</strong><br/>Hibiscus is a tropical flower widely enjoyed for its tangy, floral taste. It naturally lends a rich red hue, making it both flavourful and visually striking.</p><p><strong>Amla Berry</strong><br/>Also known as Indian gooseberry, amla is a tart fruit with a long history in traditional food and wellness practices across Asia. Naturally containing vitamin C, it has a sharp, citrus-like flavour.</p><p><strong>Lemon Peel</strong><br/>Lemon peel contains natural citrus oils that give it a bright, zesty aroma and flavour. It’s often dried or candied in culinary use and pairs well with fresh lime.</p><p><strong>Calendula</strong><br/>Calendula is a golden flower often dried and its mild flavour and sunny colour make it a favourite in both food and herbal blends.</p>"
+          }
+        },
+        "frequently_asked_question_neqXrQ": {
+          "type": "question",
+          "settings": {
+            "question": "Blue Tongue Wizard",
+            "answer": "<p><strong>Sea Moss</strong><br/>The hero of it all. Ocean-harvested from the pristine waters of St Lucia in the Caribbean, our Sea Moss is naturally rich in minerals, fibre, and plant compounds. It’s carefully washed, sun-dried, and prepared to preserve its integrity before we turn it into gel.</p><p><strong>Alkaline Filtered Water</strong><br/>Used to blend and activate the Sea Moss, creating its smooth, gel-like texture. We keep it pure, clean, and simple.</p><p><strong>Fresh Lime Juice</strong><br/>Adds a crisp citrus note while helping to balance flavour and freshness. We use real lime, nothing artificial.</p><p><strong>Organic Monk Fruit Powder</strong><br/>A plant-based sweetener derived from monk fruit. It adds a subtle sweetness without sugar or artificial additives.</p><p><strong>Blue Spirulina</strong><br/>A natural pigment extracted from spirulina algae. It delivers a vibrant blue colour and a smooth, neutral flavour.</p><p><strong>Lemon Myrtle</strong><br/>A native Australian botanical celebrated for its bold lemony flavour and uplifting aroma. It is one of the most concentrated natural sources of citral.</p>"
+          }
+        },
+        "frequently_asked_question_LrhBin": {
+          "type": "question",
+          "settings": {
+            "question": "Ginger Ninja Sea Moss Gel",
+            "answer": "<p><strong>Sea Moss</strong><br/>The hero of it all. Ocean-harvested from the pristine waters of St Lucia in the Caribbean, our Sea Moss is naturally rich in minerals, fibre, and plant compounds. It’s carefully washed, sun-dried, and prepared to preserve its integrity before we turn it into gel.</p><p><strong>Alkaline Filtered Water</strong><br/>Used to blend and activate the Sea Moss, creating its smooth, gel-like texture. We keep it pure, clean, and simple.</p><p><strong>Fresh Lime Juice</strong><br/>Adds a crisp citrus note while helping to balance flavour and freshness. We use real lime, nothing artificial.</p><p><strong>Organic Monk Fruit Powder</strong><br/>A plant-based sweetener derived from monk fruit. It adds a subtle sweetness without sugar or artificial additives.</p><p><strong>Premium Turmeric Powder</strong><br/>Turmeric is a golden root widely used in food and tonics. It has a warm, earthy flavour and adds a vibrant natural colour.</p><p><strong>Lemongrass</strong><br/>A fragrant tropical herb known for its citrusy flavour with herbal undertones.</p><p><strong>Ginger</strong><br/>Ginger root has a sharp, warming taste and aromatic spice. It is enjoyed worldwide in tonics and cooking.</p><p><strong>Lemon Myrtle</strong><br/>A native Australian botanical celebrated for its bold lemony flavour and uplifting aroma. It is one of the most concentrated natural sources of citral.</p><p><strong>Rosehip</strong><br/>Rosehips are the fruit of the rose plant. They have a tangy, slightly sweet taste.</p><p><strong>Rose Petals</strong><br/>Delicate and naturally floral, rose petals add both subtle flavour and aromatic beauty.</p><p><strong>Black Pepper</strong><br/>Derived from dried peppercorns, black pepper has a sharp, warming spice. It is often paired with turmeric to enhance flavour.</p>"
+          }
+        },
+        "frequently_asked_question_EgbWYB": {
+          "type": "question",
+          "settings": {
+            "question": "Green Warrior Sea Moss Gel",
+            "answer": "<p><strong>Sea Moss</strong><br/>The hero of it all. Ocean-harvested from the pristine waters of St Lucia in the Caribbean, our Sea Moss is naturally rich in minerals, fibre, and plant compounds. It’s carefully washed, sun-dried, and prepared to preserve its integrity before we turn it into gel.</p><p><strong>Alkaline Filtered Water</strong><br/>Used to blend and activate the Sea Moss, creating its smooth, gel-like texture. We keep it pure, clean, and simple.</p><p><strong>Fresh Lime Juice</strong><br/>Adds a crisp citrus note while helping to balance flavour and freshness. We use real lime, nothing artificial.</p><p><strong>Organic Monk Fruit Powder</strong><br/>A plant-based sweetener derived from monk fruit. It adds a subtle sweetness without sugar or artificial additives.</p><p><strong>Super Greens Powder (Spirulina, Wheatgrass, Barley Grass, Chlorella)</strong><br/>A blend of four nutrient-dense plants. Spirulina and chlorella are microalgae, while wheatgrass and barley grass are young cereal grasses, together adding earthy flavour and natural green colour.</p><p><strong>Echinacea</strong><br/>A flowering plant with a naturally earthy, slightly floral taste.</p><p><strong>Nettle Leaf</strong><br/>Nettle leaf is a traditional herb long used in infusions. It has a mild and grassy flavour.</p><p><strong>Lemon Myrtle</strong><br/>A native Australian botanical celebrated for its bold lemony flavour and uplifting aroma. It is one of the most concentrated natural sources of citral.</p><p><strong>Rosehip</strong><br/>Rosehips are the fruit of the rose plant. They have a tangy, slightly sweet taste.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "frequently_asked_question_EQTRh8",
+        "frequently_asked_question_mKHeNr",
+        "frequently_asked_question_neqXrQ",
+        "frequently_asked_question_LrhBin",
+        "frequently_asked_question_EgbWYB"
+      ],
+      "settings": {
+        "heading": "Sea Moss Gels",
+        "use_product_faqs": false
+      }
+    },
+    "image_with_text_a6iHnB": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_q8kQDf": {
+          "type": "heading",
+          "settings": {
+            "heading": "Ingredients We Don't Use"
+          }
+        },
+        "heading_q8kQDf_text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We don’t believe in fillers, nasties, or ingredients that don’t belong in your ritual. Our products are built on simplicity and integrity, so here’s what you’ll never find in our products.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_q8kQDf",
+        "heading_q8kQDf_text"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Rebrand-Mobile-Banner_4_copy_2.webp",
+        "image_position": "left"
+      }
+    },
+    "faq_yEkfAK": {
+      "type": "faq",
+      "blocks": {
+        "frequently_asked_question_kbFhYm": {
+          "type": "question",
+          "settings": {
+            "question": "Artificial Preservatives",
+            "answer": "<p>We make our gels fresh daily in small batches, so there’s no need for long-life additives or artificial stabilisers.</p>"
+          }
+        },
+        "frequently_asked_question_d8XfxE": {
+          "type": "question",
+          "settings": {
+            "question": "Synthetic Colours & Flavours",
+            "answer": "<p>Our blends get their natural colour and taste from real fruit, herbs, and botanicals. Nothing artificial, nothing unnecessary.</p>"
+          }
+        },
+        "frequently_asked_question_aTMHBH": {
+          "type": "question",
+          "settings": {
+            "question": "Sub-Par Sea Moss",
+            "answer": "<p>We only use ocean-harvested Sea Moss from the pristine waters of St Lucia in the Caribbean. Unlike inferior varieties — such as farmed, “pool-grown” moss, or ocean-moss from low-quality sources — our Sea Moss is sun-dried and handled with care to preserve its natural integrity.</p>"
+          }
+        },
+        "frequently_asked_question_WkTrrt": {
+          "type": "question",
+          "settings": {
+            "question": "Gums, Thickeners & Fillers",
+            "answer": "<p>Sea Moss naturally has its own gel-like texture — that’s the beauty of it. We don’t bulk it out with cheap fillers or gums.</p>"
+          }
+        },
+        "frequently_asked_question_ph37zY": {
+          "type": "question",
+          "settings": {
+            "question": "Hidden Nasties",
+            "answer": "<p>No parabens, no GMOs, no mineral oils, no sulphates. Just clean, ocean-grown Sea Moss with natural ingredients you can recognise and trust.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "frequently_asked_question_kbFhYm",
+        "frequently_asked_question_d8XfxE",
+        "frequently_asked_question_aTMHBH",
+        "frequently_asked_question_WkTrrt",
+        "frequently_asked_question_ph37zY"
+      ],
+      "settings": {
+        "use_product_faqs": false
+      }
+    }
+  },
+  "order": [
+    "image_with_text_fFPKVK",
+    "faq",
+    "image_with_text_a6iHnB",
+    "faq_yEkfAK"
+  ]
+}

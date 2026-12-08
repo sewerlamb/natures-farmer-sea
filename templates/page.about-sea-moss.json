@@ -1,0 +1,312 @@
+{
+  "sections": {
+    "rich_text_w8Ug9e": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_zQTDwm": {
+          "type": "heading",
+          "settings": {
+            "heading": "Sea Moss: A naturally ocean-grown superfood",
+            "as_h1": true
+          }
+        },
+        "text_BfrM7k": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Sea Moss is a species of red seaweed (commonly Eucheuma Cottonii and Gracilaria) that thrives along tropical coastlines where the ocean is clean and warm. For centuries, it has been harvested, prepared, and consumed by coastal communities as part of their everyday diet and cultural traditions. Naturally rich in minerals, plant compounds, and fibre, Sea Moss has a unique gel-like texture that makes it both versatile and easy to use in food and drink. Today, it is increasingly recognised around the world as a simple, sustainable way to reconnect with ocean-grown nutrition and add variety to a modern lifestyle.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_zQTDwm",
+        "text_BfrM7k"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "image_with_text_Mrrxmh": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_Xk6JQj": {
+          "type": "heading",
+          "settings": {
+            "heading": "What is Sea Moss?"
+          }
+        },
+        "heading_Xk6JQj_text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Sea Moss is a sea vegetable that comes in Gold, Purple, Green and Red varieties. Due to its wide range of health benefits, Sea Moss is primarily used by humans as a natural supplement.</p><p>Found in both, tropical and colder oceans, Sea Moss is an edible sea plant and can be likened to other one’s humans consume like seaweed, algae and other leafy vegetables such as kelp. Sea Moss is an algae but actually looks a lot more like seaweed.</p><p>Each variety is potent, pure and reported to contain minerals our bodies need to function at optimal levels.</p><p>There are three main types of Sea Moss species: Eucheuma Cottonii, Gracilaria, and Chondrus Crispus (Irish Moss), all of which are closely related with similar benefits but slightly different tastes. </p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_Xk6JQj",
+        "heading_Xk6JQj_text"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/DSC_1798.jpg",
+        "image_position": "left"
+      }
+    },
+    "image_with_text_RRacmP": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_pqfhxJ": {
+          "type": "heading",
+          "settings": {
+            "heading": "Sustainability is important to us"
+          }
+        },
+        "heading_pqfhxJ_text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>At <a href=\"https://www.naturesfarmersea.com/\" target=\"_blank\" title=\"Benefits of sea moss\">Natures Farmer Sea</a>, we want to help you easily create healthy habits while also looking after the Ocean, which is why we use sustainably ocean-grown <em>Eucheuma Cottonii</em> Gold to prepare our gels. Our Sea Moss grows in the pristine waters of the St Lucia and this variety makes delicious Sea Moss blends every<em><strong> </strong></em>time – so you get all the benefits and none of the strong ocean taste. </p><p>We also use sustainably wildcrafted Irish Sea Moss directly from Ireland for our capsules to virtually reduce the bold taste and provide you with a palatable natural product you can take anywhere. </p><p>Sea Moss can be found worldwide, naturally growing and thriving within the warmer, tropical waters of the Caribbean and cooler waters of the North Atlantic Ocean in Ireland and Canada.</p><p>*Natures Farmer Sea <a href=\"https://www.naturesfarmersea.com/pages/sustainability\" target=\"_blank\" title=\"benefits of sea moss\">sources our Sea Moss</a> from the pristine waters of Saint Lucia in the Caribbean and Ireland.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_pqfhxJ",
+        "heading_pqfhxJ_text"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/compressed_home_page_news.jpg",
+        "image_position": "left"
+      }
+    },
+    "image_with_text_3yEP6X": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_GApjLr": {
+          "type": "heading",
+          "settings": {
+            "heading": "Where does our Sea Moss come from?"
+          }
+        },
+        "heading_GApjLr_text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Sea Moss can be found worldwide, naturally growing and thriving within the warmer, tropical waters of the Caribbean and cooler waters of the North Atlantic Ocean in Ireland and Canada.</p><p>*Natures Farmer Sea <a href=\"https://www.naturesfarmersea.com/pages/sustainability\" target=\"_blank\" title=\"benefits of sea moss\">sources our Sea Moss</a> from the pristine waters of Saint Lucia in the Caribbean and Ireland.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_GApjLr",
+        "heading_GApjLr_text"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/compressed_where_does_sea_moss_come_from.jpg",
+        "image_position": "left"
+      }
+    },
+    "rich_text_WTxfmH": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_kmWfJm": {
+          "type": "heading",
+          "settings": {
+            "heading": "What Makes Sea Moss Unique",
+            "as_h1": false
+          }
+        },
+        "text_L6gYNe": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Sea Moss is naturally composed of polysaccharides, plant fibres, and a broad spectrum of trace minerals. This unique profile is what gives it its smooth gel-like consistency and why it has been valued across cultures for generations.</p><p>Independent lab testing confirms our Sea Moss contains a diverse range of trace minerals, including: <strong>Boron, Calcium, Copper, Iron, Magnesium, Manganese, Phosphorus, Potassium, Sodium, Sulphur, Zinc, Iodine.</strong></p><p>As a renewable, ocean-grown food, Sea Moss regenerates naturally in the sea, making it a sustainable choice for modern wellness.</p><p>From traditional soups and broths to modern smoothies and gels, Sea Moss has a long history of being used in everyday foods around the world.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_kmWfJm",
+        "text_L6gYNe"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "slideshow_LRN8bt": {
+      "type": "hero",
+      "blocks": {
+        "slide_GJEayX": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/No-Claims-Web-Image06_c0c5b17a-7c32-4a7a-99f2-c41c59da8ce1.webp",
+            "image_mobile": "shopify://shop_images/Natures_Farmer_Sea_OG_Product_2_6578afe0-847d-4053-8f64-c4a67a36c83a.webp",
+            "heading": "Our Promise to You",
+            "text": "We focus on what matters: real results, a natural glow, and feeling nourished and balanced through nature.  Every jar of our Sea Moss gel is crafted fresh daily using the highest quality, ocean-grown ingredients. We honour nature’s process by keeping things simple - no fillers, nothing artificial, no compromise, just clean, fresh Sea Moss prepared with care.  What sets us apart is our commitment to consistency. We believe small, daily rituals are where transformation begins.",
+            "show_stars": false,
+            "proof": "",
+            "button_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_GJEayX"
+      ],
+      "settings": {
+        "main_heading": false
+      }
+    },
+    "rich_text_j8G9Bd": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_BEAqNN": {
+          "type": "heading",
+          "settings": {
+            "heading": "How to consume Sea Moss?",
+            "as_h1": false
+          }
+        },
+        "text_qjbyBW": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Sea Moss is easy and delicious to consume!  </p><p>You can have it in the gel form, which is two tablespoons per day or in the capsule form, which is two capsules per day.  </p><p>The gels are extremely versatile and you can use it in the following forms.  </p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_BEAqNN",
+        "text_qjbyBW"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "text_column_with_image_N9HGcc": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_3dzQzy": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Rebrand-Mobile-Banner-04.webp",
+            "text": "<p>Straight off the spoon; it is</p><p> our favourite way</p>",
+            "title": ""
+          }
+        },
+        "column_PBbwYA": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Photo_14-4-2022_1_59_08_pm.jpg",
+            "text": "<p>Blended in smoothies; makes them</p><p> thicker and creamier. Or stirred into</p><p> drinks!</p>",
+            "title": ""
+          }
+        },
+        "column_TrnTam": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Subscribe_Now-min.jpg",
+            "text": "<p>Raw Desserts; acts as a natural</p><p> plant-based gelatin</p>",
+            "title": ""
+          }
+        },
+        "column_z7mmT9": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Rebrand-Mobile-Banner_1.png",
+            "text": "<p>For breakfast; in yoghurt, on toast,</p><p> cereal or with fruit salad</p>",
+            "title": ""
+          }
+        },
+        "column_xDHTgK": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/DIY_Sea_Moss-min.jpg",
+            "text": "<p>In dips, like guacamole and </p><p>hummus</p>",
+            "title": ""
+          }
+        },
+        "column_qQQd7p": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/choc_ginger_pop.jpg",
+            "text": "<p>Made in ice cubes for drinks or ice </p><p>blocks for kids</p>",
+            "title": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_3dzQzy",
+        "column_PBbwYA",
+        "column_TrnTam",
+        "column_z7mmT9",
+        "column_xDHTgK",
+        "column_qQQd7p"
+      ],
+      "settings": {
+        "image_style": "photo",
+        "swipe_on_mobile": true,
+        "heading": ""
+      }
+    },
+    "image_with_text_iTxiiP": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_YbHJ4X": {
+          "type": "heading",
+          "settings": {
+            "heading": "How to use Sea Moss topically?"
+          }
+        },
+        "heading_YbHJ4X_text": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>FACE MASKS </strong></p><p>- Use a small teaspoon amount of gel <br/>- Rub into hands and spread evenly over face <br/>- Gel will set in a few minutes <br/>- Leave on for 20 minutes the first time (we leave on overnight) <br/>- Rinse off with warm water  </p><p><strong>HAIR TREATMENTS </strong></p><p>- Rub directly into hair (can be mixed with your favourite hair oils)<br/>- Leave for 30 mins or longer if desired <br/>- Rinse off with desired water temp  </p><p>First time, test it for 20 min and after that, you can leave it as long as you like. We recommend the OG, the Original Sea Moss.</p><p>* Do a test patch for sensitive skin.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_YbHJ4X",
+        "heading_YbHJ4X_text"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/0E6A7582.jpg",
+        "image_position": "left"
+      }
+    },
+    "image_with_text_prh6YW": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_QydGBB": {
+          "type": "heading",
+          "settings": {
+            "heading": "Sea Moss Shelf Life"
+          }
+        },
+        "heading_QydGBB_text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Our Sea Moss is all natural and free from preservatives, artificial flavours, colours, fillers, stabiliser and any other added nasties. </p><p>This is what makes our<a href=\"https://www.naturesfarmersea.com/collections/sea-moss-gels\" target=\"_blank\" title=\"Sea Moss Gel\"> Sea Moss gels</a> so good for you. They are as close to nature as intended and that's why lots of customers are reporting many different benefits. </p><p>Due to our gels being all natural, they have a natural healthy shelf life; we put a 4 week best before date on our jars. Please keep in mind a “best before” is different to an “expiry date”.</p><p>Think of Sea Moss gel as organic fruit and veg! Super healthy and clean but not going to last 6 months. </p><p>Here are some great ways to ensure a longer Shelf Life: </p><p>- Use a clean dry spoon every time <br/>- No fingers in the jars <br/>- Freeze Sea Moss gel in ice cube trays when getting closer to the best before date (don’t freeze in the glass jars). It will last for up to 3 months. </p><p>If you stick to the recommended daily dosage of 2 tablespoons per day you will get through the jars in roughly: </p><p>375ml – 1 week </p><p>500ml – 10 – 14 days </p><p>1 litre – 4 weeks</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_QydGBB",
+        "heading_QydGBB_text"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/DSC_6338_1.jpg",
+        "image_position": "left"
+      }
+    },
+    "custom_liquid_BkLRGc": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div class=\"customer-reviews-widget\"><p class=\"h3 empty:hidden p-break-words heading-column_8JjDhz text-center leading-tight pb-1\">Hear from our customers</p>\n<a href=\"https://g.page/r/CTiYy4EDFM95EB0/review\" class=\"button button--primary link animate-arrow\">LEAVE A REVIEW</a>\n\n<div class=\"reputon-google-reviews-widget\" id=\"4d210840-9b9b-11ed-8b08-976bea349720\" ></div>"
+      }
+    }
+  },
+  "order": [
+    "rich_text_w8Ug9e",
+    "image_with_text_Mrrxmh",
+    "image_with_text_RRacmP",
+    "image_with_text_3yEP6X",
+    "rich_text_WTxfmH",
+    "slideshow_LRN8bt",
+    "rich_text_j8G9Bd",
+    "text_column_with_image_N9HGcc",
+    "image_with_text_iTxiiP",
+    "image_with_text_prh6YW",
+    "custom_liquid_BkLRGc"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "sections": {
+    "flow_wfpctJ": {
+      "type": "steps",
+      "blocks": {
+        "product_zHrFNK": {
+          "type": "step",
+          "settings": {
+            "title": "Step 1: Skin Care",
+            "text": "<p>Use this section to show a list of product or collection features, guide your customers through a process or share customers' reviews and case studies.</p>"
+          }
+        },
+        "collection_rVnr3j": {
+          "type": "step",
+          "settings": {
+            "title": "Step 2: Hair Care",
+            "text": "<p>Use this section to show a list of product or collection features, guide your customers through a process or share customers' reviews and case studies.</p>"
+          }
+        },
+        "media_CthnAE": {
+          "type": "step",
+          "settings": {
+            "title": "Step 3: Make Up",
+            "text": "<p>Use this section to show a list of product or collection features, guide your customers through a process or share customers' reviews and case studies.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "product_zHrFNK",
+        "collection_rVnr3j",
+        "media_CthnAE"
+      ],
+      "settings": {
+        "heading": "Flow",
+        "show_numbers": false
+      }
+    },
+    "faq_hfLmyk": {
+      "type": "faq",
+      "blocks": {
+        "frequently_asked_question_3pwF4K": {
+          "type": "question",
+          "settings": {
+            "question": "Frequently asked question",
+            "answer": "<p>Use this text to answer questions in as much detail as possible for your customers.</p>"
+          }
+        },
+        "frequently_asked_question_MPUmGP": {
+          "type": "question",
+          "settings": {
+            "question": "Frequently asked question",
+            "answer": "<p>Use this text to answer questions in as much detail as possible for your customers.</p>"
+          }
+        },
+        "frequently_asked_question_TLrPaj": {
+          "type": "question",
+          "settings": {
+            "question": "Frequently asked question",
+            "answer": "<p>Use this text to answer questions in as much detail as possible for your customers.</p>"
+          }
+        },
+        "frequently_asked_question_zqg4Kh": {
+          "type": "question",
+          "settings": {
+            "question": "Frequently asked question",
+            "answer": "<p>Use this text to answer questions in as much detail as possible for your customers.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "frequently_asked_question_3pwF4K",
+        "frequently_asked_question_MPUmGP",
+        "frequently_asked_question_TLrPaj",
+        "frequently_asked_question_zqg4Kh"
+      ],
+      "settings": {
+        "heading": "FAQs",
+        "use_product_faqs": false
+      }
+    }
+  },
+  "order": [
+    "flow_wfpctJ",
+    "faq_hfLmyk"
+  ]
+}

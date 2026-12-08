@@ -1,0 +1,50 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-article",
+      "settings": {
+        "show_contents": false,
+        "show_image": true
+      }
+    },
+    "collection_list_xewPVd": {
+      "type": "range-list",
+      "blocks": {
+        "featured_collection_kXicRA": {
+          "type": "tile",
+          "settings": {
+            "collection": "sea-moss-gels",
+            "button_label": "Shop now"
+          }
+        },
+        "featured_collection_PqT7Ly": {
+          "type": "tile",
+          "settings": {
+            "collection": "raw-sea-moss",
+            "button_label": "Shop now"
+          }
+        },
+        "featured_collection_fe7pie": {
+          "type": "tile",
+          "settings": {
+            "collection": "sea-moss-capsules",
+            "button_label": "Shop now"
+          }
+        }
+      },
+      "block_order": [
+        "featured_collection_kXicRA",
+        "featured_collection_PqT7Ly",
+        "featured_collection_fe7pie"
+      ],
+      "settings": {
+        "heading": "Shop by range",
+        "source": "blocks"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "collection_list_xewPVd"
+  ]
+}

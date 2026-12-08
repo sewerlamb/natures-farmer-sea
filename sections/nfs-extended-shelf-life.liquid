@@ -1,0 +1,567 @@
+{% comment %}
+  Nature's Farmer Sea - Extended Shelf Life page section
+  Add this as sections/nfs-extended-shelf-life.liquid in Shopify, then create
+  a page template that includes this section.
+{% endcomment %}
+
+<section class="nfs-shelf-life" id="extended-shelf-life">
+  <div class="nfs-shelf-life__hero">
+    <div class="nfs-shelf-life__hero-copy">
+      <p class="nfs-shelf-life__kicker">{{ section.settings.kicker }}</p>
+      <h1>{{ section.settings.heading }}</h1>
+      <p class="nfs-shelf-life__lede">{{ section.settings.lede }}</p>
+
+      <div class="nfs-shelf-life__actions">
+        {% if section.settings.primary_link != blank %}
+          <a class="nfs-shelf-life__button" href="{{ section.settings.primary_link }}">
+            {{ section.settings.primary_label }}
+          </a>
+        {% endif %}
+        {% if section.settings.secondary_link != blank %}
+          <a class="nfs-shelf-life__text-link" href="{{ section.settings.secondary_link }}">
+            {{ section.settings.secondary_label }} &rarr;
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="nfs-shelf-life__hero-media">
+      {% if section.settings.hero_image != blank %}
+        {{
+          section.settings.hero_image
+          | image_url: width: 1400
+          | image_tag:
+            loading: 'eager',
+            widths: '500, 700, 900, 1100, 1400',
+            sizes: '(min-width: 990px) 50vw, 100vw',
+            alt: section.settings.hero_image_alt
+        }}
+      {% else %}
+        <div class="nfs-shelf-life__image-placeholder">
+          <span>Upload a beach or jar image</span>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="nfs-shelf-life__trust-strip" aria-label="Product quality highlights">
+    <span>All Natural Ingredients</span>
+    <span>Vacuum Sealed</span>
+    <span>No Preservatives</span>
+    <span>Lab Tested</span>
+  </div>
+
+  <div class="nfs-shelf-life__intro">
+    <p class="nfs-shelf-life__kicker">What has changed</p>
+    <h2>A cleaner process for a longer unopened shelf life.</h2>
+    <p>
+      Nature's Farmer Sea is now prepared in a TGA approved, sterile environment and every jar is vacuum sealed. That means a cleaner, more controlled process designed to protect freshness and retain the natural goodness inside.
+    </p>
+  </div>
+
+  <div class="nfs-shelf-life__cards" aria-label="Extended shelf life process">
+    <article class="nfs-shelf-life__card">
+      <p class="nfs-shelf-life__card-number">01</p>
+      <h3>Sterile environment</h3>
+      <p>Prepared with more control around the production environment to help keep each batch clean from jar to lid.</p>
+    </article>
+
+    <article class="nfs-shelf-life__card">
+      <p class="nfs-shelf-life__card-number">02</p>
+      <h3>Vacuum sealed jars</h3>
+      <p>Each jar is vacuum sealed to reduce air exposure before opening, helping protect quality while it waits for your daily ritual.</p>
+    </article>
+
+    <article class="nfs-shelf-life__card">
+      <p class="nfs-shelf-life__card-number">03</p>
+      <h3>Nothing artificial</h3>
+      <p>No chemical additives. No preservatives. No fillers. Just the same wholefood sea moss goodness.</p>
+    </article>
+  </div>
+
+  <div class="nfs-shelf-life__storage" id="storage">
+    <div>
+      <p class="nfs-shelf-life__kicker">Storage update</p>
+      <h2>Refrigerate once opened.</h2>
+      <p>
+        Unopened jars can now be kept according to the storage directions on your label. Once opened, pop your jar in the fridge, keep the lid sealed between serves, and use a clean spoon each time.
+      </p>
+    </div>
+
+    <div class="nfs-shelf-life__storage-panel">
+      <div>
+        <span>Unopened</span>
+        <strong>Follow the label storage directions</strong>
+      </div>
+      <div>
+        <span>Opened</span>
+        <strong>Refrigerate after opening</strong>
+      </div>
+      <div>
+        <span>Daily use</span>
+        <strong>Use a clean spoon and reseal the jar</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="nfs-shelf-life__quote">
+    <blockquote>
+      <p>
+        Now even better! Nature's Farmer Sea is now made in our sterile, TGA approved facility and every jar is vacuum sealed, helping deliver a purer, cleaner product with no chemical additives or preservatives.
+      </p>
+      <p>
+        The result is better retention of natural goodness and a longer unopened shelf life.
+      </p>
+    </blockquote>
+  </div>
+
+  <div class="nfs-shelf-life__faq">
+    <p class="nfs-shelf-life__kicker">Good to know</p>
+    <h2>Quick answers for customers.</h2>
+
+    <details open>
+      <summary>Does the longer shelf life come from preservatives?</summary>
+      <p>No. The update is about sterile preparation and vacuum sealing. The gels remain free from chemical additives, preservatives, and fillers.</p>
+    </details>
+    <details>
+      <summary>Do I need to refrigerate before opening?</summary>
+      <p>Follow the storage directions printed on your jar. Once opened, refrigerate and keep the lid sealed between serves.</p>
+    </details>
+    <details>
+      <summary>Is it still the same sea moss gel?</summary>
+      <p>Yes. The process has improved, but the product philosophy stays the same: natural ingredients, no nasties, and an easy daily wellness ritual.</p>
+    </details>
+  </div>
+</section>
+
+<style>
+  .nfs-shelf-life {
+    --nfs-text: #6b757d;
+    --nfs-heading: #424143;
+    --nfs-dark: #282928;
+    --nfs-aqua: #bff5f2;
+    --nfs-aqua-deep: #7fded8;
+    --nfs-panel: #f8f8f8;
+    --nfs-border: #e1e3e1;
+    --nfs-cream: #fffdf1;
+    --nfs-sand: #f6ead3;
+    --nfs-green: #607a54;
+    color: var(--nfs-text);
+    background: #fff;
+    font-family: "Open Sans", sans-serif;
+  }
+
+  .nfs-shelf-life *,
+  .nfs-shelf-life *::before,
+  .nfs-shelf-life *::after {
+    box-sizing: border-box;
+  }
+
+  .nfs-shelf-life h1,
+  .nfs-shelf-life h2,
+  .nfs-shelf-life h3,
+  .nfs-shelf-life p {
+    margin-top: 0;
+  }
+
+  .nfs-shelf-life h1,
+  .nfs-shelf-life h2,
+  .nfs-shelf-life h3 {
+    color: var(--nfs-heading);
+    font-family: "Aesthet Nova", "Open Sans", sans-serif;
+    letter-spacing: 0;
+  }
+
+  .nfs-shelf-life__hero,
+  .nfs-shelf-life__intro,
+  .nfs-shelf-life__cards,
+  .nfs-shelf-life__storage,
+  .nfs-shelf-life__quote,
+  .nfs-shelf-life__faq {
+    width: min(1200px, calc(100% - 40px));
+    margin: 0 auto;
+  }
+
+  .nfs-shelf-life__hero {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(320px, 1.05fr);
+    gap: clamp(28px, 6vw, 74px);
+    align-items: center;
+    padding: clamp(52px, 8vw, 96px) 0 clamp(42px, 7vw, 82px);
+  }
+
+  .nfs-shelf-life__kicker {
+    margin-bottom: 12px;
+    color: var(--nfs-green);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+
+  .nfs-shelf-life h1 {
+    max-width: 620px;
+    margin-bottom: 18px;
+    font-size: clamp(2.55rem, 5.7vw, 5.6rem);
+    font-weight: 800;
+    line-height: 0.96;
+  }
+
+  .nfs-shelf-life__lede {
+    max-width: 570px;
+    margin-bottom: 24px;
+    font-size: clamp(1.05rem, 1.5vw, 1.22rem);
+    line-height: 1.55;
+  }
+
+  .nfs-shelf-life__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+    align-items: center;
+  }
+
+  .nfs-shelf-life__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 26px;
+    color: #fff;
+    background: var(--nfs-dark);
+    border: 1px solid var(--nfs-dark);
+    font-weight: 800;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .nfs-shelf-life__text-link {
+    color: var(--nfs-heading);
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .nfs-shelf-life__hero-media {
+    position: relative;
+    min-height: 500px;
+    overflow: hidden;
+    border-radius: 12px;
+    background:
+      linear-gradient(180deg, rgba(191, 245, 242, 0.55), rgba(255, 253, 241, 0.8)),
+      var(--nfs-panel);
+  }
+
+  .nfs-shelf-life__hero-media::before {
+    content: "NO PRESERVATIVES";
+    position: absolute;
+    z-index: 2;
+    top: 22px;
+    left: 22px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    color: var(--nfs-dark);
+    background: var(--nfs-aqua);
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  .nfs-shelf-life__hero-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
+    object-fit: cover;
+  }
+
+  .nfs-shelf-life__image-placeholder {
+    display: grid;
+    min-height: 500px;
+    place-items: center;
+    color: var(--nfs-heading);
+    font-weight: 800;
+  }
+
+  .nfs-shelf-life__trust-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 22px 20px;
+    background: var(--nfs-panel);
+    border-top: 1px solid var(--nfs-border);
+    border-bottom: 1px solid var(--nfs-border);
+  }
+
+  .nfs-shelf-life__trust-strip span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 20px;
+    border-radius: 999px;
+    color: var(--nfs-heading);
+    background: var(--nfs-aqua);
+    font-size: 0.85rem;
+    font-weight: 800;
+  }
+
+  .nfs-shelf-life__intro {
+    max-width: 880px;
+    padding: clamp(58px, 8vw, 94px) 0;
+    text-align: center;
+  }
+
+  .nfs-shelf-life h2 {
+    margin-bottom: 16px;
+    font-size: clamp(2rem, 3.6vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.05;
+  }
+
+  .nfs-shelf-life__intro p:last-child,
+  .nfs-shelf-life__storage p {
+    font-size: clamp(1rem, 1.35vw, 1.16rem);
+    line-height: 1.65;
+  }
+
+  .nfs-shelf-life__cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    padding-bottom: clamp(58px, 8vw, 96px);
+  }
+
+  .nfs-shelf-life__card {
+    min-height: 265px;
+    padding: 26px;
+    border: 1px solid var(--nfs-border);
+    border-radius: 12px;
+    background: var(--nfs-panel);
+  }
+
+  .nfs-shelf-life__card-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 34px;
+    border-radius: 50%;
+    background: var(--nfs-aqua);
+    color: var(--nfs-dark);
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+
+  .nfs-shelf-life h3 {
+    margin-bottom: 10px;
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+
+  .nfs-shelf-life__storage {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
+    gap: clamp(26px, 5vw, 70px);
+    align-items: center;
+    padding: clamp(48px, 7vw, 80px);
+    border-radius: 12px;
+    background:
+      radial-gradient(circle at 90% 0%, rgba(191, 245, 242, 0.72), transparent 34%),
+      linear-gradient(135deg, var(--nfs-cream), var(--nfs-sand));
+  }
+
+  .nfs-shelf-life__storage-panel {
+    overflow: hidden;
+    border: 1px solid rgba(66, 65, 67, 0.16);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.86);
+  }
+
+  .nfs-shelf-life__storage-panel div {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+    padding: 20px 22px;
+    border-bottom: 1px solid rgba(66, 65, 67, 0.14);
+  }
+
+  .nfs-shelf-life__storage-panel div:last-child {
+    border-bottom: 0;
+  }
+
+  .nfs-shelf-life__storage-panel span {
+    color: var(--nfs-green);
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .nfs-shelf-life__storage-panel strong {
+    color: var(--nfs-heading);
+    font-size: 1.05rem;
+    line-height: 1.25;
+  }
+
+  .nfs-shelf-life__quote {
+    padding: clamp(58px, 8vw, 96px) 0;
+  }
+
+  .nfs-shelf-life__quote blockquote {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    color: var(--nfs-heading);
+    font-family: "Aesthet Nova", "Open Sans", sans-serif;
+    font-size: clamp(1.55rem, 3vw, 2.75rem);
+    font-weight: 800;
+    line-height: 1.12;
+    text-align: center;
+  }
+
+  .nfs-shelf-life__quote blockquote p:last-child {
+    margin-bottom: 0;
+  }
+
+  .nfs-shelf-life__faq {
+    max-width: 900px;
+    padding-bottom: clamp(64px, 8vw, 108px);
+  }
+
+  .nfs-shelf-life__faq > h2 {
+    text-align: center;
+  }
+
+  .nfs-shelf-life__faq > .nfs-shelf-life__kicker {
+    text-align: center;
+  }
+
+  .nfs-shelf-life details {
+    border-top: 1px solid var(--nfs-border);
+  }
+
+  .nfs-shelf-life details:last-child {
+    border-bottom: 1px solid var(--nfs-border);
+  }
+
+  .nfs-shelf-life summary {
+    cursor: pointer;
+    padding: 22px 0;
+    color: var(--nfs-heading);
+    font-weight: 800;
+    list-style-position: outside;
+  }
+
+  .nfs-shelf-life details p {
+    margin-bottom: 24px;
+    line-height: 1.65;
+  }
+
+  @media (max-width: 900px) {
+    .nfs-shelf-life__hero,
+    .nfs-shelf-life__storage,
+    .nfs-shelf-life__cards {
+      grid-template-columns: 1fr;
+    }
+
+    .nfs-shelf-life__hero-media,
+    .nfs-shelf-life__hero-media img,
+    .nfs-shelf-life__image-placeholder {
+      min-height: 390px;
+    }
+
+    .nfs-shelf-life__storage {
+      padding: 32px 22px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .nfs-shelf-life__hero,
+    .nfs-shelf-life__intro,
+    .nfs-shelf-life__cards,
+    .nfs-shelf-life__storage,
+    .nfs-shelf-life__quote,
+    .nfs-shelf-life__faq {
+      width: min(100% - 28px, 1200px);
+    }
+
+    .nfs-shelf-life h1 {
+      font-size: 2.65rem;
+    }
+
+    .nfs-shelf-life__button {
+      width: 100%;
+    }
+
+    .nfs-shelf-life__storage-panel div {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "NFS extended shelf life",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "New extended shelf life"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Same sea moss goodness. Now easier to store."
+    },
+    {
+      "type": "textarea",
+      "id": "lede",
+      "label": "Intro copy",
+      "default": "Our new sterile preparation environment and vacuum sealed jars help protect purity, freshness, and product goodness for longer, without chemical additives or preservatives."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero image"
+    },
+    {
+      "type": "text",
+      "id": "hero_image_alt",
+      "label": "Hero image alt text",
+      "default": "Nature's Farmer Sea sea moss gel jars by the beach"
+    },
+    {
+      "type": "text",
+      "id": "primary_label",
+      "label": "Primary button label",
+      "default": "Shop Sea Moss Gels"
+    },
+    {
+      "type": "url",
+      "id": "primary_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Secondary link label",
+      "default": "Read storage tips"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Secondary link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "NFS extended shelf life"
+    }
+  ]
+}
+{% endschema %}

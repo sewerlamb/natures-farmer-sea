@@ -1,0 +1,239 @@
+{
+  "sections": {
+    "image_with_text_ntDKMV": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_JRbYRp_sub": {
+          "type": "badge",
+          "settings": {
+            "text": "Become a Natures Farmer Sea Wholesale Partner"
+          }
+        },
+        "heading_JRbYRp": {
+          "type": "heading",
+          "settings": {
+            "heading": "Your New Bestselling Superfood"
+          }
+        },
+        "heading_JRbYRp_text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Discover why Nature’s Farmer Sea is Australia’s most awarded Sea Moss brand — and how you can stock it in your store.</p>"
+          }
+        },
+        "button_PHfARz_btn": {
+          "type": "button",
+          "settings": {
+            "label": "Become a Stockist",
+            "link": "https://www.naturesfarmersea.com/pages/wholesale#globo-formbuilder-103711"
+          }
+        }
+      },
+      "block_order": [
+        "heading_JRbYRp_sub",
+        "heading_JRbYRp",
+        "heading_JRbYRp_text",
+        "button_PHfARz_btn"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Sea_Moss_Gel-_Natures_Farmer_Sea-_Glow_State.png",
+        "image_position": "left"
+      }
+    },
+    "rich_text_WprPMM": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_kGdDVk": {
+          "type": "heading",
+          "settings": {
+            "heading": "All Natural. Plant Based. Australian Made.",
+            "as_h1": false
+          }
+        },
+        "text_GrM4CC": {
+          "type": "text",
+          "settings": {
+            "text": "<p><a href=\"https://www.naturesfarmersea.com/\" title=\"Natures Farmer Sea\">Natures Farmer Sea</a> values quality health and is committed to helping our customers establish long-term healthy habits. Our Mission is to give as many people as possible across the globe the power to take their health back into their hands by providing natural and <a href=\"https://www.naturesfarmersea.com/pages/sustainability\" title=\"sustainably sourced products\">sustainably sourced products</a>. </p><p>We partner with businesses that share the same passion for health and wellbeing and want to help their customers change their lives for the better. </p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_kGdDVk",
+        "text_GrM4CC"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "featured_collection_GnUkXk": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "all",
+        "layout": "rail",
+        "limit": 8
+      }
+    },
+    "multicolumn_hBqt3H": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_KyAiED": {
+          "type": "column",
+          "settings": {
+            "title": "Gut Support",
+            "text": "<p>A natural prebiotic that supports digestion </p>"
+          }
+        },
+        "column_8zmBf7": {
+          "type": "column",
+          "settings": {
+            "title": "Hormone Harmony",
+            "text": "<p>Powered by natural minerals & nutrients</p>"
+          }
+        },
+        "column_nFPqmr": {
+          "type": "column",
+          "settings": {
+            "title": "Skin Health",
+            "text": "<p>Calms breakouts & boosts collagen </p>"
+          }
+        },
+        "column_Tnk7La": {
+          "type": "column",
+          "settings": {
+            "title": "Stress Balance",
+            "text": "<p>Adaptogens that calm, not crash</p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_KyAiED",
+        "column_8zmBf7",
+        "column_nFPqmr",
+        "column_Tnk7La"
+      ],
+      "settings": {
+        "heading": "Loved By 250,000+ Customers For...",
+        "image_style": "photo",
+        "swipe_on_mobile": true
+      }
+    },
+    "media_gallery_GL9nXk": {
+      "type": "image-gallery",
+      "blocks": {
+        "media_eNAcTL": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/0E6A3431.png",
+            "wide": true
+          }
+        },
+        "media_DKChkx": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Blog_Images_5_d599b033-34bf-4cb2-adf4-dafd2b22d6fd.jpg",
+            "wide": false
+          }
+        },
+        "media_JgemBf": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/resizedbluegel.jpg",
+            "wide": false
+          }
+        }
+      },
+      "block_order": [
+        "media_eNAcTL",
+        "media_DKChkx",
+        "media_JgemBf"
+      ],
+      "settings": {
+        "columns": "3"
+      }
+    },
+    "rich_text_P9iUax": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_qNhBbB": {
+          "type": "heading",
+          "settings": {
+            "heading": "Win 6 Months Supply of Sea Moss!",
+            "as_h1": false
+          }
+        },
+        "text_d8XcJm": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Leave your details below and be in the running to win a 6 month supply of our best-selling Sea Moss gels!</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_qNhBbB",
+        "text_d8XcJm"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "contact_form_azYm8U": {
+      "type": "contact-form",
+      "blocks": {
+        "phone_yURxmi": {
+          "type": "field",
+          "settings": {
+            "label": "Phone number",
+            "type": "phone",
+            "required": false
+          }
+        },
+        "form_Nc4PFr": {
+          "type": "field",
+          "settings": {
+            "label": "Store Name",
+            "type": "text",
+            "required": false
+          }
+        }
+      },
+      "block_order": [
+        "phone_yURxmi",
+        "form_Nc4PFr"
+      ],
+      "settings": {
+        "phone": "+1234567890",
+        "address": "75 9th Ave, New York, NY 10011-7006",
+        "button_label": "Send",
+        "success_message": "Thanks for contacting us. We'll get back to you as soon as possible.",
+        "show_details": true
+      }
+    },
+    "17453079128b277af8": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_homepage_jaWAw3": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget_homepage/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "product": "sea-moss-gel-the-og"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_homepage_jaWAw3"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "image_with_text_ntDKMV",
+    "rich_text_WprPMM",
+    "featured_collection_GnUkXk",
+    "multicolumn_hBqt3H",
+    "media_gallery_GL9nXk",
+    "rich_text_P9iUax",
+    "contact_form_azYm8U",
+    "17453079128b277af8"
+  ]
+}

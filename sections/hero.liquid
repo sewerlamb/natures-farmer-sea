@@ -22,7 +22,7 @@
             <p class="pill pill--accent">{{ block.settings.badge | escape }}</p>
           {%- endif -%}
           {%- if block.settings.heading != blank -%}
-            {%- if forloop.first and request.page_type != 'index' -%}
+            {%- if forloop.first and section.settings.main_heading -%}
               <h1 class="hero__heading">{{ block.settings.heading }}</h1>
             {%- else -%}
               <h2 class="hero__heading h1">{{ block.settings.heading }}</h2>
@@ -78,7 +78,10 @@
   "name": "Hero",
   "tag": "div",
   "max_blocks": 4,
-  "settings": [{ "type": "text", "id": "label", "label": "Accessible name", "default": "Welcome" }],
+  "settings": [
+    { "type": "text", "id": "label", "label": "Accessible name", "default": "Welcome" },
+    { "type": "checkbox", "id": "main_heading", "label": "The first heading is the page's main heading", "default": false, "info": "Turn on when this is the top of the page and nothing else carries the page title." }
+  ],
   "blocks": [
     {
       "type": "slide",

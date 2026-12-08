@@ -1,0 +1,324 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "html_c6TtWQ": {
+          "type": "badge",
+          "settings": {
+            "text": "Save up to 20% • subscription only"
+          }
+        },
+        "product_name_xkPbAa": {
+          "type": "title",
+          "settings": {}
+        },
+        "rating_AeRdFJ": {
+          "type": "rating",
+          "settings": {}
+        },
+        "icon_text_ehALfV": {
+          "type": "icon_text",
+          "settings": {
+            "icon": "check",
+            "text": "<ul><li>Added Supergreens</li><li>Aids in food metabolism^</li><li>Helps your gut with digestion^</li><li>Refreshing Supergreens taste </li></ul>"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "product_sibling_in6Jjz": {
+          "type": "sibling_picker",
+          "settings": {
+            "label": "Choose your gel",
+            "save_property": true
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
+        "buy_buttons_adv": {
+          "type": "advisory",
+          "settings": {}
+        },
+        "html_7dVD4A": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<style>\n  .responsive-banner {\n    width: 100%;\n    height: auto;\n    display: block;\n    margin: 0 auto;\n  }\n</style>\n\n<picture>\n  <source media=\"(min-width: 1024px)\" \n          srcset=\"https://cdn.shopify.com/s/files/1/0537/2405/3697/files/Icons-Web-Banner.webp?v=1765158656\">\n  <img src=\"https://cdn.shopify.com/s/files/1/0537/2405/3697/files/Icons-Web-Banner.webp?v=1765158656\" \n       alt=\"Banner image\" \n       class=\"responsive-banner\">\n</picture>"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "heading": "Description"
+          }
+        },
+        "collapsible-row-1": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Ingredients",
+            "content": "<p>{{ product.metafields.custom.ingredients | metafield_tag }}</p>"
+          }
+        },
+        "collapsible_tab_BYAF97": {
+          "type": "accordion",
+          "settings": {
+            "heading": "How to Enjoy",
+            "content": "<p>{{ product.metafields.custom.how_to_enjoy | metafield_tag }}</p>"
+          }
+        },
+        "collapsible-row-0": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Benefits",
+            "content": "<p>{{ product.metafields.custom.benefits | metafield_tag }}</p>"
+          }
+        }
+      },
+      "block_order": [
+        "html_c6TtWQ",
+        "product_name_xkPbAa",
+        "rating_AeRdFJ",
+        "icon_text_ehALfV",
+        "price",
+        "product_sibling_in6Jjz",
+        "buy_buttons",
+        "buy_buttons_adv",
+        "html_7dVD4A",
+        "description",
+        "collapsible-row-1",
+        "collapsible_tab_BYAF97",
+        "collapsible-row-0"
+      ],
+      "settings": {
+        "sticky_atc": true
+      }
+    },
+    "custom_liquid_RMxNPx": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<style>\n  .yt-shorts-grid {\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n    gap: 16px;\n    align-items: start;\n    max-width: 100%;\n  }\n\n  /* Tablet */\n  @media (max-width: 990px) {\n    .yt-shorts-grid { grid-template-columns: repeat(2, 1fr); }\n  }\n\n  /* Mobile: switch to swipeable row */\n  @media (max-width: 640px) {\n    .yt-shorts-grid {\n      display: flex;\n      overflow-x: auto;\n      gap: 12px;\n      scroll-snap-type: x mandatory;\n      -webkit-overflow-scrolling: touch;\n      padding-bottom: 8px;\n    }\n    .yt-shorts-grid::-webkit-scrollbar { display: none; }\n\n    .yt-short {\n      flex: 0 0 78vw;        /* card width on mobile */\n      max-width: 420px;\n      scroll-snap-align: start;\n    }\n  }\n\n  .yt-short {\n    position: relative;\n    width: 100%;\n    overflow: hidden;\n    border-radius: 12px;\n    background: #000;\n  }\n\n  /* 9:16 aspect for Shorts */\n  .yt-short::before {\n    content: \"\";\n    display: block;\n    padding-top: 177.78%;\n  }\n\n  .yt-short iframe {\n    position: absolute;\n    inset: 0;\n    width: 100%;\n    height: 100%;\n    border: 0;\n  }\n</style>\n\n<div class=\"yt-shorts-grid\">\n  <div class=\"yt-short\">\n    <iframe\n      src=\"https://www.youtube.com/embed/Ae6-CdwocmI?rel=0&modestbranding=1&playsinline=1\"\n      title=\"YouTube Short 1\"\n      allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\"\n      loading=\"lazy\" allowfullscreen\n      referrerpolicy=\"strict-origin-when-cross-origin\">\n    </iframe>\n  </div>\n\n  <div class=\"yt-short\">\n    <iframe\n      src=\"https://www.youtube.com/embed/-d_mtQCthgU\"\n      title=\"YouTube Short 2\"\n      allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\"\n      loading=\"lazy\" allowfullscreen\n      referrerpolicy=\"strict-origin-when-cross-origin\">\n    </iframe>\n  </div>\n\n  <div class=\"yt-short\">\n    <iframe\n      src=\"https://www.youtube.com/embed/t_OZUEG7IkE?rel=0&modestbranding=1&playsinline=1\"\n      title=\"YouTube Short 3\"\n      allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\"\n      loading=\"lazy\" allowfullscreen\n      referrerpolicy=\"strict-origin-when-cross-origin\">\n    </iframe>\n  </div>\n</div>"
+      }
+    },
+    "faq_GW_ingredients": {
+      "type": "faq",
+      "blocks": {
+        "gw_ing_1": {
+          "type": "question",
+          "settings": {
+            "question": "Sea Moss from the Caribbean",
+            "answer": "<p>The hero of it all. Ocean-harvested from the pristine waters of St Lucia in the Caribbean, our Sea Moss is naturally rich in minerals, fibre, and plant compounds. It’s carefully washed, sun-dried, and prepared to preserve its integrity before we turn it into gel.</p>"
+          }
+        },
+        "gw_ing_2": {
+          "type": "question",
+          "settings": {
+            "question": "Alkaline Filtered Water",
+            "answer": "<p>Used to blend and activate the Sea Moss, creating its smooth, gel-like texture. We keep it pure, clean, and simple.</p>"
+          }
+        },
+        "gw_ing_3": {
+          "type": "question",
+          "settings": {
+            "question": "Fresh Lime Juice",
+            "answer": "<p>Adds a crisp citrus note while helping to balance flavour and freshness. We use real lime, nothing artificial.</p>"
+          }
+        },
+        "gw_ing_4": {
+          "type": "question",
+          "settings": {
+            "question": "Organic Monk Fruit Powder",
+            "answer": "<p>A plant-based sweetener derived from monk fruit. It adds a subtle sweetness without sugar or artificial additives.</p>"
+          }
+        },
+        "gw_ing_5": {
+          "type": "question",
+          "settings": {
+            "question": "Super Greens Powder (Spirulina, Wheatgrass, Barley Grass, Chlorella)",
+            "answer": "<p>A blend of four nutrient-dense plants. Spirulina and chlorella are microalgae, while wheatgrass and barley grass are young cereal grasses, together adding earthy flavour and natural green colour.</p>"
+          }
+        },
+        "gw_ing_6": {
+          "type": "question",
+          "settings": {
+            "question": "Echinacea",
+            "answer": "<p>A flowering plant with a naturally earthy, slightly floral taste.</p>"
+          }
+        },
+        "frequently_asked_question_KGh6Fa": {
+          "type": "question",
+          "settings": {
+            "question": "Nettle Leaf",
+            "answer": "<p>Nettle leaf is a traditional herb long used in infusions. It has a mild and grassy flavour.</p>"
+          }
+        },
+        "frequently_asked_question_3RTWqz": {
+          "type": "question",
+          "settings": {
+            "question": "Lemon Myrtle",
+            "answer": "<p>A native Australian botanical celebrated for its bold lemony flavour and uplifting aroma. It is one of the most concentrated natural sources of citral.</p>"
+          }
+        },
+        "frequently_asked_question_tXAkQB": {
+          "type": "question",
+          "settings": {
+            "question": "Rosehip",
+            "answer": "<p>Rosehips are the fruit of the rose plant. They have a tangy, slightly sweet taste.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "gw_ing_1",
+        "gw_ing_2",
+        "gw_ing_3",
+        "gw_ing_4",
+        "gw_ing_5",
+        "gw_ing_6",
+        "frequently_asked_question_KGh6Fa",
+        "frequently_asked_question_3RTWqz",
+        "frequently_asked_question_tXAkQB"
+      ],
+      "settings": {
+        "heading": "Ingredients We Use",
+        "use_product_faqs": false
+      }
+    },
+    "promotion_banner_AGXF4J": {
+      "type": "hero",
+      "blocks": {
+        "slide": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Rebrand-Web-Banner_70321ce3-e0c0-40e7-bb16-7203f7c213df.webp",
+            "image_mobile": "shopify://shop_images/Rebrand-Mobile-Banner.webp",
+            "heading": "What is <em>Sea Moss?</em>",
+            "text": "Discover everything you need to know about Sea Moss",
+            "button_label": "Learn More",
+            "button_link": "https://www.naturesfarmersea.com/pages/about-sea-moss",
+            "show_stars": false,
+            "proof": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide"
+      ],
+      "settings": {
+        "main_heading": false
+      }
+    },
+    "featured_collection_gitXG3": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "all",
+        "heading": "You may also like",
+        "layout": "rail",
+        "limit": 8
+      }
+    },
+    "rich_text_cBiRGY": {
+      "type": "rich-text",
+      "blocks": {
+        "button_j9rRLz_btn": {
+          "type": "button",
+          "settings": {
+            "label": "SHOP ALL SEA MOSS",
+            "link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "button_j9rRLz_btn"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "video_T34icU": {
+      "type": "video",
+      "settings": {
+        "description": "Video",
+        "video_url": "https://youtu.be/OL7DvAaXstM"
+      }
+    },
+    "faq_rJgYrc": {
+      "type": "faq",
+      "blocks": {
+        "frequently_asked_question_UbAHTc": {
+          "type": "question",
+          "settings": {
+            "question": "How do I use it?",
+            "answer": "<p>We recommend 2 tablespoons per day for best results. You can have your Sea Moss gel straight off the spoon, mix it in smoothies, dips, salads, ice blocks! Anything; get creative and tag us on social media @naturesfarmersea! We will reshare your stories! 🙌🏼 </p>"
+          }
+        },
+        "frequently_asked_question_BrrVLG": {
+          "type": "question",
+          "settings": {
+            "question": "What if I forget a day?",
+            "answer": "<p>This happens to the best of us! Simply resume your regular daily intake the next day. Consistency over time is key to experiencing the full benefits.</p>"
+          }
+        },
+        "frequently_asked_question_BbVj6y": {
+          "type": "question",
+          "settings": {
+            "question": "Does it taste like Sea Moss?",
+            "answer": "<p>All of our gels have zero ocean flavour. From citrus to a unique floral blend, there are subtle hints of the all-natural botanicals within our gels. We can't wait to hear how you enjoy your chosen flavour!</p>"
+          }
+        },
+        "frequently_asked_question_DL9Jma": {
+          "type": "question",
+          "settings": {
+            "question": "When will my order be shipped?",
+            "answer": "<p>Our Sea Moss Gels are made fresh to order and shipped Monday-Thursday, which means your order could be with our kitchen team and in production within minutes! You will receive shipping confirmation via email along with your tracking details once it is on its way. Orders placed from Thursday morning won't be shipped until the following Monday to avoid them sitting idle in transit over the weekend. </p>"
+          }
+        }
+      },
+      "block_order": [
+        "frequently_asked_question_UbAHTc",
+        "frequently_asked_question_BrrVLG",
+        "frequently_asked_question_BbVj6y",
+        "frequently_asked_question_DL9Jma"
+      ],
+      "settings": {
+        "heading": "Frequently Asked Questions",
+        "button_label": "View all",
+        "button_link": "shopify://pages/faqs",
+        "use_product_faqs": false
+      }
+    },
+    "1743934202e9e48d56": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_qzCUh6": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_qzCUh6"
+      ],
+      "settings": {
+        "include_margins": true,
+        "anchor": "Reviews"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "custom_liquid_RMxNPx",
+    "faq_GW_ingredients",
+    "promotion_banner_AGXF4J",
+    "featured_collection_gitXG3",
+    "rich_text_cBiRGY",
+    "video_T34icU",
+    "faq_rJgYrc",
+    "1743934202e9e48d56"
+  ]
+}

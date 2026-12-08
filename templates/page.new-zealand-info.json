@@ -1,0 +1,218 @@
+{
+  "sections": {
+    "slideshow_aYjffH": {
+      "type": "hero",
+      "blocks": {
+        "slide_gmEFV8": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/NZ_Banner.webp",
+            "image_mobile": "shopify://shop_images/BFCM-Mobile-Banner-2_4e48d783-01c8-4b5b-a5ce-824253ed9523.webp",
+            "button_link": "shopify://collections/sea-moss-gels",
+            "show_stars": false,
+            "heading": "",
+            "proof": "",
+            "button_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_gmEFV8"
+      ],
+      "settings": {
+        "main_heading": false
+      }
+    },
+    "rich_text_LGcyhU": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_Xg3iUi": {
+          "type": "heading",
+          "settings": {
+            "heading": "Sign up to be the first to shop Nature's Farmer Sea in New Zealand!",
+            "as_h1": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_Xg3iUi"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "custom_liquid_JU4Uqt": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div class=\"klaviyo-form-SsWKJK\"></div>"
+      }
+    },
+    "scrolling_banner_EnLLTe": {
+      "type": "rich-text",
+      "blocks": {
+        "line": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Fresh to Order, Daily · • · Made Here in Burleigh Heads · • · Excellent Source of Fibre · • · Naturally Nutrient-Rich · • · Delicious, Light &amp; Citrus-Fresh · • · Trusted by 250,000+ Australians · •</p>",
+            "large": true
+          }
+        }
+      },
+      "block_order": [
+        "line"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "rich_text_GiG3cc": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_HHxNLR": {
+          "type": "heading",
+          "settings": {
+            "heading": "Discover Our Award-Winning Sea Moss Gels",
+            "as_h1": true
+          }
+        },
+        "text_HXgDK7": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Every jar of Sea Moss is crafted fresh, daily, on the Gold Coast. No fillers, no preservatives — just real food, prepared with care.</p><h2>Why people love it</h2><p>✔ Excellent source of fibre — 90% of women’s daily recommended fibre intake in just 2 spoons<br/>✔ Naturally rich in minerals that help you glow from the inside out<br/>✔ Fresh to order, made daily in Burleigh Heads with no shortcuts<br/>✔ Trusted by over 250,000 Australians</p><h2>Simple to keep, delicious to love.</h2><p>Spoon it straight from the jar (yes, it’s yummy), swirl it into yoghurt, or blend it into a smoothie. Light, citrusy and easy to enjoy — Sea Moss is a ritual you’ll actually look forward to.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_HHxNLR",
+        "text_HXgDK7"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "rich_text_3Nfg3M": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_aEHXKY": {
+          "type": "heading",
+          "settings": {
+            "heading": "Not sure where to start?",
+            "as_h1": false
+          }
+        },
+        "text_LHC39N": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Take our Sea Moss Quiz to find the perfect fit for you! </p>"
+          }
+        },
+        "button_THQz4d_btn": {
+          "type": "button",
+          "settings": {
+            "label": "SEA MOSS QUIZ",
+            "link": "shopify://pages/sea-moss-quiz"
+          }
+        }
+      },
+      "block_order": [
+        "heading_aEHXKY",
+        "text_LHC39N",
+        "button_THQz4d_btn"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "custom_liquid_qwqL8Y": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<style>\n  .yt-wrap {\n    position: relative;\n    max-width: 100%;\n  }\n\n  .yt-track {\n    display: grid;\n    grid-auto-flow: column;\n    grid-auto-columns: 80%;\n    gap: 16px;\n    overflow-x: auto;\n    overscroll-behavior-x: contain;\n    scroll-snap-type: x mandatory;\n    -webkit-overflow-scrolling: touch;\n    padding: 8px 48px; /* room for arrows */\n  }\n\n  /* Desktop: show smaller slides but still swipeable */\n  @media (min-width: 769px) {\n    .yt-track { grid-auto-columns: min(32%, 380px); }\n  }\n\n  .yt-slide {\n    scroll-snap-align: start;\n    position: relative;\n    border-radius: 12px;\n    background: #000;\n    overflow: hidden;\n  }\n\n  /* 9:16 aspect for Shorts = 177.78% */\n  .yt-slide::before {\n    content: \"\";\n    display: block;\n    padding-top: 177.78%;\n  }\n\n  .yt-slide iframe {\n    position: absolute;\n    inset: 0;\n    width: 100%;\n    height: 100%;\n    border: 0;\n  }\n\n  .yt-nav {\n    position: absolute;\n    top: 50%;\n    translate: 0 -50%;\n    width: 40px;\n    height: 40px;\n    border: 0;\n    border-radius: 999px;\n    background: rgba(0,0,0,.6);\n    color: #fff;\n    display: grid;\n    place-items: center;\n    cursor: pointer;\n    z-index: 2;\n  }\n\n  .yt-prev { left: 4px; }\n  .yt-next { right: 4px; }\n\n  .yt-nav:disabled { opacity: .4; cursor: default; }\n</style>\n\n<div class=\"yt-wrap\" data-yt-carousel>\n  <button class=\"yt-nav yt-prev\" aria-label=\"Previous video\">‹</button>\n  <button class=\"yt-nav yt-next\" aria-label=\"Next video\">›</button>\n\n  <div class=\"yt-track\" role=\"region\" aria-label=\"Shorts carousel\">\n    {% assign ids = \"\n    iFKNS2nYZ4M,\n    cWuVbmV1ooM,\n    biIhzUSOiv4,\n    GA1uAwD-Cj4,\n    _TPuwFUCvBY,\n    4fnQTfBTZHU,\n    es2PKqT0lEc,\n    740M1qjpMVY,\n    n2wyWXgJr5A,\n    VI_ZnIvWyL0,\n    M2GtqpTcDf0,\n    2_wdD8oPUes,\n    arIbo-68Z0g,\n    SXgfvgzL8vc,\n    t_OZUEG7IkE,\n    nplxds68dmY,\n    Ae6-CdwocmI,\n    KQq77bHQTHk,\n    J-h4VQ79-OY,\n    NRV0Sa9VVZk,\n    VXgC0cr_ErA,\n    qjOLIEB0Bo4\n    \" | strip | split: \",\" %}\n\n    {% for id in ids %}\n      {% assign vid = id | strip %}\n      <div class=\"yt-slide\">\n        <iframe\n          src=\"https://www.youtube.com/embed/{{ vid }}?rel=0&modestbranding=1&playsinline=1\"\n          title=\"YouTube video {{ forloop.index }}\"\n          loading=\"lazy\"\n          allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\"\n          allowfullscreen\n          referrerpolicy=\"strict-origin-when-cross-origin\">\n        </iframe>\n      </div>\n    {% endfor %}\n  </div>\n</div>\n\n<script>\n  (() => {\n    const wrap = document.querySelector('[data-yt-carousel]');\n    if (!wrap) return;\n    const track = wrap.querySelector('.yt-track');\n    const prev = wrap.querySelector('.yt-prev');\n    const next = wrap.querySelector('.yt-next');\n\n    const getStep = () => {\n      // one slide width plus gap\n      const slide = track.querySelector('.yt-slide');\n      if (!slide) return track.clientWidth * 0.8;\n      const style = getComputedStyle(track);\n      const gap = parseFloat(style.columnGap || style.gap || 16);\n      return slide.getBoundingClientRect().width + gap;\n    };\n\n    const updateButtons = () => {\n      prev.disabled = track.scrollLeft <= 0;\n      const max = track.scrollWidth - track.clientWidth - 2;\n      next.disabled = track.scrollLeft >= max;\n    };\n\n    prev.addEventListener('click', () => {\n      track.scrollBy({ left: -getStep(), behavior: 'smooth' });\n    });\n    next.addEventListener('click', () => {\n      track.scrollBy({ left: getStep(), behavior: 'smooth' });\n    });\n    track.addEventListener('scroll', updateButtons);\n    window.addEventListener('resize', updateButtons);\n    updateButtons();\n\n    // Click-drag for desktop\n    let isDown = false, startX = 0, startLeft = 0;\n    const startDrag = (e) => {\n      isDown = true;\n      startX = (e.touches ? e.touches[0].pageX : e.pageX);\n      startLeft = track.scrollLeft;\n      track.classList.add('dragging');\n    };\n    const moveDrag = (e) => {\n      if (!isDown) return;\n      const x = (e.touches ? e.touches[0].pageX : e.pageX);\n      track.scrollLeft = startLeft - (x - startX);\n    };\n    const endDrag = () => { isDown = false; track.classList.remove('dragging'); };\n\n    track.addEventListener('mousedown', startDrag);\n    track.addEventListener('mousemove', moveDrag);\n    track.addEventListener('mouseleave', endDrag);\n    track.addEventListener('mouseup', endDrag);\n\n    track.addEventListener('touchstart', startDrag, { passive: true });\n    track.addEventListener('touchmove', moveDrag, { passive: true });\n    track.addEventListener('touchend', endDrag);\n\n    // Snap to nearest slide on drag end\n    const snap = () => {\n      const step = getStep();\n      const idx = Math.round(track.scrollLeft / step);\n      track.scrollTo({ left: idx * step, behavior: 'smooth' });\n    };\n    track.addEventListener('mouseup', snap);\n    track.addEventListener('touchend', snap);\n  })();\n</script>"
+      }
+    },
+    "rich_text_JkLEPi": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_ehRj4i": {
+          "type": "heading",
+          "settings": {
+            "heading": "All Natural. Clean. Lab Tested.",
+            "as_h1": false
+          }
+        },
+        "button_34tXE6_btn": {
+          "type": "button",
+          "settings": {
+            "label": "Read The Science",
+            "link": "shopify://pages/lab-reports"
+          }
+        },
+        "button_34tXE6_btn_2": {
+          "type": "button",
+          "settings": {
+            "label": "Read Our Ingredients",
+            "link": "shopify://pages/our-ingredients"
+          }
+        }
+      },
+      "block_order": [
+        "heading_ehRj4i",
+        "button_34tXE6_btn",
+        "button_34tXE6_btn_2"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "image_with_text_33tRMD_0": {
+      "type": "video",
+      "settings": {
+        "video_url": "https://youtu.be/OL7DvAaXstM",
+        "description": "Video"
+      }
+    },
+    "image_with_text_33tRMD_1": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_Nm4d6e": {
+          "type": "heading",
+          "settings": {
+            "heading": "“We believe that true wellness starts from within. Our mission has always been to reconnect people with the healing power of nature.”"
+          }
+        },
+        "heading_Nm4d6e_text": {
+          "type": "text",
+          "settings": {
+            "text": "<p></p><p><strong>Jess & Benji</strong><br/><em>Nature's Farmer Sea Founders</em></p><p><br/></p>"
+          }
+        },
+        "button_wTfyNx_btn": {
+          "type": "button",
+          "settings": {
+            "label": "Our Story",
+            "link": "shopify://pages/about-us"
+          }
+        }
+      },
+      "block_order": [
+        "heading_Nm4d6e",
+        "heading_Nm4d6e_text",
+        "button_wTfyNx_btn"
+      ],
+      "settings": {
+        "align": "left"
+      }
+    }
+  },
+  "order": [
+    "slideshow_aYjffH",
+    "rich_text_LGcyhU",
+    "custom_liquid_JU4Uqt",
+    "scrolling_banner_EnLLTe",
+    "rich_text_GiG3cc",
+    "rich_text_3Nfg3M",
+    "custom_liquid_qwqL8Y",
+    "rich_text_JkLEPi",
+    "image_with_text_33tRMD_0",
+    "image_with_text_33tRMD_1"
+  ]
+}

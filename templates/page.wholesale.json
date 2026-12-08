@@ -1,0 +1,170 @@
+{
+  "sections": {
+    "promotion_banner_yAtLH9": {
+      "type": "hero",
+      "blocks": {
+        "slide": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Rebrand-Web-Banner_copy_5.webp",
+            "show_stars": false,
+            "heading": "",
+            "proof": "",
+            "button_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide"
+      ],
+      "settings": {
+        "main_heading": false
+      }
+    },
+    "rich_text_N3GnyQ": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_EEWkKT": {
+          "type": "heading",
+          "settings": {
+            "heading": "Become a Natures Farmer Sea Wholesale Partner",
+            "as_h1": true
+          }
+        },
+        "text_zk8kFC": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Apply today & help us get more of our Sea Moss goodness out into the world</p>"
+          }
+        },
+        "heading_XWKcYJ": {
+          "type": "heading",
+          "settings": {
+            "heading": "Sea Moss Wholesale",
+            "as_h1": false
+          }
+        },
+        "text_QMAY8W": {
+          "type": "text",
+          "settings": {
+            "text": "<p><a href=\"https://www.naturesfarmersea.com/\" title=\"Natures Farmer Sea\">Natures Farmer Sea</a> values quality health and is committed to helping our customers establish long-term healthy habits. Our Mission is to give as many people as possible across the globe the power to take their health back into their hands by providing natural and <a href=\"https://www.naturesfarmersea.com/pages/sustainability\" title=\"sustainably sourced products\">sustainably sourced products</a>. </p><p></p><p>We partner with businesses that share the same passion for health and wellbeing and want to help their customers change their lives for the better. </p>"
+          }
+        },
+        "button_y9Ljx9_btn": {
+          "type": "button",
+          "settings": {
+            "label": "Apply Now",
+            "link": "#globo-formbuilder-103711"
+          }
+        }
+      },
+      "block_order": [
+        "heading_EEWkKT",
+        "text_zk8kFC",
+        "heading_XWKcYJ",
+        "text_QMAY8W",
+        "button_y9Ljx9_btn"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "promotion_banner_FaUrGt": {
+      "type": "hero",
+      "blocks": {
+        "slide": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Team_Wholesale.jpg",
+            "show_stars": false,
+            "heading": "",
+            "proof": "",
+            "button_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide"
+      ],
+      "settings": {
+        "main_heading": false
+      }
+    },
+    "rich_text_GF68Kp": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_XQJkUU": {
+          "type": "heading",
+          "settings": {
+            "heading": "The Team behind Natures Farmer Sea",
+            "as_h1": false
+          }
+        },
+        "text_BraHHU": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Hey, we're Jess & Benji!</strong></p><p>We’re stoked that you’ve joined us on our journey to better health and a better planet! At Natures Farmer Sea, we’re crazy passionate about natural health. We believe Mother Nature provides everything we need to enrich our bodies and minds. When we are good to her, she rewards us with abundant nourishment that allows us to maintain a happy and healthy life. </p><p>The phrase, “You don’t truly value your health until it’s gone”, resonates deeply with us. Over the years, we have faced tremendous health challenges, from battling cancer to overcoming brain trauma. </p><p>Through these experiences, we have learned that our greatest tools to improve overall well-being are what we nourish ourselves with; from the foods we put into our bodies to our daily movements. Everything counts. </p><p>Our focus is on finding the best ingredients for optimal health. We pride ourselves on providing the most natural, purest and ethically sourced products to support your health goals. </p><p><strong>Our promise to you is simple</strong>; we will continue to travel the natural healing path and share our discoveries with you. We will stand by our mission to give as many people as possible the power to take their health back into their hands. We will guide you on your journey to better health by being transparent about our process, providing only natural, high-quality goodness and showing you that healthy living is fun and rewarding. </p><p>Thank you for being a part of the Natures Farmer Sea Family! </p>"
+          }
+        },
+        "button_PbgdHi_btn": {
+          "type": "button",
+          "settings": {
+            "label": "Our Story",
+            "link": "shopify://pages/about-us"
+          }
+        }
+      },
+      "block_order": [
+        "heading_XQJkUU",
+        "text_BraHHU",
+        "button_PbgdHi_btn"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "rich_text_PTx9Fi": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_GrxPAR": {
+          "type": "heading",
+          "settings": {
+            "heading": "Natures Farmer Sea Wholesale Application Form",
+            "as_h1": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_GrxPAR"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "174467881978b3544b": {
+      "type": "apps",
+      "blocks": {
+        "powerful_form_builder_app_block_japxrY": {
+          "type": "shopify://apps/powerful-form-builder/blocks/app-block/e4bcb1eb-35b2-42e6-bc37-bfe0e1542c9d",
+          "settings": {
+            "shortcode": "{formbuilder:MTAzNzEx}"
+          }
+        }
+      },
+      "block_order": [
+        "powerful_form_builder_app_block_japxrY"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "promotion_banner_yAtLH9",
+    "rich_text_N3GnyQ",
+    "promotion_banner_FaUrGt",
+    "rich_text_GF68Kp",
+    "rich_text_PTx9Fi",
+    "174467881978b3544b"
+  ]
+}

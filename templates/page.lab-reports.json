@@ -1,0 +1,47 @@
+{
+  "sections": {
+    "image_with_text_pjhxRU": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_Vgmb37_sub": {
+          "type": "badge",
+          "settings": {
+            "text": "The Science"
+          }
+        },
+        "heading_Vgmb37": {
+          "type": "heading",
+          "settings": {
+            "heading": "Lab Reports &amp; More"
+          }
+        },
+        "heading_Vgmb37_text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>At Nature’s Farmer Sea, we’re committed to innovation that’s guided by science. We use lab testing and the latest research to craft products that are not only fresh and enjoyable, but also backed by evidence.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_Vgmb37_sub",
+        "heading_Vgmb37",
+        "heading_Vgmb37_text"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Rebrand-Mobile-Banner_4_copy_2.webp",
+        "image_position": "left"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "show_title": false,
+        "width": "narrow"
+      }
+    }
+  },
+  "order": [
+    "image_with_text_pjhxRU",
+    "main"
+  ]
+}

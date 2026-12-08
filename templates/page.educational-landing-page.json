@@ -1,0 +1,426 @@
+{
+  "sections": {
+    "nfs_sale_hero_RMmFnV": {
+      "type": "hero",
+      "settings": {}
+    },
+    "nfs_find_your_gel_homepage_LzqX93": {
+      "type": "nfs-find-your-gel-homepage",
+      "blocks": {
+        "benefit_filter_rB6nfi": {
+          "type": "benefit_filter",
+          "settings": {
+            "label": "Skin + Glow",
+            "goal_key": "skin"
+          }
+        },
+        "benefit_filter_TRLNRC": {
+          "type": "benefit_filter",
+          "settings": {
+            "label": "Gut + Digestion",
+            "goal_key": "gut"
+          }
+        },
+        "benefit_filter_PPJMBC": {
+          "type": "benefit_filter",
+          "settings": {
+            "label": "Energy + immunity",
+            "goal_key": "energy"
+          }
+        },
+        "benefit_filter_qD43Mg": {
+          "type": "benefit_filter",
+          "settings": {
+            "label": "Metabolism + Nervous System",
+            "goal_key": "calm"
+          }
+        },
+        "benefit_filter_7mJnmQ": {
+          "type": "benefit_filter",
+          "settings": {
+            "label": "Kids + Probiotics",
+            "goal_key": "kids"
+          }
+        },
+        "benefit_filter_PMT7Lw": {
+          "type": "benefit_filter",
+          "settings": {
+            "label": "Taster Pack",
+            "goal_key": "value"
+          }
+        },
+        "gel_product_DnaRjd": {
+          "type": "gel_product",
+          "settings": {
+            "product": "sea-moss-gel-the-og",
+            "display_name": "The OG",
+            "card_image": "shopify://shop_images/Natures_Farmer_Sea_OG_Product_2.webp",
+            "short_description": "Gut + digestion support.",
+            "goal_keys": "gut",
+            "primary_goal": "gut",
+            "benefit_pills": "Citrus-lime",
+            "badge_label": "best seller",
+            "filter_only": false
+          }
+        },
+        "gel_product_Q6HxiD": {
+          "type": "gel_product",
+          "settings": {
+            "product": "sea-moss-gel-glow-state",
+            "display_name": "Glow State",
+            "card_image": "shopify://shop_images/Natures_Farmer_Sea_GS_Product_2.webp",
+            "short_description": "Skin + collagen formation.",
+            "goal_keys": "skin",
+            "primary_goal": "skin",
+            "benefit_pills": "Citrus-Berry",
+            "badge_label": "Best seller",
+            "filter_only": false
+          }
+        },
+        "gel_product_Lkw37R": {
+          "type": "gel_product",
+          "settings": {
+            "product": "sea-moss-gel-blue-tongue-wizard",
+            "display_name": "Blue Tongue Wizard",
+            "card_image": "shopify://shop_images/Natures_Farmer_Sea_BTW_Product_2.webp",
+            "short_description": "Immunity + antioxidants.",
+            "goal_keys": "energy",
+            "primary_goal": "energy",
+            "benefit_pills": "Lemon-Sherbet",
+            "badge_label": "",
+            "filter_only": false
+          }
+        },
+        "gel_product_pdKLRR": {
+          "type": "gel_product",
+          "settings": {
+            "product": "sea-moss-gel-beauty-biome",
+            "display_name": "Beauty Biome",
+            "card_image": "shopify://shop_images/Natures_Farmer_Sea_EB_Product_4.webp",
+            "short_description": "Probiotics + Skin.",
+            "goal_keys": "skin",
+            "primary_goal": "",
+            "benefit_pills": "Fruity-Floral",
+            "badge_label": "",
+            "filter_only": false
+          }
+        },
+        "gel_product_krkymw": {
+          "type": "gel_product",
+          "settings": {
+            "product": "mini-taster-pack",
+            "display_name": "Mini Taster Pack",
+            "card_image": "shopify://shop_images/Mini_Taster_Pack_final.webp",
+            "short_description": "Our 4 Best Sellers, just mini.",
+            "goal_keys": "value gut",
+            "primary_goal": "value",
+            "benefit_pills": "Gut, Skin, Glow, Energy",
+            "badge_label": "",
+            "filter_only": false
+          }
+        },
+        "gel_product_MT4WjJ": {
+          "type": "gel_product",
+          "settings": {
+            "product": "sea-moss-gel-purple-butterfly",
+            "display_name": "Purple Butterfly",
+            "card_image": "shopify://shop_images/22-2.webp",
+            "short_description": "L-Theanine + Calm",
+            "goal_keys": "calm",
+            "primary_goal": "calm",
+            "benefit_pills": "Floral",
+            "badge_label": "",
+            "filter_only": true
+          }
+        },
+        "gel_product_hw93Pa": {
+          "type": "gel_product",
+          "settings": {
+            "product": "sea-moss-gel-ginger-ninja",
+            "display_name": "Ginger Ninja",
+            "short_description": "Soothing + Metabolism",
+            "goal_keys": "calm",
+            "primary_goal": "",
+            "benefit_pills": "Turmeric-Ginger",
+            "badge_label": "",
+            "filter_only": true
+          }
+        },
+        "gel_product_KrmVKc": {
+          "type": "gel_product",
+          "settings": {
+            "product": "sea-moss-gel-green-warrior",
+            "display_name": "Ginger Ninja",
+            "card_image": "shopify://shop_images/Natures_Farmer_Sea_GW_Product_2.webp",
+            "short_description": "Inner Vitality + Gut",
+            "goal_keys": "energy",
+            "primary_goal": "",
+            "benefit_pills": "Super Greens",
+            "badge_label": "",
+            "filter_only": true
+          }
+        },
+        "gel_product_wVChDV": {
+          "type": "gel_product",
+          "settings": {
+            "product": "kids-sea-moss-gel-gut-buddy",
+            "display_name": "Gut Buddy",
+            "card_image": "shopify://shop_images/Gut_Buddy_3_2dcb89e6-9383-485c-a9f7-04f21b43b535.png",
+            "short_description": "Gentle formula designed for kids.",
+            "goal_keys": "kids",
+            "primary_goal": "kids",
+            "benefit_pills": "Lemon-Sherbet",
+            "badge_label": "",
+            "filter_only": true
+          }
+        },
+        "gel_product_aa6fyh": {
+          "type": "gel_product",
+          "settings": {
+            "product": "kids-sea-moss-gel-immune-hero",
+            "display_name": "Immune Hero",
+            "card_image": "shopify://shop_images/Immune_Hero_3_4bc65cfd-02cb-4318-a7f8-1ecb5ebf143a.png",
+            "short_description": "Gentle formula designed for kids.",
+            "goal_keys": "kids",
+            "primary_goal": "kids",
+            "benefit_pills": "Berry-Citrus",
+            "badge_label": "",
+            "filter_only": true
+          }
+        }
+      },
+      "block_order": [
+        "benefit_filter_rB6nfi",
+        "benefit_filter_TRLNRC",
+        "benefit_filter_PPJMBC",
+        "benefit_filter_qD43Mg",
+        "benefit_filter_7mJnmQ",
+        "benefit_filter_PMT7Lw",
+        "gel_product_DnaRjd",
+        "gel_product_Q6HxiD",
+        "gel_product_Lkw37R",
+        "gel_product_pdKLRR",
+        "gel_product_krkymw",
+        "gel_product_MT4WjJ",
+        "gel_product_hw93Pa",
+        "gel_product_KrmVKc",
+        "gel_product_wVChDV",
+        "gel_product_aa6fyh"
+      ],
+      "settings": {
+        "eyebrow": "Shop by benefit",
+        "heading": "What does your body need?",
+        "subheading": "Gut, glow, energy - pick your priority to get started",
+        "view_all_label": "View all products",
+        "view_all_url": "shopify://collections/sea-moss-gels",
+        "match_tag_label": "Best match",
+        "atc_label": "Add to cart",
+        "footer_note": "Made Fresh Daily · Save 15% with subscription · See all products →",
+        "card_width_desktop": 210,
+        "max_width": 1280,
+        "padding_top": 44,
+        "padding_bottom": 48,
+        "background_color": "#f8f8f8",
+        "sage_background_color": "#f3f6ef",
+        "heading_color": "#424143",
+        "text_color": "#6b757d",
+        "border_color": "#e1e3e1",
+        "chip_active_color": "#424143",
+        "chip_active_text_color": "#bff5f2",
+        "badge_bg_color": "#bff5f2",
+        "badge_text_color": "#424143",
+        "button_bg": "#424143",
+        "button_text_color": "#bff5f2",
+        "match_bg_color": "#f3f6ef",
+        "match_border_color": "#424143",
+        "match_tag_bg_color": "#424143",
+        "match_tag_text_color": "#bff5f2"
+      }
+    },
+    "rich_text_NmgzTd": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_bF4WFk": {
+          "type": "heading",
+          "settings": {
+            "heading": "Why <em>250,000+</em> Australians Choose Sea Moss",
+            "as_h1": true
+          }
+        },
+        "text_jU8fkb": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We focus on what matters most: real results, a natural glow and feeling nourished from the inside out.</p><p><br/>Our awarded Sea Moss Gel is crafted fresh daily with the highest quality ingredients, no fillers, nothing artificial and no compromise. Containing natural minerals including iodine to support healthy skin^ and supports natural energy production^. Small daily rituals create real change and our commitment to consistency is what sets us apart.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_bF4WFk",
+        "text_jU8fkb"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "custom_liquid_qwqL8Y": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<style>\n  .yt-wrap {\n    position: relative;\n    max-width: 100%;\n  }\n\n  .yt-track {\n    display: grid;\n    grid-auto-flow: column;\n    grid-auto-columns: 80%;\n    gap: 16px;\n    overflow-x: auto;\n    overscroll-behavior-x: contain;\n    scroll-snap-type: x mandatory;\n    -webkit-overflow-scrolling: touch;\n    padding: 8px 48px; /* room for arrows */\n  }\n\n  /* Desktop: show smaller slides but still swipeable */\n  @media (min-width: 769px) {\n    .yt-track { grid-auto-columns: min(32%, 380px); }\n  }\n\n  .yt-slide {\n    scroll-snap-align: start;\n    position: relative;\n    border-radius: 12px;\n    background: #000;\n    overflow: hidden;\n  }\n\n  /* 9:16 aspect for Shorts = 177.78% */\n  .yt-slide::before {\n    content: \"\";\n    display: block;\n    padding-top: 177.78%;\n  }\n\n  .yt-slide iframe {\n    position: absolute;\n    inset: 0;\n    width: 100%;\n    height: 100%;\n    border: 0;\n  }\n\n  .yt-nav {\n    position: absolute;\n    top: 50%;\n    translate: 0 -50%;\n    width: 40px;\n    height: 40px;\n    border: 0;\n    border-radius: 999px;\n    background: rgba(0,0,0,.6);\n    color: #fff;\n    display: grid;\n    place-items: center;\n    cursor: pointer;\n    z-index: 2;\n  }\n\n  .yt-prev { left: 4px; }\n  .yt-next { right: 4px; }\n\n  .yt-nav:disabled { opacity: .4; cursor: default; }\n</style>\n\n<div class=\"yt-wrap\" data-yt-carousel>\n  <button class=\"yt-nav yt-prev\" aria-label=\"Previous video\">‹</button>\n  <button class=\"yt-nav yt-next\" aria-label=\"Next video\">›</button>\n\n  <div class=\"yt-track\" role=\"region\" aria-label=\"Shorts carousel\">\n    {% assign ids = \"\n    iFKNS2nYZ4M,\n    cWuVbmV1ooM,\n    GA1uAwD-Cj4,\n    _TPuwFUCvBY,\n    4fnQTfBTZHU,\n    es2PKqT0lEc,\n    n2wyWXgJr5A,\n    VI_ZnIvWyL0,\n    M2GtqpTcDf0,\n    2_wdD8oPUes,\n    arIbo-68Z0g,\n    SXgfvgzL8vc,\n    t_OZUEG7IkE,\n    nplxds68dmY,\n    Ae6-CdwocmI,\n    J-h4VQ79-OY,\n    VXgC0cr_ErA,\n    qjOLIEB0Bo4\n    \" | strip | split: \",\" %}\n\n    {% for id in ids %}\n      {% assign vid = id | strip %}\n      <div class=\"yt-slide\">\n        <iframe\n          src=\"https://www.youtube.com/embed/{{ vid }}?rel=0&modestbranding=1&playsinline=1\"\n          title=\"YouTube video {{ forloop.index }}\"\n          loading=\"lazy\"\n          allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\"\n          allowfullscreen\n          referrerpolicy=\"strict-origin-when-cross-origin\">\n        </iframe>\n      </div>\n    {% endfor %}\n  </div>\n</div>\n\n<script>\n  (() => {\n    const wrap = document.querySelector('[data-yt-carousel]');\n    if (!wrap) return;\n    const track = wrap.querySelector('.yt-track');\n    const prev = wrap.querySelector('.yt-prev');\n    const next = wrap.querySelector('.yt-next');\n\n    const getStep = () => {\n      // one slide width plus gap\n      const slide = track.querySelector('.yt-slide');\n      if (!slide) return track.clientWidth * 0.8;\n      const style = getComputedStyle(track);\n      const gap = parseFloat(style.columnGap || style.gap || 16);\n      return slide.getBoundingClientRect().width + gap;\n    };\n\n    const updateButtons = () => {\n      prev.disabled = track.scrollLeft <= 0;\n      const max = track.scrollWidth - track.clientWidth - 2;\n      next.disabled = track.scrollLeft >= max;\n    };\n\n    prev.addEventListener('click', () => {\n      track.scrollBy({ left: -getStep(), behavior: 'smooth' });\n    });\n    next.addEventListener('click', () => {\n      track.scrollBy({ left: getStep(), behavior: 'smooth' });\n    });\n    track.addEventListener('scroll', updateButtons);\n    window.addEventListener('resize', updateButtons);\n    updateButtons();\n\n    // Click-drag for desktop\n    let isDown = false, startX = 0, startLeft = 0;\n    const startDrag = (e) => {\n      isDown = true;\n      startX = (e.touches ? e.touches[0].pageX : e.pageX);\n      startLeft = track.scrollLeft;\n      track.classList.add('dragging');\n    };\n    const moveDrag = (e) => {\n      if (!isDown) return;\n      const x = (e.touches ? e.touches[0].pageX : e.pageX);\n      track.scrollLeft = startLeft - (x - startX);\n    };\n    const endDrag = () => { isDown = false; track.classList.remove('dragging'); };\n\n    track.addEventListener('mousedown', startDrag);\n    track.addEventListener('mousemove', moveDrag);\n    track.addEventListener('mouseleave', endDrag);\n    track.addEventListener('mouseup', endDrag);\n\n    track.addEventListener('touchstart', startDrag, { passive: true });\n    track.addEventListener('touchmove', moveDrag, { passive: true });\n    track.addEventListener('touchend', endDrag);\n\n    // Snap to nearest slide on drag end\n    const snap = () => {\n      const step = getStep();\n      const idx = Math.round(track.scrollLeft / step);\n      track.scrollTo({ left: idx * step, behavior: 'smooth' });\n    };\n    track.addEventListener('mouseup', snap);\n    track.addEventListener('touchend', snap);\n  })();\n</script>"
+      }
+    },
+    "rich_text_JkLEPi": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_ehRj4i": {
+          "type": "heading",
+          "settings": {
+            "heading": "All Natural. Clean. Lab Tested.",
+            "as_h1": false
+          }
+        },
+        "button_34tXE6_btn": {
+          "type": "button",
+          "settings": {
+            "label": "Read The Science",
+            "link": "shopify://pages/lab-reports"
+          }
+        },
+        "button_34tXE6_btn_2": {
+          "type": "button",
+          "settings": {
+            "label": "Read Our Ingredients",
+            "link": "shopify://pages/our-ingredients"
+          }
+        }
+      },
+      "block_order": [
+        "heading_ehRj4i",
+        "button_34tXE6_btn",
+        "button_34tXE6_btn_2"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "image_with_text_33tRMD_0": {
+      "type": "video",
+      "settings": {
+        "video_url": "https://youtu.be/OL7DvAaXstM",
+        "description": "Video"
+      }
+    },
+    "image_with_text_33tRMD_1": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_Nm4d6e": {
+          "type": "heading",
+          "settings": {
+            "heading": "“We believe that true wellness starts from within. Our mission has always been to reconnect people with the healing power of nature.”"
+          }
+        },
+        "heading_Nm4d6e_text": {
+          "type": "text",
+          "settings": {
+            "text": "<p></p><p><strong>Jess & Benji</strong><br/><em>Nature's Farmer Sea Founders</em></p><p><br/></p>"
+          }
+        },
+        "button_wTfyNx_btn": {
+          "type": "button",
+          "settings": {
+            "label": "Our Story",
+            "link": "shopify://pages/about-us"
+          }
+        }
+      },
+      "block_order": [
+        "heading_Nm4d6e",
+        "heading_Nm4d6e_text",
+        "button_wTfyNx_btn"
+      ],
+      "settings": {
+        "align": "left"
+      }
+    },
+    "featured_collection_ptEAkb": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "most-popular",
+        "heading": "Shop our best sellers today!",
+        "layout": "rail",
+        "limit": 8
+      }
+    },
+    "rich_text_rwQyGh": {
+      "type": "rich-text",
+      "blocks": {
+        "button_CkG3Wz_btn": {
+          "type": "button",
+          "settings": {
+            "label": "Shop Sea Moss Gels",
+            "link": "https://www.naturesfarmersea.com/collections/sea-moss-gels"
+          }
+        }
+      },
+      "block_order": [
+        "button_CkG3Wz_btn"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "promotion_banner_9xFJ8p": {
+      "type": "hero",
+      "blocks": {
+        "slide": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/7.webp",
+            "image_mobile": "shopify://shop_images/7.webp",
+            "heading": "Claim 30% Off Your First Order",
+            "text": "Your health routine should feel like yours. That’s why we're giving you 30% off your first order* of Sea Moss gels to create a habit that fits your lifestyle. Because consistency is easier (and yummier) when it’s tailored to you.",
+            "button_label": "Use code NEWBIE30",
+            "button_link": "shopify://collections/sea-moss-gels",
+            "show_stars": false,
+            "proof": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide"
+      ],
+      "settings": {
+        "main_heading": false
+      }
+    },
+    "rich_text_RFUEtH": {
+      "type": "rich-text",
+      "blocks": {
+        "text_9pjHBD": {
+          "type": "text",
+          "settings": {
+            "text": "<p>T&Cs: Use code NEWBIE30 to apply 30% off full priced products. Applies once per customer. Applies to first order only. Cannot be used in conjunction with any other promotion, offer or discount. Not available in retrospect. Offer subject to change at Nature's Farmer Sea discretion.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "text_9pjHBD"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    }
+  },
+  "order": [
+    "nfs_sale_hero_RMmFnV",
+    "nfs_find_your_gel_homepage_LzqX93",
+    "rich_text_NmgzTd",
+    "custom_liquid_qwqL8Y",
+    "rich_text_JkLEPi",
+    "image_with_text_33tRMD_0",
+    "image_with_text_33tRMD_1",
+    "featured_collection_ptEAkb",
+    "rich_text_rwQyGh",
+    "promotion_banner_9xFJ8p",
+    "rich_text_RFUEtH"
+  ]
+}

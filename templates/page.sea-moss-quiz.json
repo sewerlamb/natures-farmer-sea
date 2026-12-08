@@ -1,0 +1,186 @@
+{
+  "sections": {
+    "custom_liquid_bCGHCn": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div data-tf-live=\"01KN0N8FNGJ34MVMKJNSJCJFMQ\"></div><script src=\"//embed.typeform.com/next/embed.js\"></script>"
+      }
+    },
+    "featured_collection_RUWTFT": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "buy-sea-moss-gels",
+        "layout": "rail",
+        "limit": 8
+      }
+    },
+    "flow_Lz7Wyf": {
+      "type": "steps",
+      "blocks": {
+        "media_wPrXwL": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/Natures_Farmer_Sea_EB_Product_1_37651a0e-0eb1-40cd-a4af-fe9581a534aa.webp",
+            "title": "Refrigerate your Sea Moss",
+            "text": "<p>Make sure to <strong>refrigerate your Sea Moss gel </strong>and let it set for <strong>at least 2 hours </strong>for a great gel consistency before tasting for the first time.</p>"
+          }
+        },
+        "media_UXjLFz": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/Mobile-Banner-4.webp",
+            "title": "Two tablespoons daily",
+            "text": "<p>Take <strong>2 tablespoons </strong>of Sea Moss Gel per day for optimal results. When taking your <strong>2 tablespoons </strong>at once; use two different tablespoons to avoid cross contamination.</p>"
+          }
+        },
+        "media_Jx7DXA": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/Natures_Farmer_Sea_BTW_Product_1.webp",
+            "title": "Our best before date",
+            "text": "<p>Consume the gels within the <strong>best-before date (4 weeks) </strong>for optimal freshness and safety. Please check the label. Our <strong>Raw Sea Moss</strong>and<strong>Irish Sea Moss capsules </strong>have a <strong>1-year best-before date </strong>and should be stored in a cool, dry place.</p>"
+          }
+        },
+        "media_DQePKU": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/Natures_Farmer_Sea_OG_Product_1.webp",
+            "title": "Freeze for longer use",
+            "text": "<p>If you think you won’t finish your Sea Moss gel in 4 weeks, <strong>freeze the remaining gel in ice cube trays </strong>(not in the jar) and add them to your smoothies later. Frozen, it will last for up to 3 months.</p>"
+          }
+        },
+        "media_dekkCM": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/Sea_Moss_Gel-_Natures_Farmer_Sea-_Glow_State.png",
+            "title": "Zero ocean taste",
+            "text": "<p>Our gels have <strong>zero ocean taste</strong>, are delicious and easy to consume! Consume <strong>daily </strong>to avoid prolonged oxygen exposure.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "media_wPrXwL",
+        "media_UXjLFz",
+        "media_Jx7DXA",
+        "media_DQePKU",
+        "media_dekkCM"
+      ],
+      "settings": {
+        "show_numbers": false,
+        "heading": ""
+      }
+    },
+    "faq_6NqKhR": {
+      "type": "faq",
+      "blocks": {
+        "frequently_asked_question_PKpcUq": {
+          "type": "question",
+          "settings": {
+            "question": "How do I use it?",
+            "answer": "<p>We recommend 2 tablespoons per day for best results. You can have your Sea Moss gel straight off the spoon, mix it in smoothies, dips, salads, ice blocks! Anything; get creative and tag us on social media @naturesfarmersea! We will reshare your stories! 🙌🏼 </p>"
+          }
+        },
+        "frequently_asked_question_YXNRHH": {
+          "type": "question",
+          "settings": {
+            "question": "What if I forget a day?",
+            "answer": "<p>This happens to the best of us! Simply resume your regular daily intake the next day. Consistency over time is key to experiencing the full benefits.</p>"
+          }
+        },
+        "frequently_asked_question_iyeEHP": {
+          "type": "question",
+          "settings": {
+            "question": "When will I see results?",
+            "answer": "<p>Everyone’s body is different, but most customers report feeling noticeable changes within <strong>2 to 4 weeks </strong>of consistent daily use. The key is taking your Sea Moss Gel <strong>every day.</strong></p>"
+          }
+        },
+        "frequently_asked_question_NHwqrJ": {
+          "type": "question",
+          "settings": {
+            "question": "Does it taste like Sea Moss?",
+            "answer": "<p>All of our gels have zero ocean flavour. From citrus to a unique floral blend, there are subtle hints of the all-natural ingredients within our gels. We can't wait to hear how you enjoy your chosen flavour!</p>"
+          }
+        },
+        "frequently_asked_question_amMKjt": {
+          "type": "question",
+          "settings": {
+            "question": "When will my order be shipped?",
+            "answer": "<p>Our Sea Moss Gels are made fresh to order and shipped Monday-Thursday, which means your order could be with our kitchen team and in production within minutes! You will receive shipping confirmation via email along with your tracking details once it is on its way. Orders placed from Thursday morning won't be shipped until the following Monday to avoid them sitting idle in transit over the weekend. </p>"
+          }
+        }
+      },
+      "block_order": [
+        "frequently_asked_question_PKpcUq",
+        "frequently_asked_question_YXNRHH",
+        "frequently_asked_question_iyeEHP",
+        "frequently_asked_question_NHwqrJ",
+        "frequently_asked_question_amMKjt"
+      ],
+      "settings": {
+        "heading": "Frequently Asked Questions",
+        "use_product_faqs": false
+      }
+    },
+    "media_gallery_GL9nXk": {
+      "type": "image-gallery",
+      "blocks": {
+        "media_eNAcTL": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Beauty-Biome-Mobile-Banner.webp",
+            "wide": true
+          }
+        },
+        "media_DKChkx": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Back_to_school_Bundle_2.png",
+            "wide": false
+          }
+        },
+        "media_JgemBf": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/DSC_5759.jpg",
+            "wide": false
+          }
+        }
+      },
+      "block_order": [
+        "media_eNAcTL",
+        "media_DKChkx",
+        "media_JgemBf"
+      ],
+      "settings": {
+        "columns": "3"
+      }
+    },
+    "17453079128b277af8": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_homepage_jaWAw3": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget_homepage/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "product": "sea-moss-gel-the-og",
+            "review_data": "sample_data",
+            "max_width": 1200
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_homepage_jaWAw3"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "custom_liquid_bCGHCn",
+    "featured_collection_RUWTFT",
+    "flow_Lz7Wyf",
+    "faq_6NqKhR",
+    "media_gallery_GL9nXk",
+    "17453079128b277af8"
+  ]
+}

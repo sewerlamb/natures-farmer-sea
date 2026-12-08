@@ -1,0 +1,232 @@
+{
+  "sections": {
+    "image_with_text_JQe4Xj": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_cxyb6U": {
+          "type": "heading",
+          "settings": {
+            "heading": "Our Story"
+          }
+        },
+        "heading_cxyb6U_text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Nature holds everything we need to thrive. At Nature’s Farmer Sea, we’ve built our brand on one simple belief: when you nourish your body with pure, natural ingredients, you unlock the energy, clarity and glow to live fully.</p><p>Founded in Burleigh Heads, we craft fresh Sea Moss gels daily, combining the wisdom of nature with modern wellness. What began as a personal journey toward healing has grown into a community committed to rituals that are simple, sustainable and transformative.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_cxyb6U",
+        "heading_cxyb6U_text"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Natures_Farmer_Sea_EB_Product_1_37651a0e-0eb1-40cd-a4af-fe9581a534aa.webp",
+        "image_position": "left"
+      }
+    },
+    "rich_text_w8Ug9e": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_LrXRPb": {
+          "type": "heading",
+          "settings": {
+            "heading": "Australia's Sea Moss Leaders",
+            "as_h1": true
+          }
+        },
+        "text_BfrM7k": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>We believe true wellness starts from within — with a balanced gut, radiant skin, and energy that lasts.</strong></p><p>At Nature’s Farmer Sea, we’ve made it our mission to deliver the highest quality Sea Moss gels, crafted fresh and designed to support your everyday health. More than a product, it’s a ritual that creates consistency, balance and vitality in your life.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_LrXRPb",
+        "text_BfrM7k"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "image_with_text_3DNpkz": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_rjq3at_sub": {
+          "type": "badge",
+          "settings": {
+            "text": "Co-Founder"
+          }
+        },
+        "heading_rjq3at": {
+          "type": "heading",
+          "settings": {
+            "heading": "Meet Benji!"
+          }
+        },
+        "heading_rjq3at_text": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>“It’s important for me to remind people that it’s crucial to find ways to maintain your health throughout your life, rather than wait for the moment where you need to repair it because you have overwhelmed your system. A majority of us only seem to appreciate our health after we’ve had a close call; why not start making better choices now?” ~ Benji</strong><br/><br/>As a professional boxer, leading a healthy lifestyle was always important to me. I grew up surrounded by natural health and holistic approaches, so it was easy to make better choices for myself throughout my life.</p><p><br/>After a brain injury forced me out of the sport earlier than expected, it made me appreciate my health and body even more. It was then that I was more determined than ever to be a part of something that would help others make better lifestyle choices for themselves too.<br/><br/>Through my experience, I learned that what we put into our bodies and how we help ourselves overcome setbacks are vital to living the best life we can. That’s when Natures Farmer Sea was born. Just like Jess, I want to guide you to better health and empower you to see that there are options. ‘Healthy’ looks different for everyone; let’s help you discover what that means to you.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_rjq3at_sub",
+        "heading_rjq3at",
+        "heading_rjq3at_text"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Benji.webp",
+        "image_position": "left"
+      }
+    },
+    "rich_text_WTxfmH": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_kmWfJm": {
+          "type": "heading",
+          "settings": {
+            "heading": "Our Values",
+            "as_h1": false
+          }
+        },
+        "text_mMPJag": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We believe Nature holds the key to our well-being, offering everything needed to thrive. By embracing and sharing Nature’s gifts, including <a href=\"https://www.naturesfarmersea.com/pages/about-sea-moss\" title=\"https://www.naturesfarmersea.com/pages/about-sea-moss\">Sea Moss</a>, we aim to positively impact people's healthtowards attainable, sustainable and healthier lifestyle choices.</p><p><strong>At the heart of it all, we strive for...</strong></p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_kmWfJm",
+        "text_mMPJag"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "multicolumn_ziUFDk": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_nz6LaJ": {
+          "type": "column",
+          "settings": {
+            "title": "INTEGRITY",
+            "text": ""
+          }
+        },
+        "column_kpQ4yE": {
+          "type": "column",
+          "settings": {
+            "title": "AUTHENTICITY",
+            "text": ""
+          }
+        },
+        "column_hmcBKf": {
+          "type": "column",
+          "settings": {
+            "title": "INNOVATION",
+            "text": ""
+          }
+        },
+        "column_EPn6Tx": {
+          "type": "column",
+          "settings": {
+            "title": "QUALITY",
+            "text": ""
+          }
+        },
+        "column_TjcCrf": {
+          "type": "column",
+          "settings": {
+            "title": "SUSTAINABILITY",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_nz6LaJ",
+        "column_kpQ4yE",
+        "column_hmcBKf",
+        "column_EPn6Tx",
+        "column_TjcCrf"
+      ],
+      "settings": {
+        "image_style": "photo",
+        "swipe_on_mobile": true,
+        "heading": ""
+      }
+    },
+    "rich_text_PFP8xD": {
+      "type": "rich-text",
+      "blocks": {
+        "text_Bp683g": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We live these values through our approach to business, partnerships and providing resources for healthy living to our community. We show up every day and do our absolute best to create high-quality, natural products that inspire positive changes in your life, our community and the environment.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "text_Bp683g"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "rich_text_HtPfgF": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_VzxkxA": {
+          "type": "heading",
+          "settings": {
+            "heading": "Customer Stories",
+            "as_h1": false
+          }
+        },
+        "text_fKVnYD": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Over 250,000+ people are prioritising their wellness & inner glow with Nature's Farmer Sea</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_VzxkxA",
+        "text_fKVnYD"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "custom_liquid_RaUqa4": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<style>\n  .yt-shorts-grid {\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n    gap: 16px;\n    align-items: start;\n    max-width: 100%;\n  }\n\n  /* Tablet */\n  @media (max-width: 990px) {\n    .yt-shorts-grid { grid-template-columns: repeat(2, 1fr); }\n  }\n\n  /* Mobile: switch to swipeable row */\n  @media (max-width: 640px) {\n    .yt-shorts-grid {\n      display: flex;\n      overflow-x: auto;\n      gap: 12px;\n      scroll-snap-type: x mandatory;\n      -webkit-overflow-scrolling: touch;\n      padding-bottom: 8px;\n    }\n    .yt-shorts-grid::-webkit-scrollbar { display: none; }\n\n    .yt-short {\n      flex: 0 0 78vw;        /* card width on mobile */\n      max-width: 420px;\n      scroll-snap-align: start;\n    }\n  }\n\n  .yt-short {\n    position: relative;\n    width: 100%;\n    overflow: hidden;\n    border-radius: 12px;\n    background: #000;\n  }\n\n  /* 9:16 aspect for Shorts */\n  .yt-short::before {\n    content: \"\";\n    display: block;\n    padding-top: 177.78%;\n  }\n\n  .yt-short iframe {\n    position: absolute;\n    inset: 0;\n    width: 100%;\n    height: 100%;\n    border: 0;\n  }\n</style>\n\n<div class=\"yt-shorts-grid\">\n  <div class=\"yt-short\">\n    <iframe\n      src=\"https://www.youtube.com/embed/Ae6-CdwocmI?rel=0&modestbranding=1&playsinline=1\"\n      title=\"YouTube Short 1\"\n      allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\"\n      loading=\"lazy\" allowfullscreen\n      referrerpolicy=\"strict-origin-when-cross-origin\">\n    </iframe>\n  </div>\n\n  <div class=\"yt-short\">\n    <iframe\n      src=\"https://www.youtube.com/embed/KQq77bHQTHk?rel=0&modestbranding=1&playsinline=1\"\n      title=\"YouTube Short 2\"\n      allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\"\n      loading=\"lazy\" allowfullscreen\n      referrerpolicy=\"strict-origin-when-cross-origin\">\n    </iframe>\n  </div>\n\n  <div class=\"yt-short\">\n    <iframe\n      src=\"https://www.youtube.com/embed/t_OZUEG7IkE?rel=0&modestbranding=1&playsinline=1\"\n      title=\"YouTube Short 3\"\n      allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\"\n      loading=\"lazy\" allowfullscreen\n      referrerpolicy=\"strict-origin-when-cross-origin\">\n    </iframe>\n  </div>\n</div>"
+      }
+    },
+    "video_tDkwNG": {
+      "type": "video",
+      "settings": {
+        "heading": "Learn More About Natures Farmer Sea",
+        "video": "shopify://files/videos/25416990dd3543ccabfffbcf09ab2f6a.mp4",
+        "cover": "shopify://shop_images/FAQ_NFS_Banner.jpg",
+        "description": "Learn More About Natures Farmer Sea",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
+      }
+    }
+  },
+  "order": [
+    "image_with_text_JQe4Xj",
+    "rich_text_w8Ug9e",
+    "image_with_text_3DNpkz",
+    "rich_text_WTxfmH",
+    "multicolumn_ziUFDk",
+    "rich_text_PFP8xD",
+    "rich_text_HtPfgF",
+    "custom_liquid_RaUqa4",
+    "video_tDkwNG"
+  ]
+}

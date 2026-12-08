@@ -1,0 +1,261 @@
+{
+  "sections": {
+    "rich_text_nyHKnV": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_pXH9yg": {
+          "type": "heading",
+          "settings": {
+            "heading": "From Raw to Gel",
+            "as_h1": true
+          }
+        },
+        "text_wyxHhn": {
+          "type": "text",
+          "settings": {
+            "text": "<p>If you prefer a more hands-on approach, creating your Sea Moss Gel is the perfect way to explore your kitchen skills and have some fun with the whole family! Add a few additional ingredients and infuse your favourite natural flavours to elevate the taste and benefits.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_pXH9yg",
+        "text_wyxHhn"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "video_Ri77aR": {
+      "type": "video",
+      "settings": {
+        "video": "shopify://files/videos/6a64657e9d694a528633006b21536109.mp4",
+        "cover": "shopify://shop_images/NFS-SeaMoss_recipe-min.jpg",
+        "description": "Video",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
+      }
+    },
+    "multicolumn_nmAKit": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_3UNjEr": {
+          "type": "column",
+          "settings": {
+            "title": "Blender",
+            "text": ""
+          }
+        },
+        "column_3amUhJ": {
+          "type": "column",
+          "settings": {
+            "title": "2 x Bowls",
+            "text": ""
+          }
+        },
+        "column_E9xrUW": {
+          "type": "column",
+          "settings": {
+            "title": "Colander",
+            "text": ""
+          }
+        },
+        "column_nxNB7y": {
+          "type": "column",
+          "settings": {
+            "title": "Scissors",
+            "text": ""
+          }
+        },
+        "column_QxMV9N": {
+          "type": "column",
+          "settings": {
+            "title": "Limes",
+            "text": ""
+          }
+        },
+        "column_EYKh8j": {
+          "type": "column",
+          "settings": {
+            "title": "Lime Squeezer",
+            "text": ""
+          }
+        },
+        "column_9dbaJy": {
+          "type": "column",
+          "settings": {
+            "title": "Tongs",
+            "text": ""
+          }
+        },
+        "column_HFcEqK": {
+          "type": "column",
+          "settings": {
+            "title": "Knife",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_3UNjEr",
+        "column_3amUhJ",
+        "column_E9xrUW",
+        "column_nxNB7y",
+        "column_QxMV9N",
+        "column_EYKh8j",
+        "column_9dbaJy",
+        "column_HFcEqK"
+      ],
+      "settings": {
+        "heading": "All you need is:",
+        "image_style": "photo",
+        "swipe_on_mobile": true
+      }
+    },
+    "text_column_with_image_dAf4LX": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_XALzky": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Raw_Sea_Moss_lime_and_water_ae2cc5cd-e735-4ba3-a53e-d2488f834481.jpg",
+            "text": "<p>Grab your Raw Sea Moss, limes and water.</p>",
+            "title": ""
+          }
+        },
+        "column_8FyLQw": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/weight_sea_moss_3.jpg",
+            "text": "<p>Weigh your Sea Moss. For a 1L jar, we use 40grams.</p>",
+            "title": ""
+          }
+        },
+        "column_BTGtpz": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Transfer_your_sea_moss_to_clean_filtered_water.jpg",
+            "text": "<p>Fill a bowl with filtered water and pop the Sea Moss in, to pre-soak it.</p><p>Let it sit for 5 minutes to soften.</p>",
+            "title": ""
+          }
+        },
+        "column_rNVtnL": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Clean_your_sea_moss.jpg",
+            "text": "<p>Give your Sea Moss a good clean to remove all the existing ocean debris.</p>",
+            "title": ""
+          }
+        },
+        "column_mTn8cy": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/squeeze_half_a_lime_5f97a828-d2e2-494e-809a-9fdda5597612.jpg",
+            "text": "<p>Transfer your clean Sea Moss to another bowl with filtered water. Chop your lime in half, squeeze both halves and add them to the soaked Sea Moss. Let it soak for 24 hours.</p>",
+            "title": ""
+          }
+        },
+        "column_M4G9c9": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Lemon_and_soaked_Sea_Moss.jpg",
+            "text": "<p>After 24 hours soaked your Sea Moss will be soft and have a light creamy colour.</p>",
+            "title": ""
+          }
+        },
+        "column_mfy7ya": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/strain_your_sea_moss_1.jpg",
+            "text": "<p>Strain the water and take the lime out.</p>",
+            "title": ""
+          }
+        },
+        "column_9aLfCH": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/blend_your_sea_moss_2.jpg",
+            "text": "<p>Add the Sea Moss to the blender with 1100ml of filtered water and blend until smooth consistency is achieved. Add more water for desired consistency.</p>",
+            "title": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_XALzky",
+        "column_8FyLQw",
+        "column_BTGtpz",
+        "column_rNVtnL",
+        "column_mTn8cy",
+        "column_M4G9c9",
+        "column_mfy7ya",
+        "column_9aLfCH"
+      ],
+      "settings": {
+        "heading": "Follow these 10 Easy Steps",
+        "image_style": "photo",
+        "swipe_on_mobile": true
+      }
+    },
+    "collection_list_pUDfnJ": {
+      "type": "range-list",
+      "blocks": {
+        "featured_collection_78RD9D": {
+          "type": "tile",
+          "settings": {
+            "collection": "buy-sea-moss-gels",
+            "button_label": "Shop now"
+          }
+        },
+        "featured_collection_CnGHAT": {
+          "type": "tile",
+          "settings": {
+            "collection": "sea-moss-capsules",
+            "button_label": "Shop now"
+          }
+        },
+        "featured_collection_k8NG6h": {
+          "type": "tile",
+          "settings": {
+            "collection": "raw-sea-moss",
+            "button_label": "Shop now"
+          }
+        }
+      },
+      "block_order": [
+        "featured_collection_78RD9D",
+        "featured_collection_CnGHAT",
+        "featured_collection_k8NG6h"
+      ],
+      "settings": {
+        "heading": "Shop the Collections",
+        "source": "blocks"
+      }
+    },
+    "featured_blog_qrrG6Y": {
+      "type": "featured-blog",
+      "settings": {
+        "blog": "recipes",
+        "heading": "Recipes",
+        "button_label": "View all",
+        "layout": "grid",
+        "limit": 3,
+        "show_excerpt": true
+      }
+    },
+    "text_column_with_image_kdfijy": {
+      "type": "multicolumn",
+      "settings": {
+        "image_style": "photo",
+        "swipe_on_mobile": false,
+        "heading": ""
+      }
+    }
+  },
+  "order": [
+    "rich_text_nyHKnV",
+    "video_Ri77aR",
+    "multicolumn_nmAKit",
+    "text_column_with_image_dAf4LX",
+    "collection_list_pUDfnJ",
+    "featured_blog_qrrG6Y",
+    "text_column_with_image_kdfijy"
+  ]
+}

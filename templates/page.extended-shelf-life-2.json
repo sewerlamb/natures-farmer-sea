@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "nfs_extended_shelf_life_xbPHLR": {
+      "type": "nfs-extended-shelf-life",
+      "settings": {
+        "kicker": "New extended shelf life",
+        "heading": "Same sea moss goodness. Now easier to store.",
+        "lede": "Our new sterile preparation environment and vacuum sealed jars help protect purity, freshness, and product goodness for longer, without chemical additives or preservatives.",
+        "hero_image": "shopify://shop_images/Banner_-_We_are_Back_Mobile_-_no_text_cropped.webp",
+        "hero_image_alt": "Nature's Farmer Sea sea moss gel jars by the beach",
+        "primary_label": "Shop Sea Moss Gels",
+        "primary_link": "",
+        "secondary_label": "Read storage tips",
+        "secondary_link": ""
+      }
+    }
+  },
+  "order": [
+    "nfs_extended_shelf_life_xbPHLR"
+  ]
+}

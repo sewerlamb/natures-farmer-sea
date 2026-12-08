@@ -1,0 +1,74 @@
+{
+  "sections": {
+    "custom_liquid_wrPyiq": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div class=\"klaviyo-form-V8nz97\"></div>"
+      }
+    },
+    "rich_text_zmxmbz": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_gG7JWR": {
+          "type": "heading",
+          "settings": {
+            "heading": "A year in the making and it's nearly time...",
+            "as_h1": false
+          }
+        },
+        "text_hbnHD8": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We’re so excited to introduce a brand new addition to the Nature’s Farmer Sea family.</p><p>You asked for clean, everyday hydration to complement your Sea Moss routine - something simple, beautiful, and easy to reach for every day.</p><p><strong>So we created it.</strong></p><p>Hydrate & Glow is crafted with essential minerals, collagen amino acids and Vitamin C to support everyday collagen formation, restore electrolyte balance and keep you genuinely hydrated because true hydration goes deeper than just water.</p><p>Designed for everyday life, not just workouts, this refreshing watermelon blend mixes easily into water for a habit you’ll actually stick to. Clean, easy and made right here in Burleigh Heads, to feel good every day.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_gG7JWR",
+        "text_hbnHD8"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "media_gallery_GL9nXk": {
+      "type": "image-gallery",
+      "blocks": {
+        "media_eNAcTL": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/107.webp",
+            "wide": true
+          }
+        },
+        "media_DKChkx": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/111.webp",
+            "wide": false
+          }
+        },
+        "media_JgemBf": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/109.webp",
+            "wide": false
+          }
+        }
+      },
+      "block_order": [
+        "media_eNAcTL",
+        "media_DKChkx",
+        "media_JgemBf"
+      ],
+      "settings": {
+        "columns": "3"
+      }
+    }
+  },
+  "order": [
+    "custom_liquid_wrPyiq",
+    "rich_text_zmxmbz",
+    "media_gallery_GL9nXk"
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "sections": {
+    "rich_text_zkVFLD": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_fzGwKg": {
+          "type": "heading",
+          "settings": {
+            "heading": "Be First to Shop Our 25% Off EOFY Sale",
+            "as_h1": false
+          }
+        },
+        "text_zgGpAQ": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Been thinking about trying Sea Moss or meaning to re-order? This is your chance.</strong></p><p>Sign up to SMS and shop our <strong>25% off EOFY sale</strong> before anyone else on 19 June.</p><p>If you've been dealing with breakouts, bloating, or just feeling off - this is the daily ritual that could make the difference. Because this isn’t just a sale. It’s your sign to start the habit that actually sticks and feel the shift for less.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_fzGwKg",
+        "text_zgGpAQ"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "custom_liquid_XHLfpd": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div class=\"klaviyo-form-XrxzPt\"></div>"
+      }
+    },
+    "rich_text_zmxmbz": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_gG7JWR": {
+          "type": "heading",
+          "settings": {
+            "heading": "Sea Moss: Nature’s most nutrient-dense powerhouse",
+            "as_h1": false
+          }
+        },
+        "text_hbnHD8": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Rich in almost all of the 102 nutrients and minerals that support your gut, skin, energy and immune system. At Natures Farmer Sea, we use sustainably grown Gold Sea Moss from St Lucia to create gels right here in Burleigh Heads, that are clean, effective and easy to add to your daily routine. </p><p>Whether you're just starting out or getting back on track, this is a simple habit that makes a real difference — and now’s the perfect time to try it.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_gG7JWR",
+        "text_hbnHD8"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "flow_Lz7Wyf": {
+      "type": "steps",
+      "blocks": {
+        "media_wPrXwL": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/Blog_Images_5_dfc1bc05-6717-4c72-9e93-59b6eab760d9.jpg",
+            "title": "Gut Support",
+            "text": "<p>Sea Moss contains prebiotic fibres that help balance gut bacteria, ease bloating and support healthy digestion.</p>"
+          }
+        },
+        "media_UXjLFz": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/Blog_Images_5_5b2466dd-7247-4599-bc55-ed37161f35ee.jpg",
+            "title": "Glowing Skin",
+            "text": "<p>Rich in sulphur, zinc and antioxidants, Sea Moss helps calm inflammation and promote clearer, more radiant skin.</p>"
+          }
+        },
+        "media_Jx7DXA": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/Natural_Sea_Moss_Gel-Natures_Farmer_Sea.jpg",
+            "title": "Hormone Balance",
+            "text": "<p>Iodine and other trace minerals in Sea Moss support thyroid health, which plays a key role in mood and hormone regulation.</p>"
+          }
+        },
+        "media_DQePKU": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/Blog_Images_5_d599b033-34bf-4cb2-adf4-dafd2b22d6fd.jpg",
+            "title": "Immunity Boost",
+            "text": "<p>Packed with vitamins and minerals like iron and vitamin C, Sea Moss helps strengthen the immune system naturally.</p>"
+          }
+        },
+        "media_dekkCM": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/Nature_s_Farmasea_Cece_17.03.2023-63.jpg",
+            "title": "Natural Energy",
+            "text": "<p>Sea Moss provides a plant-based source of iron and B vitamins to help fight fatigue and support daily vitality.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "media_wPrXwL",
+        "media_UXjLFz",
+        "media_Jx7DXA",
+        "media_DQePKU",
+        "media_dekkCM"
+      ],
+      "settings": {
+        "show_numbers": false,
+        "heading": ""
+      }
+    },
+    "faq_6NqKhR": {
+      "type": "faq",
+      "blocks": {
+        "frequently_asked_question_iyeEHP": {
+          "type": "question",
+          "settings": {
+            "question": "What are the benefits of Sea Moss?",
+            "answer": "<p>The benefits of Sea Moss are known to be life-changing!  </p><p>The multitude of vitamins & minerals found in Sea Moss provides incredible benefits. Our clients have reported: </p><p>- Increased energy </p><p>- Improved sleep </p><p>- Reduced inflammation in joints </p><p>- Improved gut health </p><p>- Reduced heartburn & acid reflux </p><p>- Decreased or no period pain </p><p>- Decrease in gout recurrence </p><p>- Reduced brain fog </p><p>- Increased focus & feeling more alert </p><p>- Skin improvement</p><p>And so much more!   </p><p>Please keep in mind <strong>everyone is different</strong>, so each person will get various benefits based on the minerals they lack. </p>"
+          }
+        },
+        "frequently_asked_question_NHwqrJ": {
+          "type": "question",
+          "settings": {
+            "question": "Does it taste like Sea Moss?",
+            "answer": "<p>All of our gels have zero ocean flavour. From citrus to a unique floral blend, there are subtle hints of the all-natural superfood ingredients within our gels.</p>"
+          }
+        },
+        "frequently_asked_question_PKpcUq": {
+          "type": "question",
+          "settings": {
+            "question": "How do I use it?",
+            "answer": "<p>We recommend 2 tablespoons per day for best results. You can have your Sea Moss gel straight off the spoon, mix it in smoothies, dips, salads, ice blocks! Anything; get creative and tag us on social media @naturesfarmersea! We will reshare your stories! 🙌🏼 </p>"
+          }
+        },
+        "frequently_asked_question_G97wnJ": {
+          "type": "question",
+          "settings": {
+            "question": "Is it vegan? Gluten-free?",
+            "answer": "<p>All of our Sea Moss Gels contain No Dairy, Gluten, GMO's or Synthetics. Our gels are all plant-based. </p>"
+          }
+        },
+        "frequently_asked_question_YXNRHH": {
+          "type": "question",
+          "settings": {
+            "question": "Why Sea Moss Gel?",
+            "answer": "<p>Sea Moss is packed with iron, calcium, potassium, magnesium, zinc, copper, phosphorus, iodine and vitamins A, B, C, D and E.</p><p>The minerals and vitamins in Sea Moss may assist with:</p><p>-Thyroid health </p><p>- Immunity support </p><p>- Weight loss </p><p>- Heart health </p><p>- Blood sugar </p><p>- Fertility </p><p>- Inflammation </p><p>- Energy </p><p>- Skin health </p><p>And much more! </p>"
+          }
+        }
+      },
+      "block_order": [
+        "frequently_asked_question_iyeEHP",
+        "frequently_asked_question_NHwqrJ",
+        "frequently_asked_question_PKpcUq",
+        "frequently_asked_question_G97wnJ",
+        "frequently_asked_question_YXNRHH"
+      ],
+      "settings": {
+        "heading": "Frequently Asked Questions",
+        "use_product_faqs": false
+      }
+    },
+    "rich_text_XyeRzF": {
+      "type": "rich-text",
+      "blocks": {
+        "text_hCDrbe": {
+          "type": "text",
+          "settings": {
+            "text": "<p><em>T&Cs: Sale starts 19 June and prices will be as marked on site. Cannot be used in conjunction with any other discounts, promotions or bundles. No further discounts can be applied. Not available in retrospect. Promotion for a limited time only and by discretion of Natures Farmer Sea. Sale ends 30/06/2025.</em></p>"
+          }
+        }
+      },
+      "block_order": [
+        "text_hCDrbe"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "17453079128b277af8": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_homepage_jaWAw3": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget_homepage/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "product": "sea-moss-gel-the-og"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_homepage_jaWAw3"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "rich_text_zkVFLD",
+    "custom_liquid_XHLfpd",
+    "rich_text_zmxmbz",
+    "flow_Lz7Wyf",
+    "faq_6NqKhR",
+    "rich_text_XyeRzF",
+    "17453079128b277af8"
+  ]
+}

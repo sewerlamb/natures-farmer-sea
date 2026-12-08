@@ -1,0 +1,121 @@
+{
+  "sections": {
+    "promotion_banner": {
+      "type": "hero",
+      "blocks": {
+        "slide": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Rebrand-Web-Banner_copy_d996e0f8-f0e5-4a3b-a483-4a02f780fc1a.webp",
+            "image_mobile": "shopify://shop_images/Rebrand-Mobile-Banner_4_copy.webp",
+            "heading": "FAQ's",
+            "show_stars": false,
+            "proof": "",
+            "button_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide"
+      ],
+      "settings": {
+        "main_heading": false
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "frequently_asked_question_EQTRh8": {
+          "type": "question",
+          "settings": {
+            "question": "Can I take Sea Moss while pregnant or breastfeeding?",
+            "answer": "<p>Most of our Sea Moss blends are suitable during pregnancy and breastfeeding, with two exceptions: <strong>Purple Butterfly</strong> and<strong> Glow State</strong>. Purple Butterfly contains butterfly pea flowers, and Glow State contains herbs that are not recommended during pregnancy.</p><p>Sea Moss itself is naturally rich in essential nutrients that can support both mum and baby during this important time.</p><p>As always, we recommend consulting your healthcare professional before use, especially if you have any existing health conditions, a known iodine sensitivity, or are taking medication, including thyroid supplements.</p>"
+          }
+        },
+        "frequently_asked_question_mKHeNr": {
+          "type": "question",
+          "settings": {
+            "question": "Do you have stockists in my area?",
+            "answer": "<p>We have <strong>over 400 stockists across Australia that stock our 375ml and 500ml range</strong>. To find your nearest one, email us at info@naturesfarmersea.com with your suburb and postcode. </p><p>You can also shop our full range online which includes our 1 Litre jar - all products are made fresh to order and delivered directly to your door.</p>"
+          }
+        },
+        "frequently_asked_question_neqXrQ": {
+          "type": "question",
+          "settings": {
+            "question": "What are the benefits of Sea Moss?",
+            "answer": "<p>Sea Moss is a nutrient-rich superfood packed with essential minerals, vitamins, soluble fibre, and prebiotics.</p><p>Benefits vary depending on individual needs, but common feedback from customers includes:</p><ul><li>Increased energy</li><li>Better sleep</li><li>Improved gut health</li><li>Mood and immune support</li><li>Muscle recovery</li><li>Respiratory relief</li><li>Reduced inflammation and joint pain</li><li>Support for skin, hair, and nails</li><li>Relief from reflux and bloating</li><li>Increased Libido</li></ul><p>For more, visit our<a href=\"https://www.naturesfarmersea.com/pages/about-sea-moss\"> <span style=\"text-decoration:underline\">About Sea Moss</span></a> page.</p>"
+          }
+        },
+        "frequently_asked_question_xmdKzn": {
+          "type": "question",
+          "settings": {
+            "question": "Is Sea Moss suitable for children?",
+            "answer": "<p>Yes, our Sea Moss Gels are suitable for children. They’re gluten free, dairy free, preservative free, and completely natural.</p><p>Suggested serving sizes:</p><ul><li>6 months – 1 year: ½ teaspoon</li><li>1 – 5 years: 1 teaspoon</li><li>5 – 10 years: 2 teaspoons</li><li>10 – 15 years: 1 tablespoon</li><li>15+ years: 2 tablespoons</li></ul><p>Many kids prefer the <strong>Blue Tongue Wizard</strong> Sea Moss Gel due to its bright colour and lemon sherbet flavour.</p>"
+          }
+        },
+        "frequently_asked_question_DxhzC6": {
+          "type": "question",
+          "settings": {
+            "question": "Do you ship internationally?",
+            "answer": "<p>Yes - with some limitations. We’re based on the Gold Coast, QLD, Australia.</p><p>We offer international shipping for:</p><ul><li><strong>Raw Sea Moss</strong> (for making your own gel)</li><li><strong>Irish Sea Moss Capsules</strong> (made from 100% Irish Sea Moss)</li></ul><p>We do <strong>not</strong> ship our Sea Moss Gels internationally, as they have a 4-week shelf life and may be in transit too long.</p>"
+          }
+        },
+        "frequently_asked_question_68gx7M": {
+          "type": "question",
+          "settings": {
+            "question": "How do I get the 15% discount?",
+            "answer": "<p>To receive 15% off your orders, set up a subscription by choosing the <strong>“Subscribe & save 15%”</strong> option on the product page. This sets up a recurring order at your chosen frequency. </p>"
+          }
+        },
+        "frequently_asked_question_3xKpRD": {
+          "type": "question",
+          "settings": {
+            "question": "How long do the gels last?",
+            "answer": "<p>Our Sea Moss Gels have a <strong>4-week best-before date</strong> from the date they are manufactured and shipped.  All Gels are made fresh to order daily in our Burleigh Heads factory. </p><p>Here’s how long each size typically lasts with a daily serving of 2 tablespoons:</p><ul><li>375ml: 1 week</li><li>500ml: 2 weeks</li><li>1L: 4 weeks </li></ul><p><strong>Storage tips:</strong></p><ul><li>Keep refrigerated at all times</li><li>Take from your gels daily </li><li>Use a clean, dry spoon to prevent contamination, do not double dip.</li><li>Freeze gel in ice cube trays before the best-before date (do not freeze in the jar) to extend the shelf life by 2-3 months</li></ul>"
+          }
+        },
+        "frequently_asked_question_LgGnAp": {
+          "type": "question",
+          "settings": {
+            "question": "Can I consume the gel after the best-before date?",
+            "answer": "<p>We do not recommend consuming the gel past the best-before date, but it is at your discretion.</p><p>If you’re unsure, check the gel’s look, smell, and taste, and contact us at info@naturesfarmersea.com with photos - we’re happy to review it for you.</p><p>To avoid waste, freeze any unused gel into ice cube trays before the best-before date (don’t freeze in the glass jar). This will extend the shelf life by 2–3 months.</p>"
+          }
+        },
+        "frequently_asked_question_VxNdYd": {
+          "type": "question",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>Shipping within Australia typically takes 1–3 business days, though remote locations or carrier delays may add 1–2 extra days. </p><p>Our Sea Moss Gels are <strong>shelf-stable during transit</strong>, and only require refrigeration once delivered. If you have concerns about a delivery delay, contact us at info@naturesfarmersea.com so we can assist you as soon as possible. </p>"
+          }
+        },
+        "frequently_asked_question_hh9F8U": {
+          "type": "question",
+          "settings": {
+            "question": "Do Sea Moss Gels need to be refrigerated? How long can they stay out?",
+            "answer": "<p>Yes, our Sea Moss Gels should be <strong>refrigerated as soon as they arrive</strong>.</p><p>They’re <strong>shelf-stable during transit</strong>, so they stay safe and fresh while being delivered to you. Once received, just pop them in the fridge to maintain their freshness.</p><p>If you ever have questions about storage or delivery, our team is here to help - just reach out to <a href=\"mailto:info@naturesfarmersea.com\" title=\"info@naturesfarmersea.com\">info@naturesfarmersea.com</a>..</p>"
+          }
+        }
+      },
+      "block_order": [
+        "frequently_asked_question_EQTRh8",
+        "frequently_asked_question_mKHeNr",
+        "frequently_asked_question_neqXrQ",
+        "frequently_asked_question_xmdKzn",
+        "frequently_asked_question_DxhzC6",
+        "frequently_asked_question_68gx7M",
+        "frequently_asked_question_3xKpRD",
+        "frequently_asked_question_LgGnAp",
+        "frequently_asked_question_VxNdYd",
+        "frequently_asked_question_hh9F8U"
+      ],
+      "settings": {
+        "heading": "Frequently Asked Questions",
+        "use_product_faqs": false
+      }
+    }
+  },
+  "order": [
+    "promotion_banner",
+    "faq"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "custom_liquid_cGdTxX": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<script defer src=\"https://help-center.gorgias.help/api/help-centers/loader.js?v=2\" data-gorgias-loader-help-center data-gorgias-help-center-uid=\"elo1s5qh\"></script>"
+      }
+    }
+  },
+  "order": [
+    "custom_liquid_cGdTxX"
+  ]
+}

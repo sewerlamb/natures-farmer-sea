@@ -1,0 +1,76 @@
+{
+  "sections": {
+    "promotion_banner_i7PkfA": {
+      "type": "hero",
+      "blocks": {
+        "slide": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/NFS-Landing-Page-TikTok-Offer_ec1f2f92-2d71-4fed-8109-ffde3c0fc6c5.webp",
+            "show_stars": false,
+            "heading": "",
+            "proof": "",
+            "button_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide"
+      ],
+      "settings": {
+        "main_heading": false
+      }
+    },
+    "rich_text_LUhLGL": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_Jh9MRB": {
+          "type": "heading",
+          "settings": {
+            "heading": "SHARE YOUR EXPERIENCE WITH NATURES FARMER SEA ON TIKTOK AND RECIEVE A FREE SEA MOSS GEL OF YOUR CHOICE. WE CAN'T WAIT TO HEAR HOW YOU HAVE BENEFITED FROM TAKING OUR SEA MOSS!",
+            "as_h1": false
+          }
+        },
+        "heading_eEVzTm": {
+          "type": "heading",
+          "settings": {
+            "heading": "FOLLOW THE STEPS BELOW TO GET YOUR FREE SEA MOSS GEL:",
+            "as_h1": false
+          }
+        },
+        "text_dEfGTT": {
+          "type": "text",
+          "settings": {
+            "text": "<ol><li>POST a video on TikTok talking about Your experience with our Sea Moss - sharing why you love it and how it has helped with your health.</li><li>Tag @naturesfarmersea and use the hashtag #naturesfarmersea</li><li>Fill out the form below, adding your full name, address and link to your TikTok video.</li><li>Once we confirm your entry, we will send you your free jar of sea moss!</li></ol>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_Jh9MRB",
+        "heading_eEVzTm",
+        "text_dEfGTT"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "custom_liquid_kztBzQ": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div class=\"page-width\"> \n<div class=\"custom-block\">\n\n<h2 class=\"rich-text__heading rte h2\">\n                <span><strong>PLEASE COMPLETE THIS FORM</strong>:</span>\n              </h2>\n\n<div class=\"grid page-width\">\n<div class=\"globo-formbuilder\" data-id=\"MTIzOTc1\"></div>\n<div class=\"img-block\">\n<img src=\"https://cdn.shopify.com/s/files/1/0537/2405/3697/files/TikTok-Offer-Image02.webp?v=1732001369\">\n</div>\n</div>\n</div>\n</div>"
+      }
+    },
+    "custom_liquid_PtqfCJ": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div class=\"page-width\"> \n<div class=\"custom-block\">\n\n<h2 class=\"rich-text__heading rte h2\"><span><strong>LOOKING FOR SOME INSPIRATION? HERE’S SOME TOP PERFORMING TIKTOK VIDEOS</strong>:</span></h2>\n\n<div class=\"three-columns-grid\">\n    <div><video poster=\"https://cdn.shopify.com/s/files/1/0537/2405/3697/files/Screenshot-2024-11-26-at-3.09.30-PM.webp?v=1732594369\" src=\"https://cdn.shopify.com/videos/c/o/v/0e3952ca68704fb88579fb7b02208f80.mp4\" controls></video></div>\n    <div><video  controls poster=\"https://cdn.shopify.com/s/files/1/0537/2405/3697/files/Screenshot_2024-11-26_at_3.06.39_PM.png?v=1732594057\">\n<source src=\"https://cdn.shopify.com/videos/c/o/v/a33c3ec4862742718dff04d3798791ce.mp4\" type='video/mp4; codecs=\"avc1.42E01E, mp4a.40.2\"' />\n</video></div>\n    <div><video poster=\"https://cdn.shopify.com/s/files/1/0537/2405/3697/files/Screenshot-2024-11-26-at-3.10.15-PM.webp?v=1732594351\" src=\"https://cdn.shopify.com/videos/c/o/v/4a176986217e4429aed7b434af073f25.mp4\" controls></video></div>\n</div>\n</div>\n</div>"
+      }
+    }
+  },
+  "order": [
+    "promotion_banner_i7PkfA",
+    "rich_text_LUhLGL",
+    "custom_liquid_kztBzQ",
+    "custom_liquid_PtqfCJ"
+  ]
+}

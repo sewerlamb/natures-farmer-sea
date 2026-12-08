@@ -1,0 +1,309 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "product_name_xkPbAa": {
+          "type": "title",
+          "settings": {}
+        },
+        "rating_AeRdFJ": {
+          "type": "rating",
+          "settings": {}
+        },
+        "icon_text_YPGyDn": {
+          "type": "icon_text",
+          "settings": {
+            "icon": "check",
+            "text": "<ul><li>Added 1billion CFU Probiotics </li><li>Supports healthy skin^</li><li>Helps your gut with digestion^</li><li>Light, fruity floral taste</li></ul>"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "product_sibling_in6Jjz": {
+          "type": "sibling_picker",
+          "settings": {
+            "label": "Choose your gel",
+            "save_property": true
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
+        "buy_buttons_adv": {
+          "type": "advisory",
+          "settings": {}
+        },
+        "html_rkAw48": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<style>\n  .responsive-banner {\n    width: 100%;\n    height: auto;\n    display: block;\n    margin: 0 auto;\n  }\n</style>\n\n<picture>\n  <source media=\"(min-width: 1024px)\" \n          srcset=\"https://cdn.shopify.com/s/files/1/0537/2405/3697/files/Icons-Web-Banner.webp?v=1765158656\">\n  <img src=\"https://cdn.shopify.com/s/files/1/0537/2405/3697/files/Icons-Web-Banner.webp?v=1765158656\" \n       alt=\"Banner image\" \n       class=\"responsive-banner\">\n</picture>"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "heading": "Description"
+          }
+        },
+        "collapsible-row-1": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Ingredients",
+            "content": "<p>{{ product.metafields.custom.ingredients | metafield_tag }}</p>"
+          }
+        },
+        "collapsible_tab_BYAF97": {
+          "type": "accordion",
+          "settings": {
+            "heading": "How to Enjoy",
+            "content": "<p>{{ product.metafields.custom.how_to_enjoy | metafield_tag }}</p>"
+          }
+        },
+        "collapsible-row-0": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Benefits",
+            "content": "<p>{{ product.metafields.custom.benefits | metafield_tag }}</p>"
+          }
+        }
+      },
+      "block_order": [
+        "product_name_xkPbAa",
+        "rating_AeRdFJ",
+        "icon_text_YPGyDn",
+        "price",
+        "product_sibling_in6Jjz",
+        "buy_buttons",
+        "buy_buttons_adv",
+        "html_rkAw48",
+        "description",
+        "collapsible-row-1",
+        "collapsible_tab_BYAF97",
+        "collapsible-row-0"
+      ],
+      "settings": {
+        "sticky_atc": true
+      }
+    },
+    "custom_liquid_RMxNPx": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<style>.yt-shorts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start;max-width:100%}@media(max-width:990px){.yt-shorts-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.yt-shorts-grid{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:8px}.yt-shorts-grid::-webkit-scrollbar{display:none}.yt-short{flex:0 0 78vw;max-width:420px;scroll-snap-align:start}}.yt-short{position:relative;width:100%;overflow:hidden;border-radius:12px;background:#000}.yt-short::before{content:\"\";display:block;padding-top:177.78%}.yt-short iframe{position:absolute;inset:0;width:100%;height:100%;border:0}</style><div class=\"yt-shorts-grid\"><div class=\"yt-short\"><iframe src=\"https://www.youtube.com/embed/nplxds68dmY?rel=0&modestbranding=1&playsinline=1\" title=\"YouTube Short 1\" allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" loading=\"lazy\" allowfullscreen referrerpolicy=\"strict-origin-when-cross-origin\"></iframe></div><div class=\"yt-short\"><iframe src=\"https://www.youtube.com/embed/t_OZUEG7IkE?rel=0&modestbranding=1&playsinline=1\" title=\"YouTube Short 2\" allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" loading=\"lazy\" allowfullscreen referrerpolicy=\"strict-origin-when-cross-origin\"></iframe></div><div class=\"yt-short\"><iframe src=\"https://www.youtube.com/embed/VXgC0cr_ErA?rel=0&modestbranding=1&playsinline=1\" title=\"YouTube Short 3\" allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" loading=\"lazy\" allowfullscreen referrerpolicy=\"strict-origin-when-cross-origin\"></iframe></div></div>"
+      }
+    },
+    "faq_GS_ingredients": {
+      "type": "faq",
+      "blocks": {
+        "gs_ing_1": {
+          "type": "question",
+          "settings": {
+            "question": "Sea Moss from the Caribbean",
+            "answer": "<p>The hero of it all. Ocean-harvested from the pristine waters of St Lucia, our Sea Moss is naturally rich in minerals, fibre, and plant compounds. It’s carefully washed, sun-dried, and prepared to preserve its integrity before we turn it into gel.</p>"
+          }
+        },
+        "gs_ing_2": {
+          "type": "question",
+          "settings": {
+            "question": "Alkaline Filtered Water",
+            "answer": "<p>Used to blend and activate the Sea Moss, creating its smooth, gel-like texture. We keep it pure, clean, and simple.</p>"
+          }
+        },
+        "gs_ing_3": {
+          "type": "question",
+          "settings": {
+            "question": "Fresh Lime Juice",
+            "answer": "<p>Adds a crisp citrus note while helping to balance flavour and freshness. We use real lime, nothing artificial.</p>"
+          }
+        },
+        "frequently_asked_question_hKHUWM": {
+          "type": "question",
+          "settings": {
+            "question": "Organic Monk Fruit Powder",
+            "answer": "<p>A plant-based sweetener derived from monk fruit. It adds a subtle sweetness without sugar or artificial additives.</p>"
+          }
+        },
+        "gs_ing_6": {
+          "type": "question",
+          "settings": {
+            "question": "Hibiscus",
+            "answer": "<p>Hibiscus is a tropical flower widely enjoyed for its tangy, floral taste. It naturally lends a rich red hue, making it both flavourful and visually striking.</p>"
+          }
+        },
+        "gs_ing_5": {
+          "type": "question",
+          "settings": {
+            "question": "Rosella",
+            "answer": "<p>Rosella is a hibiscus flower variety known for its tart, cranberry-like taste and vibrant ruby-red colour. It adds both flavour and natural brightness to blends.</p>"
+          }
+        },
+        "frequently_asked_question_zzxGEU": {
+          "type": "question",
+          "settings": {
+            "question": "Maca Root Powder",
+            "answer": "<p>Maca is a traditional Peruvian root used for centuries as a nourishing daily wholefood. It brings an earthy, caramel-like depth to the blend and pairs beautifully with the brightness of hibiscus and rosella.</p>"
+          }
+        },
+        "frequently_asked_question_6P9QJP": {
+          "type": "question",
+          "settings": {
+            "question": "Raspberry Leaf",
+            "answer": "<p>Raspberry leaf is a classic botanical used in herbal preparations. It adds subtle earthy notes that round out the formula and complement the floral flavours.</p>"
+          }
+        },
+        "frequently_asked_question_w8zmmp": {
+          "type": "question",
+          "settings": {
+            "question": "Live Culture Probiotics (Bacillus Coagulans)",
+            "answer": "<p>We use <em>Bacillus Coagulans</em>, a high quality spore forming probiotic known for its natural strength and stability. Its protective spore shell helps it stay alive through heat, storage and digestion which is why this strain is widely used in premium functional foods.</p><p>It is a more costly strain to produce because it requires specialist cultivation and offers greater resilience than many standard probiotics. We chose it because it pairs beautifully with fibre rich wholefoods like Sea Moss. Together they help support a healthy gut microbiome as part of your everyday ritual.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "gs_ing_1",
+        "gs_ing_2",
+        "gs_ing_3",
+        "frequently_asked_question_hKHUWM",
+        "gs_ing_6",
+        "gs_ing_5",
+        "frequently_asked_question_zzxGEU",
+        "frequently_asked_question_6P9QJP",
+        "frequently_asked_question_w8zmmp"
+      ],
+      "settings": {
+        "heading": "Ingredients We Use",
+        "use_product_faqs": false
+      }
+    },
+    "promotion_banner_hfC9xH": {
+      "type": "hero",
+      "blocks": {
+        "slide": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Rebrand-Web-Banner_70321ce3-e0c0-40e7-bb16-7203f7c213df.webp",
+            "image_mobile": "shopify://shop_images/Rebrand-Mobile-Banner.webp",
+            "heading": "What is <em>Sea Moss?</em>",
+            "text": "Everything You Need To Know",
+            "button_label": "Learn More",
+            "button_link": "https://www.naturesfarmersea.com/pages/about-sea-moss",
+            "show_stars": false,
+            "proof": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide"
+      ],
+      "settings": {
+        "main_heading": false
+      }
+    },
+    "featured_collection_gitXG3": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "sea-moss-gels",
+        "heading": "You may also like",
+        "layout": "rail",
+        "limit": 8
+      }
+    },
+    "rich_text_cBiRGY": {
+      "type": "rich-text",
+      "blocks": {
+        "button_j9rRLz_btn": {
+          "type": "button",
+          "settings": {
+            "label": "SHOP ALL SEA MOSS",
+            "link": "shopify://collections/sea-moss-gels"
+          }
+        }
+      },
+      "block_order": [
+        "button_j9rRLz_btn"
+      ],
+      "settings": {
+        "align": "center"
+      }
+    },
+    "video_9YjycN": {
+      "type": "video",
+      "settings": {
+        "description": "Video",
+        "video_url": "https://youtu.be/OL7DvAaXstM"
+      }
+    },
+    "faq_rJgYrc": {
+      "type": "faq",
+      "blocks": {
+        "frequently_asked_question_UbAHTc": {
+          "type": "question",
+          "settings": {
+            "question": "How do I use it?",
+            "answer": "<p>We recommend 2 tablespoons per day for best results. You can have your Sea Moss gel straight off the spoon, mix it in smoothies, dips, salads, ice blocks! Anything; get creative and tag us on social media @naturesfarmersea! We will reshare your stories! 🙌🏼 </p>"
+          }
+        },
+        "frequently_asked_question_BrrVLG": {
+          "type": "question",
+          "settings": {
+            "question": "What if I forget a day?",
+            "answer": "<p>This happens to the best of us! Simply resume your regular daily intake the next day. Consistency over time is key to experiencing the full benefits.</p>"
+          }
+        },
+        "frequently_asked_question_BbVj6y": {
+          "type": "question",
+          "settings": {
+            "question": "Does it taste like Sea Moss?",
+            "answer": "<p>All of our gels have zero ocean flavour. From citrus to a unique floral blend, there are subtle hints of the all-natural botanicals within our gels. We can't wait to hear how you enjoy your chosen flavour!</p>"
+          }
+        }
+      },
+      "block_order": [
+        "frequently_asked_question_UbAHTc",
+        "frequently_asked_question_BrrVLG",
+        "frequently_asked_question_BbVj6y"
+      ],
+      "settings": {
+        "heading": "Frequently Asked Questions",
+        "button_label": "View all",
+        "button_link": "shopify://pages/faqs",
+        "use_product_faqs": false
+      }
+    },
+    "1743934202e9e48d56": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_qzCUh6": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_qzCUh6"
+      ],
+      "settings": {
+        "include_margins": true,
+        "anchor": "Reviews"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "custom_liquid_RMxNPx",
+    "faq_GS_ingredients",
+    "promotion_banner_hfC9xH",
+    "featured_collection_gitXG3",
+    "rich_text_cBiRGY",
+    "video_9YjycN",
+    "faq_rJgYrc",
+    "1743934202e9e48d56"
+  ]
+}
