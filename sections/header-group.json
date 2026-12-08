@@ -61,7 +61,7 @@
           "settings": {
             "menu_item": "Shop",
             "label": "Shop by collection",
-            "design_images": "All Products | v7-jar-purple-butterfly.webp, v7-tub-hydrate-glow.webp, v7-jar-green-warrior.webp\nSea Moss Gels | v7-jar-og.webp, v7-jar-glow-state.webp, v7-jar-blue-tongue-wizard.webp\nHydrate & Glow | v7-tub-hydrate-glow.webp"
+            "design_images": "All Products | v7-jar-purple-butterfly.webp, v7-tub-hydrate-glow.webp, v7-jar-green-warrior.webp | #DDE8EA\nSea Moss Gels | v7-jar-og.webp, v7-jar-glow-state.webp, v7-jar-blue-tongue-wizard.webp | #E8EBD4\nHydrate & Glow | v7-tub-hydrate-glow.webp | #FCD9DA\nKids Sea Moss | | #D5ECF3\nCapsules | | #F7E9C9"
           }
         },
         "shop_goals": {
@@ -76,7 +76,11 @@
             "title_3": "Energy",
             "design_image_3": "v7-way-smoothie.webp",
             "title_4": "Hydration",
-            "collection_4": "hydration"
+            "collection_4": "hydration",
+            "colour_1": "#F7E9C9",
+            "colour_2": "#F6DFE3",
+            "colour_3": "#D5ECF3",
+            "colour_4": "#FCD9DA"
           }
         },
         "shop_help": {
