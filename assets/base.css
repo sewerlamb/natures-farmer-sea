@@ -288,19 +288,16 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
   .mega__promo-image { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
   .mega__promo-body { padding: var(--space-5); display: grid; gap: var(--space-3); justify-items: start; }
 
-  /* Tabbed dropdown (Shop): the shape of Huel's Shop menu in the Farmer Sea look. A sand panel of tabs set in
-     Fraunces, the current one a cream pill with an arrow, and the tab's content beside it as tinted range tiles
-     (title and a Deep Sea arrow chip at the foot, like the homepage tiles), photo goal tiles and promo cards. */
+  /* Tabbed dropdown (Shop): the shape of Huel's Shop menu in the Farmer Sea look. The tabs are set like the other
+     dropdowns' links: the current one underlined, the rest muted. The tab's content sits beside them as tinted
+     range tiles (title and a Deep Sea arrow chip at the foot, like the homepage tiles), photo goal tiles and promos. */
   .mega__sheet:has(.mega-tabs) { padding-top: var(--space-5); padding-bottom: var(--space-5); }
-  .mega-tabs { grid-template-columns: 256px minmax(0, 1fr); gap: var(--space-5); }
-  .mega-tabs__rail { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-5); padding: var(--space-2); border-radius: var(--radius-panel); background: var(--color-surface-warm); }
-  .mega-tabs__list { display: grid; gap: 2px; }
-  .mega-tabs__tab { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); width: 100%; min-height: 52px; padding: 0 var(--space-2) 0 var(--space-4); border: 0; border-radius: var(--radius-pill); background: none; color: var(--color-text-secondary); font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 20px; line-height: 1.2; letter-spacing: -0.1px; text-align: left; cursor: pointer; transition: background-color var(--dur-fast) linear, color var(--dur-fast) linear; }
-  .mega-tabs__tab .icon { flex: none; width: 34px; height: 34px; padding: 8px; border-radius: 50%; background: var(--color-action); color: var(--color-action-inverse); opacity: 0; transform: translateX(-6px); transition: opacity var(--dur-mid) var(--ease), transform var(--dur-mid) var(--ease); }
-  .mega-tabs__tab:hover { color: var(--color-text); background: rgb(253 249 246 / 55%); }
-  .mega-tabs__tab[data-pane-current] { color: var(--color-text); background: var(--color-surface); }
-  .mega-tabs__tab[data-pane-current] .icon { opacity: 1; transform: none; }
-  .mega-tabs__all { align-self: flex-start; margin: 0 0 var(--space-2) var(--space-2); }
+  .mega-tabs { grid-template-columns: 240px minmax(0, 1fr); gap: var(--space-6); }
+  .mega-tabs__rail { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: var(--space-5); padding-top: var(--space-1); }
+  .mega-tabs__list { display: grid; gap: var(--space-3); justify-items: start; }
+  .mega-tabs__tab { padding: 0; border: 0; background: none; color: inherit; font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 1.2; letter-spacing: -0.12px; text-align: left; text-decoration: none; text-underline-offset: 4px; cursor: pointer; transition: opacity var(--dur-fast) linear; }
+  .mega-tabs__tab:not([data-pane-current]) { opacity: 0.55; }
+  .mega-tabs__tab[data-pane-current], .mega-tabs__tab:hover, .mega-tabs__tab:focus-visible { opacity: 1; text-decoration: underline; }
   .mega-tabs__panes { min-width: 0; }
 
   .mega-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-3); }
