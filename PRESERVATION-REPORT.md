@@ -181,3 +181,11 @@ All 15 are warnings, not errors:
 ## 9. How the live templates were rebuilt
 
 `tools/convert_templates.py` reads the live theme's templates and writes the new ones, so the work can be repeated if the live theme changes before launch. `tools/conversion-report.json` holds the line-by-line result behind sections 4 and 5.
+
+## Changes from the V7 match (December 2026)
+
+- **Taste line on product cards** is now hidden by default, as in V7. Turn it back on in Theme settings, Product cards, "Show taste".
+- **Video review cards** no longer carry a buy row. Each video ends with a "Shop {product}" link instead, and written quotes now sit in their own cards beside the videos (V7 layout).
+- **"See all reviews" button** is hidden until a link is set: the store has no reviews page yet. Add one in the theme editor, Video reviews section, Button link.
+- **Mix-your-own section ("How much should you start with?")** stays out, functionality included, as asked.
+- Nothing else was removed.
