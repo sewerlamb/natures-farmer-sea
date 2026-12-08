@@ -1,0 +1,443 @@
+{% comment %} {% doc %}
+  @prompt
+    create a block that is actually an image but clickable. when clicked on it it should open or close the popup. The popup will have the same image that was used to open the popup and also the a title and also a code that can be copied by clicking on it, the trigger image that open popup should have width setting for pixels and also a possibility to add custom css to position it overlapping on other sections, There should b a width setting for image in the popup and the button for copy should have the discount in it that replaces copy no need for the field and the title of the field, the image is not appeaing in the popup now, should have a static text above the button "Copy code below to checkout,
+    or keep hunting for more codes" and it should be center aligned. and static text above the title "You’ve found an Easter treat!". 
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-clickable-image-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.trigger_image_width }}px;
+    max-width: 100%;
+    {{ block.settings.custom_css }}
+  }
+
+  .ai-clickable-image-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    cursor: pointer;
+    border-radius: {{ block.settings.image_border_radius }}px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .ai-clickable-image-wrapper-{{ ai_gen_id }}:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .ai-clickable-image-img-{{ ai_gen_id }} {
+    width: 100%;
+    height: auto;
+    display: block;
+    transform: rotate(43deg);
+  }
+
+  .ai-clickable-image-placeholder-{{ ai_gen_id }} {
+    background-color: #f4f4f4;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .ai-clickable-image-placeholder-{{ ai_gen_id }} svg {
+    width: 100%;
+    height: 100%;
+    max-width: 400px;
+    max-height: 400px;
+  }
+
+  .ai-clickable-image-empty-state-{{ ai_gen_id }} {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 20px;
+    font-size: 14px;
+    color: #666;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .ai-clickable-image-overlay-{{ ai_gen_id }} {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: {{ block.settings.overlay_color }};
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 999;
+  }
+
+  .ai-clickable-image-overlay-{{ ai_gen_id }}.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .ai-clickable-image-popup-{{ ai_gen_id }} {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    background-color: {{ block.settings.popup_bg_color }};
+    border-radius: {{ block.settings.popup_border_radius }}px;
+    padding: 30px;
+    max-width: {{ block.settings.popup_max_width }}px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+    z-index: 1000;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  }
+
+  .ai-clickable-image-popup-{{ ai_gen_id }}.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .ai-clickable-image-popup-header-{{ ai_gen_id }} {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+
+  .ai-clickable-image-popup-header-content-{{ ai_gen_id }} {
+    flex-grow: 1;
+    padding-right: 20px;
+  }
+
+  .ai-clickable-image-popup-subtitle-{{ ai_gen_id }} {
+    font-size: {{ block.settings.popup_subtitle_size }}px;
+    color: {{ block.settings.popup_text_color }};
+    margin: 0 0 10px 0;
+    text-align: center;
+  }
+
+  .ai-clickable-image-popup-title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.popup_title_size }}px;
+    color: {{ block.settings.popup_text_color }};
+    margin: 0;
+    text-align: center;
+  }
+
+  .ai-clickable-image-close-btn-{{ ai_gen_id }} {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    color: {{ block.settings.popup_text_color }};
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+    flex-shrink: 0;
+    position: absolute;
+    right: 20px;
+    top: 20px;
+  }
+
+  .ai-clickable-image-close-btn-{{ ai_gen_id }}:hover {
+    opacity: 1;
+  }
+
+  .ai-clickable-image-popup-image-wrapper-{{ ai_gen_id }} {
+    width: {{ block.settings.popup_image_width }}px;
+    margin: 0 auto 20px;
+  }
+
+  .ai-clickable-image-popup-image-{{ ai_gen_id }} {
+    width: 100%;
+    height: auto;
+    display: block;
+    transform: rotate(43deg);
+    border-radius: {{ block.settings.popup_image_border_radius }}px;
+  }
+
+  .ai-clickable-image-code-section-{{ ai_gen_id }} {
+    margin-top: 20px;
+    text-align: center;
+  }
+
+  .ai-clickable-image-code-instruction-{{ ai_gen_id }} {
+    font-size: {{ block.settings.instruction_text_size }}px;
+    color: {{ block.settings.popup_text_color }};
+    margin: 0 0 15px 0;
+    text-align: center;
+  }
+
+  .ai-clickable-image-copy-btn-{{ ai_gen_id }} {
+    padding: 14px 28px;
+    background-color: {{ block.settings.copy_button_color }};
+    color: {{ block.settings.copy_button_text_color }};
+    border: 1px solid #000000;
+    position: relative;
+
+    border-radius: {{ block.settings.copy_button_border_radius }}px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    width: 100%;
+    max-width: 300px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 10px;
+  }
+  .ai-clickable-image-copy-btn-{{ ai_gen_id }} .nfs-ccb-icon {
+    width: 18px;
+    display: block;
+    position: absolute;
+    right: 27px;
+    top: 17px;
+  }
+  .ai-clickable-image-copy-btn-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.copy_button_hover_color }};
+  }
+
+  .ai-clickable-image-copy-btn-{{ ai_gen_id }}.copied {
+    background-color: {{ block.settings.copy_button_success_color }};
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-clickable-image-{{ ai_gen_id }} {
+      width: {{ block.settings.trigger_image_width_mobile }}px;
+    }
+
+    .ai-clickable-image-popup-{{ ai_gen_id }} {
+      padding: 20px;
+    }
+
+    .ai-clickable-image-popup-subtitle-{{ ai_gen_id }} {
+      font-size: calc({{ block.settings.popup_subtitle_size }}px * 0.8);
+    }
+
+    .ai-clickable-image-popup-title-{{ ai_gen_id }} {
+      font-size: calc({{ block.settings.popup_title_size }}px * 0.8);
+    }
+
+    .ai-clickable-image-code-instruction-{{ ai_gen_id }} {
+      font-size: calc({{ block.settings.instruction_text_size }}px * 0.9);
+    }
+
+    .ai-clickable-image-popup-image-wrapper-{{ ai_gen_id }} {
+      width: 130px;
+    }
+
+    .ai-clickable-image-copy-btn-{{ ai_gen_id }} {
+      max-width: 100%;
+    }
+  }
+{% endstyle %}
+
+<clickable-image-popup-{{ ai_gen_id }}
+  class="ai-clickable-image-{{ ai_gen_id }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="ai-clickable-image-wrapper-{{ ai_gen_id }}" data-trigger>
+    {% if block.settings.image %}
+      <img
+        src="{{ block.settings.image | image_url: width: 2000 }}"
+        alt="{{ block.settings.image.alt | escape }}"
+        loading="lazy"
+        width="{{ block.settings.image.width }}"
+        height="{{ block.settings.image.height }}"
+        class="ai-clickable-image-img-{{ ai_gen_id }}"
+      >
+    {% else %}
+      <div class="ai-clickable-image-placeholder-{{ ai_gen_id }}">
+        {{ 'image' | placeholder_svg_tag }}
+        <div class="ai-clickable-image-empty-state-{{ ai_gen_id }}">
+          Next, add an image
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="ai-clickable-image-overlay-{{ ai_gen_id }}" data-overlay></div>
+
+  <div class="ai-clickable-image-popup-{{ ai_gen_id }}" data-popup>
+    <div class="ai-clickable-image-popup-header-{{ ai_gen_id }}">
+      <div class="ai-clickable-image-popup-header-content-{{ ai_gen_id }}">
+        <p class="ai-clickable-image-popup-subtitle-{{ ai_gen_id }}">You've found an Easter treat!</p>
+        {% if block.settings.popup_title != blank %}
+          <h2 class="ai-clickable-image-popup-title-{{ ai_gen_id }}">{{ block.settings.popup_title }}</h2>
+        {% endif %}
+      </div>
+      <button
+        class="ai-clickable-image-close-btn-{{ ai_gen_id }}"
+        data-close
+        aria-label="Close popup"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    {% if block.settings.image %}
+      <div class="ai-clickable-image-popup-image-wrapper-{{ ai_gen_id }}">
+        <img
+          src="{{ block.settings.image | image_url: width: 1200 }}"
+          alt="{{ block.settings.image.alt | escape }}"
+          loading="lazy"
+          width="{{ block.settings.image.width }}"
+          height="{{ block.settings.image.height }}"
+          class="ai-clickable-image-popup-image-{{ ai_gen_id }}"
+        >
+      </div>
+    {% endif %}
+
+    {% if block.settings.code != blank %}
+      <div class="ai-clickable-image-code-section-{{ ai_gen_id }}">
+        <p class="ai-clickable-image-code-instruction-{{ ai_gen_id }}">Copy code below to checkout,<br>or keep hunting for more codes</p>
+        <button
+          class="ai-clickable-image-copy-btn-{{ ai_gen_id }}"
+          data-copy-btn
+          data-code="{{ block.settings.code }}"
+          aria-label="Copy discount code"
+        >
+          {{ block.settings.code }}
+           <span class="nfs-ccb-icon">
+           <img src="https://cdn.shopify.com/s/files/1/0537/2405/3697/files/copy-4.png?v=1774357010" 
+           title="Click to Copy" />
+           </span>
+        </button>
+        <button
+          class="ai-clickable-image-copy-btn-{{ ai_gen_id }}"
+          aria-label="Copy discount code"
+          data-close
+        >
+          Keep Hunting
+        </button>
+      </div>
+    {% endif %}
+  </div>
+</clickable-image-popup-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class ClickableImagePopup{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+      }
+
+      connectedCallback() {
+        this.trigger = this.querySelector('[data-trigger]');
+        this.overlay = this.querySelector('[data-overlay]');
+        this.popup = this.querySelector('[data-popup]');
+        this.closeBtns = this.querySelectorAll('[data-close]');
+        this.copyBtn = this.querySelector('[data-copy-btn]');
+
+        this.setupEventListeners();
+      }
+
+      setupEventListeners() {
+        if (this.trigger) {
+          this.trigger.addEventListener('click', () => this.openPopup());
+        }
+
+        if (this.closeBtns) {
+          console.log("hello" + this.closeBtns)
+           for (const closebtn of this.closeBtns) {
+            closebtn.addEventListener('click', () => this.closePopup());
+          }
+        }
+
+        if (this.overlay) {
+          this.overlay.addEventListener('click', () => this.closePopup());
+        }
+
+        if (this.copyBtn) {
+          this.copyBtn.addEventListener('click', () => this.copyCode());
+        }
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && this.popup.classList.contains('active')) {
+            this.closePopup();
+          }
+        });
+      }
+
+      openPopup() {
+        this.overlay.classList.add('active');
+        this.popup.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      closePopup() {
+        this.overlay.classList.remove('active');
+        this.popup.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      copyCode() {
+        const code = this.copyBtn.getAttribute('data-code');
+        const originalText = this.copyBtn.textContent;
+
+        navigator.clipboard.writeText(code).then(() => {
+          this.copyBtn.classList.add('copied');
+          this.copyBtn.textContent = '{{ block.settings.copy_success_text }}';
+
+          setTimeout(() => {
+            this.copyBtn.classList.remove('copied');
+            this.copyBtn.textContent = originalText;
+          }, 2000);
+        }).catch(() => {
+          const textArea = document.createElement('textarea');
+          textArea.value = code;
+          textArea.style.position = 'fixed';
+          textArea.style.left = '-999999px';
+          document.body.appendChild(textArea);
+          textArea.select();
+          try {
+            document.execCommand('copy');
+            this.copyBtn.classList.add('copied');
+            this.copyBtn.textContent = '{{ block.settings.copy_success_text }}';
+
+            setTimeout(() => {
+              this.copyBtn.classList.remove('copied');
+              this.copyBtn.textContent = originalText;
+            }, 2000);
+          } catch (err) {
+            console.error('Failed to copy code');
+          }
+          document.body.removeChild(textArea);
+        });
+      }
+    }
+
+    customElements.define('clickable-image-popup-{{ ai_gen_id }}', ClickableImagePopup{{ ai_gen_id }});
+  })();
+</script>
+{% endcomment %}
+
+{% schema %}
+{
+  "name": "Clickable image popup", 
+  "tag": null,
+}
+{% endschema %} 

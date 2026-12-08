@@ -29,7 +29,8 @@
       "type": "main-blog",
       "settings": {
         "show_tags": true,
-        "show_excerpt": true
+        "show_excerpt": true,
+        "main_heading": false
       }
     }
   },

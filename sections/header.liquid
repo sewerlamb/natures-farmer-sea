@@ -26,7 +26,7 @@
       </ul>
     </nav>
 
-    {%- if request.page_type == 'index' -%}<h1 class="header__logo">{%- else -%}<div class="header__logo">{%- endif -%}
+    <div class="header__logo">
       <a href="{{ routes.root_url }}" aria-label="{{ 'sections.header.home' | t: shop: shop.name }}">
         {%- if section.settings.logo != blank -%}
           {{ section.settings.logo | image_url: width: 480 | image_tag: loading: 'eager', alt: shop.name, widths: '160, 240, 320, 480', sizes: '(min-width: 1024px) 160px, 120px', class: 'header__logo-image' }}
@@ -34,7 +34,7 @@
           <span class="header__logo-text">{{ shop.name }}</span>
         {%- endif -%}
       </a>
-    {%- if request.page_type == 'index' -%}</h1>{%- else -%}</div>{%- endif -%}
+    </div>
 
     <div class="header__icons">
       <button type="button" class="icon-button" data-open-search aria-haspopup="dialog" aria-label="{{ 'sections.header.search' | t }}">

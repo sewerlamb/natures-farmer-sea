@@ -140,6 +140,7 @@
     "seo_app_outputs_meta": true,
     "cart_upsell_enabled": true,
     "cart_upsell_heading": "You'll love this too",
-    "cart_upsell_collection": "sea-moss-gels"
+    "cart_upsell_collection": "sea-moss-gels",
+    "favicon": "shopify://shop_images/Favicon-Icon_ec53a2f3-9eff-4e84-9d6f-7881e041e353.webp"
   }
 }

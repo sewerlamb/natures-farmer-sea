@@ -422,17 +422,26 @@
   /* Sticky add to cart: shows once the main button has scrolled out of view. */
   class StickyAtc extends HTMLElement {
     connectedCallback() {
-      const target = document.querySelector(this.dataset.target);
-      if (!target || !('IntersectionObserver' in window)) return;
-      const observer = new IntersectionObserver(([entry]) => {
-        const past = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+      /* The add button can be re-rendered (variant change, apps), so look it up each time. */
+      const find = () => document.querySelector(this.dataset.target);
+      let queued = false;
+      const update = () => {
+        queued = false;
+        const target = find();
+        const past = Boolean(target) && target.getBoundingClientRect().bottom < 0;
         this.classList.toggle('is-visible', past);
         this.toggleAttribute('inert', !past);
-      });
-      observer.observe(target);
-      this.toggleAttribute('inert', true);
-      const form = target.closest('form');
-      this.querySelector('[data-sticky-add]')?.addEventListener('click', () => form.requestSubmit());
+        document.documentElement.classList.toggle('has-sticky-atc', past);
+      };
+      const onScroll = () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(update);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      update();
+      this.querySelector('[data-sticky-add]')?.addEventListener('click', () => find()?.closest('form')?.requestSubmit());
       document.addEventListener('variant:change', (event) => {
         const { variant } = event.detail;
         const button = this.querySelector('[data-sticky-add]');

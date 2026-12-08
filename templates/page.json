@@ -3,9 +3,16 @@
     "main": {
       "type": "main-page",
       "settings": {}
+    },
+    "wholesale": {
+      "type": "wholesale-order-grid",
+      "settings": {
+        "collection": "all-products"
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "wholesale"
   ]
 }
