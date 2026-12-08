@@ -1,0 +1,16 @@
+{%- comment -%}
+  Star rating from the standard reviews metafields (written by Judge.me).
+  Prints nothing when the product has no reviews, so "(0)" never shows.
+{%- endcomment -%}
+{%- liquid
+  assign rating = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value | default: 0
+-%}
+{%- if rating != blank and rating_count > 0 -%}
+  {%- assign rating_value = rating.rating | round: 1 -%}
+  {%- assign rating_percent = rating.rating | divided_by: rating.scale_max | times: 100 | round -%}
+  <div class="rating" role="img" aria-label="{{ 'products.product.rating_label' | t: rating: rating_value, max: rating.scale_max, count: rating_count }}">
+    <span class="rating__stars" style="--rating: {{ rating_percent }}%" aria-hidden="true">★★★★★</span>
+    <span class="rating__text" aria-hidden="true">{{ rating_value }} ({{ rating_count }})</span>
+  </div>
+{%- endif -%}

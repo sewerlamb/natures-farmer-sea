@@ -1,0 +1,7 @@
+{%- comment -%}
+  Product advisory note, for example pregnancy and breastfeeding. Always visible.
+{%- endcomment -%}
+{%- assign advisory_note = product.metafields.custom.advisory_note.value -%}
+{%- if advisory_note != blank -%}
+  <p class="advisory{% if class %} {{ class }}{% endif %}">{{ advisory_note | escape }}</p>
+{%- endif -%}

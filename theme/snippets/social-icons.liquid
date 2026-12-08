@@ -1,0 +1,15 @@
+{%- liquid
+  assign networks = 'instagram,tiktok,facebook,youtube' | split: ','
+-%}
+<ul class="social-icons" role="list">
+  {%- for network in networks -%}
+    {%- assign key = 'social_' | append: network | append: '_link' -%}
+    {%- if settings[key] != blank -%}
+      <li>
+        <a href="{{ settings[key] }}" class="icon-button" target="_blank" rel="noopener" aria-label="{{ 'general.social.on_network' | t: shop: shop.name, network: network | capitalize }}">
+          {% render 'icon', icon: network %}
+        </a>
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>

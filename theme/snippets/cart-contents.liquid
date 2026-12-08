@@ -1,0 +1,209 @@
+{%- comment -%}
+  Cart body shared by the drawer and the cart page.
+  Accepts: context ('drawer' or 'page').
+{%- endcomment -%}
+{%- liquid
+  assign advisory_titles = ''
+  assign cart_handles = ''
+  for item in cart.items
+    assign cart_handles = cart_handles | append: item.product.handle | append: ','
+    if item.product.metafields.custom.advisory_note.value != blank
+      unless advisory_titles contains item.product.title
+        assign advisory_titles = advisory_titles | append: item.product.title | append: '||'
+      endunless
+    endif
+  endfor
+  assign advisory_list = advisory_titles | split: '||'
+  assign advisory_names = advisory_list | join: ', '
+  assign nudge_left = settings.cart_nudge_threshold | minus: cart.item_count
+-%}
+{%- if cart == empty -%}
+  <div class="cart__empty">
+    <p class="h4">{{ 'cart.empty' | t }}</p>
+    <a href="{{ routes.all_products_collection_url }}" class="button">
+      <span>{{ 'cart.continue_shopping' | t }}</span>
+      <span class="button__chip">{% render 'icon', icon: 'arrow' %}</span>
+    </a>
+  </div>
+{%- else -%}
+  <div class="cart__scroll">
+    <ul class="cart__lines" role="list">
+      {%- for item in cart.items -%}
+        <li class="cart-line" data-line="{{ forloop.index }}">
+          <a href="{{ item.url }}" class="cart-line__media" tabindex="-1" aria-hidden="true">
+            {%- if item.image -%}
+              {{ item.image | image_url: width: 192 | image_tag: loading: 'lazy', alt: '', widths: '96, 192', sizes: '96px' }}
+            {%- endif -%}
+          </a>
+          <div class="cart-line__details">
+            <a href="{{ item.url }}" class="cart-line__title">{{ item.product.title | escape }}</a>
+            {%- unless item.product.has_only_default_variant -%}
+              <p class="cart-line__meta">{{ item.variant.title | escape }}</p>
+            {%- endunless -%}
+            {%- if item.selling_plan_allocation -%}
+              <p class="cart-line__meta">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
+            {%- endif -%}
+            {%- for property in item.properties -%}
+              {%- assign first_char = property.first | slice: 0 -%}
+              {%- if property.last != blank and first_char != '_' -%}
+                <p class="cart-line__meta">{{ property.first | escape }}: {{ property.last | escape }}</p>
+              {%- endif -%}
+            {%- endfor -%}
+            {%- for allocation in item.line_level_discount_allocations -%}
+              {%- if allocation.amount > 0 -%}
+                <p class="cart-line__discount">
+                  <span class="pill pill--inverse">{{ allocation.discount_application.title | escape }}</span>
+                </p>
+              {%- endif -%}
+            {%- endfor -%}
+            <div class="cart-line__controls">
+              <quantity-input class="quantity">
+                <button type="button" class="quantity__button" data-step="-1" aria-label="{{ 'cart.remove_one' | t: title: item.product.title | escape }}">
+                  {% render 'icon', icon: 'minus' %}
+                </button>
+                <input
+                  class="quantity__input"
+                  type="number"
+                  name="updates[]"
+                  value="{{ item.quantity }}"
+                  min="0"
+                  inputmode="numeric"
+                  data-line-quantity="{{ forloop.index }}"
+                  aria-label="{{ 'cart.quantity_for' | t: title: item.product.title | escape }}"
+                >
+                <button type="button" class="quantity__button" data-step="1" aria-label="{{ 'cart.add_one' | t: title: item.product.title | escape }}">
+                  {% render 'icon', icon: 'plus' %}
+                </button>
+              </quantity-input>
+              <button type="button" class="text-link cart-line__remove" data-line-remove="{{ forloop.index }}">
+                {{ 'cart.remove' | t }}<span class="visually-hidden"> {{ item.product.title | escape }}</span>
+              </button>
+            </div>
+          </div>
+          <div class="cart-line__price">
+            {%- if item.original_line_price != item.final_line_price -%}
+              <s class="price__compare">{{ item.original_line_price | money }}</s>
+            {%- endif -%}
+            <span>{{ item.final_line_price | money }}</span>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- if settings.cart_nudge_enabled and nudge_left > 0 -%}
+      <p class="cart__nudge">{{ settings.cart_nudge_text | replace: '[count]', nudge_left | escape }}</p>
+    {%- endif -%}
+
+    {%- if advisory_list.size > 0 -%}
+      <p class="advisory cart__advisory">
+        {{ 'cart.advisory' | t: products: advisory_names | escape }}
+      </p>
+    {%- endif -%}
+
+    {%- if settings.cart_upsell_enabled and settings.cart_upsell_collection != blank -%}
+      {%- liquid
+        assign upsell_shown = 0
+        assign handle_list = cart_handles | split: ','
+      -%}
+      <div class="cart-upsell">
+        <h3 class="cart-upsell__heading h5">{{ settings.cart_upsell_heading | escape }}</h3>
+        <ul class="cart-upsell__rail rail" role="list">
+          {%- for upsell in settings.cart_upsell_collection.products limit: 20 -%}
+            {%- if upsell_shown >= settings.cart_upsell_limit -%}{%- break -%}{%- endif -%}
+            {%- if handle_list contains upsell.handle or upsell.available == false -%}{%- continue -%}{%- endif -%}
+            {%- assign upsell_shown = upsell_shown | plus: 1 -%}
+            <li class="cart-upsell__item">
+              <a href="{{ upsell.url }}" class="cart-upsell__media" tabindex="-1" aria-hidden="true">
+                {%- if upsell.featured_image -%}
+                  {{ upsell.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', widths: '80, 160', sizes: '80px' }}
+                {%- endif -%}
+              </a>
+              <div class="cart-upsell__body">
+                <a href="{{ upsell.url }}" class="cart-upsell__title">{{ upsell.title | escape }}</a>
+                {%- if upsell.metafields.custom.selling_proposition.value != blank -%}
+                  <p class="cart-line__meta">{{ upsell.metafields.custom.selling_proposition.value | escape }}</p>
+                {%- endif -%}
+                {%- if upsell.metafields.custom.taste.value != blank -%}
+                  <p class="cart-line__meta">{{ 'products.product.taste' | t: taste: upsell.metafields.custom.taste.value | escape }}</p>
+                {%- endif -%}
+                {% render 'price', product: upsell, show_from: true %}
+              </div>
+              {%- if upsell.has_only_default_variant or upsell.variants.size == 1 -%}
+                <product-form>
+                  {%- form 'product', upsell, novalidate: 'novalidate' -%}
+                    <input type="hidden" name="id" value="{{ upsell.selected_or_first_available_variant.id }}">
+                    <button type="submit" class="chip-button" aria-label="{{ 'products.product.add_named' | t: title: upsell.title | escape }}">{% render 'icon', icon: 'plus' %}</button>
+                  {%- endform -%}
+                </product-form>
+              {%- else -%}
+                <button type="button" class="chip-button" data-quick-view="{{ upsell.url }}" aria-haspopup="dialog" aria-label="{{ 'products.product.choose_options_named' | t: title: upsell.title | escape }}">{% render 'icon', icon: 'plus' %}</button>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="cart__footer">
+    {%- if settings.cart_show_note or settings.cart_show_discount -%}
+      <div class="cart__extras">
+        {%- if settings.cart_show_note -%}
+          <details class="cart__extra">
+            <summary>{{ 'cart.note' | t }}</summary>
+            <label class="visually-hidden" for="CartNote-{{ context }}">{{ 'cart.note' | t }}</label>
+            <textarea class="field__input" id="CartNote-{{ context }}" name="note" rows="3" data-cart-note>{{ cart.note }}</textarea>
+          </details>
+        {%- endif -%}
+        {%- if settings.cart_show_discount -%}
+          <details class="cart__extra">
+            <summary>{{ 'cart.discount_code' | t }}</summary>
+            <div class="cart__discount-form" data-discount-form>
+              <label class="visually-hidden" for="CartDiscount-{{ context }}">{{ 'cart.discount_code' | t }}</label>
+              <input class="field__input" type="text" id="CartDiscount-{{ context }}" autocomplete="off" data-discount-input>
+              <button type="button" class="button button--small" data-discount-apply>{{ 'cart.apply' | t }}</button>
+            </div>
+            <p class="form__error" data-discount-error hidden>{{ 'cart.discount_error' | t }}</p>
+          </details>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <dl class="cart__totals">
+      <div class="cart__row">
+        <dt>{{ 'cart.subtotal' | t }}</dt>
+        <dd>{{ cart.original_total_price | money }}</dd>
+      </div>
+      {%- for discount in cart.discount_applications -%}
+        <div class="cart__row cart__row--discount">
+          <dt>{{ discount.title | escape }}</dt>
+          <dd>&minus;{{ discount.total_allocated_amount | money }}</dd>
+        </div>
+      {%- endfor -%}
+      {%- if settings.cart_show_savings and cart.total_discount > 0 -%}
+        <div class="cart__row">
+          <dt>{{ 'cart.total_savings' | t }}</dt>
+          <dd>{{ cart.total_discount | money }}</dd>
+        </div>
+      {%- endif -%}
+      <div class="cart__row cart__row--total">
+        <dt>{{ 'cart.total' | t }}</dt>
+        <dd>{{ cart.total_price | money_with_currency }}</dd>
+      </div>
+    </dl>
+    <p class="cart__note">
+      {%- if cart.taxes_included -%}{{ 'cart.taxes_included' | t }} {% endif -%}
+      {{ settings.cart_shipping_note | escape }}
+    </p>
+
+    <form action="{{ routes.cart_url }}" method="post" class="cart__actions">
+      {%- if context == 'drawer' and settings.cart_show_view_cart -%}
+        <a href="{{ routes.cart_url }}" class="button button--outline">{{ 'cart.view_cart' | t }}</a>
+      {%- endif -%}
+      <button type="submit" name="checkout" class="button button--full">
+        <span>{{ 'cart.checkout' | t }}</span>
+        <span class="button__chip">{% render 'icon', icon: 'arrow' %}</span>
+      </button>
+    </form>
+  </div>
+{%- endif -%}

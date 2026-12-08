@@ -1,0 +1,20 @@
+{%- comment -%} Accepts: article, sizes, layout ('stacked' or 'row'), show_excerpt, eyebrow {%- endcomment -%}
+<a href="{{ article.url }}" class="article-card article-card--{{ layout | default: 'stacked' }}">
+  <div class="article-card__media">
+    {%- if article.image -%}
+      {% render 'image', image: article.image, sizes: sizes, class: 'article-card__image' %}
+    {%- else -%}
+      {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </div>
+  <div class="article-card__body">
+    {%- if eyebrow != blank -%}
+      <span class="pill pill--outline">{{ eyebrow | escape }}</span>
+    {%- endif -%}
+    <h3 class="article-card__title h4">{{ article.title | escape }}</h3>
+    {%- if show_excerpt -%}
+      <p class="article-card__excerpt">{{ article.excerpt_or_content | strip_html | truncatewords: 22 }}</p>
+    {%- endif -%}
+    <span class="text-link">{{ 'blogs.article.read_more' | t }} {% render 'icon', icon: 'arrow' %}</span>
+  </div>
+</a>

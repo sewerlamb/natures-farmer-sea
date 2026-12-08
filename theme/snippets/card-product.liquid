@@ -1,0 +1,102 @@
+{%- comment -%}
+  Product card used by every range.
+  Accepts: card_product (required), sizes, priority, heading_tag (default h3), show_badge.
+  Data: custom.tile_colour, custom.tile_image, custom.hover_image, custom.taste,
+        custom.selling_proposition, custom.primary_benefit, custom.advisory_note.
+{%- endcomment -%}
+{%- liquid
+  assign tag = heading_tag | default: 'h3'
+  assign tile_colour = card_product.metafields.custom.tile_colour.value
+  assign tile_image = card_product.metafields.custom.tile_image.value | default: card_product.featured_media.preview_image
+  assign hover_image = card_product.metafields.custom.hover_image.value
+  if hover_image == blank and card_product.media.size > 1
+    assign hover_image = card_product.media[1].preview_image
+  endif
+  assign taste = card_product.metafields.custom.taste.value
+  assign benefit = card_product.metafields.custom.primary_benefit.value
+  assign benefit_line = benefit.claim | default: card_product.metafields.custom.selling_proposition.value
+  assign single_variant = false
+  if card_product.has_only_default_variant or card_product.variants.size == 1
+    assign single_variant = true
+  endif
+  assign card_sizes = sizes | default: '(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 78vw'
+-%}
+{%- if card_product == blank -%}
+  <div class="card-product">
+    <div class="card-product__tile">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+    <div class="card-product__info">
+      <{{ tag }} class="card-product__title h4">{{ 'onboarding.product_title' | t }}</{{ tag }}>
+    </div>
+  </div>
+{%- else -%}
+  <div class="card-product" data-product-card>
+    <div class="card-product__tile"{% if tile_colour != blank %} style="--tile: {{ tile_colour }}"{% endif %}>
+      <a href="{{ card_product.url }}" class="card-product__media" tabindex="-1" aria-hidden="true">
+        {%- if tile_image != blank -%}
+          {% render 'image', image: tile_image, sizes: card_sizes, class: 'card-product__image', alt: '', priority: priority, widths: '240, 360, 480, 640, 800' %}
+          {%- if hover_image != blank -%}
+            {% render 'image', image: hover_image, sizes: card_sizes, class: 'card-product__image card-product__image--hover', alt: '', widths: '240, 360, 480, 640, 800' %}
+          {%- endif -%}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+      </a>
+      <div class="card-product__badges">
+        {%- if card_product.available == false -%}
+          <span class="pill pill--inverse">{{ settings.card_sold_out_label | escape }}</span>
+        {%- elsif card_product.compare_at_price > card_product.price -%}
+          <span class="pill pill--accent">{{ settings.card_sale_label | escape }}</span>
+        {%- elsif show_badge and badge_label != blank -%}
+          <span class="pill pill--inverse">{{ badge_label | escape }}</span>
+        {%- endif -%}
+      </div>
+      {%- if settings.card_show_taste and taste != blank -%}
+        <span class="pill pill--surface card-product__taste">{{ taste | escape }}</span>
+      {%- endif -%}
+    </div>
+
+    <div class="card-product__info">
+      <div class="card-product__heading">
+        <{{ tag }} class="card-product__title h4">
+          <a href="{{ card_product.url }}" class="card-product__link">{{ card_product.title | escape }}</a>
+        </{{ tag }}>
+        {%- if benefit != blank -%}
+          <span class="pill pill--outline">{{ benefit.name | escape }}</span>
+        {%- endif -%}
+      </div>
+      {%- if settings.card_show_rating -%}
+        {% render 'rating', product: card_product %}
+      {%- endif -%}
+      {%- if settings.card_show_benefit and benefit_line != blank -%}
+        <p class="card-product__benefit">{{ benefit_line | escape }}</p>
+      {%- endif -%}
+      {% render 'advisory', product: card_product, class: 'card-product__advisory' %}
+
+      <div class="card-product__buy">
+        {% render 'price', product: card_product, show_from: true %}
+        {%- if settings.card_show_quick_add and card_product.available -%}
+          {%- if single_variant -%}
+            <product-form class="card-product__form">
+              {%- form 'product', card_product, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                <input type="hidden" name="id" value="{{ card_product.selected_or_first_available_variant.id }}">
+                <button type="submit" class="chip-button" aria-label="{{ 'products.product.add_named' | t: title: card_product.title | escape }}">
+                  {% render 'icon', icon: 'plus' %}
+                </button>
+              {%- endform -%}
+            </product-form>
+          {%- else -%}
+            <button
+              type="button"
+              class="chip-button"
+              data-quick-view="{{ card_product.url }}"
+              aria-haspopup="dialog"
+              aria-label="{{ 'products.product.choose_options_named' | t: title: card_product.title | escape }}"
+            >
+              {% render 'icon', icon: 'plus' %}
+            </button>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}

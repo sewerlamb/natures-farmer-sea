@@ -1,0 +1,16 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "newsletter": { "type": "newsletter" },
+        "menu": { "type": "link_list" }
+      },
+      "block_order": ["newsletter", "menu"],
+      "settings": {}
+    }
+  },
+  "order": ["footer"]
+}
