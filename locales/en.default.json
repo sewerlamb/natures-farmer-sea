@@ -67,6 +67,7 @@
     },
     "video": {
       "play": "Play video: {{ title }}",
+      "shop": "Shop {{ title }}",
       "dialog": "Video"
     },
     "collection": {

@@ -62,6 +62,8 @@
       { "type": "checkbox", "id": "card_show_quick_add", "label": "Show add button", "default": true },
       { "type": "text", "id": "card_sale_label", "label": "Sale label", "default": "Sale" },
       { "type": "text", "id": "card_sold_out_label", "label": "Sold out label", "default": "Sold out" },
+      { "type": "text", "id": "card_title_strip", "label": "Words to drop from the start of card titles", "default": "Sea Moss Gel - , Hydration - ", "info": "Comma separated. \"Sea Moss Gel - The OG\" shows as \"The OG\" on cards. The product page keeps the full title." },
+      { "type": "textarea", "id": "card_design", "label": "Card design data", "info": "A stopgap until products have their Tile image, Tile colour and Primary benefit fields. One product a line: handle | image file in the theme | colour | pill | claim | note. Product fields win when they are filled in." },
       { "type": "range", "id": "low_stock_threshold", "min": 0, "max": 20, "step": 1, "label": "Low stock threshold", "default": 4 }
     ]
   },
