@@ -1,0 +1,583 @@
+{% assign order_collection = section.settings.collection %}
+
+{% if customer.b2b? %}
+  
+  <section class="wholesale-order-grid" data-wholesale-order-grid>
+    <div class="wholesale-order-toolbar">
+      <input type="search" placeholder="Search products or SKUs" data-wog-search>
+    
+      <select data-wog-sort aria-label="Sort products">
+        <option value="manual">Default order</option>
+        <option value="title-asc">Product A-Z</option>
+        <option value="title-desc">Product Z-A</option>
+        <option value="price-asc">Lowest price</option>
+        <option value="price-desc">Highest price</option>
+        <option value="sku-asc">SKU A-Z</option>
+      </select>
+
+      <button type="button" data-wog-update-top>Update cart</button>
+    </div>
+
+    <div class="wholesale-order-products">
+      {% for product in order_collection.products %}
+        <article
+          class="wholesale-product-card"
+          data-product-card
+          data-index="{{ forloop.index0 }}"
+          data-title="{{ product.title | downcase | escape }}"
+          data-price="{{ product.price_min }}"
+          data-sku="{% for variant in product.variants %}{% if forloop.first %}{{ variant.sku | downcase | escape }}{% endif %}{% endfor %}"
+          data-search="{{ product.title | downcase }} {% for variant in product.variants %}{{ variant.sku | downcase }} {% endfor %}"
+        >
+          <img
+            src="{{ product.featured_image | image_url: width: 700 }}"
+            alt="{{ product.featured_image.alt | default: product.title | escape }}"
+            width="700"
+            height="700"
+            loading="lazy"
+          >
+          <div class="wholesale-product-card__body">
+            <h3>{{ product.title }}</h3>
+            {% if product.type != blank %}
+              <p class="wholesale-product-card__type">{{ product.type }}</p>
+            {% endif %}
+
+            {% for variant in product.variants %}
+              {% assign min_qty = variant.quantity_rule.min | default: 1 %}
+              {% assign step_qty = variant.quantity_rule.increment | default: 1 %}
+              {% assign max_qty = variant.quantity_rule.max %}
+
+              <div class="wholesale-variant-row">
+                <div>
+                  <strong>{{ variant.title }}</strong>
+                  {% if variant.sku != blank %}
+                    <small>{{ variant.sku }}</small>
+                  {% endif %}
+                  <span>{{ variant.price | money }} / unit</span>
+                </div>
+
+                <input
+                  type="number"
+                  value="0"
+                  min="0"
+                  step="{{ step_qty }}"
+                  {% if max_qty != blank %}max="{{ max_qty }}"{% endif %}
+                  data-wog-qty
+                  data-variant-id="{{ variant.id }}"
+                  data-price="{{ variant.price }}"
+                  data-min="{{ min_qty }}"
+                  data-step="{{ step_qty }}"
+                >
+
+                <span data-wog-line-total>{{ 0 | money }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    <div class="wholesale-order-footer">
+      <strong>Total: <span data-wog-total>{{ 0 | money }}</span></strong>
+      <button type="button" data-wog-update-bottom>Update cart</button>
+    </div>
+    <div class="wog-modal" data-wog-modal hidden>
+      <div class="wog-modal__overlay" data-wog-modal-close></div>
+      <div class="wog-modal__panel" role="dialog" aria-modal="true" aria-labelledby="wog-modal-title">
+        <button type="button" class="wog-modal__close" data-wog-modal-close>&times;</button>
+        <h2 id="wog-modal-title">Cart updated</h2>
+        <p><span data-wog-modal-count>0</span> items are now in your cart.</p>
+        <p><strong>Total: <span data-wog-modal-total>$0.00</span></strong></p>
+
+        <div class="wog-modal__actions">
+          <button type="button" data-wog-modal-close>Keep ordering</button>
+          <a href="{{ routes.cart_url }}">View cart</a>
+          <a href="/checkout">Checkout</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+{% else %}
+  <section class="wholesale-order-grid-signin">
+    <h2>Wholesale ordering</h2>
+    <p>Please sign in with your wholesale account to order.</p>
+    <a href="{{ routes.account_login_url }}">Sign in</a>
+  </section>
+{% endif %}
+
+<style>
+  .wholesale-order-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 20px;
+  }
+
+  .wholesale-order-toolbar,
+  .wholesale-order-footer {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .wholesale-order-toolbar select {
+    width: 100%;
+    max-width: 220px;
+    padding: 12px 14px;
+    border: 1px solid #cfd8dc;
+    background: #fff;
+  }
+
+  .wholesale-order-toolbar input {
+    width: 100%;
+    max-width: 420px;
+    padding: 12px 14px;
+    border: 1px solid #cfd8dc;
+  }
+
+  .wholesale-order-toolbar button,
+  .wholesale-order-footer button {
+    padding: 12px 20px;
+    border: 1px solid #111;
+    background: #111;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .wholesale-order-products {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .wholesale-product-card {
+    border: 1px solid #111;
+    overflow: hidden;
+    background: #fff;
+    border-radius:12px;
+  }
+
+  .wholesale-product-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+  }
+
+  .wholesale-product-card__body {
+    padding: 16px;
+  }
+
+  .wholesale-product-card h3 {
+    margin: 0;
+    font-size: 18px;
+  }
+
+  .wholesale-product-card__type {
+    margin: 2px 0 16px;
+    color: #60717a;
+  }
+
+  .wholesale-variant-row {
+    display: grid;
+    grid-template-columns: 1fr 72px 82px;
+    gap: 12px;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  .wholesale-variant-row small,
+  .wholesale-variant-row span {
+    display: block;
+  }
+
+  .wog-modal[hidden] {
+    display: none;
+  }
+
+  .wog-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+  }
+
+  .wog-modal__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+  }
+
+  .wog-modal__panel {
+    position: relative;
+    width: min(420px, calc(100vw - 32px));
+    background: #fff;
+    padding: 28px;
+    border: 1px solid #111;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  }
+
+  .wog-modal__close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    border: 0;
+    background: transparent;
+    font-size: 28px;
+    cursor: pointer;
+  }
+
+  .wog-modal__actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .wog-modal__actions a,
+  .wog-modal__actions button {
+    padding: 12px 16px;
+    border: 1px solid #111;
+    background: #111;
+    color: #fff;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .wholesale-variant-row input {
+    width: 72px;
+    padding: 8px;
+    text-align: center;
+    border: 1px solid #111;
+  }
+
+  @media (max-width: 900px) {
+    .wholesale-order-products {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .wholesale-order-products {
+      grid-template-columns: 1fr;
+    }
+
+    .wholesale-order-toolbar,
+    .wholesale-order-footer {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+</style>
+
+<script>
+  (() => {
+    const root = document.querySelector("[data-wholesale-order-grid]");
+    if (!root) return;
+
+    const moneyFormat = {{ shop.money_format | json }};
+
+    const formatMoney = (cents) => {
+      const value = (cents / 100).toFixed(2);
+      return moneyFormat.replace(/\{\{\s*amount\s*\}\}/, value);
+    };
+
+    const qtyInputs = [...root.querySelectorAll("[data-wog-qty]")];
+    const totalEls = [...root.querySelectorAll("[data-wog-total]")];
+
+    const normalizeQty = (input) => {
+      let qty = Number(input.value || 0);
+      const min = Number(input.dataset.min || 1);
+      const step = Number(input.dataset.step || 1);
+      const max = input.max ? Number(input.max) : null;
+
+      if (qty <= 0) return 0;
+      if (qty < min) qty = min;
+
+      const overMin = qty - min;
+      const remainder = overMin % step;
+      if (remainder !== 0) qty += step - remainder;
+
+      if (max && qty > max) qty = max;
+      return qty;
+    };
+
+    const recalc = () => {
+      let total = 0;
+
+      qtyInputs.forEach((input) => {
+        const qty = Number(input.value || 0);
+        const price = Number(input.dataset.price || 0);
+        const lineTotal = qty * price;
+        total += lineTotal;
+
+        const lineTotalEl = input.closest(".wholesale-variant-row").querySelector("[data-wog-line-total]");
+        lineTotalEl.textContent = formatMoney(lineTotal);
+      });
+
+      totalEls.forEach((el) => {
+        el.textContent = formatMoney(total);
+      });
+    };
+
+    qtyInputs.forEach((input) => {
+      input.addEventListener("change", () => {
+        input.value = normalizeQty(input);
+        recalc();
+      });
+
+      input.addEventListener("input", recalc);
+    });
+
+    root.querySelector("[data-wog-search]")?.addEventListener("input", (event) => {
+      const term = event.target.value.trim().toLowerCase();
+
+      root.querySelectorAll("[data-product-card]").forEach((card) => {
+        card.hidden = term && !card.dataset.search.includes(term);
+      });
+    });
+
+    const productsGrid = root.querySelector(".wholesale-order-products");
+    const sortSelect = root.querySelector("[data-wog-sort]");
+
+    const sortCards = () => {
+      if (!productsGrid || !sortSelect) return;
+
+      const cards = [...productsGrid.querySelectorAll("[data-product-card]")];
+      const sortValue = sortSelect.value;
+
+      cards.sort((a, b) => {
+        if (sortValue === "manual") {
+          return Number(a.dataset.index) - Number(b.dataset.index);
+        }
+
+        if (sortValue === "title-asc") {
+          return a.dataset.title.localeCompare(b.dataset.title);
+        }
+
+        if (sortValue === "title-desc") {
+          return b.dataset.title.localeCompare(a.dataset.title);
+        }
+
+        if (sortValue === "price-asc") {
+          return Number(a.dataset.price) - Number(b.dataset.price);
+        }
+
+        if (sortValue === "price-desc") {
+          return Number(b.dataset.price) - Number(a.dataset.price);
+        }
+
+        if (sortValue === "sku-asc") {
+          return a.dataset.sku.localeCompare(b.dataset.sku);
+        }
+
+        return 0;
+      });
+
+      cards.forEach((card) => productsGrid.appendChild(card));
+    };
+
+    sortSelect?.addEventListener("change", sortCards);
+
+
+
+    const modal = document.querySelector("[data-wog-modal]");
+    const modalCount = document.querySelector("[data-wog-modal-count]");
+    const modalTotal = document.querySelector("[data-wog-modal-total]");
+    const modalCloseButtons = document.querySelectorAll("[data-wog-modal-close]");
+    const updateButtons = [
+      root.querySelector("[data-wog-update-top]"),
+      root.querySelector("[data-wog-update-bottom]")
+    ].filter(Boolean);
+
+    const loadCartQuantities = async () => {
+      try {
+        const response = await fetch("/cart.js", {
+          headers: { "Accept": "application/json" }
+        });
+
+        if (!response.ok) return;
+
+        const cart = await response.json();
+
+        const cartQuantities = new Map(
+          cart.items.map((item) => [String(item.variant_id), item.quantity])
+        );
+
+        qtyInputs.forEach((input) => {
+          const quantity = cartQuantities.get(String(input.dataset.variantId)) || 0;
+          input.value = quantity;
+        });
+
+        recalc();
+      } catch (error) {
+        console.error("Could not load cart quantities:", error);
+      }
+    };
+
+    const scheduleCartQuantityReload = () => {
+      window.clearTimeout(window.__wogCartReloadTimer);
+      window.__wogCartReloadTimer = window.setTimeout(loadCartQuantities, 300);
+    };
+
+    document.addEventListener("cart:updated", scheduleCartQuantityReload);
+    document.addEventListener("cart:change", scheduleCartQuantityReload);
+    document.addEventListener("cart:refresh", scheduleCartQuantityReload);
+    document.addEventListener("cart:drawer:close", scheduleCartQuantityReload);
+    document.addEventListener("ajaxProduct:added", scheduleCartQuantityReload);
+    document.addEventListener("theme:cart:change", scheduleCartQuantityReload);
+
+    const cartObserver = new MutationObserver(() => {
+      scheduleCartQuantityReload();
+    });
+
+    document.querySelectorAll('cart-drawer, [data-cart-drawer], .cart-drawer, #CartDrawer').forEach((drawer) => {
+      cartObserver.observe(drawer, {
+        childList: true,
+        subtree: true,
+        characterData: true
+      });
+    });
+
+    const openModal = (cart) => {
+      if (!modal || !modalCount || !modalTotal) {
+        console.error("Wholesale order modal elements were not found.");
+        return;
+      }
+
+      modalCount.textContent = cart.item_count;
+      modalTotal.textContent = formatMoney(cart.total_price);
+      modal.hidden = false;
+    };
+
+    const closeModal = () => {
+      if (modal) modal.hidden = true;
+    };
+
+    modalCloseButtons.forEach((button) => {
+      button.addEventListener("click", closeModal);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeModal();
+    });
+
+    const getCartDrawerSectionId = () => {
+      const cartDrawer = document.querySelector("#update-cart");
+      const drawerSection = cartDrawer?.closest('[id^="shopify-section-"]');
+
+      return drawerSection
+        ? drawerSection.id.replace("shopify-section-", "")
+        : null;
+    };
+
+    const refreshThemeCart = async (cart) => {
+      document.querySelectorAll(".x-cart-item-count").forEach((el) => {
+        el.textContent = cart.item_count;
+      });
+
+      const miniCart = window.Alpine?.store("xMiniCart");
+      const cartHelper = window.Alpine?.store("xCartHelper");
+
+      if (cartHelper && "currentItemCount" in cartHelper) {
+        cartHelper.currentItemCount = cart.item_count;
+      }
+
+      if (miniCart) {
+        miniCart.needReload = true;
+
+        if (typeof miniCart.reLoad === "function") {
+          await miniCart.reLoad();
+        }
+      }
+
+      document.dispatchEvent(new CustomEvent("cart:refresh", {
+        detail: { cart }
+      }));
+    };
+
+    const updateCart = async () => {
+      const updates = {};
+
+      qtyInputs.forEach((input) => {
+        const quantity = normalizeQty(input);
+        input.value = quantity;
+        updates[input.dataset.variantId] = quantity;
+      });
+
+      recalc();
+
+      updateButtons.forEach((button) => {
+        button.disabled = true;
+        button.textContent = "Updating...";
+      });
+
+      try {
+        const updateBody = { updates };
+
+        const updateResponse = await fetch("/cart/update.js", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(updateBody)
+        });
+
+        if (!updateResponse.ok) {
+          const error = await updateResponse.json().catch(() => null);
+          throw new Error(
+            error?.description ||
+            error?.message ||
+            "Some items could not be updated. Please check quantities and try again."
+          );
+        }
+
+        const cart = await updateResponse.json();
+        document.querySelectorAll(".x-cart-item-count").forEach((el) => {
+          el.textContent = cart.item_count;
+        });
+
+        await refreshThemeCart(cart);
+
+        document.dispatchEvent(new CustomEvent("cart:updated", {
+          detail: { cart }
+        }));
+
+        openModal(cart);
+        loadCartQuantities();
+      } catch (error) {
+        console.error("Wholesale cart update failed:", error);
+        alert(error.message || "The cart could not be updated. Please try again.");
+      } finally {
+        updateButtons.forEach((button) => {
+          button.disabled = false;
+          button.textContent = "Update cart";
+        });
+      }
+    };
+
+    root.querySelector("[data-wog-update-top]")?.addEventListener("click", updateCart);
+    root.querySelector("[data-wog-update-bottom]")?.addEventListener("click", updateCart);
+
+    loadCartQuantities();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Wholesale order grid",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Wholesale collection"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wholesale order grid"
+    }
+  ]
+}
+{% endschema %}

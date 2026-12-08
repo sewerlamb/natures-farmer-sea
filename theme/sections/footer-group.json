@@ -5,12 +5,49 @@
     "footer": {
       "type": "footer",
       "blocks": {
-        "newsletter": { "type": "newsletter" },
-        "menu": { "type": "link_list" }
+        "newsletter": {
+          "type": "newsletter"
+        },
+        "shop": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Shop",
+            "menu": "shop-25"
+          }
+        },
+        "discovery": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Discovery",
+            "menu": "discover-26"
+          }
+        },
+        "learn": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Learn",
+            "menu": "discover-25"
+          }
+        },
+        "support": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Support",
+            "menu": "footer"
+          }
+        }
       },
-      "block_order": ["newsletter", "menu"],
+      "block_order": [
+        "newsletter",
+        "shop",
+        "discovery",
+        "learn",
+        "support"
+      ],
       "settings": {}
     }
   },
-  "order": ["footer"]
+  "order": [
+    "footer"
+  ]
 }

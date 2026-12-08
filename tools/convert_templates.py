@@ -379,6 +379,9 @@ def convert(kind, name):
                 report.append({'template': f'{kind}.{name}', 'section': 'main-page', 'status': 'changed', 'note': 'The page title now shows, so the page has a main heading (it had none)'})
             else:
                 report.append({'template': f'{kind}.{name}', 'section': '(page)', 'status': 'check', 'note': 'No main heading on this page, same as the live site'})
+    blogs = [sections[k] for k in order if sections[k]['type'] == 'main-blog']
+    if blogs and any(has_h1(sections[k]) for k in order if sections[k]['type'] != 'main-blog'):
+        blogs[0].setdefault('settings', {})['main_heading'] = False
     out = {'sections': sections, 'order': order}
     with open(f'{DST}/templates/{kind}.{name}.json', 'w') as f:
         json.dump(out, f, indent=2, ensure_ascii=False)

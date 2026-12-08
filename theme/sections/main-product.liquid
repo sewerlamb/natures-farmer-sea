@@ -294,6 +294,9 @@
   .product__info .accordion + .accordion { border-top: 0; margin-top: calc(var(--space-4) * -1); }
   .sticky-atc { position: fixed; inset: auto 0 0; z-index: 25; background: var(--color-surface-inverse); color: var(--color-text-inverse); transform: translateY(110%); transition: transform var(--dur-mid) var(--ease); padding-bottom: env(safe-area-inset-bottom); }
   .sticky-atc.is-visible { transform: none; }
+  /* Lift floating app widgets (currency switcher, chat) clear of the bar. */
+  .doubly-float, shopify-chat, #gorgias-chat-container { transition: transform var(--duration-default, 0.25s) ease; }
+  .has-sticky-atc .doubly-float, .has-sticky-atc shopify-chat, .has-sticky-atc #gorgias-chat-container { transform: translateY(-76px); }
   .sticky-atc__inner { display: flex; align-items: center; gap: var(--space-3); padding-block: var(--space-2); }
   .sticky-atc__image { width: 48px; height: 48px; object-fit: contain; border-radius: var(--radius-thumb); background: var(--color-surface-cool); flex: none; }
   .sticky-atc__text { display: none; flex-direction: column; min-width: 0; flex: 1; }

@@ -3,7 +3,7 @@
     {% render 'breadcrumbs' %}
     <div class="section__header">
       <div>
-        <h1>{{ blog.title | escape }}</h1>
+        {%- if section.settings.main_heading -%}<h1>{{ blog.title | escape }}</h1>{%- else -%}<h2 class="h1">{{ blog.title | escape }}</h2>{%- endif -%}
         {%- if current_tags -%}<p class="text-secondary">{{ 'general.meta.tags' | t: tags: current_tags.first }}</p>{%- endif -%}
       </div>
     </div>
@@ -42,6 +42,7 @@
   "tag": "div",
   "settings": [
     { "type": "range", "id": "per_page", "min": 6, "max": 24, "step": 3, "label": "Posts per page", "default": 12 },
+    { "type": "checkbox", "id": "main_heading", "label": "Blog title is the page's main heading", "info": "Turn off when a section above already carries the main heading.", "default": true },
     { "type": "checkbox", "id": "show_tags", "label": "Show tag filter", "default": true },
     { "type": "checkbox", "id": "show_excerpt", "label": "Show excerpt", "default": true }
   ]
