@@ -30,7 +30,8 @@
         aria-controls="MegaPane-{{ pane_id }}"
         {% if tab_count == 1 %}data-pane-current{% endif %}
       >
-        {{- block.settings.label | escape -}}
+        <span>{{ block.settings.label | escape }}</span>
+        {% render 'icon', icon: 'arrow' %}
       </button>
     </li>
   {%- endfor -%}
@@ -74,11 +75,13 @@
                 {%- liquid
                   assign child_key = child.title | downcase | strip
                   assign design = ''
+                  assign tile = ''
                   for line in design_lines
                     assign parts = line | split: '|'
                     assign line_key = parts[0] | downcase | strip
                     if line_key == child_key
                       assign design = parts[1] | strip
+                      assign tile = parts[2] | strip
                     endif
                   endfor
                   assign photo = nil
@@ -89,9 +92,8 @@
                   endif
                 -%}
                 <li>
-                  <a href="{{ child.url }}" class="mega-card mega-card--tile">
-                    <span class="mega-card__title">{{ child.title | escape }}</span>
-                    <span class="mega-card__media{% if design == blank %} mega-card__media--photo{% endif %}">
+                  <a href="{{ child.url }}" class="mega-card mega-card--range"{% if tile != blank %} style="--tile: {{ tile | escape }};"{% endif %}>
+                    <span class="mega-card__media{% if design == blank %} mega-card__media--photo{% else %} mega-card__media--cutouts{% endif %}">
                       {%- if design != blank -%}
                         {%- assign files = design | split: ',' -%}
                         {%- for file in files limit: 3 -%}
@@ -101,7 +103,10 @@
                         {{ photo | image_url: width: 480 | image_tag: loading: 'lazy', alt: '', widths: '240, 360, 480', sizes: '160px' }}
                       {%- endif -%}
                     </span>
-                    <span class="mega-card__arrow" aria-hidden="true">{% render 'icon', icon: 'arrow' %}</span>
+                    <span class="mega-card__footer">
+                      <span class="mega-card__title">{{ child.title | escape }}</span>
+                      <span class="mega-card__chip" aria-hidden="true">{% render 'icon', icon: 'arrow' %}</span>
+                    </span>
                   </a>
                 </li>
               {%- endfor -%}
@@ -124,12 +129,14 @@
                   assign card_link = block.settings[link_key] | default: card_collection.url | default: link.url
                   assign card_image = block.settings[image_key]
                   assign card_design = block.settings[design_key] | strip
+                  assign colour_key = 'colour_' | append: i
+                  assign card_colour = block.settings[colour_key]
                   if card_image == blank and card_design == blank
                     assign card_image = card_collection.featured_image
                   endif
                 -%}
                 <li>
-                  <a href="{{ card_link }}" class="mega-card mega-card--photo">
+                  <a href="{{ card_link }}" class="mega-card mega-card--goal"{% if card_colour != blank and card_colour != 'rgba(0,0,0,0)' %} style="--tile: {{ card_colour }};"{% endif %}>
                     <span class="mega-card__media">
                       {%- if card_image != blank -%}
                         {{ card_image | image_url: width: 640 | image_tag: loading: 'lazy', alt: '', widths: '320, 480, 640', sizes: '220px' }}
@@ -137,8 +144,10 @@
                         <img src="{{ card_design | asset_url }}" alt="" width="1000" height="1250" loading="lazy">
                       {%- endif -%}
                     </span>
-                    <span class="mega-card__title">{{ card_title | escape }}</span>
-                    <span class="mega-card__arrow" aria-hidden="true">{% render 'icon', icon: 'arrow' %}</span>
+                    <span class="mega-card__footer">
+                      <span class="mega-card__title">{{ card_title | escape }}</span>
+                      <span class="mega-card__chip" aria-hidden="true">{% render 'icon', icon: 'arrow' %}</span>
+                    </span>
                   </a>
                 </li>
               {%- endfor -%}
@@ -161,7 +170,7 @@
                         continue
                       endif
                     -%}
-                    <li><a href="{{ help_url }}">{{ help_label | escape }}</a></li>
+                    <li><a href="{{ help_url }}">{{ help_label | escape }} {% render 'icon', icon: 'arrow' %}</a></li>
                   {%- endfor -%}
                 </ul>
               </div>
@@ -192,7 +201,10 @@
                       <span class="mega-promo__heading">{{ promo_heading | escape }}</span>
                     {%- endif -%}
                     {%- if block.settings[button_key] != blank -%}
-                      <span class="mega-promo__button">{{ block.settings[button_key] | escape }}</span>
+                      <span class="button button--small button--inverse mega-promo__button">
+                        <span>{{ block.settings[button_key] | escape }}</span>
+                        <span class="button__chip">{% render 'icon', icon: 'arrow' %}</span>
+                      </span>
                     {%- endif -%}
                   </a>
                 {%- endfor -%}
