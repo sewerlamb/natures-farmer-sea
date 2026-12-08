@@ -74,7 +74,7 @@
                 <div class="mega" data-mega-panel inert>
                   <div class="mega__sheet" id="{{ panel_id }}">
                     {%- if has_tabs -%}
-                      {% render 'mega-tabs', link: link, blocks: section.blocks, item_key: item_key, panel_index: panel_index, transition: section.settings.tab_transition %}
+                      {% render 'mega-tabs', link: link, blocks: section.blocks, item_key: item_key, panel_index: panel_index %}
                     {%- else -%}
                     <div class="mega__grid{% if has_panes %} mega__grid--panes{% endif %}{% if has_promo %} mega__grid--promo{% endif %}">
                       <ul class="mega__links" role="list">
@@ -307,18 +307,6 @@
     { "type": "text", "id": "design_logo", "label": "Design logo file", "default": "v7-logo-white.png", "info": "Shows until a logo is picked above. A file name from the theme's assets." },
     { "type": "checkbox", "id": "sentence_case", "label": "Show menu links in sentence case", "default": true, "info": "SHOP shows as Shop." },
     { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
-    {
-      "type": "select",
-      "id": "tab_transition",
-      "label": "Menu tab transition",
-      "info": "How a tabbed dropdown changes when you move between its tabs.",
-      "options": [
-        { "value": "fade", "label": "Crossfade" },
-        { "value": "rise", "label": "Rise" },
-        { "value": "slide", "label": "Slide" }
-      ],
-      "default": "fade"
-    },
     { "type": "checkbox", "id": "overlap_home", "label": "Float over the first section on the home page", "default": true }
   ],
   "blocks": [
