@@ -432,12 +432,80 @@
     showPane(link) {
       const panel = link.closest('[data-mega-panel]');
       if (!panel || link.hasAttribute('data-pane-current')) return;
+      const transition = this.prepareTabTransition(link);
       panel.querySelectorAll('[data-pane]').forEach((other) => other.toggleAttribute('data-pane-current', other === link));
       panel.querySelectorAll('[data-pane-id]').forEach((pane) => {
         const active = pane.dataset.paneId === link.dataset.pane;
         pane.toggleAttribute('data-active', active);
         pane.inert = !active;
       });
+      transition?.();
+    }
+
+    /* Switching tabs in a tabbed dropdown animates in the style set by the header's "Menu tab transition" setting
+       (data-tab-transition): fade crossfades, rise brings the new tiles up one after another, slide moves the
+       content up or down with the tab. The panes' height glides between tabs in every style. Called before the
+       switch, to measure where things are; returns what to run after it, or nothing when it shouldn't animate. */
+    prepareTabTransition(link) {
+      const tabs = link.closest('[data-tab-transition]');
+      const panes = tabs?.querySelector('.mega-tabs__panes');
+      const previous = panes?.querySelector('[data-pane-id][data-active]');
+      if (!previous) return null;
+
+      // Pick up from wherever the last switch had got to, then stop it
+      const startHeight = panes.offsetHeight;
+      const { opacity, transform } = getComputedStyle(previous);
+      this.tabAnimations?.forEach((animation) => animation.cancel());
+      this.tabAnimations = [];
+      panes.querySelectorAll('[data-leaving]').forEach((pane) => pane.removeAttribute('data-leaving'));
+      panes.removeAttribute('data-animating');
+
+      const open = link.closest('.header__item')?.querySelector('[data-mega-toggle]')?.getAttribute('aria-expanded') === 'true';
+      if (!open || reducedMotion.matches || !this.desktop.matches) return null;
+
+      const SHEET = 'cubic-bezier(0.7, 0, 0.2, 1)';
+      const FADE = 'cubic-bezier(0.3, 1, 0.3, 1)';
+      const RISE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+      const run = (element, keyframes, options) => {
+        const animation = element.animate(keyframes, { fill: 'backwards', ...options });
+        this.tabAnimations.push(animation);
+        return animation;
+      };
+
+      return () => {
+        const next = panes.querySelector('[data-pane-id][data-active]');
+        const order = [...panes.querySelectorAll('[data-pane-id]')];
+        const direction = order.indexOf(next) > order.indexOf(previous) ? 1 : -1;
+
+        // The old pane stays on show, laid over the new one, while it leaves
+        previous.setAttribute('data-leaving', '');
+        panes.setAttribute('data-animating', '');
+        const height = run(panes, { height: [`${startHeight}px`, `${panes.offsetHeight}px`] }, { duration: 500, easing: SHEET });
+
+        const leaving = [];
+        const leave = (keyframes, options) => leaving.push(run(previous, keyframes, { fill: 'forwards', ...options }));
+        const style = tabs.dataset.tabTransition;
+        if (style === 'slide') {
+          leave({ transform: [transform, `translateY(${direction * -32}px)`] }, { duration: 600, easing: SHEET });
+          leave({ opacity: [opacity, 0] }, { duration: 250, easing: 'linear' });
+          run(next, { transform: [`translateY(${direction * 32}px)`, 'none'] }, { duration: 600, easing: SHEET });
+          run(next, { opacity: [0, 1] }, { duration: 450, delay: 100, easing: FADE });
+        } else if (style === 'rise') {
+          leave({ opacity: [opacity, 0] }, { duration: 150, easing: 'linear' });
+          next.querySelectorAll('.mega-cards > li, .mega-help__links .mega__eyebrow, .mega-help__links li, .mega-promo').forEach((item, index) => {
+            run(item, { opacity: [0, 1], transform: ['translateY(16px)', 'none'] }, { duration: 500, delay: 60 + index * 45, easing: RISE });
+          });
+        } else {
+          leave({ opacity: [opacity, 0] }, { duration: 200, easing: 'linear' });
+          run(next, { opacity: [0, 1] }, { duration: 400, delay: 100, easing: FADE });
+        }
+
+        Promise.all(leaving.map((animation) => animation.finished)).then(() => {
+          previous.removeAttribute('data-leaving');
+          leaving.forEach((animation) => animation.cancel());
+        }).catch(() => {});
+        height.finished.then(() => panes.removeAttribute('data-animating')).catch(() => {});
+      };
     }
 
     onPaneKeydown(event) {
@@ -707,4 +775,43 @@
     dialog.showModal();
     dialog.addEventListener('close', () => { frame.replaceChildren(); trigger.focus(); }, { once: true });
   });
+
+  /* TEMPORARY, remove once a menu tab transition is chosen (with the .transition-picker styles in base.css):
+     a switcher on the preview for trying the transitions. Add ?transition-picker to the address to show it; it
+     stays for the rest of the visit. The choice lasts the visit too, and doesn't change the header setting. */
+  (() => {
+    const ON = 'nfs-transition-picker';
+    const CHOICE = 'nfs-tab-transition';
+    if (new URLSearchParams(window.location.search).has('transition-picker')) sessionStorage.setItem(ON, '1');
+    if (!sessionStorage.getItem(ON) || !document.querySelector('[data-tab-transition]')) return;
+
+    const options = { fade: 'Crossfade', rise: 'Rise', slide: 'Slide' };
+    const apply = (value) => {
+      document.querySelectorAll('[data-tab-transition]').forEach((tabs) => { tabs.dataset.tabTransition = value; });
+      picker.querySelectorAll('[data-value]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.value === value)));
+    };
+
+    const picker = document.createElement('div');
+    picker.className = 'transition-picker';
+    picker.setAttribute('role', 'group');
+    picker.setAttribute('aria-label', 'Menu tab transition');
+    picker.innerHTML = `<span class="transition-picker__label">Tab transition</span>${Object.entries(options)
+      .map(([value, label], index) => `<button type="button" data-value="${value}"><span>${index + 1}</span> ${label}</button>`)
+      .join('')}<button type="button" class="transition-picker__close" aria-label="Hide the switcher">&times;</button>`;
+    picker.addEventListener('click', (event) => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      if (button.classList.contains('transition-picker__close')) {
+        sessionStorage.removeItem(ON);
+        picker.remove();
+        return;
+      }
+      sessionStorage.setItem(CHOICE, button.dataset.value);
+      apply(button.dataset.value);
+    });
+    document.body.append(picker);
+
+    const saved = sessionStorage.getItem(CHOICE);
+    apply(options[saved] ? saved : document.querySelector('[data-tab-transition]').dataset.tabTransition);
+  })();
 })();
