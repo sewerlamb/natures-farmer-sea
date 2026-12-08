@@ -1,0 +1,66 @@
+{%- comment -%} Numbered steps or ways to use, with an optional photo per step. {%- endcomment -%}
+<section class="section">
+  <div class="steps scheme-{{ section.settings.scheme }}{% if section.settings.scheme != 'salt' %} section--band steps--band{% endif %}">
+    <div class="page-width">
+      <div class="section__header">
+        <div>
+          {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}
+          {%- if section.settings.text != blank -%}<p class="lead text-secondary">{{ section.settings.text | escape }}</p>{%- endif -%}
+        </div>
+      </div>
+      <ol class="steps__list" role="list">
+        {%- for block in section.blocks -%}
+          <li class="steps__item" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              <div class="steps__media">{% render 'image', image: block.settings.image, sizes: '(min-width: 768px) 33vw, 100vw', widths: '360, 480, 720, 960' %}</div>
+            {%- endif -%}
+            {%- if section.settings.show_numbers -%}<span class="pill pill--outline" aria-hidden="true">{{ forloop.index }}</span>{%- endif -%}
+            <h3 class="h4">{{ block.settings.title | escape }}</h3>
+            {%- if block.settings.text != blank -%}<div class="rte text-secondary">{{ block.settings.text }}</div>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ol>
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link }}" class="text-link steps__link">{{ section.settings.button_label | escape }} {% render 'icon', icon: 'arrow' %}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .steps--band { padding-block: var(--space-7); }
+  .steps__list { display: grid; gap: var(--space-6) var(--gutter); }
+  .steps__item { display: grid; gap: var(--space-3); align-content: start; justify-items: start; }
+  .steps__media { width: 100%; aspect-ratio: 4 / 3; border-radius: var(--radius-card); overflow: hidden; margin-bottom: var(--space-2); }
+  .steps__media img { width: 100%; height: 100%; object-fit: cover; }
+  .steps__link { margin-top: var(--space-5); }
+  @media (min-width: 768px) { .steps__list { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); } .steps--band { padding-block: var(--space-8); } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Steps",
+  "tag": "div",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Two tablespoons. Three <em>easy</em> ways." },
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "checkbox", "id": "show_numbers", "label": "Show step numbers", "default": false },
+    { "type": "text", "id": "button_label", "label": "Link label" },
+    { "type": "url", "id": "button_link", "label": "Link" },
+    { "type": "select", "id": "scheme", "label": "Colour scheme", "default": "salt", "options": [{ "value": "salt", "label": "Salt" }, { "value": "sand", "label": "Sand" }, { "value": "cool", "label": "Cool" }, { "value": "deep", "label": "Deep Sea" }] }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Step title" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Describe this step in a sentence.</p>" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Steps", "blocks": [{ "type": "step" }, { "type": "step" }, { "type": "step" }] }]
+}
+{% endschema %}

@@ -1,0 +1,52 @@
+<section class="section">
+  <div class="newsletter-section scheme-{{ section.settings.scheme }} section--band">
+    <div class="page-width newsletter-section__inner">
+      <div>
+        {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}
+        {%- if section.settings.text != blank -%}<div class="rte">{{ section.settings.text }}</div>{%- endif -%}
+      </div>
+      <div class="newsletter-section__form">
+        {%- for block in section.blocks -%}{% render block %}{%- endfor -%}
+        {%- if section.settings.show_form -%}
+          {%- assign form_id = 'Newsletter-' | append: section.id -%}
+          {%- form 'customer', id: form_id -%}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            {%- if form.posted_successfully? -%}
+              <p role="status" tabindex="-1" autofocus>{{ 'newsletter.success' | t }}</p>
+            {%- else -%}
+              <div class="newsletter-section__row">
+                <label class="visually-hidden" for="{{ form_id }}-email">{{ 'newsletter.label' | t }}</label>
+                <input type="email" name="contact[email]" id="{{ form_id }}-email" class="field__input" autocomplete="email" autocapitalize="off" required placeholder="{{ 'newsletter.placeholder' | t }}" value="{{ form.email }}" {% if form.errors %}aria-invalid="true" aria-describedby="{{ form_id }}-error"{% endif %}>
+                <button type="submit" class="button">{{ 'newsletter.button' | t }}</button>
+              </div>
+              {%- if form.errors -%}<p id="{{ form_id }}-error" class="form-error" role="alert">{{ 'newsletter.error' | t }}</p>{%- endif -%}
+            {%- endif -%}
+          {%- endform -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .newsletter-section__inner { display: grid; gap: var(--space-5); padding-block: var(--space-7); }
+  .newsletter-section__row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .newsletter-section__row input { flex: 1 1 220px; min-height: 52px; padding: 12px 20px; border-radius: var(--radius-pill); border: 1px solid var(--color-text-secondary); background: var(--color-surface); color: var(--color-text); }
+  .newsletter-section__row .button { padding-right: 24px; }
+  @media (min-width: 1024px) { .newsletter-section__inner { grid-template-columns: 1fr 1fr; align-items: center; gap: var(--space-8); } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Email signup",
+  "tag": "div",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Good things from the sea to your spoon." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "checkbox", "id": "show_form", "label": "Show the built-in signup form", "default": true, "info": "Turn off if you add a Klaviyo form block instead." },
+    { "type": "select", "id": "scheme", "label": "Colour scheme", "default": "cool", "options": [{ "value": "salt", "label": "Salt" }, { "value": "sand", "label": "Sand" }, { "value": "cool", "label": "Cool" }, { "value": "deep", "label": "Deep Sea" }] }
+  ],
+  "blocks": [{ "type": "@app" }],
+  "presets": [{ "name": "Email signup" }]
+}
+{% endschema %}

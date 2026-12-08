@@ -1,0 +1,52 @@
+<section class="section">
+  <div class="rich-text scheme-{{ section.settings.scheme }}{% if section.settings.scheme != 'salt' %} section--band rich-text--band{% endif %}">
+    <div class="page-width rich-text__inner rich-text__inner--{{ section.settings.align }}">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'label' -%}
+            <p class="label text-secondary" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</p>
+          {%- when 'heading' -%}
+            {%- if block.settings.as_h1 -%}
+              <h1 {{ block.shopify_attributes }}>{{ block.settings.heading }}</h1>
+            {%- else -%}
+              <h2 {{ block.shopify_attributes }}>{{ block.settings.heading }}</h2>
+            {%- endif -%}
+          {%- when 'text' -%}
+            <div class="rte{% if block.settings.large %} lead{% endif %}" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+          {%- when 'button' -%}
+            {%- if block.settings.label != blank -%}
+              <a href="{{ block.settings.link }}" class="button" {{ block.shopify_attributes }}>
+                <span>{{ block.settings.label | escape }}</span>
+                <span class="button__chip">{% render 'icon', icon: 'arrow' %}</span>
+              </a>
+            {%- endif -%}
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .rich-text--band { padding-block: var(--space-7); }
+  .rich-text__inner { display: grid; gap: var(--space-4); justify-items: start; }
+  .rich-text__inner > * { max-width: 760px; }
+  .rich-text__inner--center { justify-items: center; text-align: center; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Rich text",
+  "tag": "div",
+  "settings": [
+    { "type": "select", "id": "align", "label": "Alignment", "default": "left", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Centre" }] },
+    { "type": "select", "id": "scheme", "label": "Colour scheme", "default": "salt", "options": [{ "value": "salt", "label": "Salt" }, { "value": "sand", "label": "Sand" }, { "value": "cool", "label": "Cool" }, { "value": "deep", "label": "Deep Sea" }] }
+  ],
+  "blocks": [
+    { "type": "label", "name": "Small label", "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "Label" }] },
+    { "type": "heading", "name": "Heading", "settings": [{ "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Talk about your brand" }, { "type": "checkbox", "id": "as_h1", "label": "This is the page's main heading", "default": false }] },
+    { "type": "text", "name": "Text", "settings": [{ "type": "richtext", "id": "text", "label": "Text", "default": "<p>Share details about your products, your story or an offer.</p>" }, { "type": "checkbox", "id": "large", "label": "Large text", "default": false }] },
+    { "type": "button", "name": "Button", "settings": [{ "type": "text", "id": "label", "label": "Label", "default": "Shop now" }, { "type": "url", "id": "link", "label": "Link" }] }
+  ],
+  "presets": [{ "name": "Rich text", "blocks": [{ "type": "heading" }, { "type": "text" }] }]
+}
+{% endschema %}

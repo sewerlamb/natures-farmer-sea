@@ -1,0 +1,105 @@
+{%- comment -%}
+  Video reviews. Each story is a YouTube video with a cover image. The player loads only on tap.
+  A linked product adds a small buy row under the story.
+{%- endcomment -%}
+<section class="section">
+  <div class="page-width">
+    <div class="section__header">
+      <div>
+        {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}
+        {%- if section.settings.text != blank -%}<p class="lead text-secondary">{{ section.settings.text | escape }}</p>{%- endif -%}
+      </div>
+    </div>
+    <ul class="rail video-reviews" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign story_title = block.settings.title | default: block.settings.product.title | default: section.settings.heading | strip_html -%}
+        <li class="video-story" {{ block.shopify_attributes }}>
+          <button type="button" class="video-story__play" {% if block.settings.video_id != blank %}data-video-id="{{ block.settings.video_id | escape }}" data-video-title="{{ story_title | escape }}"{% else %}disabled{% endif %} aria-label="{{ 'sections.video.play' | t: title: story_title | escape }}">
+            {%- if block.settings.cover != blank -%}
+              {% render 'image', image: block.settings.cover, alt: '', sizes: '(min-width: 1024px) 25vw, 78vw', widths: '360, 480, 720' %}
+            {%- elsif block.settings.video_id != blank -%}
+              <img src="https://i.ytimg.com/vi/{{ block.settings.video_id | url_encode }}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+            {%- else -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+            <span class="video-story__icon">{% render 'icon', icon: 'play' %}</span>
+            {%- if block.settings.quote != blank -%}<span class="video-story__quote">{{ block.settings.quote | escape }}</span>{%- endif -%}
+          </button>
+          {%- if block.settings.product != blank -%}
+            {%- assign story_product = block.settings.product -%}
+            <div class="video-story__product">
+              <a href="{{ story_product.url }}" class="video-story__link">
+                {%- if story_product.featured_media -%}
+                  {{ story_product.featured_media.preview_image | image_url: width: 96 | image_tag: loading: 'lazy', alt: '', width: 48, height: 48 }}
+                {%- endif -%}
+                <span>
+                  <span class="video-story__name">{{ story_product.title | escape }}</span>
+                  {% render 'price', product: story_product, show_from: true %}
+                </span>
+              </a>
+              {%- if story_product.available -%}
+                {%- if story_product.has_only_default_variant -%}
+                  <product-form>
+                    {%- form 'product', story_product, id: nil, novalidate: 'novalidate' -%}
+                      <input type="hidden" name="id" value="{{ story_product.selected_or_first_available_variant.id }}">
+                      <button type="submit" class="chip-button" data-add-button aria-label="{{ 'products.product.add_named' | t: title: story_product.title | escape }}">{% render 'icon', icon: 'plus' %}</button>
+                    {%- endform -%}
+                  </product-form>
+                {%- else -%}
+                  <button type="button" class="chip-button" data-quick-view="{{ story_product.url }}" aria-label="{{ 'products.product.choose_options_named' | t: title: story_product.title | escape }}">{% render 'icon', icon: 'plus' %}</button>
+                {%- endif -%}
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+  <dialog class="video-dialog" data-video-dialog aria-label="{{ 'sections.video.dialog' | t }}">
+    <form method="dialog"><button class="icon-button video-dialog__close" aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', icon: 'close' %}</button></form>
+    <div class="video-dialog__frame" data-video-frame></div>
+  </dialog>
+</section>
+
+{% stylesheet %}
+  .video-story { display: grid; gap: var(--space-3); align-content: start; }
+  .video-story__play { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; padding: 0; border-radius: var(--radius-card); overflow: hidden; background: var(--color-surface-cool); }
+  .video-story__play img, .video-story__play svg.placeholder-svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .video-story__icon { position: absolute; top: var(--space-4); right: var(--space-4); width: 44px; height: 44px; border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-text); display: flex; align-items: center; justify-content: center; }
+  .video-story__quote { position: absolute; inset: auto 0 0; padding: var(--space-7) var(--space-4) var(--space-4); background: linear-gradient(180deg, rgb(11 55 75 / 0%), rgb(11 55 75 / 80%)); color: var(--color-text-inverse); text-align: left; font-family: var(--font-heading); font-size: 18px; line-height: 1.25; }
+  .video-story__product { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+  .video-story__link { display: flex; align-items: center; gap: var(--space-3); min-height: 48px; text-decoration: none; min-width: 0; }
+  .video-story__link img { width: 48px; height: 48px; object-fit: contain; border-radius: var(--radius-thumb); background: var(--color-surface-cool); flex: none; }
+  .video-story__name { display: block; font-weight: 600; font-size: 14px; }
+  .video-dialog { width: min(100% - 32px, 420px); padding: 0; border: 0; border-radius: var(--radius-card); background: #000; overflow: hidden; }
+  .video-dialog::backdrop { background: rgb(11 55 75 / 70%); }
+  .video-dialog__frame { aspect-ratio: 9 / 16; }
+  .video-dialog__frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .video-dialog__close { position: absolute; top: 8px; right: 8px; z-index: 1; background: var(--color-surface); color: var(--color-text); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Video reviews",
+  "tag": "div",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Hear it from people who <em>actually</em> eat it" },
+    { "type": "text", "id": "text", "label": "Text" }
+  ],
+  "blocks": [
+    {
+      "type": "story",
+      "name": "Story",
+      "settings": [
+        { "type": "text", "id": "video_id", "label": "YouTube video ID", "info": "The part after /shorts/ or v= in the link." },
+        { "type": "image_picker", "id": "cover", "label": "Cover image" },
+        { "type": "text", "id": "title", "label": "Title", "info": "Read out to screen readers." },
+        { "type": "text", "id": "quote", "label": "Quote" },
+        { "type": "product", "id": "product", "label": "Product" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Video reviews", "blocks": [{ "type": "story" }, { "type": "story" }, { "type": "story" }, { "type": "story" }] }]
+}
+{% endschema %}

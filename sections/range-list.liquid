@@ -1,0 +1,112 @@
+{%- comment -%}
+  Shop by range. Reads Range metaobjects (type "range") so a new range appears with no code.
+  Manual tiles are a fallback and can be mixed in.
+{%- endcomment -%}
+{%- liquid
+  assign ranges = shop.metaobjects.range.values | sort: 'sort_order'
+  assign use_ranges = false
+  if section.settings.source == 'ranges' and ranges.size > 0
+    assign use_ranges = true
+  endif
+-%}
+<section class="section">
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <div class="section__header"><h2>{{ section.settings.heading }}</h2></div>
+    {%- endif -%}
+    <ul class="range-list" role="list">
+      {%- if use_ranges -%}
+        {%- for range in ranges -%}
+          <li>
+            <a href="{{ range.collection.value.url }}" class="range-tile">
+              <span class="range-tile__media">
+                {%- if range.image.value != blank -%}
+                  {% render 'image', image: range.image.value, alt: range.image_alt.value, sizes: '(min-width: 1024px) 33vw, 100vw', widths: '480, 720, 960, 1280' %}
+                {%- endif -%}
+              </span>
+              <span class="range-tile__body">
+                <span class="h3">{{ range.name.value | escape }}</span>
+                {%- if range.tagline.value != blank -%}<span>{{ range.tagline.value | escape }}</span>{%- endif -%}
+                <span class="button button--small">
+                  <span>{{ range.button_label.value | default: range.name.value | escape }}</span>
+                  <span class="button__chip">{% render 'icon', icon: 'arrow' %}</span>
+                </span>
+              </span>
+            </a>
+          </li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}>
+            <a href="{{ block.settings.collection.url | default: '#' }}" class="range-tile">
+              <span class="range-tile__media">
+                {%- assign tile_image = block.settings.image | default: block.settings.collection.featured_image -%}
+                {%- if tile_image != blank -%}
+                  {% render 'image', image: tile_image, sizes: '(min-width: 1024px) 33vw, 100vw', widths: '480, 720, 960, 1280' %}
+                {%- else -%}
+                  {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                {%- endif -%}
+              </span>
+              <span class="range-tile__body">
+                <span class="h3">{{ block.settings.title | default: block.settings.collection.title | escape }}</span>
+                {%- if block.settings.text != blank -%}<span>{{ block.settings.text | escape }}</span>{%- endif -%}
+                {%- if block.settings.button_label != blank -%}
+                  <span class="button button--small">
+                    <span>{{ block.settings.button_label | escape }}</span>
+                    <span class="button__chip">{% render 'icon', icon: 'arrow' %}</span>
+                  </span>
+                {%- endif -%}
+              </span>
+            </a>
+          </li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  </div>
+</section>
+
+{% stylesheet %}
+  .range-list { display: grid; gap: var(--gutter); }
+  .range-tile { position: relative; display: flex; align-items: flex-end; min-height: 320px; border-radius: var(--radius-card); overflow: hidden; text-decoration: none; background: var(--color-surface-cool); color: var(--color-text-inverse); }
+  .range-tile__media, .range-tile__media img, .range-tile__media svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .range-tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(11 55 75 / 0%) 40%, rgb(11 55 75 / 75%) 100%); }
+  .range-tile__body { position: relative; z-index: 1; display: grid; gap: var(--space-2); justify-items: start; padding: var(--space-5); }
+  .range-tile__body .button { margin-top: var(--space-2); background: var(--color-action-inverse); color: var(--color-surface-inverse); }
+  @media (min-width: 768px) { .range-list { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } .range-tile { min-height: 480px; } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Shop by range",
+  "tag": "div",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Shop by range" },
+    {
+      "type": "select",
+      "id": "source",
+      "label": "Tiles come from",
+      "options": [
+        { "value": "ranges", "label": "Range entries (Content, Metaobjects)" },
+        { "value": "blocks", "label": "The tiles added below" }
+      ],
+      "default": "ranges",
+      "info": "With Range entries, a new range shows up here by itself. If there are no Range entries yet, the tiles below are used."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "text", "label": "Text" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop now" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Shop by range", "blocks": [{ "type": "tile" }, { "type": "tile" }, { "type": "tile" }] }]
+}
+{% endschema %}
