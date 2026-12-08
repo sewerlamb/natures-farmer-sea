@@ -1,6 +1,7 @@
 {%- comment -%}
-  Tabbed dropdown for one top-level menu item, laid out like Huel's Shop menu: a tinted rail of tabs on
-  the left with a "Shop all" button at the bottom, and the hovered (or focused) tab's content on the right.
+  Tabbed dropdown for one top-level menu item, laid out like Huel's Shop menu: a column of tabs on the left,
+  set like the other dropdowns' links, with a "Shop all" button at the bottom, and the hovered (or focused)
+  tab's content on the right.
   The tabs are the header's "Menu tab" blocks set to this menu item, in block order:
   - collections: a card for each link under the menu item in the menu
   - goals: up to four photo cards
@@ -30,8 +31,7 @@
         aria-controls="MegaPane-{{ pane_id }}"
         {% if tab_count == 1 %}data-pane-current{% endif %}
       >
-        <span>{{ block.settings.label | escape }}</span>
-        {% render 'icon', icon: 'arrow' %}
+        {{- block.settings.label | escape -}}
       </button>
     </li>
   {%- endfor -%}
