@@ -1,49 +1,58 @@
 <footer class="footer scheme-deep">
-  <div class="page-width">
+  {%- if section.settings.design_logo != blank -%}
+    <img class="footer__watermark" src="{{ section.settings.design_logo | asset_url }}" alt="" aria-hidden="true" loading="lazy" width="500" height="111">
+  {%- endif -%}
+  <div class="page-width footer__inner">
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'newsletter' -%}
+        <div class="footer__head" {{ block.shopify_attributes }}>
+          {%- if block.settings.heading != blank -%}
+            <h2 class="footer__heading">{{ block.settings.heading }}</h2>
+          {%- endif -%}
+          <div class="footer__newsletter">
+            {%- if block.settings.text != blank -%}
+              <p>{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+            {%- form 'customer', id: 'FooterNewsletter', class: 'newsletter-form' -%}
+              <input type="hidden" name="contact[tags]" value="newsletter">
+              {%- if form.posted_successfully? -%}
+                <p class="form__success" role="status" tabindex="-1" autofocus>{{ 'newsletter.success' | t }}</p>
+              {%- else -%}
+                <div class="newsletter-form__row">
+                  <label class="visually-hidden" for="FooterEmail">{{ 'newsletter.label' | t }}</label>
+                  <input
+                    class="newsletter-form__input"
+                    id="FooterEmail"
+                    type="email"
+                    name="contact[email]"
+                    value="{{ form.email }}"
+                    placeholder="{{ block.settings.placeholder | default: 'Your email' | escape }}"
+                    autocomplete="email"
+                    autocapitalize="off"
+                    required
+                    {% if form.errors %}aria-invalid="true" aria-describedby="FooterEmailError"{% endif %}
+                  >
+                  <button type="submit" class="newsletter-form__button">{{ block.settings.button_label | default: 'Sign up' | escape }}</button>
+                </div>
+                {%- if form.errors -%}
+                  <p class="form__error" id="FooterEmailError" role="alert">{{ 'newsletter.error' | t }}</p>
+                {%- endif -%}
+              {%- endif -%}
+            {%- endform -%}
+            {%- if block.settings.small_print != blank -%}
+              <div class="footer__small rte">{{ block.settings.small_print }}</div>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+
     <div class="footer__top">
       {%- for block in section.blocks -%}
         {%- case block.type -%}
-          {%- when 'newsletter' -%}
-            <div class="footer__newsletter" {{ block.shopify_attributes }}>
-              {%- if block.settings.heading != blank -%}
-                <h2 class="h3">{{ block.settings.heading }}</h2>
-              {%- endif -%}
-              {%- if block.settings.text != blank -%}
-                <p>{{ block.settings.text | escape }}</p>
-              {%- endif -%}
-              {%- form 'customer', id: 'FooterNewsletter', class: 'newsletter-form' -%}
-                <input type="hidden" name="contact[tags]" value="newsletter">
-                {%- if form.posted_successfully? -%}
-                  <p class="form__success" role="status" tabindex="-1" autofocus>{{ 'newsletter.success' | t }}</p>
-                {%- else -%}
-                  <div class="newsletter-form__row">
-                    <label class="visually-hidden" for="FooterEmail">{{ 'newsletter.label' | t }}</label>
-                    <input
-                      class="newsletter-form__input"
-                      id="FooterEmail"
-                      type="email"
-                      name="contact[email]"
-                      value="{{ form.email }}"
-                      placeholder="{{ 'newsletter.placeholder' | t }}"
-                      autocomplete="email"
-                      autocapitalize="off"
-                      required
-                      {% if form.errors %}aria-invalid="true" aria-describedby="FooterEmailError"{% endif %}
-                    >
-                    <button type="submit" class="chip-button chip-button--inverse" aria-label="{{ 'newsletter.button' | t }}">{% render 'icon', icon: 'arrow' %}</button>
-                  </div>
-                  {%- if form.errors -%}
-                    <p class="form__error" id="FooterEmailError" role="alert">{{ 'newsletter.error' | t }}</p>
-                  {%- endif -%}
-                {%- endif -%}
-              {%- endform -%}
-              {%- if block.settings.small_print != blank -%}
-                <div class="footer__small rte">{{ block.settings.small_print }}</div>
-              {%- endif -%}
-            </div>
           {%- when 'link_list' -%}
-            <nav class="footer__column" aria-label="{{ block.settings.menu.title | escape }}" {{ block.shopify_attributes }}>
-              <h2 class="label">{{ block.settings.heading | default: block.settings.menu.title | escape }}</h2>
+            <nav class="footer__column" aria-label="{{ block.settings.heading | default: block.settings.menu.title | escape }}" {{ block.shopify_attributes }}>
+              <h2 class="footer__column-title">{{ block.settings.heading | default: block.settings.menu.title | escape }}</h2>
               <ul role="list">
                 {%- for link in block.settings.menu.links -%}
                   <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
@@ -52,7 +61,7 @@
             </nav>
           {%- when 'text' -%}
             <div class="footer__column" {{ block.shopify_attributes }}>
-              {%- if block.settings.heading != blank -%}<h2 class="label">{{ block.settings.heading | escape }}</h2>{%- endif -%}
+              {%- if block.settings.heading != blank -%}<h2 class="footer__column-title">{{ block.settings.heading | escape }}</h2>{%- endif -%}
               <div class="rte">{{ block.settings.text }}</div>
             </div>
           {%- when 'image' -%}
@@ -70,20 +79,65 @@
     {%- endif -%}
 
     <div class="footer__bottom">
-      {% render 'social-icons' %}
-      <p class="footer__legal">
-        &copy; {{ 'now' | date: '%Y' }} {{ section.settings.business_name | default: shop.name | escape }}
-      </p>
-      {%- if section.settings.legal_menu != blank -%}
-        <ul class="footer__legal-links" role="list">
-          {%- for link in section.settings.legal_menu.links -%}
-            <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
-          {%- endfor -%}
-        </ul>
-      {%- endif -%}
+      <a href="{{ routes.root_url }}" class="footer__logo">
+        {%- if section.settings.logo != blank -%}
+          {% render 'image', image: section.settings.logo, sizes: '162px', widths: '162, 324', alt: shop.name %}
+        {%- elsif section.settings.design_logo != blank -%}
+          <img src="{{ section.settings.design_logo | asset_url }}" alt="{{ shop.name | escape }}" width="500" height="111" loading="lazy">
+        {%- else -%}
+          {{ shop.name | escape }}
+        {%- endif -%}
+      </a>
+      <div class="footer__bottom-links">
+        {% render 'social-icons' %}
+        <p class="footer__legal">
+          &copy; {{ 'now' | date: '%Y' }} {{ section.settings.business_name | default: shop.name | escape }}
+        </p>
+        {%- if section.settings.legal_menu != blank -%}
+          <ul class="footer__legal-links" role="list">
+            {%- for link in section.settings.legal_menu.links -%}
+              <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
     </div>
   </div>
 </footer>
+
+{% stylesheet %}
+  .footer { position: relative; overflow: hidden; padding-block: 56px 24px; margin-top: var(--section-space); }
+  .footer__inner { position: relative; z-index: 1; }
+  .footer__watermark { position: absolute; z-index: 0; pointer-events: none; width: 1800px; max-width: none; left: 40%; bottom: -60px; opacity: 0.05; }
+  .footer__head { display: grid; gap: 32px; padding-bottom: 48px; }
+  .footer__heading { font-size: 36px; line-height: 1.15; }
+  .footer__heading em { font-style: italic; }
+  .footer__newsletter { display: grid; gap: 14px; max-width: 520px; }
+  .footer__newsletter p { margin: 0; }
+  .footer .newsletter-form__row { border: 0; display: flex; gap: 8px; padding: 6px; border-radius: 999px; background: rgb(253 249 246 / 12%); }
+  .footer .newsletter-form__input { flex: 1; min-width: 0; min-height: 44px; padding: 0 16px; border: 0; background: transparent; color: inherit; font: inherit; }
+  .footer .newsletter-form__input::placeholder { color: rgb(253 249 246 / 70%); }
+  .footer .newsletter-form__input:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 999px; }
+  .newsletter-form__button { min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--color-background, #FDF9F6); color: #0B374B; font: inherit; font-weight: 500; cursor: pointer; }
+  .footer__top { display: grid; gap: 32px var(--gutter); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer__column-title { font-family: var(--font-body-family, inherit); font-size: 16px; font-weight: 600; line-height: 1.4; margin: 0 0 4px; }
+  .footer__column ul { display: grid; margin: 0; padding: 0; }
+  .footer__column a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer__disclaimer { margin-top: 48px; padding-top: 0; border-top: 0; max-width: 900px; font-size: 12px; }
+  .footer__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 24px; padding-top: 24px; border-top: 1px solid rgb(253 249 246 / 20%); font-size: 14px; }
+  .footer__logo { display: inline-flex; }
+  .footer__logo img { width: 140px; height: auto; }
+  .footer__bottom-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+  @media (min-width: 1024px) {
+    .footer { padding-block: 72px 24px; }
+    .footer__watermark { width: 3365px; left: 806px; bottom: -240px; }
+    .footer__head { grid-template-columns: minmax(0, 604px) minmax(0, 400px); column-gap: 24px; align-items: start; padding-bottom: 56px; }
+    .footer__heading { font-size: 48px; }
+    .footer__top { grid-template-columns: repeat(4, minmax(0, 183px)); column-gap: 24px; }
+    .footer__disclaimer { max-width: 1040px; }
+    .footer__logo img { width: 162px; }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
@@ -92,7 +146,9 @@
   "settings": [
     { "type": "richtext", "id": "disclaimer", "label": "Disclaimer", "default": "<p>The information on this website is not intended to be medical advice, nor does it replace professional medical advice, diagnosis or treatment.</p>" },
     { "type": "text", "id": "business_name", "label": "Registered business name", "info": "Shown after the copyright year. Falls back to the store name." },
-    { "type": "link_list", "id": "legal_menu", "label": "Legal links menu" }
+    { "type": "link_list", "id": "legal_menu", "label": "Legal links menu" },
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "text", "id": "design_logo", "label": "Logo file in the theme", "default": "v7-logo-white.png", "info": "Used for the logo and the large faded mark when no logo image is picked." }
   ],
   "blocks": [
     {
@@ -102,6 +158,8 @@
       "settings": [
         { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Good things from the sea to <em>your spoon.</em>" },
         { "type": "text", "id": "text", "label": "Text", "default": "Recipes, new products and offers, straight to your inbox." },
+        { "type": "text", "id": "placeholder", "label": "Field placeholder", "default": "Your email" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Sign up" },
         { "type": "richtext", "id": "small_print", "label": "Small print", "default": "<p>Unsubscribe anytime.</p>" }
       ]
     },
