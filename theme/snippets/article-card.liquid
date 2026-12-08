@@ -1,20 +1,29 @@
-{%- comment -%} Accepts: article, sizes, layout ('stacked' or 'row'), show_excerpt, eyebrow {%- endcomment -%}
-<a href="{{ article.url }}" class="article-card article-card--{{ layout | default: 'stacked' }}">
+{%- comment -%}
+  Accepts: article, sizes, layout ('stacked', 'row' or 'lead'), show_excerpt, eyebrow, tint, link_label.
+  The pill reads the article's "Made with" field (custom.made_with) and falls back to eyebrow.
+{%- endcomment -%}
+{%- assign pill_text = article.metafields.custom.made_with.value | default: eyebrow -%}
+{%- assign more_label = link_label -%}
+{%- if more_label == blank -%}{%- assign more_label = 'blogs.article.read_more' | t -%}{%- endif -%}
+<a href="{{ article.url }}" class="article-card article-card--{{ layout | default: 'stacked' }}"{% if tint != blank %} style="--tint: {{ tint }}"{% endif %}>
   <div class="article-card__media">
     {%- if article.image -%}
       {% render 'image', image: article.image, sizes: sizes, class: 'article-card__image' %}
     {%- else -%}
-      {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+      <span class="design-placeholder">[{{ article.title | escape }} photo]</span>
     {%- endif -%}
   </div>
   <div class="article-card__body">
-    {%- if eyebrow != blank -%}
-      <span class="pill pill--outline">{{ eyebrow | escape }}</span>
+    {%- if pill_text != blank -%}
+      <span class="pill pill--surface">{{ pill_text | escape }}</span>
     {%- endif -%}
-    <h3 class="article-card__title h4">{{ article.title | escape }}</h3>
+    <h3 class="article-card__title">{{ article.title | escape }}</h3>
     {%- if show_excerpt -%}
       <p class="article-card__excerpt">{{ article.excerpt_or_content | strip_html | truncatewords: 22 }}</p>
     {%- endif -%}
-    <span class="text-link">{{ 'blogs.article.read_more' | t }} {% render 'icon', icon: 'arrow' %}</span>
+    <span class="chip-link article-card__more">
+      <span>{{ more_label | escape }}</span>
+      <span class="button__chip">{% render 'icon', icon: 'arrow' %}</span>
+    </span>
   </div>
 </a>

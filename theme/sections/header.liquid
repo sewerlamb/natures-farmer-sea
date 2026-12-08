@@ -1,5 +1,6 @@
 {%- liquid
   assign menu = section.settings.menu.links
+  assign sentence_case = section.settings.sentence_case
   assign overlap = false
   if section.settings.overlap_home and template.name == 'index'
     assign overlap = true
@@ -16,10 +17,10 @@
           <li>
             {%- if link.links.size > 0 -%}
               <button type="button" class="header__link" aria-expanded="false" aria-controls="MegaPanel-{{ forloop.index }}" data-mega-toggle>
-                <span>{{ link.title | escape }} {% render 'icon', icon: 'chevron' %}</span>
+                <span>{% if sentence_case %}{{ link.title | downcase | capitalize | escape }}{% else %}{{ link.title | escape }}{% endif %} {% render 'icon', icon: 'chevron' %}</span>
               </button>
             {%- else -%}
-              <a href="{{ link.url }}" class="header__link"{% if link.current %} aria-current="page"{% endif %}><span>{{ link.title | escape }}</span></a>
+              <a href="{{ link.url }}" class="header__link"{% if link.current %} aria-current="page"{% endif %}><span>{% if sentence_case %}{{ link.title | downcase | capitalize | escape }}{% else %}{{ link.title | escape }}{% endif %}</span></a>
             {%- endif -%}
           </li>
         {%- endfor -%}
@@ -30,6 +31,8 @@
       <a href="{{ routes.root_url }}" aria-label="{{ 'sections.header.home' | t: shop: shop.name }}">
         {%- if section.settings.logo != blank -%}
           {{ section.settings.logo | image_url: width: 480 | image_tag: loading: 'eager', alt: shop.name, widths: '160, 240, 320, 480', sizes: '(min-width: 1024px) 160px, 120px', class: 'header__logo-image' }}
+        {%- elsif section.settings.design_logo != blank -%}
+          <img src="{{ section.settings.design_logo | asset_url }}" alt="{{ shop.name | escape }}" width="500" height="111" class="header__logo-image" loading="eager">
         {%- else -%}
           <span class="header__logo-text">{{ shop.name }}</span>
         {%- endif -%}
@@ -37,6 +40,12 @@
     </div>
 
     <div class="header__icons">
+      {%- if section.settings.search_prompt != blank -%}
+        <button type="button" class="header__search-field" data-open-search aria-haspopup="dialog">
+          <span>{{ section.settings.search_prompt | escape }}</span>
+          <span class="visually-hidden">{{ 'sections.header.search' | t }}</span>
+        </button>
+      {%- endif -%}
       <button type="button" class="icon-button" data-open-search aria-haspopup="dialog" aria-label="{{ 'sections.header.search' | t }}">
         {% render 'icon', icon: 'search' %}
       </button>
@@ -201,6 +210,9 @@
   "name": "Header",
   "settings": [
     { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Use a light logo. The header bar is Deep Sea." },
+    { "type": "text", "id": "design_logo", "label": "Design logo file", "default": "v7-logo-white.png", "info": "Shows until a logo is picked above. A file name from the theme's assets." },
+    { "type": "checkbox", "id": "sentence_case", "label": "Show menu links in sentence case", "default": true, "info": "SHOP shows as Shop." },
+    { "type": "text", "id": "search_prompt", "label": "Search prompt on large screens", "default": "What are you looking for?" },
     { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
     { "type": "checkbox", "id": "overlap_home", "label": "Float over the first section on the home page", "default": true }
   ],
