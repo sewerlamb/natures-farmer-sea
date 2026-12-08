@@ -381,7 +381,8 @@
             "button_label": "Use code NEWBIE30",
             "button_link": "shopify://collections/sea-moss-gels",
             "show_stars": false,
-            "proof": ""
+            "proof": "",
+            "text_colour": "light"
           }
         }
       },

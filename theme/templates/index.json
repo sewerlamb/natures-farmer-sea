@@ -6,13 +6,14 @@
         "main": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/May_update_Desktop_Banner.webp",
-            "image_mobile": "shopify://shop_images/May_update_Mobile_Banner.webp",
             "heading": "Daily gels, skincare and supplements, all made with <em>sea moss</em>",
-            "button_label": "Shop the Range",
+            "button_label": "Shop the range",
             "button_link": "shopify://collections/all",
             "show_stars": true,
-            "proof": "10,000+ verified reviews · 5x award winning"
+            "proof": "10,000+ verified reviews · 5x award winning",
+            "design_image": "v7-hero-jars-rock.webp",
+            "design_image_alt": "Seven jars of sea moss gel on a rock by the sea",
+            "text_colour": "dark"
           }
         },
         "hydrate": {
@@ -25,7 +26,8 @@
             "button_label": "Shop Hydrate & Glow",
             "button_link": "shopify://collections/hydration",
             "show_stars": false,
-            "proof": ""
+            "proof": "",
+            "text_colour": "light"
           }
         }
       },
@@ -45,14 +47,19 @@
           "settings": {
             "collection": "sea-moss-gels",
             "title": "Sea moss gels",
-            "button_label": "Shop gels"
+            "button_label": "Shop gels",
+            "text": "Seven gels, made fresh daily.",
+            "colour": "#E8EBD4",
+            "design_images": "v7-jar-og.webp, v7-jar-glow-state.webp, v7-jar-blue-tongue-wizard.webp"
           }
         },
         "skin": {
           "type": "tile",
           "settings": {
             "title": "Skincare",
-            "button_label": "Shop skincare"
+            "button_label": "Shop skincare",
+            "text": "A serum, cleanser, moisturiser and gel mask.",
+            "colour": "#DDE8EA"
           }
         },
         "supps": {
@@ -60,7 +67,9 @@
           "settings": {
             "title": "Supplements",
             "button_label": "Shop supplements",
-            "collection": "sea-moss-capsules"
+            "collection": "sea-moss-capsules",
+            "text": "Sea moss in a capsule.",
+            "colour": "#F7E9C9"
           }
         }
       },
@@ -82,7 +91,7 @@
           "settings": {
             "label": "Best sellers",
             "collection": "most-popular",
-            "show_badge": true
+            "show_badge": false
           }
         },
         "skin": {
@@ -125,7 +134,16 @@
         "metabolism",
         "hydration"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "Find your jar.",
+        "show_heading": true,
+        "shop_all_label": "Shop all",
+        "shop_all_link": "shopify://collections/all",
+        "limit": 4,
+        "view_all_label": "",
+        "badge_label": "Best seller",
+        "show_footnote": true
+      }
     },
     "offer": {
       "type": "offer-band",
@@ -133,35 +151,85 @@
         "heading": "Buy 3, get 1 <em>free</em>",
         "text": "Mix any jars, and the cheapest one's on us. Or buy 5 and get 2 free.",
         "button_label": "Shop gels",
-        "button_link": "shopify://collections/sea-moss-gels"
+        "button_link": "shopify://collections/sea-moss-gels",
+        "design_images": "v7-jar-og.webp, v7-jar-glow-state.webp, v7-jar-blue-tongue-wizard.webp, v7-jar-beauty-biome.webp"
       }
     },
     "headline": {
       "type": "image-headline",
       "blocks": {
-        "a": {
+        "w1": {
           "type": "words",
           "settings": {
-            "text": "[Headline words]"
+            "text": "Sea moss gel"
           }
         },
-        "b": {
+        "i1": {
           "type": "image",
-          "settings": {}
+          "settings": {
+            "design_image": "v7-swatch-1.webp"
+          }
         },
-        "c": {
+        "w2": {
           "type": "words",
           "settings": {
-            "text": "[more <em>headline</em> words]"
+            "text": "that’s"
+          }
+        },
+        "br1": {
+          "type": "break",
+          "settings": {}
+        },
+        "w3": {
+          "type": "words",
+          "settings": {
+            "text": "made fresh"
+          }
+        },
+        "i2": {
+          "type": "image",
+          "settings": {
+            "design_image": "v7-swatch-2.webp"
+          }
+        },
+        "w4": {
+          "type": "words",
+          "settings": {
+            "text": "easy to have"
+          }
+        },
+        "br2": {
+          "type": "break",
+          "settings": {}
+        },
+        "i3": {
+          "type": "image",
+          "settings": {
+            "design_image": "v7-swatch-3.webp"
+          }
+        },
+        "w5": {
+          "type": "words",
+          "settings": {
+            "text": "with <em>zero</em> ocean flavour"
           }
         }
       },
       "block_order": [
-        "a",
-        "b",
-        "c"
+        "w1",
+        "i1",
+        "w2",
+        "br1",
+        "w3",
+        "i2",
+        "w4",
+        "br2",
+        "i3",
+        "w5"
       ],
-      "settings": {}
+      "settings": {
+        "align": "center"
+      }
     },
     "skincare": {
       "type": "featured-collection",
@@ -171,15 +239,68 @@
         "button_label": "Shop skincare",
         "layout": "grid",
         "limit": 4,
-        "scheme": "cool"
-      }
+        "scheme": "salt",
+        "button_link": "shopify://collections/all"
+      },
+      "blocks": {
+        "glow": {
+          "type": "coming_soon",
+          "settings": {
+            "name": "Ocean Glow",
+            "pill": "Serum",
+            "line": "Sea moss serum · 30 mL",
+            "colour": "#DDE8EA"
+          }
+        },
+        "fresh": {
+          "type": "coming_soon",
+          "settings": {
+            "name": "Ocean Fresh",
+            "pill": "Cleanser",
+            "line": "Sea moss cleanser · 150 mL",
+            "colour": "#DDE8EA"
+          }
+        },
+        "dew": {
+          "type": "coming_soon",
+          "settings": {
+            "name": "Ocean Dew",
+            "pill": "Moisturiser",
+            "line": "Sea moss moisturiser · 50 mL",
+            "colour": "#DDE8EA"
+          }
+        },
+        "calm": {
+          "type": "coming_soon",
+          "settings": {
+            "name": "Ocean Calm",
+            "pill": "Gel mask",
+            "line": "Sea moss gel face mask · 75 mL",
+            "colour": "#DDE8EA"
+          }
+        }
+      },
+      "block_order": [
+        "glow",
+        "fresh",
+        "dew",
+        "calm"
+      ]
     },
     "capsules": {
       "type": "featured-product",
       "settings": {
-        "eyebrow": "New",
-        "scheme": "sand",
-        "product": "irish-sea-moss-capsules"
+        "product": "irish-sea-moss-capsules",
+        "eyebrow": "Supplements",
+        "heading": "Sea moss, <em>in a capsule</em>",
+        "text": "<p>[One line on what the capsules are and who they’re for]</p>",
+        "detail_label": "What’s in each capsule:",
+        "detail": "[Ingredients list]",
+        "note": "[Pregnancy and breastfeeding note, if it applies]",
+        "layout": "compact",
+        "buy_title": "Sea moss capsules",
+        "buy_subtitle": "[Capsule count]",
+        "scheme": "cool"
       }
     },
     "hydrate_moments": {
@@ -305,38 +426,91 @@
           "type": "story",
           "settings": {
             "video_id": "t_OZUEG7IkE",
-            "product": "sea-moss-gel-blue-tongue-wizard-nz"
+            "product": "sea-moss-gel-blue-tongue-wizard-nz",
+            "design_cover": "v7-review-1.webp",
+            "name": "[Customer name]",
+            "title": "Blue Tongue Wizard review"
+          }
+        },
+        "q1": {
+          "type": "quote",
+          "settings": {
+            "name": "Christie",
+            "product": "sea-moss-gel-blue-tongue-wizard-nz",
+            "quote": "My husband and I have been taking blue tongue wizard for 3 months, and we LOVE IT. At the start, I wasn’t a fan of the texture but now it’s the first thing I think of when I get up in the morning. Do yourself a favour and give it a go 😀"
           }
         },
         "v2": {
           "type": "story",
           "settings": {
             "video_id": "VXgC0cr_ErA",
-            "product": "sea-moss-gel-glow-state-nz"
+            "product": "sea-moss-gel-glow-state-nz",
+            "design_cover": "v7-review-2.webp",
+            "name": "[Customer name]",
+            "title": "Glow State taste test"
+          }
+        },
+        "q2": {
+          "type": "quote",
+          "settings": {
+            "name": "Hanna",
+            "product": "sea-moss-gel-glow-state-nz",
+            "quote": "When I purchased I was still skeptical it would have that fishy seaweed taste but I was pleasantly surprised by the sweet taste. I’m hooked.",
+            "note": "Glow State isn’t suitable during pregnancy or breastfeeding."
           }
         },
         "v3": {
           "type": "story",
           "settings": {
             "video_id": "Ae6-CdwocmI",
-            "product": "sea-moss-gel-the-og-nz"
+            "product": "sea-moss-gel-the-og-nz",
+            "design_cover": "v7-review-3.webp",
+            "name": "[Customer name]",
+            "title": "The OG review"
+          }
+        },
+        "q3": {
+          "type": "quote",
+          "settings": {
+            "name": "Lola V",
+            "product": "sea-moss-gel-blue-tongue-wizard-nz",
+            "quote": "I love the taste, it is nothing like I imagined and it is so refreshing to have it every morning before breakfast"
           }
         },
         "v4": {
           "type": "story",
           "settings": {
             "video_id": "NRV0Sa9VVZk",
-            "product": "sea-moss-gel-blue-tongue-wizard-nz"
+            "product": "sea-moss-gel-blue-tongue-wizard-nz",
+            "design_cover": "v7-review-4.jpg",
+            "name": "[Customer name]",
+            "title": "Blue Tongue Wizard review"
+          }
+        },
+        "q4": {
+          "type": "quote",
+          "settings": {
+            "name": "Paula",
+            "product": "sea-moss-gel-glow-state-nz",
+            "quote": "I tried the Glow State flavor and it’s delicious, with a hint of rose and lemon, and a very pleasant, fresh texture.",
+            "note": "Glow State isn’t suitable during pregnancy or breastfeeding."
           }
         }
       },
       "block_order": [
         "v1",
+        "q1",
         "v2",
+        "q2",
         "v3",
-        "v4"
+        "q3",
+        "v4",
+        "q4"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "Hear it from people who <em>actually</em> eat it",
+        "button_label": "See all reviews"
+      }
     },
     "steps": {
       "type": "steps",
@@ -344,22 +518,28 @@
         "s1": {
           "type": "step",
           "settings": {
-            "title": "[Way one]",
-            "text": "<p>[How to take it]</p>"
+            "title": "Off the spoon",
+            "text": "<p>Straight from the jar.</p>",
+            "design_image": "v7-way-off-the-spoon.webp",
+            "design_image_alt": "A spoonful of pink Glow State gel resting beside the jar"
           }
         },
         "s2": {
           "type": "step",
           "settings": {
-            "title": "[Way two]",
-            "text": "<p>[How to take it]</p>"
+            "title": "In a smoothie",
+            "text": "<p>Blend it into your morning smoothie.</p>",
+            "design_image": "v7-way-smoothie.webp",
+            "design_image_alt": "A glass of blue smoothie beside a jar of Blue Tongue Wizard"
           }
         },
         "s3": {
           "type": "step",
           "settings": {
-            "title": "[Way three]",
-            "text": "<p>[How to take it]</p>"
+            "title": "Stirred into water",
+            "text": "<p>Stir it through and sip.</p>",
+            "design_image": "v7-way-water.webp",
+            "design_image_alt": "A spoonful of The OG gel stirred into a glass of water"
           }
         }
       },
@@ -368,32 +548,60 @@
         "s2",
         "s3"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "Two tablespoons. Three <em>easy</em> ways."
+      }
     },
     "ingredients": {
       "type": "ingredients",
       "blocks": {
         "f1": {
           "type": "fact",
-          "settings": {}
+          "settings": {
+            "title": "Sea moss",
+            "text": "Ocean-harvested in St Lucia, then washed and sun-dried."
+          }
         },
         "f2": {
           "type": "fact",
-          "settings": {}
+          "settings": {
+            "title": "Alkaline filtered water",
+            "text": "Blended with the sea moss for that smooth gel texture."
+          }
         },
         "f3": {
           "type": "fact",
-          "settings": {}
+          "settings": {
+            "title": "Fresh lime juice",
+            "text": "Adds a crisp citrus note. Real lime, nothing artificial."
+          }
+        },
+        "f4": {
+          "type": "fact",
+          "settings": {
+            "title": "Organic monk fruit",
+            "text": "A plant-based sweetener, with no added sugar."
+          }
         }
       },
       "block_order": [
         "f1",
         "f2",
-        "f3"
+        "f3",
+        "f4"
       ],
       "settings": {
-        "button_label": "See the lab reports",
-        "button_link": "shopify://pages/lab-reports"
+        "design_image": "v7-raw-sea-moss-sand.webp",
+        "design_image_alt": "Raw sea moss on wet sand at the water’s edge",
+        "product": "sea-moss-gel-the-og-nz",
+        "product_title": "The OG",
+        "heading": "What’s <em>actually</em> in the jar",
+        "callout": "Lab tested for bacteria and heavy metals.",
+        "button_label": "See the lab report",
+        "button_link": "shopify://pages/lab-reports",
+        "text": "<p>The OG has four ingredients:</p>",
+        "footnote": "No fillers, preservatives or additives. Made in Burleigh Heads.",
+        "scheme": "salt"
       }
     },
     "recipes": {
@@ -401,9 +609,12 @@
       "settings": {
         "blog": "recipes",
         "heading": "Your guide to sea moss <em>recipes</em>",
-        "button_label": "All recipes",
+        "button_label": "See all recipes",
         "layout": "lead",
-        "limit": 3
+        "limit": 3,
+        "card_link_label": "See recipe",
+        "tints": "#E5EBCC, #F6DFE3, #F7E9C9",
+        "show_excerpt": true
       }
     },
     "faq": {
@@ -411,23 +622,75 @@
       "blocks": {
         "q1": {
           "type": "question",
-          "settings": {}
+          "settings": {
+            "question": "What is sea moss?",
+            "answer": "<p>Sea moss is a type of red seaweed. Ours is ocean-harvested in St Lucia, washed and sun-dried, then blended with alkaline filtered water to make a smooth gel.</p>"
+          }
         },
         "q2": {
           "type": "question",
-          "settings": {}
+          "settings": {
+            "question": "Does it taste like the sea?",
+            "answer": "<p>All of our gels have zero ocean flavour. From citrus to a unique floral blend, there are subtle hints of the all-natural botanicals within our gels. We can't wait to hear how you enjoy your chosen flavour!</p>"
+          }
         },
         "q3": {
           "type": "question",
-          "settings": {}
+          "settings": {
+            "question": "How do I have it?",
+            "answer": "<p>We recommend 2 tablespoons per day for best results. You can have your Sea Moss gel straight off the spoon, mix it in smoothies, dips, salads, ice blocks! Anything; get creative and tag us on social media @naturesfarmersea! We will reshare your stories! 🙌🏼</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "How long does a jar last?",
+            "answer": "<p>Our Sea Moss Gels have a <strong>4-week best-before date</strong> from the date they are manufactured and shipped.  All Gels are made fresh to order daily in our Burleigh Heads factory. </p><p>Here’s how long each size typically lasts with a daily serving of 2 tablespoons:</p><ul><li>375ml: 1 week</li><li>500ml: 2 weeks</li><li>1L: 4 weeks </li></ul><p><strong>Storage tips:</strong></p><ul><li>Keep refrigerated at all times</li><li>Take from your gels daily </li><li>Use a clean, dry spoon to prevent contamination, do not double dip.</li><li>Freeze gel in ice cube trays before the best-before date (do not freeze in the jar) to extend the shelf life by 2-3 months</li></ul>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "How do I store it?",
+            "answer": "<p>Yes, our Sea Moss Gels should be <strong>refrigerated as soon as they arrive</strong>.</p><p>They’re <strong>shelf-stable during transit</strong>, so they stay safe and fresh while being delivered to you. Once received, just pop them in the fridge to maintain their freshness.</p><p>If you ever have questions about storage or delivery, our team is here to help - just reach out to <a href=\"mailto:info@naturesfarmersea.com\" title=\"info@naturesfarmersea.com\">info@naturesfarmersea.com</a>..</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "When will it ship, and what does it cost?",
+            "answer": "<p>Our Sea Moss Gels are made fresh to order and shipped Monday-Thursday, which means your order could be with our kitchen team and in production within minutes! You will receive shipping confirmation via email along with your tracking details once it is on its way. Orders placed from Thursday morning won't be shipped until the following Monday to avoid them sitting idle in transit over the weekend.</p><p>[Shipping cost]</p>"
+          }
+        },
+        "q7": {
+          "type": "question",
+          "settings": {
+            "question": "Can I have it while pregnant or breastfeeding?",
+            "answer": "<p>Most of our Sea Moss blends are suitable during pregnancy and breastfeeding, with two exceptions: <strong>Purple Butterfly</strong> and<strong> Glow State</strong>. Purple Butterfly contains butterfly pea flowers, and Glow State contains herbs that are not recommended during pregnancy.</p><p>Sea Moss itself is naturally rich in essential nutrients that can support both mum and baby during this important time.</p><p>As always, we recommend consulting your healthcare professional before use, especially if you have any existing health conditions, a known iodine sensitivity, or are taking medication, including thyroid supplements.</p>"
+          }
+        },
+        "q8": {
+          "type": "question",
+          "settings": {
+            "question": "Does it contain any allergens?",
+            "answer": "<p>[Answer]</p>"
+          }
         }
       },
       "block_order": [
         "q1",
         "q2",
-        "q3"
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7",
+        "q8"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "New to sea moss? <em>Fair enough.</em>",
+        "open_first": true
+      }
     },
     "instagram": {
       "type": "apps",

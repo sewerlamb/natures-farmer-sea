@@ -279,7 +279,8 @@
             "text": "1 in 4 of us are chronically dehydrated. Here's a simple way back.",
             "show_stars": false,
             "proof": "",
-            "button_label": ""
+            "button_label": "",
+            "text_colour": "light"
           }
         }
       },

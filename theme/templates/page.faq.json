@@ -11,7 +11,8 @@
             "heading": "FAQ's",
             "show_stars": false,
             "proof": "",
-            "button_label": ""
+            "button_label": "",
+            "text_colour": "light"
           }
         }
       },
