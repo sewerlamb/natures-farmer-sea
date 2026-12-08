@@ -1,0 +1,74 @@
+<section class="section">
+  <div class="multicolumn scheme-{{ section.settings.scheme }}{% if section.settings.scheme != 'salt' %} section--band multicolumn--band{% endif %}">
+    <div class="page-width">
+      {%- if section.settings.heading != blank or section.settings.text != blank -%}
+        <div class="section__header">
+          <div>
+            {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}
+            {%- if section.settings.text != blank -%}<p class="lead text-secondary">{{ section.settings.text | escape }}</p>{%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+      <ul class="multicolumn__list{% if section.settings.swipe_on_mobile %} multicolumn__list--swipe{% endif %}" role="list">
+        {%- for block in section.blocks -%}
+          <li class="multicolumn__item" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              <div class="multicolumn__media multicolumn__media--{{ section.settings.image_style }}">
+                {% render 'image', image: block.settings.image, sizes: '(min-width: 768px) 33vw, 78vw', widths: '240, 360, 480, 720, 960' %}
+              </div>
+            {%- endif -%}
+            {%- if block.settings.title != blank -%}<h3 class="h4">{{ block.settings.title | escape }}</h3>{%- endif -%}
+            {%- if block.settings.text != blank -%}<div class="rte text-secondary">{{ block.settings.text }}</div>{%- endif -%}
+            {%- if block.settings.link_label != blank -%}
+              <a href="{{ block.settings.link }}" class="text-link">{{ block.settings.link_label | escape }} {% render 'icon', icon: 'arrow' %}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .multicolumn--band { padding-block: var(--space-7); }
+  .multicolumn__list { display: grid; gap: var(--space-6) var(--gutter); }
+  .multicolumn__list--swipe { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--margin) * -1); padding-inline: var(--margin); scroll-padding-inline: var(--margin); }
+  .multicolumn__list--swipe > * { flex: 0 0 78%; scroll-snap-align: start; }
+  .multicolumn__item { display: grid; gap: var(--space-3); align-content: start; justify-items: start; }
+  .multicolumn__media { width: 100%; border-radius: var(--radius-card); overflow: hidden; aspect-ratio: 4 / 3; }
+  .multicolumn__media img { width: 100%; height: 100%; object-fit: cover; }
+  .multicolumn__media--icon { width: 56px; aspect-ratio: 1; border-radius: 0; }
+  .multicolumn__media--icon img { object-fit: contain; }
+  @media (min-width: 768px) {
+    .multicolumn__list, .multicolumn__list--swipe { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); overflow: visible; margin-inline: 0; padding-inline: 0; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Columns",
+  "tag": "div",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Columns" },
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "select", "id": "image_style", "label": "Image style", "default": "photo", "options": [{ "value": "photo", "label": "Photo" }, { "value": "icon", "label": "Small icon" }] },
+    { "type": "checkbox", "id": "swipe_on_mobile", "label": "Swipe on mobile", "default": false },
+    { "type": "select", "id": "scheme", "label": "Colour scheme", "default": "salt", "options": [{ "value": "salt", "label": "Salt" }, { "value": "sand", "label": "Sand" }, { "value": "cool", "label": "Cool" }, { "value": "deep", "label": "Deep Sea" }] }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Column" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Pair text with an image.</p>" },
+        { "type": "text", "id": "link_label", "label": "Link label" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Columns", "blocks": [{ "type": "column" }, { "type": "column" }, { "type": "column" }] }]
+}
+{% endschema %}

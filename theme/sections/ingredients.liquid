@@ -1,0 +1,69 @@
+{%- comment -%} What's in the jar: a photo beside a short list of facts, with a lab report link. {%- endcomment -%}
+<section class="section">
+  <div class="ingredients scheme-{{ section.settings.scheme }} section--band">
+    <div class="ingredients__inner page-width">
+      {%- if section.settings.image != blank -%}
+        <div class="ingredients__media">{% render 'image', image: section.settings.image, sizes: '(min-width: 1024px) 50vw, 100vw', widths: '480, 720, 960, 1280, 1600' %}</div>
+      {%- endif -%}
+      <div class="ingredients__body">
+        {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}
+        {%- if section.settings.text != blank -%}<div class="rte text-secondary">{{ section.settings.text }}</div>{%- endif -%}
+        {%- if section.blocks.size > 0 -%}
+          <dl class="ingredients__list">
+            {%- for block in section.blocks -%}
+              <div class="ingredients__row" {{ block.shopify_attributes }}>
+                <dt class="h5">{{ block.settings.title | escape }}</dt>
+                <dd class="text-secondary">{{ block.settings.text | escape }}</dd>
+              </div>
+            {%- endfor -%}
+          </dl>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank -%}
+          <a href="{{ section.settings.button_link }}" class="text-link">{{ section.settings.button_label | escape }} {% render 'icon', icon: 'arrow' %}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .ingredients__inner { display: grid; gap: var(--space-6); padding-block: var(--space-5); }
+  .ingredients__media { border-radius: var(--radius-card); overflow: hidden; aspect-ratio: 4 / 3; }
+  .ingredients__media img { width: 100%; height: 100%; object-fit: cover; }
+  .ingredients__body { display: grid; gap: var(--space-4); align-content: center; justify-items: start; padding-bottom: var(--space-4); }
+  .ingredients__list { width: 100%; margin: 0; }
+  .ingredients__row { display: grid; gap: 4px; padding-block: var(--space-4); border-top: 1px solid var(--color-border); }
+  .ingredients__row dd { margin: 0; }
+  @media (min-width: 1024px) {
+    .ingredients__inner { grid-template-columns: 1fr 1fr; gap: var(--space-8); padding-block: var(--space-7); }
+    .ingredients__media { aspect-ratio: auto; min-height: 520px; }
+    .ingredients__row { grid-template-columns: 200px 1fr; gap: var(--space-5); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Ingredients",
+  "tag": "div",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "What's <em>actually</em> in the jar" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Link label", "default": "See the lab reports" },
+    { "type": "url", "id": "button_link", "label": "Link" },
+    { "type": "select", "id": "scheme", "label": "Colour scheme", "default": "sand", "options": [{ "value": "salt", "label": "Salt" }, { "value": "sand", "label": "Sand" }, { "value": "cool", "label": "Cool" }, { "value": "deep", "label": "Deep Sea" }] }
+  ],
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "Fact",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "[Ingredient or fact]" },
+        { "type": "text", "id": "text", "label": "Text", "default": "[One line about it]" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Ingredients", "blocks": [{ "type": "fact" }, { "type": "fact" }, { "type": "fact" }] }]
+}
+{% endschema %}

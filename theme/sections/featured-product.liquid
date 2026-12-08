@@ -1,0 +1,58 @@
+{%- comment -%} One product with a buy button, on any page. {%- endcomment -%}
+{%- assign product = section.settings.product -%}
+<section class="section">
+  <div class="featured-product scheme-{{ section.settings.scheme }} section--band">
+    <div class="featured-product__inner page-width">
+      <div class="featured-product__media">
+        {%- assign fp_image = section.settings.image | default: product.featured_media.preview_image -%}
+        {%- if fp_image != blank -%}
+          {% render 'image', image: fp_image, sizes: '(min-width: 1024px) 50vw, 100vw', widths: '480, 720, 960, 1280, 1600' %}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+      </div>
+      <div class="featured-product__info">
+        {%- if section.settings.eyebrow != blank -%}<p class="pill pill--accent">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        <h2>{{ section.settings.heading | default: product.title | default: 'Product title' }}</h2>
+        {%- if section.settings.text != blank -%}<div class="rte text-secondary">{{ section.settings.text }}</div>{%- endif -%}
+        {%- if product != blank -%}
+          {% render 'rating', product: product %}
+          <product-info data-section="{{ section.id }}" data-url="{{ product.url }}">
+            <div data-price>{% render 'price', product: product, variant: product.selected_or_first_available_variant %}</div>
+            {%- assign form_id = 'FeaturedProduct-' | append: section.id -%}
+            {% render 'product-form', product: product, form_id: form_id, show_dynamic_checkout: false, context: 'featured' %}
+          </product-info>
+          {% render 'advisory', product: product %}
+          <a href="{{ product.url }}" class="text-link">{{ 'products.product.view_details' | t }} {% render 'icon', icon: 'arrow' %}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .featured-product__inner { display: grid; gap: var(--space-5); padding-block: var(--space-5); }
+  .featured-product__media { border-radius: var(--radius-card); overflow: hidden; aspect-ratio: 1; }
+  .featured-product__media img, .featured-product__media svg { width: 100%; height: 100%; object-fit: cover; }
+  .featured-product__info { display: grid; gap: var(--space-4); align-content: center; justify-items: start; }
+  .featured-product__info product-info { display: grid; gap: var(--space-4); width: 100%; }
+  @media (min-width: 1024px) {
+    .featured-product__inner { grid-template-columns: 1fr 1fr; gap: var(--space-8); padding-block: var(--space-7); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Featured product",
+  "tag": "div",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Falls back to the product's first image." },
+    { "type": "text", "id": "eyebrow", "label": "Badge" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Falls back to the product title." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "select", "id": "scheme", "label": "Colour scheme", "default": "sand", "options": [{ "value": "salt", "label": "Salt" }, { "value": "sand", "label": "Sand" }, { "value": "cool", "label": "Cool" }, { "value": "deep", "label": "Deep Sea" }] }
+  ],
+  "presets": [{ "name": "Featured product" }]
+}
+{% endschema %}

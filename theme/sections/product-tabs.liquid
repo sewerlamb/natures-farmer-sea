@@ -1,0 +1,92 @@
+{%- comment -%} Tabbed product rail. The heading is the filter. Each tab is a collection. {%- endcomment -%}
+<section class="section">
+  <div class="page-width">
+    <tab-group class="product-tabs">
+      <div class="product-tabs__head">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="visually-hidden">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        <div class="product-tabs__tabs" role="tablist" aria-label="{{ section.settings.heading | default: 'Products' | escape }}">
+          {%- for block in section.blocks -%}
+            <button
+              type="button"
+              class="product-tabs__tab h2"
+              role="tab"
+              id="Tab-{{ block.id }}"
+              aria-controls="Panel-{{ block.id }}"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              {% unless forloop.first %}tabindex="-1"{% endunless %}
+              {{ block.shopify_attributes }}
+            >
+              {{- block.settings.label | default: block.settings.collection.title | escape -}}
+            </button>
+          {%- endfor -%}
+        </div>
+      </div>
+      {%- for block in section.blocks -%}
+        <div class="product-tabs__panel" role="tabpanel" id="Panel-{{ block.id }}" aria-labelledby="Tab-{{ block.id }}" {% unless forloop.first %}hidden{% endunless %}>
+          <ul class="rail" role="list">
+            {%- if block.settings.image != blank -%}
+              <li class="product-tabs__photo">
+                {% render 'image', image: block.settings.image, sizes: '(min-width: 1024px) 25vw, 78vw', widths: '360, 480, 720, 960' %}
+              </li>
+            {%- endif -%}
+            {%- for product in block.settings.collection.products limit: section.settings.limit -%}
+              <li>
+                {% render 'card-product', card_product: product, show_badge: block.settings.show_badge, badge_label: section.settings.badge_label %}
+              </li>
+            {%- else -%}
+              {%- for i in (1..4) -%}
+                <li>{% render 'card-product', card_product: blank %}</li>
+              {%- endfor -%}
+            {%- endfor -%}
+          </ul>
+          {%- if block.settings.collection != blank and section.settings.view_all_label != blank -%}
+            <a href="{{ block.settings.collection.url }}" class="text-link product-tabs__all">{{ section.settings.view_all_label | escape }} {% render 'icon', icon: 'arrow' %}</a>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+      {%- if section.settings.show_footnote and settings.claims_footnote != blank -%}
+        <p class="caption text-secondary product-tabs__note">{{ settings.claims_footnote | escape }}</p>
+      {%- endif -%}
+    </tab-group>
+  </div>
+</section>
+
+{% stylesheet %}
+  .product-tabs { display: block; }
+  .product-tabs__tabs { display: flex; flex-wrap: wrap; gap: 4px var(--space-5); margin-bottom: var(--space-6); }
+  .product-tabs__tab { border: 0; background: none; padding: 0; min-height: 44px; max-width: none; color: var(--color-text); opacity: 0.45; transition: opacity var(--dur-fast) linear; }
+  .product-tabs__tab[aria-selected='true'], .product-tabs__tab:hover { opacity: 1; }
+  .product-tabs__tab[aria-selected='true'] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+  .product-tabs__photo img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-card); }
+  .product-tabs__all, .product-tabs__note { margin-top: var(--space-4); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product tabs",
+  "tag": "div",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Accessible heading", "default": "Shop by benefit" },
+    { "type": "range", "id": "limit", "min": 2, "max": 12, "step": 1, "label": "Products per tab", "default": 8 },
+    { "type": "text", "id": "badge_label", "label": "Badge label", "default": "Best seller" },
+    { "type": "text", "id": "view_all_label", "label": "View all label", "default": "View all" },
+    { "type": "checkbox", "id": "show_footnote", "label": "Show the ^ claims footnote", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "info": "Falls back to the collection title." },
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "image", "label": "Lifestyle photo", "info": "Optional. Shows as the first tile." },
+        { "type": "checkbox", "id": "show_badge", "label": "Show badge on cards", "default": false }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Product tabs", "blocks": [{ "type": "tab", "settings": { "label": "Best sellers" } }, { "type": "tab" }] }]
+}
+{% endschema %}

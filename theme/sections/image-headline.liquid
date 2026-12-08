@@ -1,0 +1,38 @@
+{%- comment -%} Inline image headline: words and small images in one line. Use once a page at most. {%- endcomment -%}
+<section class="section">
+  <div class="page-width">
+    <h2 class="image-headline">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'words' -%}
+            <span {{ block.shopify_attributes }}>{{ block.settings.text }}</span>
+          {%- when 'image' -%}
+            {%- if block.settings.image != blank -%}
+              <span class="image-headline__image" {{ block.shopify_attributes }}>
+                {{ block.settings.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '', widths: '120, 240', sizes: '96px' }}
+              </span>
+            {%- endif -%}
+        {%- endcase -%}
+      {%- endfor -%}
+    </h2>
+  </div>
+</section>
+
+{% stylesheet %}
+  .image-headline { max-width: 1000px; font-size: clamp(32px, 5.76vw, 64px); line-height: 1.15; letter-spacing: -0.02em; }
+  .image-headline__image { display: inline-block; width: 1.4em; height: 0.9em; vertical-align: -0.08em; margin-inline: 0.1em; border-radius: var(--radius-pill); overflow: hidden; }
+  .image-headline__image img { width: 100%; height: 100%; object-fit: cover; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Image headline",
+  "tag": "div",
+  "max_blocks": 12,
+  "blocks": [
+    { "type": "words", "name": "Words", "settings": [{ "type": "inline_richtext", "id": "text", "label": "Text", "default": "Sea moss gel that's made fresh" }] },
+    { "type": "image", "name": "Image", "settings": [{ "type": "image_picker", "id": "image", "label": "Image" }] }
+  ],
+  "presets": [{ "name": "Image headline", "blocks": [{ "type": "words" }, { "type": "image" }, { "type": "words", "settings": { "text": "with <em>zero</em> ocean flavour" } }] }]
+}
+{% endschema %}

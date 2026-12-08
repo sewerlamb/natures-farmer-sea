@@ -1,0 +1,39 @@
+<section class="section section--flush-top">
+  <div class="offer-band scheme-{{ section.settings.scheme }} section--band">
+    <div class="offer-band__inner page-width">
+      <div>
+        {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}
+        {%- if section.settings.text != blank -%}<p class="lead">{{ section.settings.text | escape }}</p>{%- endif -%}
+      </div>
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link }}" class="button">
+          <span>{{ section.settings.button_label | escape }}</span>
+          <span class="button__chip">{% render 'icon', icon: 'arrow' %}</span>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .offer-band__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-5); padding-block: var(--space-7); }
+  .offer-band__inner p { margin-top: var(--space-3); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Offer band",
+  "tag": "div",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Buy 3, get 1 <em>free</em>" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Mix any jars, and the cheapest one's on us." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop gels" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    {
+      "type": "select", "id": "scheme", "label": "Colour scheme", "default": "deep",
+      "options": [{ "value": "salt", "label": "Salt" }, { "value": "sand", "label": "Sand" }, { "value": "cool", "label": "Cool" }, { "value": "deep", "label": "Deep Sea" }]
+    }
+  ],
+  "presets": [{ "name": "Offer band" }]
+}
+{% endschema %}

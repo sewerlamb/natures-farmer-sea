@@ -1,0 +1,57 @@
+{%- comment -%} Latest posts from one blog. First post large, the rest stacked beside it. {%- endcomment -%}
+{%- assign blog = section.settings.blog -%}
+<section class="section">
+  <div class="page-width">
+    <div class="section__header">
+      <div>
+        {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}
+        {%- if section.settings.text != blank -%}<p class="lead text-secondary">{{ section.settings.text | escape }}</p>{%- endif -%}
+      </div>
+      {%- if blog != blank and section.settings.button_label != blank -%}
+        <a href="{{ blog.url }}" class="text-link">{{ section.settings.button_label | escape }} {% render 'icon', icon: 'arrow' %}</a>
+      {%- endif -%}
+    </div>
+    {%- if blog.articles.size > 0 -%}
+      <div class="featured-blog{% if section.settings.layout == 'lead' %} featured-blog--lead{% endif %}">
+        {%- for article in blog.articles limit: section.settings.limit -%}
+          {%- if section.settings.layout == 'lead' and forloop.first -%}
+            <div class="featured-blog__lead">{% render 'article-card', article: article, sizes: '(min-width: 1024px) 50vw, 100vw', show_excerpt: section.settings.show_excerpt, eyebrow: section.settings.eyebrow %}</div>
+          {%- elsif section.settings.layout == 'lead' -%}
+            <div>{% render 'article-card', article: article, sizes: '(min-width: 1024px) 20vw, 100vw', layout: 'row', eyebrow: section.settings.eyebrow %}</div>
+          {%- else -%}
+            <div>{% render 'article-card', article: article, sizes: '(min-width: 1024px) 33vw, 100vw', show_excerpt: section.settings.show_excerpt, eyebrow: section.settings.eyebrow %}</div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <p class="text-secondary">{{ 'blogs.article.empty' | t }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .featured-blog { display: grid; gap: var(--gutter); }
+  @media (min-width: 768px) { .featured-blog:not(.featured-blog--lead) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) {
+    .featured-blog--lead { grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; }
+    .featured-blog__lead { grid-row: 1 / span 2; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Blog posts",
+  "tag": "div",
+  "settings": [
+    { "type": "blog", "id": "blog", "label": "Blog" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "From the kitchen" },
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "text", "id": "eyebrow", "label": "Label on each card" },
+    { "type": "text", "id": "button_label", "label": "Link label", "default": "View all" },
+    { "type": "select", "id": "layout", "label": "Layout", "default": "lead", "options": [{ "value": "lead", "label": "One large, two small" }, { "value": "grid", "label": "Even grid" }] },
+    { "type": "range", "id": "limit", "min": 2, "max": 6, "step": 1, "label": "Posts to show", "default": 3 },
+    { "type": "checkbox", "id": "show_excerpt", "label": "Show excerpt", "default": true }
+  ],
+  "presets": [{ "name": "Blog posts" }]
+}
+{% endschema %}

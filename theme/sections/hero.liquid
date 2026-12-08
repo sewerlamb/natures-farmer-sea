@@ -1,0 +1,103 @@
+{%- comment -%} Hero. One slide by default. More slides become a swipeable rail with no autoplay. {%- endcomment -%}
+<section class="hero scheme-deep" aria-label="{{ section.settings.label | escape }}">
+  <div class="hero__rail{% if section.blocks.size > 1 %} hero__rail--multi{% endif %}">
+    {%- for block in section.blocks -%}
+      <div class="hero__slide" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+          <picture class="hero__media">
+            {%- if block.settings.image_mobile != blank -%}
+              <source media="(max-width: 767px)" srcset="{{ block.settings.image_mobile | image_url: width: 480 }} 480w, {{ block.settings.image_mobile | image_url: width: 828 }} 828w, {{ block.settings.image_mobile | image_url: width: 1200 }} 1200w" sizes="100vw">
+            {%- endif -%}
+            {%- if forloop.first -%}
+              {% render 'image', image: block.settings.image, sizes: '100vw', priority: true, widths: '768, 1100, 1440, 1920, 2560' %}
+            {%- else -%}
+              {% render 'image', image: block.settings.image, sizes: '100vw', widths: '768, 1100, 1440, 1920, 2560' %}
+            {%- endif -%}
+          </picture>
+        {%- else -%}
+          <div class="hero__media">{{ 'hero-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+        {%- endif -%}
+        <div class="hero__content page-width">
+          {%- if block.settings.badge != blank -%}
+            <p class="pill pill--accent">{{ block.settings.badge | escape }}</p>
+          {%- endif -%}
+          {%- if block.settings.heading != blank -%}
+            {%- if forloop.first and request.page_type != 'index' -%}
+              <h1 class="hero__heading">{{ block.settings.heading }}</h1>
+            {%- else -%}
+              <h2 class="hero__heading h1">{{ block.settings.heading }}</h2>
+            {%- endif -%}
+          {%- endif -%}
+          {%- if block.settings.text != blank -%}
+            <p class="lead hero__text">{{ block.settings.text | escape }}</p>
+          {%- endif -%}
+          <div class="hero__actions">
+            {%- if block.settings.button_label != blank -%}
+              <a href="{{ block.settings.button_link }}" class="button button--inverse">
+                <span>{{ block.settings.button_label | escape }}</span>
+                <span class="button__chip">{% render 'icon', icon: 'arrow' %}</span>
+              </a>
+            {%- endif -%}
+            {%- if block.settings.button_2_label != blank -%}
+              <a href="{{ block.settings.button_2_link }}" class="button button--outline">{{ block.settings.button_2_label | escape }}</a>
+            {%- endif -%}
+          </div>
+          {%- if block.settings.proof != blank -%}
+            <p class="hero__proof">
+              {%- if block.settings.show_stars -%}<span aria-hidden="true">★★★★★</span>{%- endif -%}
+              {{ block.settings.proof | escape }}
+            </p>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .hero { position: relative; margin: 0 var(--gutter); border-radius: var(--radius-section); overflow: hidden; }
+  .hero__rail { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .hero__rail::-webkit-scrollbar { display: none; }
+  .hero__slide { position: relative; flex: 0 0 100%; scroll-snap-align: start; min-height: min(78svh, 640px); display: flex; align-items: flex-end; }
+  .hero__media, .hero__media img, .hero__media svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero__slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(11 55 75 / 35%) 0%, rgb(11 55 75 / 0%) 35%, rgb(11 55 75 / 70%) 100%); }
+  .hero__content { position: relative; z-index: 1; padding-block: 118px var(--space-6); display: grid; gap: var(--space-4); justify-items: start; }
+  .hero__heading em, .section em { font-style: italic; }
+  .hero__text { max-width: 520px; margin: 0; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .hero__proof { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; margin: 0; }
+  @media (min-width: 1024px) {
+    .hero { margin-inline: var(--gutter); }
+    .hero__slide { min-height: 720px; align-items: center; }
+    .hero__content { padding-block: 140px var(--space-8); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "div",
+  "max_blocks": 4,
+  "settings": [{ "type": "text", "id": "label", "label": "Accessible name", "default": "Welcome" }],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "image_picker", "id": "image_mobile", "label": "Mobile image" },
+        { "type": "text", "id": "badge", "label": "Badge" },
+        { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Use italics for one or two words.", "default": "Daily gels, skincare and supplements, all made with sea moss." },
+        { "type": "text", "id": "text", "label": "Text" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop the Range" },
+        { "type": "url", "id": "button_link", "label": "Button link" },
+        { "type": "text", "id": "button_2_label", "label": "Second button label" },
+        { "type": "url", "id": "button_2_link", "label": "Second button link" },
+        { "type": "checkbox", "id": "show_stars", "label": "Show stars before the proof line", "default": true },
+        { "type": "text", "id": "proof", "label": "Proof line", "default": "[Review count] verified reviews" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Hero", "blocks": [{ "type": "slide" }] }]
+}
+{% endschema %}
