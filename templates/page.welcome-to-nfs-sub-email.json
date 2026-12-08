@@ -19,7 +19,8 @@
         "heading_JRbYRp": {
           "type": "heading",
           "settings": {
-            "heading": "Your Daily Ritual for Health &amp; Wellness"
+            "heading": "Your Daily Ritual for Health &amp; Wellness",
+            "as_h1": true
           }
         },
         "heading_JRbYRp_text": {

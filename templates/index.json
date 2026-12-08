@@ -59,7 +59,8 @@
           "type": "tile",
           "settings": {
             "title": "Supplements",
-            "button_label": "Shop supplements"
+            "button_label": "Shop supplements",
+            "collection": "sea-moss-capsules"
           }
         }
       },
@@ -177,7 +178,8 @@
       "type": "featured-product",
       "settings": {
         "eyebrow": "New",
-        "scheme": "sand"
+        "scheme": "sand",
+        "product": "irish-sea-moss-capsules"
       }
     },
     "hydrate_moments": {
@@ -303,28 +305,28 @@
           "type": "story",
           "settings": {
             "video_id": "t_OZUEG7IkE",
-            "product": "sea-moss-gel-blue-tongue-wizard"
+            "product": "sea-moss-gel-blue-tongue-wizard-nz"
           }
         },
         "v2": {
           "type": "story",
           "settings": {
             "video_id": "VXgC0cr_ErA",
-            "product": "sea-moss-gel-glow-state"
+            "product": "sea-moss-gel-glow-state-nz"
           }
         },
         "v3": {
           "type": "story",
           "settings": {
             "video_id": "Ae6-CdwocmI",
-            "product": "sea-moss-gel-the-og"
+            "product": "sea-moss-gel-the-og-nz"
           }
         },
         "v4": {
           "type": "story",
           "settings": {
             "video_id": "NRV0Sa9VVZk",
-            "product": "sea-moss-gel-blue-tongue-wizard"
+            "product": "sea-moss-gel-blue-tongue-wizard-nz"
           }
         }
       },

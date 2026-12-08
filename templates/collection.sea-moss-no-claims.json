@@ -13,7 +13,8 @@
         "heading_aNVwQT": {
           "type": "heading",
           "settings": {
-            "heading": "Discover Our Award Winning Sea Moss Gels"
+            "heading": "Discover Our Award Winning Sea Moss Gels",
+            "as_h1": true
           }
         },
         "heading_aNVwQT_text": {

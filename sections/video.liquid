@@ -10,6 +10,8 @@
           <summary aria-label="{{ 'sections.video.play' | t: title: section.settings.description | escape }}">
             {%- if section.settings.cover != blank -%}
               {% render 'image', image: section.settings.cover, alt: '', sizes: '(min-width: 1320px) 1256px, 100vw', widths: '480, 828, 1200, 1600, 2400' %}
+            {%- elsif section.settings.video_url.type == 'youtube' -%}
+              <img src="https://i.ytimg.com/vi/{{ section.settings.video_url.id }}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
             {%- endif -%}
             <span class="video-section__icon">{% render 'icon', icon: 'play' %}</span>
           </summary>

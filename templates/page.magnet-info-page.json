@@ -32,7 +32,7 @@
           "type": "heading",
           "settings": {
             "heading": "Staying consistent? Here’s your quick refresher.",
-            "as_h1": false
+            "as_h1": true
           }
         },
         "text_hbnHD8": {
