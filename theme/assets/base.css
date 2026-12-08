@@ -151,7 +151,7 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
 .price--sale .price__current { color: var(--color-error); }
 .price__compare { color: var(--color-text-secondary); font-size: 0.85em; }
 .rating { display: flex; align-items: center; gap: 6px; font-size: 14px; }
-.rating__stars { letter-spacing: 1px; background: linear-gradient(90deg, currentColor var(--rating), rgb(128 128 128 / 35%) var(--rating)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.rating__stars { letter-spacing: 1px; background: linear-gradient(90deg, currentColor var(--rating), rgb(128 128 128 / 35%) var(--rating)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .rating__text { color: var(--color-text-secondary); }
 
 /* Product card */
@@ -273,7 +273,7 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
 .cart { display: flex; flex-direction: column; min-height: 0; flex: 1; }
 .cart__content { display: flex; flex-direction: column; min-height: 0; flex: 1; }
 .cart.is-loading .cart__content { opacity: 0.5; pointer-events: none; }
-.cart__scroll { flex: 1; overflow-y: auto; padding: var(--space-4) var(--space-5); display: grid; gap: var(--space-5); align-content: start; }
+.cart__scroll { flex: 1; overflow-y: auto; padding: var(--space-4) var(--space-5); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-content: start; }
 .cart__empty { padding: var(--space-7) var(--space-5); display: grid; gap: var(--space-5); justify-items: start; }
 .cart__lines { display: grid; gap: var(--space-5); }
 .cart-line { display: grid; grid-template-columns: 80px 1fr auto; gap: var(--space-3); }
@@ -364,16 +364,20 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
 }
 
 /* Product form (product page, quick view, featured product) */
-.product-form, .product-form__form { display: grid; gap: var(--space-4); width: 100%; }
+.product-form, .product-form__form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); width: 100%; }
 .variant-picker { display: grid; gap: var(--space-4); }
 .variant-picker__group { border: 0; padding: 0; margin: 0; min-width: 0; }
 .variant-picker__group legend { padding: 0; margin-bottom: var(--space-2); }
 .variant-picker__options { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.product-form__buy { display: flex; gap: var(--space-2); align-items: stretch; }
-.product-form__buy .button { flex: 1; }
+.product-form__buy { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: stretch; }
+/* Subscription apps insert their widget beside the add button. Give it its own row above the buttons. */
+.product-form__buy > :not(quantity-input):not(button) { flex: 0 0 100%; order: -1; min-width: 0; margin-bottom: var(--space-2); }
+.product-form__buy .button { flex: 1 1 0; min-width: 0; }
 .product-form__dynamic:empty { display: none; }
 .form-error { color: var(--color-error); font-size: 14px; margin: 8px 0 0; }
 .recipient { display: grid; gap: var(--space-3); }
 .recipient__toggle { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; }
 .recipient__fields { display: grid; gap: var(--space-3); }
 .recipient__fields .field { margin: 0; }
+
+@media (max-width: 767px) { .grid .card-product__title { font-size: 18px; } }

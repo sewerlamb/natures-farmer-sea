@@ -234,6 +234,12 @@
   "note": ""
  },
  {
+  "template": "page.collabs",
+  "section": "(page)",
+  "status": "check",
+  "note": "No main heading on this page, same as the live site"
+ },
+ {
   "template": "page.educational-landing-page",
   "section": "main-page",
   "status": "off",
@@ -358,6 +364,12 @@
   "section": "custom-liquid",
   "status": "kept",
   "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "page.help-dessk",
+  "section": "(page)",
+  "status": "check",
+  "note": "No main heading on this page, same as the live site"
  },
  {
   "template": "page.hydrate-glow",
@@ -508,6 +520,12 @@
   "section": "main-page",
   "status": "kept",
   "note": ""
+ },
+ {
+  "template": "page.lab-reports",
+  "section": "main-page",
+  "status": "changed",
+  "note": "The page title now shows, so the page has a main heading (it had none)"
  },
  {
   "template": "page.magnet-info-page",
@@ -822,6 +840,12 @@
   "note": ""
  },
  {
+  "template": "page.our-ingredients",
+  "section": "(page)",
+  "status": "check",
+  "note": "No main heading on this page, same as the live site"
+ },
+ {
   "template": "page.our-results",
   "section": "main-page",
   "status": "off",
@@ -838,6 +862,12 @@
   "section": "custom-liquid",
   "status": "kept",
   "note": "Carried as written; uses its own styling"
+ },
+ {
+  "template": "page.our-results",
+  "section": "(page)",
+  "status": "check",
+  "note": "No main heading on this page, same as the live site"
  },
  {
   "template": "page.sale-sms",
@@ -1284,6 +1314,12 @@
   "note": ""
  },
  {
+  "template": "page.sea-moss-quiz",
+  "section": "(page)",
+  "status": "check",
+  "note": "No main heading on this page, same as the live site"
+ },
+ {
   "template": "page.subscription",
   "section": "main-page",
   "status": "off",
@@ -1318,6 +1354,12 @@
   "section": "faq",
   "status": "kept",
   "note": ""
+ },
+ {
+  "template": "page.subscription",
+  "section": "(page)",
+  "status": "check",
+  "note": "No main heading on this page, same as the live site"
  },
  {
   "template": "page.faq",
@@ -2410,6 +2452,12 @@
   "section": "product-recommendations",
   "status": "off",
   "note": "Switched off on the live site, so not rebuilt"
+ },
+ {
+  "template": "product.recharge-bundle",
+  "section": "(page)",
+  "status": "check",
+  "note": "No main heading on this page, same as the live site"
  },
  {
   "template": "product.mystery-box",

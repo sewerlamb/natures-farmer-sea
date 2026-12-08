@@ -19,7 +19,7 @@
         "slide"
       ],
       "settings": {
-        "main_heading": false
+        "main_heading": true
       }
     },
     "faq": {

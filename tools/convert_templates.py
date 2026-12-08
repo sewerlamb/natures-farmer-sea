@@ -356,6 +356,29 @@ def convert(kind, name):
             k = re.sub(r'[^a-zA-Z0-9_]', '_', key) + (f'_{i}' if len(new) > 1 else '')
             sections[k] = n; order.append(k)
         report.append({'template': f'{kind}.{name}', 'section': sec['type'], 'status': status, 'note': note})
+    # Every page needs one main heading. If nothing carries it, promote the first heading on the page.
+    def has_h1(sec):
+        t, st = sec['type'], sec.get('settings', {})
+        if t in ('main-product', 'main-collection-banner', 'main-article', 'main-blog', 'main-search', 'main-cart'): return True
+        if t == 'main-page': return st.get('show_title', True)
+        if t == 'hero': return st.get('main_heading', False)
+        if t == 'rich-text': return any(b['type'] == 'heading' and b['settings'].get('as_h1') for b in sec.get('blocks', {}).values())
+        return t.startswith('nfs-')
+    if not any(has_h1(sections[k]) for k in order):
+        for k in order:
+            sec = sections[k]
+            if sec['type'] == 'hero' and any(b['settings'].get('heading') for b in sec.get('blocks', {}).values()):
+                sec['settings']['main_heading'] = True; break
+            if sec['type'] == 'rich-text':
+                heads = [b for b in (sec['blocks'][x] for x in sec.get('block_order', [])) if b['type'] == 'heading']
+                if heads: heads[0]['settings']['as_h1'] = True; break
+        else:
+            pages = [sections[k] for k in order if sections[k]['type'] == 'main-page']
+            if pages:
+                pages[0]['settings']['show_title'] = True
+                report.append({'template': f'{kind}.{name}', 'section': 'main-page', 'status': 'changed', 'note': 'The page title now shows, so the page has a main heading (it had none)'})
+            else:
+                report.append({'template': f'{kind}.{name}', 'section': '(page)', 'status': 'check', 'note': 'No main heading on this page, same as the live site'})
     out = {'sections': sections, 'order': order}
     with open(f'{DST}/templates/{kind}.{name}.json', 'w') as f:
         json.dump(out, f, indent=2, ensure_ascii=False)
