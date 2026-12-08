@@ -18,14 +18,14 @@
       {%- if product_faqs != blank -%}
         {%- for item in product_faqs -%}
           <details class="accordion">
-            <summary><h3 class="h5">{{ item.question.value | escape }}</h3>{% render 'icon', icon: 'plus' %}</summary>
+            <summary><h3 class="h5">{{ item.question.value | escape }}</h3><span class="faq__toggle" aria-hidden="true">{% render 'icon', icon: 'plus' %}</span></summary>
             <div class="accordion__content rte">{{ item.answer | metafield_tag }}</div>
           </details>
         {%- endfor -%}
       {%- else -%}
       {%- for block in section.blocks -%}
-        <details class="accordion" {{ block.shopify_attributes }}>
-          <summary><h3 class="h5">{{ block.settings.question | escape }}</h3>{% render 'icon', icon: 'plus' %}</summary>
+        <details class="accordion"{% if forloop.first and section.settings.open_first %} open{% endif %} {{ block.shopify_attributes }}>
+          <summary><h3 class="h5">{{ block.settings.question | escape }}</h3><span class="faq__toggle" aria-hidden="true">{% render 'icon', icon: 'plus' %}</span></summary>
           <div class="accordion__content rte">{{ block.settings.answer }}</div>
         </details>
       {%- endfor -%}
@@ -50,8 +50,15 @@
 {% stylesheet %}
   .faq { display: grid; gap: var(--space-6); }
   .faq__intro { display: grid; gap: var(--space-4); align-content: start; justify-items: start; }
-  .faq summary h3 { margin: 0; }
-  @media (min-width: 1024px) { .faq { grid-template-columns: 1fr 1.5fr; gap: var(--space-8); } }
+  .faq summary h3 { margin: 0; font-size: 20px; line-height: 1.3; }
+  .faq .accordion { border-top: 0; border-bottom: 1px solid var(--color-border); }
+  .faq .accordion summary { min-height: 72px; padding-block: 14px; }
+  .faq__toggle { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: var(--radius-pill); background: var(--color-surface-warm); flex: none; transition: transform var(--dur-mid) var(--ease); }
+  .faq__toggle .icon { width: 16px; height: 16px; }
+  .faq .accordion[open] .faq__toggle { transform: rotate(45deg); }
+  .faq .accordion[open] summary .icon { transform: none; }
+  .faq .accordion__content { padding-bottom: 20px; }
+  @media (min-width: 1024px) { .faq { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; } }
 {% endstylesheet %}
 
 {% schema %}
@@ -62,6 +69,7 @@
   "settings": [
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "New to sea moss? <em>Fair enough.</em>" },
     { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "checkbox", "id": "open_first", "label": "Open the first question", "default": false },
     { "type": "text", "id": "button_label", "label": "Link label" },
     { "type": "url", "id": "button_link", "label": "Link" },
     { "type": "checkbox", "id": "use_product_faqs", "label": "On product pages, use the product's own FAQs", "default": false, "info": "Reads the product's FAQs field. The questions below show when a product has none." },
