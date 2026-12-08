@@ -137,7 +137,8 @@
             "text": "We focus on what matters: real results, a natural glow, and feeling nourished and balanced through nature.  Every jar of our Sea Moss gel is crafted fresh daily using the highest quality, ocean-grown ingredients. We honour nature’s process by keeping things simple - no fillers, nothing artificial, no compromise, just clean, fresh Sea Moss prepared with care.  What sets us apart is our commitment to consistency. We believe small, daily rituals are where transformation begins.",
             "show_stars": false,
             "proof": "",
-            "button_label": ""
+            "button_label": "",
+            "text_colour": "light"
           }
         }
       },

@@ -11,7 +11,8 @@
             "show_stars": false,
             "heading": "",
             "proof": "",
-            "button_label": ""
+            "button_label": "",
+            "text_colour": "light"
           }
         }
       },
@@ -64,7 +65,8 @@
             "show_stars": false,
             "heading": "",
             "proof": "",
-            "button_label": ""
+            "button_label": "",
+            "text_colour": "light"
           }
         }
       },

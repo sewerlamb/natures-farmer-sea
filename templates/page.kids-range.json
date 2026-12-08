@@ -12,7 +12,8 @@
             "text": "Crafted with nutrient-rich Sea Moss and gentle probiotics, perfect for happy little tummies.",
             "show_stars": false,
             "proof": "",
-            "button_label": ""
+            "button_label": "",
+            "text_colour": "light"
           }
         }
       },
@@ -211,7 +212,8 @@
             "show_stars": false,
             "heading": "",
             "proof": "",
-            "button_label": ""
+            "button_label": "",
+            "text_colour": "light"
           }
         }
       },

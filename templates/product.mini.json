@@ -163,7 +163,8 @@
             "button_label": "Learn More",
             "button_link": "https://www.naturesfarmersea.com/pages/about-sea-moss",
             "show_stars": false,
-            "proof": ""
+            "proof": "",
+            "text_colour": "light"
           }
         }
       },
