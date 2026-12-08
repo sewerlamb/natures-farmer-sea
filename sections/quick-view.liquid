@@ -1,0 +1,20 @@
+{%- comment -%}
+  Rendered on demand at /products/handle?section_id=quick-view and placed in the quick view dialog.
+{%- endcomment -%}
+<div class="quick-view__grid">
+  <div class="quick-view__media"{% if product.metafields.custom.tile_colour.value != blank %} style="--tile: {{ product.metafields.custom.tile_colour.value }}"{% endif %}>
+    {%- if product.featured_media -%}
+      {% render 'image', image: product.featured_media.preview_image, sizes: '(min-width: 768px) 320px, 60vw', widths: '240, 360, 480, 640' %}
+    {%- endif -%}
+  </div>
+  <div class="quick-view__info">
+    <h2 class="h4"><a href="{{ product.url }}">{{ product.title | escape }}</a></h2>
+    {% render 'rating', product: product %}
+    <product-info data-section="{{ section.id }}" data-url="{{ product.url }}">
+      <div data-price>{% render 'price', product: product, variant: product.selected_or_first_available_variant %}</div>
+      {% render 'product-form', product: product, form_id: 'QuickViewForm', show_dynamic_checkout: false, context: 'quick-view' %}
+    </product-info>
+    {% render 'advisory', product: product %}
+    <a href="{{ product.url }}" class="text-link">{{ 'products.product.view_details' | t }} {% render 'icon', icon: 'arrow' %}</a>
+  </div>
+</div>

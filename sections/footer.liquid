@@ -1,0 +1,131 @@
+<footer class="footer scheme-deep">
+  <div class="page-width">
+    <div class="footer__top">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'newsletter' -%}
+            <div class="footer__newsletter" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}
+                <h2 class="h3">{{ block.settings.heading }}</h2>
+              {%- endif -%}
+              {%- if block.settings.text != blank -%}
+                <p>{{ block.settings.text | escape }}</p>
+              {%- endif -%}
+              {%- form 'customer', id: 'FooterNewsletter', class: 'newsletter-form' -%}
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                {%- if form.posted_successfully? -%}
+                  <p class="form__success" role="status" tabindex="-1" autofocus>{{ 'newsletter.success' | t }}</p>
+                {%- else -%}
+                  <div class="newsletter-form__row">
+                    <label class="visually-hidden" for="FooterEmail">{{ 'newsletter.label' | t }}</label>
+                    <input
+                      class="newsletter-form__input"
+                      id="FooterEmail"
+                      type="email"
+                      name="contact[email]"
+                      value="{{ form.email }}"
+                      placeholder="{{ 'newsletter.placeholder' | t }}"
+                      autocomplete="email"
+                      autocapitalize="off"
+                      required
+                      {% if form.errors %}aria-invalid="true" aria-describedby="FooterEmailError"{% endif %}
+                    >
+                    <button type="submit" class="chip-button chip-button--inverse" aria-label="{{ 'newsletter.button' | t }}">{% render 'icon', icon: 'arrow' %}</button>
+                  </div>
+                  {%- if form.errors -%}
+                    <p class="form__error" id="FooterEmailError" role="alert">{{ 'newsletter.error' | t }}</p>
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endform -%}
+              {%- if block.settings.small_print != blank -%}
+                <div class="footer__small rte">{{ block.settings.small_print }}</div>
+              {%- endif -%}
+            </div>
+          {%- when 'link_list' -%}
+            <nav class="footer__column" aria-label="{{ block.settings.menu.title | escape }}" {{ block.shopify_attributes }}>
+              <h2 class="label">{{ block.settings.heading | default: block.settings.menu.title | escape }}</h2>
+              <ul role="list">
+                {%- for link in block.settings.menu.links -%}
+                  <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                {%- endfor -%}
+              </ul>
+            </nav>
+          {%- when 'text' -%}
+            <div class="footer__column" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}<h2 class="label">{{ block.settings.heading | escape }}</h2>{%- endif -%}
+              <div class="rte">{{ block.settings.text }}</div>
+            </div>
+          {%- when 'image' -%}
+            {%- if block.settings.image != blank -%}
+              <div class="footer__column footer__image" {{ block.shopify_attributes }}>
+                {% render 'image', image: block.settings.image, sizes: '200px', widths: '200, 400' %}
+              </div>
+            {%- endif -%}
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.disclaimer != blank -%}
+      <div class="footer__disclaimer rte">{{ section.settings.disclaimer }}</div>
+    {%- endif -%}
+
+    <div class="footer__bottom">
+      {% render 'social-icons' %}
+      <p class="footer__legal">
+        &copy; {{ 'now' | date: '%Y' }} {{ section.settings.business_name | default: shop.name | escape }}
+      </p>
+      {%- if section.settings.legal_menu != blank -%}
+        <ul class="footer__legal-links" role="list">
+          {%- for link in section.settings.legal_menu.links -%}
+            <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "richtext", "id": "disclaimer", "label": "Disclaimer", "default": "<p>The information on this website is not intended to be medical advice, nor does it replace professional medical advice, diagnosis or treatment.</p>" },
+    { "type": "text", "id": "business_name", "label": "Registered business name", "info": "Shown after the copyright year. Falls back to the store name." },
+    { "type": "link_list", "id": "legal_menu", "label": "Legal links menu" }
+  ],
+  "blocks": [
+    {
+      "type": "newsletter",
+      "name": "Email signup",
+      "limit": 1,
+      "settings": [
+        { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Good things from the sea to <em>your spoon.</em>" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Recipes, new products and offers, straight to your inbox." },
+        { "type": "richtext", "id": "small_print", "label": "Small print", "default": "<p>Unsubscribe anytime.</p>" }
+      ]
+    },
+    {
+      "type": "link_list",
+      "name": "Menu",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "info": "Falls back to the menu's name." },
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "richtext", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [{ "type": "image_picker", "id": "image", "label": "Image" }]
+    }
+  ]
+}
+{% endschema %}

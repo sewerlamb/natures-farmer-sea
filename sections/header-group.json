@@ -1,0 +1,63 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "offer": {
+          "type": "message",
+          "settings": {
+            "text": "Buy 3, get 1 free. Mix any jars."
+          }
+        },
+        "new": {
+          "type": "message",
+          "settings": {
+            "text": "NEW! Hydrate & Glow is here.",
+            "link_label": "Shop now"
+          }
+        },
+        "loved": {
+          "type": "message",
+          "settings": {
+            "text": "Loved by 250,000+ Australians"
+          }
+        },
+        "subscribe": {
+          "type": "message",
+          "settings": {
+            "text": "Save up to 20% off subscription"
+          }
+        }
+      },
+      "block_order": [
+        "offer",
+        "new",
+        "loved",
+        "subscribe"
+      ],
+      "settings": {}
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "account": {
+          "type": "drawer_account"
+        },
+        "social": {
+          "type": "drawer_social"
+        }
+      },
+      "block_order": [
+        "account",
+        "social"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
+}

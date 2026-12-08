@@ -1,0 +1,23 @@
+{%- if settings.show_breadcrumbs -%}
+  <nav class="breadcrumbs" aria-label="{{ 'general.breadcrumbs.label' | t }}">
+    <ol class="breadcrumbs__list" role="list">
+      <li><a href="{{ routes.root_url }}">{{ 'general.breadcrumbs.home' | t }}</a></li>
+      {%- case request.page_type -%}
+        {%- when 'product' -%}
+          {%- if collection -%}
+            <li><a href="{{ collection.url }}">{{ collection.title | escape }}</a></li>
+          {%- endif -%}
+          <li aria-current="page">{{ product.title | escape }}</li>
+        {%- when 'collection' -%}
+          <li aria-current="page">{{ collection.title | escape }}</li>
+        {%- when 'article' -%}
+          <li><a href="{{ blog.url }}">{{ blog.title | escape }}</a></li>
+          <li aria-current="page">{{ article.title | escape }}</li>
+        {%- when 'blog' -%}
+          <li aria-current="page">{{ blog.title | escape }}</li>
+        {%- when 'page' -%}
+          <li aria-current="page">{{ page.title | escape }}</li>
+      {%- endcase -%}
+    </ol>
+  </nav>
+{%- endif -%}

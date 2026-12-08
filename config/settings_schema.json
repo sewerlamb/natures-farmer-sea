@@ -1,0 +1,130 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Farmer Sea",
+    "theme_version": "1.0.0",
+    "theme_author": "Nature's Farmer Sea",
+    "theme_documentation_url": "https://github.com/sewerlamb/natures-farmer-sea",
+    "theme_support_url": "https://www.naturesfarmersea.com/pages/contact-us-support"
+  },
+  {
+    "name": "Colours",
+    "settings": [
+      { "type": "header", "content": "Surfaces" },
+      { "type": "color", "id": "color_surface", "label": "Salt (main ground)", "default": "#FDF9F6" },
+      { "type": "color", "id": "color_surface_warm", "label": "Sand (warm panels)", "default": "#F6EBE1" },
+      { "type": "color", "id": "color_surface_cool", "label": "Cool (cards and tiles)", "default": "#DDE8EA" },
+      { "type": "color", "id": "color_surface_inverse", "label": "Deep Sea (bands and footer)", "default": "#0B374B" },
+      { "type": "color", "id": "color_surface_inverse_raised", "label": "Swell (cards on Deep Sea)", "default": "#245973" },
+      { "type": "header", "content": "Text" },
+      { "type": "color", "id": "color_text", "label": "Text", "default": "#0B374B" },
+      { "type": "color", "id": "color_text_secondary", "label": "Secondary text", "default": "#455F6E" },
+      { "type": "color", "id": "color_text_inverse", "label": "Text on dark", "default": "#FDF9F6" },
+      { "type": "color", "id": "color_text_inverse_secondary", "label": "Secondary text on dark", "default": "#B4C8D0" },
+      { "type": "header", "content": "Actions and accents" },
+      { "type": "color", "id": "color_action", "label": "Button", "default": "#0B374B" },
+      { "type": "color", "id": "color_action_hover", "label": "Button hover (Tide)", "default": "#0D4A6B" },
+      { "type": "color", "id": "color_accent", "label": "Accent (Shallows)", "default": "#BDF4F6" },
+      { "type": "color", "id": "color_border", "label": "Hairline", "default": "#E8D5C6" },
+      { "type": "color", "id": "color_error", "label": "Error and sale text", "default": "#B94739" }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      { "type": "font_picker", "id": "type_heading_font", "label": "Heading font", "default": "fraunces_n4" },
+      { "type": "font_picker", "id": "type_body_font", "label": "Body font", "default": "dm_sans_n4" },
+      {
+        "type": "select",
+        "id": "type_label_style",
+        "label": "Label style",
+        "options": [
+          { "value": "sentence", "label": "Sentence case, SemiBold" },
+          { "value": "uppercase", "label": "Uppercase, Medium, 5% tracking" }
+        ],
+        "default": "sentence"
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      { "type": "range", "id": "page_width", "min": 1200, "max": 1600, "step": 40, "unit": "px", "label": "Maximum page width", "default": 1440 },
+      { "type": "checkbox", "id": "show_breadcrumbs", "label": "Show breadcrumbs", "default": true }
+    ]
+  },
+  {
+    "name": "Product cards",
+    "settings": [
+      { "type": "checkbox", "id": "card_show_rating", "label": "Show rating", "default": true },
+      { "type": "checkbox", "id": "card_show_taste", "label": "Show taste pill", "default": true },
+      { "type": "checkbox", "id": "card_show_benefit", "label": "Show benefit line", "default": true },
+      { "type": "checkbox", "id": "card_show_quick_add", "label": "Show add button", "default": true },
+      { "type": "text", "id": "card_sale_label", "label": "Sale label", "default": "Sale" },
+      { "type": "text", "id": "card_sold_out_label", "label": "Sold out label", "default": "Sold out" },
+      { "type": "range", "id": "low_stock_threshold", "min": 0, "max": 20, "step": 1, "label": "Low stock threshold", "default": 4 }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Cart type",
+        "options": [
+          { "value": "drawer", "label": "Drawer" },
+          { "value": "page", "label": "Page" }
+        ],
+        "default": "drawer"
+      },
+      { "type": "checkbox", "id": "cart_show_note", "label": "Show order note", "default": true },
+      { "type": "checkbox", "id": "cart_show_discount", "label": "Show discount code field", "default": true },
+      { "type": "checkbox", "id": "cart_show_savings", "label": "Show total savings", "default": true },
+      { "type": "checkbox", "id": "cart_show_view_cart", "label": "Show View cart link in drawer", "default": true },
+      { "type": "text", "id": "cart_shipping_note", "label": "Shipping note", "default": "Shipping calculated at checkout." },
+      { "type": "header", "content": "Offer nudge" },
+      { "type": "paragraph", "content": "Shows a message while the cart holds fewer items than the number below. Use [count] for how many more are needed. The discount itself is set up in Shopify admin under Discounts." },
+      { "type": "checkbox", "id": "cart_nudge_enabled", "label": "Show nudge", "default": false },
+      { "type": "range", "id": "cart_nudge_threshold", "min": 2, "max": 10, "step": 1, "label": "Items needed", "default": 4 },
+      { "type": "text", "id": "cart_nudge_text", "label": "Nudge message", "default": "Add [count] more and the cheapest one is free." },
+      { "type": "header", "content": "Upsell" },
+      { "type": "checkbox", "id": "cart_upsell_enabled", "label": "Show upsell in cart", "default": true },
+      { "type": "text", "id": "cart_upsell_heading", "label": "Upsell heading", "default": "You'll love this too" },
+      { "type": "collection", "id": "cart_upsell_collection", "label": "Upsell collection", "info": "Products already in the cart are skipped." },
+      { "type": "range", "id": "cart_upsell_limit", "min": 2, "max": 8, "step": 1, "label": "Products to show", "default": 6 },
+      { "type": "header", "content": "Chat button clearance" },
+      { "type": "range", "id": "chat_offset", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Space kept clear at the bottom of the drawer on mobile", "info": "Stops a floating chat button from covering Checkout.", "default": 72 }
+    ]
+  },
+  {
+    "name": "Search",
+    "settings": [
+      { "type": "checkbox", "id": "predictive_search_enabled", "label": "Show suggestions while typing", "default": true },
+      { "type": "checkbox", "id": "predictive_search_show_price", "label": "Show price in suggestions", "default": true }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      { "type": "text", "id": "social_instagram_link", "label": "Instagram" },
+      { "type": "text", "id": "social_tiktok_link", "label": "TikTok" },
+      { "type": "text", "id": "social_facebook_link", "label": "Facebook" },
+      { "type": "text", "id": "social_youtube_link", "label": "YouTube" },
+      { "type": "text", "id": "email_address", "label": "Contact email" }
+    ]
+  },
+  {
+    "name": "Favicon and SEO",
+    "settings": [
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" },
+      { "type": "checkbox", "id": "seo_app_outputs_meta", "label": "An SEO app outputs meta tags and structured data", "info": "Turn on when the Yoast SEO app embed is enabled, so titles, descriptions and schema are not printed twice.", "default": false }
+    ]
+  },
+  {
+    "name": "Claims and notes",
+    "settings": [
+      { "type": "text", "id": "claims_footnote", "label": "Footnote for ^ claims", "default": "^When consumed as part of a healthy, varied diet." }
+    ]
+  }
+]

@@ -1,0 +1,49 @@
+{%- if predictive_search.performed -%}
+  <div id="predictive-search-results">
+    {%- assign total = predictive_search.resources.products.size | plus: predictive_search.resources.collections.size | plus: predictive_search.resources.pages.size | plus: predictive_search.resources.articles.size -%}
+    {%- if total == 0 -%}
+      <p class="predictive__empty">{{ 'search.no_results' | t: terms: predictive_search.terms | escape }}</p>
+    {%- else -%}
+      {%- if predictive_search.resources.products.size > 0 -%}
+        <h2 class="label">{{ 'search.products' | t }}</h2>
+        <ul class="predictive__list" role="listbox" aria-label="{{ 'search.products' | t }}">
+          {%- for product in predictive_search.resources.products -%}
+            <li role="option" aria-selected="false">
+              <a href="{{ product.url }}" class="predictive__item">
+                {%- if product.featured_media -%}
+                  {{ product.featured_media | image_url: width: 128 | image_tag: loading: 'lazy', alt: '', widths: '64, 128', sizes: '64px' }}
+                {%- endif -%}
+                <span>
+                  <span class="predictive__title">{{ product.title | escape }}</span>
+                  {%- if settings.predictive_search_show_price -%}
+                    {% render 'price', product: product, show_from: true %}
+                  {%- endif -%}
+                </span>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- liquid
+        assign others = ''
+      -%}
+      {%- if predictive_search.resources.collections.size > 0 or predictive_search.resources.pages.size > 0 or predictive_search.resources.articles.size > 0 -%}
+        <h2 class="label">{{ 'search.pages_and_more' | t }}</h2>
+        <ul class="predictive__list predictive__list--links" role="listbox" aria-label="{{ 'search.pages_and_more' | t }}">
+          {%- for collection in predictive_search.resources.collections -%}
+            <li role="option" aria-selected="false"><a href="{{ collection.url }}" class="predictive__item">{{ collection.title | escape }}</a></li>
+          {%- endfor -%}
+          {%- for page in predictive_search.resources.pages -%}
+            <li role="option" aria-selected="false"><a href="{{ page.url }}" class="predictive__item">{{ page.title | escape }}</a></li>
+          {%- endfor -%}
+          {%- for article in predictive_search.resources.articles -%}
+            <li role="option" aria-selected="false"><a href="{{ article.url }}" class="predictive__item">{{ article.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      <a href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}&options%5Bprefix%5D=last" class="text-link predictive__all">
+        {{ 'search.view_all' | t: terms: predictive_search.terms | escape }} {% render 'icon', icon: 'arrow' %}
+      </a>
+    {%- endif -%}
+  </div>
+{%- endif -%}

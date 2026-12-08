@@ -1,0 +1,72 @@
+{%- comment -%}
+  Variant picker, app slot, quantity and add to cart, all inside one standard product form.
+  Accepts: product, form_id, show_dynamic_checkout, context, show_quantity (default true),
+           extra_fields and app_blocks (captured HTML placed inside the form).
+  The form stays a standard form[action="/cart/add"] with a hidden "id" input,
+  because subscription apps (Appstle) inject their widget into it.
+{%- endcomment -%}
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign show_qty = show_quantity | default: true, allow_false: true
+-%}
+<product-form class="product-form" data-product-form>
+  {%- form 'product', product, id: form_id, class: 'form product-form__form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+    <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
+
+    {%- unless product.has_only_default_variant -%}
+      <variant-picker class="variant-picker">
+        {%- for option in product.options_with_values -%}
+          <fieldset class="variant-picker__group">
+            <legend class="label">{{ option.name | escape }}</legend>
+            <div class="variant-picker__options">
+              {%- for value in option.values -%}
+                {%- assign input_id = form_id | append: '-' | append: option.position | append: '-' | append: forloop.index -%}
+                <input
+                  type="radio"
+                  class="visually-hidden variant-picker__input"
+                  id="{{ input_id }}"
+                  name="{{ form_id }}-option-{{ option.position }}"
+                  value="{{ value | escape }}"
+                  data-option-position="{{ option.position }}"
+                  {% if option.selected_value == value %}checked{% endif %}
+                >
+                <label class="pill pill--select" for="{{ input_id }}">{{ value | escape }}</label>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- endfor -%}
+        <script type="application/json" data-variants>
+          {{ product.variants | json }}
+        </script>
+      </variant-picker>
+    {%- endunless -%}
+
+    {{ extra_fields }}
+    {{ app_blocks }}
+
+    <div class="product-form__buy">
+      {%- if show_qty -%}
+        <quantity-input class="quantity quantity--large">
+          <button type="button" class="quantity__button" data-step="-1" aria-label="{{ 'products.product.decrease' | t }}">{% render 'icon', icon: 'minus' %}</button>
+          <input class="quantity__input" type="number" name="quantity" value="1" min="1" inputmode="numeric" aria-label="{{ 'products.product.quantity' | t }}">
+          <button type="button" class="quantity__button" data-step="1" aria-label="{{ 'products.product.increase' | t }}">{% render 'icon', icon: 'plus' %}</button>
+        </quantity-input>
+      {%- endif -%}
+      <button type="submit" name="add" class="button button--full product-form__submit" data-add-button {% unless current_variant.available %}disabled{% endunless %}>
+        <span data-add-label>
+          {%- if current_variant.available -%}
+            {{ 'products.product.add_to_cart' | t }}
+          {%- else -%}
+            {{ 'products.product.sold_out' | t }}
+          {%- endif -%}
+        </span>
+        <span class="button__chip">{% render 'icon', icon: 'plus' %}</span>
+      </button>
+    </div>
+    <p class="form__error" role="alert" data-form-error hidden></p>
+
+    {%- if show_dynamic_checkout -%}
+      <div class="product-form__dynamic">{{ form | payment_button }}</div>
+    {%- endif -%}
+  {%- endform -%}
+</product-form>
