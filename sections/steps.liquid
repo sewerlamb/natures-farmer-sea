@@ -13,9 +13,11 @@
           <li class="steps__item" {{ block.shopify_attributes }}>
             {%- if block.settings.image != blank -%}
               <div class="steps__media">{% render 'image', image: block.settings.image, sizes: '(min-width: 768px) 33vw, 100vw', widths: '360, 480, 720, 960' %}</div>
+            {%- elsif block.settings.design_image != blank -%}
+              <div class="steps__media"><img src="{{ block.settings.design_image | asset_url }}" alt="{{ block.settings.design_image_alt | escape }}" width="1122" height="1402" loading="lazy"></div>
             {%- endif -%}
             {%- if section.settings.show_numbers -%}<span class="pill pill--outline" aria-hidden="true">{{ forloop.index }}</span>{%- endif -%}
-            <h3 class="h4">{{ block.settings.title | escape }}</h3>
+            <h3 class="steps__title">{{ block.settings.title | escape }}</h3>
             {%- if block.settings.text != blank -%}<div class="rte text-secondary">{{ block.settings.text }}</div>{%- endif -%}
           </li>
         {%- endfor -%}
@@ -30,9 +32,11 @@
 {% stylesheet %}
   .steps--band { padding-block: var(--space-7); }
   .steps__list { display: grid; gap: var(--space-6) var(--gutter); }
-  .steps__item { display: grid; gap: var(--space-3); align-content: start; justify-items: start; }
-  .steps__media { width: 100%; aspect-ratio: 4 / 3; border-radius: var(--radius-card); overflow: hidden; margin-bottom: var(--space-2); }
+  .steps__item { display: grid; gap: 4px; align-content: start; justify-items: start; }
+  .steps__media { width: 100%; aspect-ratio: 4 / 5; border-radius: var(--radius-card); overflow: hidden; margin-bottom: 8px; }
   .steps__media img { width: 100%; height: 100%; object-fit: cover; }
+  .steps__title { font-size: 24px; line-height: 1.2; }
+  .steps__item .rte { line-height: 1.4; }
   .steps__link { margin-top: var(--space-5); }
   @media (min-width: 768px) { .steps__list { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); } .steps--band { padding-block: var(--space-8); } }
 {% endstylesheet %}
@@ -56,6 +60,8 @@
       "name": "Step",
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "design_image", "label": "Design image file", "info": "Shows until an image is picked above. A file name from the theme's assets." },
+        { "type": "text", "id": "design_image_alt", "label": "Design image description" },
         { "type": "text", "id": "title", "label": "Title", "default": "Step title" },
         { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Describe this step in a sentence.</p>" }
       ]

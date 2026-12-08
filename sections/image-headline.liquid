@@ -1,15 +1,21 @@
 {%- comment -%} Inline image headline: words and small images in one line. Use once a page at most. {%- endcomment -%}
 <section class="section">
   <div class="page-width">
-    <h2 class="image-headline">
+    <h2 class="image-headline image-headline--{{ section.settings.align }}">
       {%- for block in section.blocks -%}
         {%- case block.type -%}
           {%- when 'words' -%}
             <span {{ block.shopify_attributes }}>{{ block.settings.text }}</span>
+          {%- when 'break' -%}
+            <br class="image-headline__break" {{ block.shopify_attributes }}>
           {%- when 'image' -%}
             {%- if block.settings.image != blank -%}
               <span class="image-headline__image" {{ block.shopify_attributes }}>
                 {{ block.settings.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '', widths: '120, 240', sizes: '96px' }}
+              </span>
+            {%- elsif block.settings.design_image != blank -%}
+              <span class="image-headline__image" {{ block.shopify_attributes }}>
+                <img src="{{ block.settings.design_image | asset_url }}" alt="" loading="lazy" width="240" height="180">
               </span>
             {%- endif -%}
         {%- endcase -%}
@@ -19,19 +25,29 @@
 </section>
 
 {% stylesheet %}
-  .image-headline { max-width: 1000px; font-size: clamp(32px, 5.76vw, 64px); line-height: 1.15; letter-spacing: -0.02em; }
-  .image-headline__image { display: inline-block; width: 1.4em; height: 0.9em; vertical-align: -0.08em; margin-inline: 0.1em; border-radius: var(--radius-pill); overflow: hidden; }
-  .image-headline__image img { width: 100%; height: 100%; object-fit: cover; }
+  .image-headline { max-width: none; font-size: clamp(30px, 5vw, 48px); line-height: 1.42; letter-spacing: -0.02em; }
+  .image-headline--center { text-align: center; margin-inline: auto; }
+  .image-headline > span { margin-inline: 0.08em; }
+  .image-headline__image { display: inline-block; vertical-align: middle; margin-inline: 0.12em; }
+  .image-headline__image img { display: inline-block; height: 1.05em; width: auto; max-width: 1.9em; object-fit: contain; }
+  @media (max-width: 767px) { .image-headline__break { display: none; } }
 {% endstylesheet %}
 
 {% schema %}
 {
   "name": "Image headline",
   "tag": "div",
-  "max_blocks": 12,
+  "max_blocks": 16,
+  "settings": [
+    { "type": "select", "id": "align", "label": "Alignment", "default": "center", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Centre" }] }
+  ],
   "blocks": [
     { "type": "words", "name": "Words", "settings": [{ "type": "inline_richtext", "id": "text", "label": "Text", "default": "Sea moss gel that's made fresh" }] },
-    { "type": "image", "name": "Image", "settings": [{ "type": "image_picker", "id": "image", "label": "Image" }] }
+    { "type": "image", "name": "Image", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "text", "id": "design_image", "label": "Design image file", "info": "Shows until an image is picked above. A file name from the theme's assets." }
+    ] },
+    { "type": "break", "name": "Line break", "settings": [{ "type": "paragraph", "content": "Starts a new line on larger screens." }] }
   ],
   "presets": [{ "name": "Image headline", "blocks": [{ "type": "words" }, { "type": "image" }, { "type": "words", "settings": { "text": "with <em>zero</em> ocean flavour" } }] }]
 }

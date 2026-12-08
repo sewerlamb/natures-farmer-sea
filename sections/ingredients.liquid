@@ -1,24 +1,84 @@
-{%- comment -%} What's in the jar: a photo beside a short list of facts, with a lab report link. {%- endcomment -%}
+{%- comment -%}
+  What's in the jar (V7): a photo with a small product card on it, beside a lab-tested callout and the ingredient list.
+{%- endcomment -%}
+{%- assign product = section.settings.product -%}
 <section class="section">
-  <div class="ingredients scheme-{{ section.settings.scheme }} section--band">
-    <div class="ingredients__inner page-width">
-      {%- if section.settings.image != blank -%}
-        <div class="ingredients__media">{% render 'image', image: section.settings.image, sizes: '(min-width: 1024px) 50vw, 100vw', widths: '480, 720, 960, 1280, 1600' %}</div>
-      {%- endif -%}
+  <div class="page-width">
+    <div class="ingredients scheme-{{ section.settings.scheme }}{% if section.settings.scheme != 'salt' %} ingredients--band{% endif %}">
+      <div class="ingredients__media">
+        {%- if section.settings.image != blank -%}
+          {% render 'image', image: section.settings.image, sizes: '(min-width: 1024px) 50vw, 100vw', widths: '480, 720, 960, 1280' %}
+        {%- elsif section.settings.design_image != blank -%}
+          <img src="{{ section.settings.design_image | asset_url }}" alt="{{ section.settings.design_image_alt | escape }}" width="1254" height="1254" loading="lazy">
+        {%- else -%}
+          <span class="design-placeholder">[Ingredients photo]</span>
+        {%- endif -%}
+        {%- if product != blank -%}
+          {%- liquid
+            assign mini_image = blank
+            assign design_lines = settings.card_design | newline_to_br | split: '<br />'
+            for line in design_lines
+              assign parts = line | split: '|'
+              assign line_handle = parts[0] | strip
+              if line_handle == product.handle
+                assign mini_image = parts[1] | strip
+              endif
+            endfor
+            assign mini_title = section.settings.product_title | default: product.title
+          -%}
+          <div class="ingredients__product">
+            <span class="ingredients__product-thumb" aria-hidden="true">
+              {%- if product.metafields.custom.tile_image.value != blank -%}
+                {{ product.metafields.custom.tile_image.value | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}
+              {%- elsif mini_image != blank -%}
+                <img src="{{ mini_image | asset_url }}" alt="" width="39" height="68" loading="lazy">
+              {%- elsif product.featured_media -%}
+                {{ product.featured_media.preview_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}
+              {%- endif -%}
+            </span>
+            <span class="ingredients__product-text">
+              <a href="{{ product.url }}" class="ingredients__product-title">{{ mini_title | escape }}</a>
+              {% render 'price', product: product, show_from: true %}
+            </span>
+            {%- if product.has_only_default_variant -%}
+              <product-form>
+                {%- form 'product', product, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                  <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                  <button type="submit" class="chip-button" aria-label="{{ 'products.product.add_named' | t: title: product.title | escape }}">{% render 'icon', icon: 'plus' %}</button>
+                {%- endform -%}
+              </product-form>
+            {%- else -%}
+              <button type="button" class="chip-button" data-quick-view="{{ product.url }}" aria-haspopup="dialog" aria-label="{{ 'products.product.choose_options_named' | t: title: product.title | escape }}">{% render 'icon', icon: 'plus' %}</button>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
       <div class="ingredients__body">
         {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}
-        {%- if section.settings.text != blank -%}<div class="rte text-secondary">{{ section.settings.text }}</div>{%- endif -%}
+        {%- if section.settings.callout != blank -%}
+          <div class="ingredients__callout">
+            <span class="ingredients__callout-text">{{ section.settings.callout | escape }}</span>
+            {%- if section.settings.button_label != blank -%}
+              <a href="{{ section.settings.button_link }}" class="button button--small">
+                <span>{{ section.settings.button_label | escape }}</span>
+                <span class="button__chip">{% render 'icon', icon: 'arrow' %}</span>
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}<div class="rte ingredients__intro">{{ section.settings.text }}</div>{%- endif -%}
         {%- if section.blocks.size > 0 -%}
           <dl class="ingredients__list">
             {%- for block in section.blocks -%}
               <div class="ingredients__row" {{ block.shopify_attributes }}>
-                <dt class="h5">{{ block.settings.title | escape }}</dt>
-                <dd class="text-secondary">{{ block.settings.text | escape }}</dd>
+                <dt>{{ block.settings.title | escape }}</dt>
+                <dd>{{ block.settings.text | escape }}</dd>
               </div>
             {%- endfor -%}
           </dl>
         {%- endif -%}
-        {%- if section.settings.button_label != blank -%}
+        {%- if section.settings.footnote != blank -%}<p class="ingredients__footnote">{{ section.settings.footnote | escape }}</p>{%- endif -%}
+        {%- if section.settings.callout == blank and section.settings.button_label != blank -%}
           <a href="{{ section.settings.button_link }}" class="text-link">{{ section.settings.button_label | escape }} {% render 'icon', icon: 'arrow' %}</a>
         {%- endif -%}
       </div>
@@ -27,17 +87,29 @@
 </section>
 
 {% stylesheet %}
-  .ingredients__inner { display: grid; gap: var(--space-6); padding-block: var(--space-5); }
-  .ingredients__media { border-radius: var(--radius-card); overflow: hidden; aspect-ratio: 4 / 3; }
-  .ingredients__media img { width: 100%; height: 100%; object-fit: cover; }
-  .ingredients__body { display: grid; gap: var(--space-4); align-content: center; justify-items: start; padding-bottom: var(--space-4); }
-  .ingredients__list { width: 100%; margin: 0; }
-  .ingredients__row { display: grid; gap: 4px; padding-block: var(--space-4); border-top: 1px solid var(--color-border); }
-  .ingredients__row dd { margin: 0; }
+  .ingredients { display: grid; gap: var(--space-6); }
+  .ingredients--band { padding: var(--space-4); border-radius: var(--radius-section); }
+  .ingredients__media { position: relative; border-radius: var(--radius-card); overflow: hidden; aspect-ratio: 1; display: flex; }
+  .ingredients__media > img { width: 100%; height: 100%; object-fit: cover; }
+  .ingredients__product { position: absolute; right: 16px; bottom: 16px; display: grid; grid-template-columns: 64px minmax(0, 1fr) 44px; align-items: center; gap: 12px; width: min(288px, calc(100% - 32px)); padding: 10px; border-radius: var(--radius-panel); background: #fff; color: var(--color-text); }
+  .ingredients__product-thumb { display: flex; align-items: center; justify-content: center; width: 64px; height: 80px; border-radius: var(--radius-thumb); background: var(--color-surface-warm); }
+  .ingredients__product-thumb img { height: 68px; width: auto; }
+  .ingredients__product-text { display: grid; gap: 2px; }
+  .ingredients__product-title { font-family: var(--font-heading); font-size: 18px; line-height: 1.2; text-decoration: none; }
+  .ingredients__body { display: flex; flex-direction: column; justify-content: center; gap: var(--space-5); }
+  .ingredients__callout { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); padding: 20px 20px 20px 28px; border-radius: var(--radius-card); background: var(--color-surface-cool); }
+  .ingredients__callout-text { font-family: var(--font-heading); font-size: 22px; line-height: 1.2; max-width: 300px; }
+  .ingredients__intro { font-weight: 500; }
+  .ingredients__list { width: 100%; margin: -14px 0 0; }
+  .ingredients__row { display: grid; gap: 2px; padding-block: 14px; border-bottom: 1px solid var(--color-border); }
+  .ingredients__row dt { font-family: var(--font-heading); font-size: 20px; line-height: 1.25; }
+  .ingredients__row dd { margin: 0; color: var(--color-text-secondary); line-height: 1.4; }
+  .ingredients__footnote { margin: 0; }
   @media (min-width: 1024px) {
-    .ingredients__inner { grid-template-columns: 1fr 1fr; gap: var(--space-8); padding-block: var(--space-7); }
-    .ingredients__media { aspect-ratio: auto; min-height: 520px; }
-    .ingredients__row { grid-template-columns: 200px 1fr; gap: var(--space-5); }
+    .ingredients { grid-template-columns: 1fr 1fr; gap: 64px; }
+    .ingredients--band { padding: 48px; }
+    .ingredients__media { aspect-ratio: auto; min-height: 640px; }
+    .ingredients__callout-text { font-size: 24px; }
   }
 {% endstylesheet %}
 
@@ -48,16 +120,22 @@
   "max_blocks": 8,
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "design_image", "label": "Design image file", "info": "Shows until an image is picked above. A file name from the theme's assets." },
+    { "type": "text", "id": "design_image_alt", "label": "Design image description" },
+    { "type": "product", "id": "product", "label": "Product card on the photo" },
+    { "type": "text", "id": "product_title", "label": "Product card title", "info": "Falls back to the product title." },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "What's <em>actually</em> in the jar" },
-    { "type": "richtext", "id": "text", "label": "Text" },
-    { "type": "text", "id": "button_label", "label": "Link label", "default": "See the lab reports" },
-    { "type": "url", "id": "button_link", "label": "Link" },
-    { "type": "select", "id": "scheme", "label": "Colour scheme", "default": "sand", "options": [{ "value": "salt", "label": "Salt" }, { "value": "sand", "label": "Sand" }, { "value": "cool", "label": "Cool" }, { "value": "deep", "label": "Deep Sea" }] }
+    { "type": "text", "id": "callout", "label": "Callout", "default": "Lab tested for bacteria and heavy metals." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "See the lab report" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "richtext", "id": "text", "label": "Text above the list" },
+    { "type": "text", "id": "footnote", "label": "Text under the list" },
+    { "type": "select", "id": "scheme", "label": "Colour scheme", "default": "salt", "options": [{ "value": "salt", "label": "Salt" }, { "value": "sand", "label": "Sand" }, { "value": "cool", "label": "Cool" }, { "value": "deep", "label": "Deep Sea" }] }
   ],
   "blocks": [
     {
       "type": "fact",
-      "name": "Fact",
+      "name": "Ingredient",
       "settings": [
         { "type": "text", "id": "title", "label": "Title", "default": "[Ingredient or fact]" },
         { "type": "text", "id": "text", "label": "Text", "default": "[One line about it]" }

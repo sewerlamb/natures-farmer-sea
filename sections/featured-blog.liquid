@@ -8,18 +8,24 @@
         {%- if section.settings.text != blank -%}<p class="lead text-secondary">{{ section.settings.text | escape }}</p>{%- endif -%}
       </div>
       {%- if blog != blank and section.settings.button_label != blank -%}
-        <a href="{{ blog.url }}" class="text-link">{{ section.settings.button_label | escape }} {% render 'icon', icon: 'arrow' %}</a>
+        <a href="{{ blog.url }}" class="button button--outline">
+          <span>{{ section.settings.button_label | escape }}</span>
+          <span class="button__chip">{% render 'icon', icon: 'arrow' %}</span>
+        </a>
       {%- endif -%}
     </div>
     {%- if blog.articles.size > 0 -%}
       <div class="featured-blog{% if section.settings.layout == 'lead' %} featured-blog--lead{% endif %}">
+        {%- assign tints = section.settings.tints | split: ',' -%}
         {%- for article in blog.articles limit: section.settings.limit -%}
+          {%- assign tint_index = forloop.index0 | modulo: tints.size -%}
+          {%- assign tint = tints[tint_index] | strip -%}
           {%- if section.settings.layout == 'lead' and forloop.first -%}
-            <div class="featured-blog__lead">{% render 'article-card', article: article, sizes: '(min-width: 1024px) 50vw, 100vw', show_excerpt: section.settings.show_excerpt, eyebrow: section.settings.eyebrow %}</div>
+            <div class="featured-blog__lead">{% render 'article-card', article: article, sizes: '(min-width: 1024px) 50vw, 100vw', show_excerpt: section.settings.show_excerpt, eyebrow: section.settings.eyebrow, layout: 'lead', tint: tint, link_label: section.settings.card_link_label %}</div>
           {%- elsif section.settings.layout == 'lead' -%}
-            <div>{% render 'article-card', article: article, sizes: '(min-width: 1024px) 20vw, 100vw', layout: 'row', eyebrow: section.settings.eyebrow %}</div>
+            <div>{% render 'article-card', article: article, sizes: '(min-width: 1024px) 25vw, 100vw', layout: 'row', show_excerpt: section.settings.show_excerpt, eyebrow: section.settings.eyebrow, tint: tint, link_label: section.settings.card_link_label %}</div>
           {%- else -%}
-            <div>{% render 'article-card', article: article, sizes: '(min-width: 1024px) 33vw, 100vw', show_excerpt: section.settings.show_excerpt, eyebrow: section.settings.eyebrow %}</div>
+            <div>{% render 'article-card', article: article, sizes: '(min-width: 1024px) 33vw, 100vw', show_excerpt: section.settings.show_excerpt, eyebrow: section.settings.eyebrow, tint: tint, link_label: section.settings.card_link_label %}</div>
           {%- endif -%}
         {%- endfor -%}
       </div>
@@ -33,7 +39,7 @@
   .featured-blog { display: grid; gap: var(--gutter); }
   @media (min-width: 768px) { .featured-blog:not(.featured-blog--lead) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (min-width: 1024px) {
-    .featured-blog--lead { grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; }
+    .featured-blog--lead { grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(354px, auto); }
     .featured-blog__lead { grid-row: 1 / span 2; }
   }
 {% endstylesheet %}
@@ -47,7 +53,9 @@
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "From the kitchen" },
     { "type": "text", "id": "text", "label": "Text" },
     { "type": "text", "id": "eyebrow", "label": "Label on each card" },
-    { "type": "text", "id": "button_label", "label": "Link label", "default": "View all" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "View all" },
+    { "type": "text", "id": "card_link_label", "label": "Card link label", "info": "Falls back to Read more." },
+    { "type": "text", "id": "tints", "label": "Card colours", "default": "#E5EBCC, #F6DFE3, #F7E9C9", "info": "Hex colours, separated by commas. Cards take them in turn." },
     { "type": "select", "id": "layout", "label": "Layout", "default": "lead", "options": [{ "value": "lead", "label": "One large, two small" }, { "value": "grid", "label": "Even grid" }] },
     { "type": "range", "id": "limit", "min": 2, "max": 6, "step": 1, "label": "Posts to show", "default": 3 },
     { "type": "checkbox", "id": "show_excerpt", "label": "Show excerpt", "default": true }
