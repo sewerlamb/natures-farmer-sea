@@ -1,0 +1,21 @@
+<section class="section">
+  <div class="page-width cart-page">
+    <h1>{{ 'cart.title' | t }}</h1>
+    <cart-items class="cart cart--page" data-section-id="{{ section.id }}">
+      <div class="cart__content" data-cart-content>
+        {% render 'cart-contents', context: 'page' %}
+      </div>
+    </cart-items>
+  </div>
+</section>
+
+{% stylesheet %}
+  .cart-page { display: grid; gap: var(--space-5); max-width: 880px; }
+  .cart--page .cart__scroll { overflow: visible; padding-inline: 0; }
+  .cart--page .cart__footer { padding-inline: 0; background: none; }
+  .cart--page .cart__empty { padding-inline: 0; }
+{% endstylesheet %}
+
+{% schema %}
+{ "name": "Cart", "tag": "div", "settings": [{ "type": "paragraph", "content": "Cart options are in Theme settings, under Cart." }] }
+{% endschema %}

@@ -1,0 +1,93 @@
+{%- comment -%} Contact form. Extra field blocks post as contact[Label], the same way Shopify emails them. {%- endcomment -%}
+<section class="section">
+  <div class="page-width contact">
+    <div class="contact__intro">
+      {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<div class="rte text-secondary">{{ section.settings.text }}</div>{%- endif -%}
+      {%- if section.settings.show_details -%}
+        <ul class="contact__details" role="list">
+          {%- if settings.email_address != blank -%}<li><a href="mailto:{{ settings.email_address }}">{{ settings.email_address | escape }}</a></li>{%- endif -%}
+          {%- if section.settings.phone != blank -%}<li><a href="tel:{{ section.settings.phone | remove: ' ' }}">{{ section.settings.phone | escape }}</a></li>{%- endif -%}
+          {%- if section.settings.address != blank -%}<li>{{ section.settings.address | escape }}</li>{%- endif -%}
+        </ul>
+      {%- endif -%}
+    </div>
+    {%- assign form_id = 'Contact-' | append: section.id -%}
+    {%- form 'contact', id: form_id, class: 'contact__form' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="contact__success" role="status" tabindex="-1" autofocus>{{ section.settings.success_message | default: 'sections.contact.success' | t }}</p>
+      {%- elsif form.errors -%}
+        <div class="form-error" role="alert">
+          <p>{{ 'sections.contact.error' | t }}</p>
+          {{ form.errors | default_errors }}
+        </div>
+      {%- endif -%}
+      <div class="field">
+        <label for="{{ form_id }}-name">{{ 'sections.contact.name' | t }}</label>
+        <input class="field__input" type="text" id="{{ form_id }}-name" name="contact[name]" autocomplete="name" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}">
+      </div>
+      <div class="field">
+        <label for="{{ form_id }}-email">{{ 'sections.contact.email' | t }}</label>
+        <input class="field__input" type="email" id="{{ form_id }}-email" name="contact[email]" autocomplete="email" autocapitalize="off" spellcheck="false" required value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}">
+      </div>
+      {%- for block in section.blocks -%}
+        {%- assign field_id = form_id | append: '-' | append: block.id -%}
+        <div class="field" {{ block.shopify_attributes }}>
+          <label for="{{ field_id }}">{{ block.settings.label | escape }}</label>
+          {%- case block.settings.type -%}
+            {%- when 'textarea' -%}
+              <textarea class="field__input" id="{{ field_id }}" name="contact[{{ block.settings.label | escape }}]" rows="4" {% if block.settings.required %}required{% endif %}></textarea>
+            {%- when 'phone' -%}
+              <input class="field__input" type="tel" id="{{ field_id }}" name="contact[{{ block.settings.label | escape }}]" autocomplete="tel" {% if block.settings.required %}required{% endif %}>
+            {%- else -%}
+              <input class="field__input" type="text" id="{{ field_id }}" name="contact[{{ block.settings.label | escape }}]" {% if block.settings.required %}required{% endif %}>
+          {%- endcase -%}
+        </div>
+      {%- endfor -%}
+      <div class="field">
+        <label for="{{ form_id }}-body">{{ 'sections.contact.message' | t }}</label>
+        <textarea class="field__input" id="{{ form_id }}-body" name="contact[body]" rows="6" required>{% if form.body %}{{ form.body }}{% endif %}</textarea>
+      </div>
+      <button type="submit" class="button"><span>{{ section.settings.button_label | default: 'sections.contact.send' | t }}</span><span class="button__chip">{% render 'icon', icon: 'arrow' %}</span></button>
+    {%- endform -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .contact { display: grid; gap: var(--space-6); }
+  .contact__intro { display: grid; gap: var(--space-4); align-content: start; }
+  .contact__details { display: grid; gap: var(--space-2); }
+  .contact__form { display: grid; justify-items: start; }
+  .contact__form .field { width: 100%; }
+  .contact__success { padding: var(--space-4); border-radius: var(--radius-panel); background: var(--color-surface-cool); }
+  @media (min-width: 1024px) { .contact { grid-template-columns: 1fr 1.2fr; gap: var(--space-8); } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Contact form",
+  "tag": "div",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Get in touch" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "checkbox", "id": "show_details", "label": "Show contact details", "default": true },
+    { "type": "text", "id": "phone", "label": "Phone" },
+    { "type": "text", "id": "address", "label": "Address" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "text", "id": "success_message", "label": "Message after sending" }
+  ],
+  "blocks": [
+    {
+      "type": "field",
+      "name": "Extra field",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Phone" },
+        { "type": "select", "id": "type", "label": "Type", "default": "text", "options": [{ "value": "text", "label": "Short text" }, { "value": "phone", "label": "Phone" }, { "value": "textarea", "label": "Long text" }] },
+        { "type": "checkbox", "id": "required", "label": "Required", "default": false }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Contact form" }]
+}
+{% endschema %}

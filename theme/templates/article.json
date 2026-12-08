@@ -1,0 +1,44 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-article",
+      "settings": {}
+    },
+    "collections": {
+      "type": "range-list",
+      "blocks": {
+        "a": {
+          "type": "tile",
+          "settings": {
+            "collection": "hydration"
+          }
+        },
+        "b": {
+          "type": "tile",
+          "settings": {
+            "collection": "sea-moss-gels"
+          }
+        },
+        "c": {
+          "type": "tile",
+          "settings": {
+            "collection": "sea-moss-capsules"
+          }
+        }
+      },
+      "block_order": [
+        "a",
+        "b",
+        "c"
+      ],
+      "settings": {
+        "heading": "Shop by range",
+        "source": "ranges"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "collections"
+  ]
+}

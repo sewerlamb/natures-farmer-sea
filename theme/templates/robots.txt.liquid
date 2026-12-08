@@ -1,0 +1,31 @@
+# we use Shopify as our ecommerce platform
+{%- comment -%}
+  Read https://help.shopify.com/en/manual/promoting-marketing/seo/editing-robots-txt before changing this file.
+  The store's own rules are added to Shopify's default "*" group, so there is one group per user agent.
+{%- endcomment %}
+{% for group in robots.default_groups %}
+  {{- group.user_agent }}
+
+  {%- for rule in group.rules %}
+  {{ rule }}
+  {%- endfor %}
+  {%- if group.user_agent.value == '*' %}
+  {{ 'Disallow: /collections/wholesale' }}
+  {{ 'Disallow: /collections/most-popular?page=3' }}
+  {{ 'Disallow: /collections/buy-1-get-1-free-og-sea-moss' }}
+  {{ 'Disallow: /pages/sea-moss-quiz' }}
+  {{ 'Disallow: /pages/help-desk' }}
+  {{ 'Disallow: /tools/recurring/get-subscription-access' }}
+  {{ 'Disallow: /pages/byron-bay-wellness-getaway-giveaway' }}
+  {{ 'Disallow: /pages/collab' }}
+  {%- endif %}
+  {%- if group.sitemap != blank %}
+  {{ group.sitemap }}
+  {%- endif %}
+{% endfor %}
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /

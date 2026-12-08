@@ -180,7 +180,8 @@
       "comment_submit": "Post comment",
       "comment_success": "Thanks, your comment was posted.",
       "comment_moderated": "Thanks. Your comment will appear once it's approved.",
-      "empty": "No posts yet."
+      "empty": "No posts yet.",
+      "all": "All"
     }
   },
   "collections": {

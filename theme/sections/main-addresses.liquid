@@ -1,0 +1,95 @@
+<section class="section">
+  <div class="page-width account addresses">
+    <a href="{{ routes.account_url }}" class="text-link">{% render 'icon', icon: 'chevron-left' %} {{ 'customer.addresses.back' | t }}</a>
+    <h1 class="h2">{{ 'customer.addresses.title' | t }}</h1>
+    <details class="accordion addresses__new">
+      <summary><span class="h5">{{ 'customer.addresses.add' | t }}</span>{% render 'icon', icon: 'plus' %}</summary>
+      <div class="accordion__content">
+        {%- assign id = 'new' -%}
+        {%- form 'customer_address', customer.new_address, class: 'addresses__form' -%}
+          <div class="field"><label for="First-{{ id }}">{{ 'customer.addresses.first_name' | t }}</label><input class="field__input" type="text" id="First-{{ id }}" name="address[first_name]" autocomplete="given-name" value="{{ form.first_name }}"></div>
+          <div class="field"><label for="Last-{{ id }}">{{ 'customer.addresses.last_name' | t }}</label><input class="field__input" type="text" id="Last-{{ id }}" name="address[last_name]" autocomplete="family-name" value="{{ form.last_name }}"></div>
+          <div class="field"><label for="Company-{{ id }}">{{ 'customer.addresses.company' | t }}</label><input class="field__input" type="text" id="Company-{{ id }}" name="address[company]" autocomplete="organization" value="{{ form.company }}"></div>
+          <div class="field"><label for="Address1-{{ id }}">{{ 'customer.addresses.address1' | t }}</label><input class="field__input" type="text" id="Address1-{{ id }}" name="address[address1]" autocomplete="address-line1" value="{{ form.address1 }}"></div>
+          <div class="field"><label for="Address2-{{ id }}">{{ 'customer.addresses.address2' | t }}</label><input class="field__input" type="text" id="Address2-{{ id }}" name="address[address2]" autocomplete="address-line2" value="{{ form.address2 }}"></div>
+          <div class="field"><label for="City-{{ id }}">{{ 'customer.addresses.city' | t }}</label><input class="field__input" type="text" id="City-{{ id }}" name="address[city]" autocomplete="address-level2" value="{{ form.city }}"></div>
+          <div class="field"><label for="Country-{{ id }}">{{ 'customer.addresses.country' | t }}</label><select id="Country-{{ id }}" name="address[country]" autocomplete="country-name" data-country data-default="{{ form.country }}">{{ all_country_option_tags }}</select></div>
+          <div class="field" data-province-field hidden><label for="Province-{{ id }}">{{ 'customer.addresses.province' | t }}</label><select id="Province-{{ id }}" name="address[province]" autocomplete="address-level1" data-province data-default="{{ form.province }}"></select></div>
+          <div class="field"><label for="Zip-{{ id }}">{{ 'customer.addresses.zip' | t }}</label><input class="field__input" type="text" id="Zip-{{ id }}" name="address[zip]" autocomplete="postal-code" autocapitalize="characters" value="{{ form.zip }}"></div>
+          <div class="field"><label for="Phone-{{ id }}">{{ 'customer.addresses.phone' | t }}</label><input class="field__input" type="tel" id="Phone-{{ id }}" name="address[phone]" autocomplete="tel" value="{{ form.phone }}"></div>
+          <label class="recipient__toggle">{{ form.set_as_default_checkbox }} <span>{{ 'customer.addresses.set_default' | t }}</span></label>
+          <button type="submit" class="button"><span>{{ 'customer.addresses.save' | t }}</span><span class="button__chip">{% render 'icon', icon: 'arrow' %}</span></button>
+        {%- endform -%}
+      </div>
+    </details>
+    {%- paginate customer.addresses by 5 -%}
+      <ul class="addresses__list" role="list">
+        {%- for address in customer.addresses -%}
+          <li class="addresses__item">
+            {%- if address == customer.default_address -%}<p class="pill pill--outline">{{ 'customer.addresses.default' | t }}</p>{%- endif -%}
+            {{ address | format_address }}
+            <details class="accordion">
+              <summary><span>{{ 'customer.addresses.edit' | t }}</span>{% render 'icon', icon: 'plus' %}</summary>
+              <div class="accordion__content">
+                {%- assign id = address.id -%}
+                {%- form 'customer_address', address, class: 'addresses__form' -%}
+                  <div class="field"><label for="First-{{ id }}">{{ 'customer.addresses.first_name' | t }}</label><input class="field__input" type="text" id="First-{{ id }}" name="address[first_name]" autocomplete="given-name" value="{{ form.first_name }}"></div>
+          <div class="field"><label for="Last-{{ id }}">{{ 'customer.addresses.last_name' | t }}</label><input class="field__input" type="text" id="Last-{{ id }}" name="address[last_name]" autocomplete="family-name" value="{{ form.last_name }}"></div>
+          <div class="field"><label for="Company-{{ id }}">{{ 'customer.addresses.company' | t }}</label><input class="field__input" type="text" id="Company-{{ id }}" name="address[company]" autocomplete="organization" value="{{ form.company }}"></div>
+          <div class="field"><label for="Address1-{{ id }}">{{ 'customer.addresses.address1' | t }}</label><input class="field__input" type="text" id="Address1-{{ id }}" name="address[address1]" autocomplete="address-line1" value="{{ form.address1 }}"></div>
+          <div class="field"><label for="Address2-{{ id }}">{{ 'customer.addresses.address2' | t }}</label><input class="field__input" type="text" id="Address2-{{ id }}" name="address[address2]" autocomplete="address-line2" value="{{ form.address2 }}"></div>
+          <div class="field"><label for="City-{{ id }}">{{ 'customer.addresses.city' | t }}</label><input class="field__input" type="text" id="City-{{ id }}" name="address[city]" autocomplete="address-level2" value="{{ form.city }}"></div>
+          <div class="field"><label for="Country-{{ id }}">{{ 'customer.addresses.country' | t }}</label><select id="Country-{{ id }}" name="address[country]" autocomplete="country-name" data-country data-default="{{ form.country }}">{{ all_country_option_tags }}</select></div>
+          <div class="field" data-province-field hidden><label for="Province-{{ id }}">{{ 'customer.addresses.province' | t }}</label><select id="Province-{{ id }}" name="address[province]" autocomplete="address-level1" data-province data-default="{{ form.province }}"></select></div>
+          <div class="field"><label for="Zip-{{ id }}">{{ 'customer.addresses.zip' | t }}</label><input class="field__input" type="text" id="Zip-{{ id }}" name="address[zip]" autocomplete="postal-code" autocapitalize="characters" value="{{ form.zip }}"></div>
+          <div class="field"><label for="Phone-{{ id }}">{{ 'customer.addresses.phone' | t }}</label><input class="field__input" type="tel" id="Phone-{{ id }}" name="address[phone]" autocomplete="tel" value="{{ form.phone }}"></div>
+          <label class="recipient__toggle">{{ form.set_as_default_checkbox }} <span>{{ 'customer.addresses.set_default' | t }}</span></label>
+          <button type="submit" class="button"><span>{{ 'customer.addresses.save' | t }}</span><span class="button__chip">{% render 'icon', icon: 'arrow' %}</span></button>
+                {%- endform -%}
+              </div>
+            </details>
+            <form method="post" action="{{ address.url }}" data-confirm="{{ 'customer.addresses.delete_confirm' | t }}">
+              <input type="hidden" name="_method" value="delete">
+              <button type="submit" class="text-link">{{ 'customer.addresses.delete' | t }}</button>
+            </form>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</section>
+<script src="{{ 'shopify_common.js' | shopify_asset_url }}" defer></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.addresses__form').forEach(function (form) {
+      var country = form.querySelector('[data-country]');
+      var province = form.querySelector('[data-province]');
+      var field = form.querySelector('[data-province-field]');
+      function fill() {
+        var option = country.options[country.selectedIndex];
+        var provinces = option ? JSON.parse(option.dataset.provinces || '[]') : [];
+        province.innerHTML = '';
+        provinces.forEach(function (p) { var o = new Option(p[1], p[0]); if (p[0] === province.dataset.default) o.selected = true; province.add(o); });
+        field.hidden = provinces.length === 0;
+      }
+      if (country.dataset.default) { for (var i = 0; i < country.options.length; i++) { if (country.options[i].value === country.dataset.default) country.selectedIndex = i; } }
+      country.addEventListener('change', fill);
+      fill();
+    });
+    document.querySelectorAll('form[data-confirm]').forEach(function (form) {
+      form.addEventListener('submit', function (event) { if (!window.confirm(form.dataset.confirm)) event.preventDefault(); });
+    });
+  });
+</script>
+{% stylesheet %}
+  .addresses__form { display: grid; gap: var(--space-3); justify-items: start; }
+  .addresses__form .field { width: 100%; margin: 0; }
+  .addresses__form select { width: 100%; min-height: 48px; padding: 12px 16px; border: 1px solid var(--color-text-secondary); border-radius: var(--radius-thumb); background: var(--color-surface); color: inherit; font: inherit; }
+  .addresses__list { display: grid; gap: var(--space-5); }
+  .addresses__item { display: grid; gap: var(--space-3); justify-items: start; padding: var(--space-5); border-radius: var(--radius-panel); background: var(--color-surface-warm); }
+  .addresses__item .accordion { width: 100%; }
+{% endstylesheet %}
+{% schema %}
+{ "name": "Addresses", "tag": "div" }
+{% endschema %}

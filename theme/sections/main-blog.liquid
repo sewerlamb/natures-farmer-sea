@@ -1,0 +1,49 @@
+<section class="section">
+  <div class="page-width">
+    {% render 'breadcrumbs' %}
+    <div class="section__header">
+      <div>
+        <h1>{{ blog.title | escape }}</h1>
+        {%- if current_tags -%}<p class="text-secondary">{{ 'general.meta.tags' | t: tags: current_tags.first }}</p>{%- endif -%}
+      </div>
+    </div>
+    {%- if section.settings.show_tags and blog.all_tags.size > 0 -%}
+      <ul class="blog__tags" role="list">
+        <li><a href="{{ blog.url }}" class="pill pill--select" {% unless current_tags %}aria-current="true"{% endunless %}>{{ 'blogs.article.all' | t }}</a></li>
+        {%- for tag in blog.all_tags -%}
+          <li><a href="{{ blog.url }}/tagged/{{ tag | handleize }}" class="pill pill--select" {% if current_tags contains tag %}aria-current="true"{% endif %}>{{ tag | escape }}</a></li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+    {%- paginate blog.articles by section.settings.per_page -%}
+      {%- if blog.articles.size > 0 -%}
+        <ul class="blog__grid" role="list">
+          {%- for article in blog.articles -%}
+            <li>{% render 'article-card', article: article, sizes: '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw', show_excerpt: section.settings.show_excerpt %}</li>
+          {%- endfor -%}
+        </ul>
+        {% render 'pagination', paginate: paginate %}
+      {%- else -%}
+        <p class="text-secondary">{{ 'blogs.article.empty' | t }}</p>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+{% stylesheet %}
+  .blog__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-5); }
+  .blog__tags .pill { text-decoration: none; }
+  .blog__grid { display: grid; gap: var(--space-5) var(--gutter); }
+  @media (min-width: 768px) { .blog__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .blog__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Blog posts",
+  "tag": "div",
+  "settings": [
+    { "type": "range", "id": "per_page", "min": 6, "max": 24, "step": 3, "label": "Posts per page", "default": 12 },
+    { "type": "checkbox", "id": "show_tags", "label": "Show tag filter", "default": true },
+    { "type": "checkbox", "id": "show_excerpt", "label": "Show excerpt", "default": true }
+  ]
+}
+{% endschema %}
