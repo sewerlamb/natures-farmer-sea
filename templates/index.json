@@ -427,8 +427,21 @@
     },
     "instagram": {
       "type": "apps",
+      "blocks": {
+        "instafeed": {
+          "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
+          "settings": {
+            "alignment": "center",
+            "link_alignment": "left",
+            "link_color": "#0B374B",
+            "background_color": "#FDF9F6"
+          }
+        }
+      },
+      "block_order": [
+        "instafeed"
+      ],
       "settings": {
-        "heading": "",
         "include_margins": true
       }
     }

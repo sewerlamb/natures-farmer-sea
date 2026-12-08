@@ -1,0 +1,225 @@
+{%- comment -%}
+  Collection grid with a filter drawer, sorting and pagination.
+  Uses Shopify's own filters (Search & Discovery), so new ranges get filters with no code.
+  Promo tile blocks can be placed between products.
+{%- endcomment -%}
+{%- liquid
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+  assign active_count = 0
+  for filter in collection.filters
+    assign active_count = active_count | plus: filter.active_values.size
+    if filter.type == 'price_range'
+      if filter.min_value.value != blank or filter.max_value.value != blank
+        assign active_count = active_count | plus: 1
+      endif
+    endif
+  endfor
+-%}
+<section class="section section--flush-top collection">
+  <div class="page-width">
+    {%- paginate collection.products by section.settings.products_per_page -%}
+      <facets-form class="facets">
+        <form id="FacetsForm-{{ section.id }}" class="facets__form">
+          <div class="facets__bar">
+            {%- if section.settings.enable_filtering and collection.filters.size > 0 -%}
+              <button type="button" class="button button--outline button--small facets__open" data-open-dialog="FacetsDrawer-{{ section.id }}">
+                {% render 'icon', icon: 'filter' %}
+                <span>{{ 'sections.collection.filter' | t }}</span>
+              </button>
+            {%- endif -%}
+            {%- if section.settings.show_count -%}
+              <p class="text-secondary facets__count" data-facet-count role="status">{{ 'sections.collection.product_count' | t: count: collection.products_count }}</p>
+            {%- endif -%}
+            {%- if section.settings.enable_sorting -%}
+              <div class="facets__sort">
+                <label class="visually-hidden" for="SortBy-{{ section.id }}">{{ 'sections.collection.sort_by' | t }}</label>
+                <select name="sort_by" id="SortBy-{{ section.id }}" class="facets__select">
+                  {%- for option in collection.sort_options -%}
+                    <option value="{{ option.value | escape }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name | escape }}</option>
+                  {%- endfor -%}
+                </select>
+              </div>
+            {%- endif -%}
+          </div>
+
+          {%- if section.settings.enable_filtering and collection.filters.size > 0 -%}
+            <dialog class="drawer drawer--left facets__drawer" id="FacetsDrawer-{{ section.id }}" aria-labelledby="FacetsTitle-{{ section.id }}">
+              <div class="drawer__header">
+                <h2 class="h4" id="FacetsTitle-{{ section.id }}">{{ 'sections.collection.filter' | t }}</h2>
+                <button type="button" class="icon-button" data-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', icon: 'close' %}</button>
+              </div>
+              <div class="facets__filters">
+                {%- for filter in collection.filters -%}
+                  <details class="accordion" {% if forloop.first or filter.active_values.size > 0 %}open{% endif %}>
+                    <summary><span class="h5">{{ filter.label | escape }}</span>{% render 'icon', icon: 'plus' %}</summary>
+                    <div class="accordion__content">
+                      {%- case filter.type -%}
+                        {%- when 'list' -%}
+                          <ul class="facets__list" role="list">
+                            {%- for value in filter.values -%}
+                              <li>
+                                <label class="facets__option">
+                                  <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}" {% if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %}>
+                                  <span>{{ value.label | escape }} <span class="text-secondary">({{ value.count }})</span></span>
+                                </label>
+                              </li>
+                            {%- endfor -%}
+                          </ul>
+                        {%- when 'boolean' -%}
+                          <label class="facets__option">
+                            <input type="checkbox" name="{{ filter.param_name }}" value="{{ filter.true_value.value | escape }}" {% if filter.true_value.active %}checked{% endif %} {% if filter.true_value.count == 0 and filter.true_value.active == false %}disabled{% endif %}>
+                            <span>{{ filter.label | escape }} <span class="text-secondary">({{ filter.true_value.count }})</span></span>
+                          </label>
+                        {%- when 'price_range' -%}
+                          <div class="facets__price">
+                            <div class="field">
+                              <label for="Filter-{{ section.id }}-min">{{ 'sections.collection.from' | t }} ({{ cart.currency.symbol }})</label>
+                              <input class="field__input" type="number" inputmode="decimal" min="0" id="Filter-{{ section.id }}-min" name="{{ filter.min_value.param_name }}" {% if filter.min_value.value %}value="{{ filter.min_value.value | money_without_currency | remove: ',' }}"{% endif %} placeholder="0">
+                            </div>
+                            <div class="field">
+                              <label for="Filter-{{ section.id }}-max">{{ 'sections.collection.to' | t }} ({{ cart.currency.symbol }})</label>
+                              <input class="field__input" type="number" inputmode="decimal" min="0" id="Filter-{{ section.id }}-max" name="{{ filter.max_value.param_name }}" {% if filter.max_value.value %}value="{{ filter.max_value.value | money_without_currency | remove: ',' }}"{% endif %} placeholder="{{ filter.range_max | money_without_currency | remove: ',' }}">
+                            </div>
+                          </div>
+                      {%- endcase -%}
+                    </div>
+                  </details>
+                {%- endfor -%}
+              </div>
+              <div class="facets__footer">
+                <a href="{{ collection.url }}?sort_by={{ sort_by }}" class="text-link" data-facet-link>{{ 'sections.collection.clear_all' | t }}</a>
+                <button type="button" class="button" data-close><span>{{ 'sections.collection.apply' | t }}</span><span class="button__chip">{% render 'icon', icon: 'arrow' %}</span></button>
+              </div>
+            </dialog>
+          {%- endif -%}
+        </form>
+      </facets-form>
+
+      <div class="facets__active" data-active-facets>
+        {%- if active_count > 0 -%}
+          {%- for filter in collection.filters -%}
+            {%- for value in filter.active_values -%}
+              <a href="{{ value.url_to_remove }}" class="pill pill--outline facets__pill" data-facet-link aria-label="{{ 'sections.collection.remove_filter' | t: label: value.label | escape }}">{{ value.label | escape }} {% render 'icon', icon: 'close' %}</a>
+            {%- endfor -%}
+            {%- if filter.type == 'price_range' -%}
+              {%- if filter.min_value.value != blank or filter.max_value.value != blank -%}
+                <a href="{{ filter.url_to_remove }}" class="pill pill--outline facets__pill" data-facet-link aria-label="{{ 'sections.collection.remove_filter' | t: label: filter.label | escape }}">
+                  {{- filter.min_value.value | default: 0 | money }} – {{ filter.max_value.value | default: filter.range_max | money }} {% render 'icon', icon: 'close' -%}
+                </a>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+          <a href="{{ collection.url }}?sort_by={{ sort_by }}" class="text-link" data-facet-link>{{ 'sections.collection.clear_all' | t }}</a>
+        {%- endif -%}
+      </div>
+
+      <div data-collection-results>
+        {%- if collection.products.size == 0 -%}
+          <div class="collection__empty">
+            <p class="lead">{{ 'sections.collection.empty' | t }}</p>
+            <a href="{{ collection.url }}" class="button" data-facet-link><span>{{ 'sections.collection.clear_all' | t }}</span><span class="button__chip">{% render 'icon', icon: 'arrow' %}</span></a>
+          </div>
+        {%- else -%}
+          <h2 class="visually-hidden">{{ 'sections.collection.results' | t }}</h2>
+          <ul class="grid collection__grid collection__grid--{{ section.settings.columns_desktop }}" role="list">
+            {%- for product in collection.products -%}
+              {%- if paginate.current_page == 1 -%}
+                {%- for block in section.blocks -%}
+                  {%- if block.settings.position == forloop.parentloop.index -%}
+                    <li class="promo-tile scheme-{{ block.settings.scheme }}{% if block.settings.wide %} promo-tile--wide{% endif %}" {{ block.shopify_attributes }}>
+                      {%- if block.settings.image != blank -%}
+                        <div class="promo-tile__media">{% render 'image', image: block.settings.image, sizes: '(min-width: 1024px) 33vw, 50vw', widths: '360, 480, 720, 960' %}</div>
+                      {%- endif -%}
+                      <div class="promo-tile__body">
+                        {%- if block.settings.heading != blank -%}<h3 class="h4">{{ block.settings.heading }}</h3>{%- endif -%}
+                        {%- if block.settings.text != blank -%}<p>{{ block.settings.text | escape }}</p>{%- endif -%}
+                        {%- if block.settings.button_label != blank -%}
+                          <a href="{{ block.settings.button_link }}" class="button button--small"><span>{{ block.settings.button_label | escape }}</span><span class="button__chip">{% render 'icon', icon: 'arrow' %}</span></a>
+                        {%- endif -%}
+                      </div>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}
+              <li>
+                {%- if forloop.index <= 4 -%}
+                  {% render 'card-product', card_product: product, priority: true, sizes: '(min-width: 1024px) 33vw, 50vw' %}
+                {%- else -%}
+                  {% render 'card-product', card_product: product, sizes: '(min-width: 1024px) 33vw, 50vw' %}
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+          {% render 'pagination', paginate: paginate %}
+        {%- endif -%}
+        {%- if section.settings.show_footnote and settings.claims_footnote != blank -%}
+          <p class="caption text-secondary collection__note">{{ settings.claims_footnote | escape }}</p>
+        {%- endif -%}
+      </div>
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .facets__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding-block: var(--space-3); border-block: 1px solid var(--color-border); }
+  .facets__open { padding: 0 18px; gap: 8px; min-height: 44px; }
+  .facets__open .icon { width: 18px; height: 18px; }
+  .facets__count { margin: 0; font-size: 14px; }
+  .facets__sort { margin-left: auto; }
+  .facets__select { min-height: 44px; padding: 8px 36px 8px 16px; border: 1px solid var(--color-text); border-radius: var(--radius-pill); background-color: transparent; color: inherit; font: inherit; font-size: 14px; }
+  .facets__filters { flex: 1; overflow-y: auto; padding: 0 var(--space-5); }
+  .facets__list { display: grid; }
+  .facets__option { display: flex; align-items: center; gap: var(--space-3); min-height: 44px; cursor: pointer; }
+  .facets__option input { width: 20px; height: 20px; accent-color: var(--color-action); flex: none; }
+  .facets__price { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+  .facets__footer { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--space-5); border-top: 1px solid var(--color-border); }
+  .facets__active { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding-block: var(--space-3); }
+  .facets__active:empty { padding: 0 0 var(--space-4); }
+  .facets__pill { min-height: 36px; gap: 6px; text-decoration: none; }
+  .facets__pill .icon { width: 14px; height: 14px; }
+  .collection__grid { row-gap: var(--space-6); }
+  [data-collection-results][aria-busy='true'] { opacity: 0.5; transition: opacity var(--dur-fast) linear; }
+  .collection__empty { display: grid; gap: var(--space-4); justify-items: start; padding-block: var(--space-7); }
+  .collection__note { margin-top: var(--space-5); }
+  .promo-tile { position: relative; display: flex; flex-direction: column; justify-content: flex-end; border-radius: var(--radius-card); overflow: hidden; min-height: 280px; }
+  .promo-tile--wide { grid-column: span 2; }
+  .promo-tile__media, .promo-tile__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .promo-tile__body { position: relative; z-index: 1; display: grid; gap: var(--space-3); justify-items: start; padding: var(--space-5); }
+  .promo-tile__body p { margin: 0; }
+  @media (min-width: 1024px) {
+    .collection__grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .collection__grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product grid",
+  "tag": "div",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "range", "id": "products_per_page", "min": 8, "max": 36, "step": 2, "label": "Products per page", "default": 18 },
+    { "type": "select", "id": "columns_desktop", "label": "Columns on desktop", "default": "3", "options": [{ "value": "3", "label": "3" }, { "value": "4", "label": "4" }] },
+    { "type": "checkbox", "id": "enable_filtering", "label": "Show filters", "default": true, "info": "Filters are set up in the Search & Discovery app." },
+    { "type": "checkbox", "id": "enable_sorting", "label": "Show sorting", "default": true },
+    { "type": "checkbox", "id": "show_count", "label": "Show product count", "default": true },
+    { "type": "checkbox", "id": "show_footnote", "label": "Show the ^ claims footnote", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "promo",
+      "name": "Promo tile",
+      "settings": [
+        { "type": "range", "id": "position", "min": 1, "max": 18, "step": 1, "label": "Show before product number", "default": 3 },
+        { "type": "checkbox", "id": "wide", "label": "Two columns wide", "default": false },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Promo tile" },
+        { "type": "text", "id": "text", "label": "Text" },
+        { "type": "text", "id": "button_label", "label": "Button label" },
+        { "type": "url", "id": "button_link", "label": "Button link" },
+        { "type": "select", "id": "scheme", "label": "Colour scheme", "default": "deep", "options": [{ "value": "salt", "label": "Salt" }, { "value": "sand", "label": "Sand" }, { "value": "cool", "label": "Cool" }, { "value": "deep", "label": "Deep Sea" }] }
+      ]
+    }
+  ]
+}
+{% endschema %}

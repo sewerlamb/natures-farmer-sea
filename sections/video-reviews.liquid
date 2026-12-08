@@ -10,7 +10,24 @@
         {%- if section.settings.text != blank -%}<p class="lead text-secondary">{{ section.settings.text | escape }}</p>{%- endif -%}
       </div>
     </div>
+    {%- liquid
+      assign product_videos = blank
+      if section.settings.use_product_videos and product
+        assign product_videos = product.metafields.custom.video_ids.value
+      endif
+    -%}
     <ul class="rail video-reviews" role="list">
+      {%- if product_videos != blank -%}
+        {%- for video_id in product_videos -%}
+          {%- assign story_title = product.title | append: ' ' | append: forloop.index -%}
+          <li class="video-story">
+            <button type="button" class="video-story__play" data-video-id="{{ video_id | strip | escape }}" data-video-title="{{ story_title | escape }}" aria-label="{{ 'sections.video.play' | t: title: story_title | escape }}">
+              <img src="https://i.ytimg.com/vi/{{ video_id | strip | url_encode }}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+              <span class="video-story__icon">{% render 'icon', icon: 'play' %}</span>
+            </button>
+          </li>
+        {%- endfor -%}
+      {%- else -%}
       {%- for block in section.blocks -%}
         {%- assign story_title = block.settings.title | default: block.settings.product.title | default: section.settings.heading | strip_html -%}
         <li class="video-story" {{ block.shopify_attributes }}>
@@ -53,6 +70,7 @@
           {%- endif -%}
         </li>
       {%- endfor -%}
+      {%- endif -%}
     </ul>
   </div>
   <dialog class="video-dialog" data-video-dialog aria-label="{{ 'sections.video.dialog' | t }}">
@@ -85,7 +103,8 @@
   "max_blocks": 12,
   "settings": [
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Hear it from people who <em>actually</em> eat it" },
-    { "type": "text", "id": "text", "label": "Text" }
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "checkbox", "id": "use_product_videos", "label": "On product pages, use the product's own videos", "default": false, "info": "Reads the product's Video IDs field. The stories below show when a product has none." }
   ],
   "blocks": [
     {

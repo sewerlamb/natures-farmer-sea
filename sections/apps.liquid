@@ -1,5 +1,5 @@
 {%- comment -%} App blocks: Judge.me reviews, Instafeed, Klaviyo forms, Globo forms and so on. {%- endcomment -%}
-<section class="section{% if section.settings.flush %} section--flush-top{% endif %}">
+<section class="section{% if section.settings.flush %} section--flush-top{% endif %}"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize }}"{% endif %}>
   <div class="{% if section.settings.include_margins %}page-width{% endif %}">
     {%- if section.settings.heading != blank -%}
       <div class="section__header"><h2>{{ section.settings.heading }}</h2></div>
@@ -16,6 +16,7 @@
   "tag": "div",
   "settings": [
     { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "text", "id": "anchor", "label": "Anchor name", "info": "Lets links jump here. Use Reviews on product pages so the star rating scrolls to the reviews." },
     { "type": "checkbox", "id": "include_margins", "label": "Keep within the page width", "default": true },
     { "type": "checkbox", "id": "flush", "label": "Remove the space above", "default": false }
   ],
