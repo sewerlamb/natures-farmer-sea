@@ -1,0 +1,15 @@
+{%- comment -%}
+  Small product card used in the menu dropdowns and the header search: tinted tile, short name, price.
+  Accepts: product (required), show_price (default true).
+{%- endcomment -%}
+<a href="{{ product.url }}" class="nav-card">
+  <span class="nav-card__tile"{% if product.metafields.custom.tile_colour.value != blank %} style="--tile: {{ product.metafields.custom.tile_colour.value }}"{% endif %}>
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 400 | image_tag: loading: 'lazy', alt: '', widths: '200, 300, 400', sizes: '200px' }}
+    {%- endif -%}
+  </span>
+  <span class="nav-card__title">{{ product.metafields.custom.sibling_name.value | default: product.title | escape }}</span>
+  {%- unless show_price == false -%}
+    {% render 'price', product: product, show_from: true %}
+  {%- endunless -%}
+</a>

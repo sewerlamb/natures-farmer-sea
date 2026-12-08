@@ -1,0 +1,71 @@
+{%- comment -%}
+  What the header search shows before the shopper types, in the desktop panel and the phone sheet.
+  Tuned for a small range: the range itself, the needs it's shopped by, popular searches and a way
+  to get help choosing. Every part comes from the header section's settings.
+  Accepts: header_settings (the header section's settings), range (the collection whose products to show), limit (how many).
+{%- endcomment -%}
+{%- liquid
+  assign need_lines = header_settings.search_needs | newline_to_br | split: '<br />'
+  assign popular_lines = header_settings.search_popular | newline_to_br | split: '<br />'
+  assign range_heading = header_settings.search_range_heading
+  if range_heading == blank
+    assign range_heading = 'sections.header.search_range' | t
+  endif
+-%}
+<div class="search-layout" data-search-start>
+  <div class="search-layout__main">
+    <h2 class="search-layout__heading" data-search-range-heading>{{ range_heading | escape }}</h2>
+    <ul class="search-products" role="list" data-search-products data-count="{{ range.products_count | at_most: limit }}">
+      {%- for item in range.products limit: limit -%}
+        <li>{% render 'nav-product-card', product: item, show_price: settings.predictive_search_show_price %}</li>
+      {%- endfor -%}
+    </ul>
+  </div>
+  <div class="search-layout__aside">
+    {%- if header_settings.search_needs != blank -%}
+      <div class="search-group">
+        <h3 class="search-group__heading">{{ 'sections.header.search_needs' | t }}</h3>
+        <ul class="search-chips" role="list">
+          {%- for line in need_lines -%}
+            {%- liquid
+              assign parts = line | split: '|'
+              assign need_label = parts[0] | strip
+              assign need_link = parts[1] | strip
+              assign need_keywords = parts[2] | strip | downcase
+              if need_label == blank
+                continue
+              endif
+              if need_link == blank
+                assign need_link = routes.search_url | append: '?q=' | append: need_label | append: '&options%5Bprefix%5D=last'
+              endif
+            -%}
+            <li><a href="{{ need_link }}" class="search-chip" data-search-need data-label="{{ 'search.need_link' | t: need: need_label | escape }}" data-keywords="{{ need_label | downcase | escape }}, {{ need_keywords | escape }}">{{ need_label | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+    {%- if header_settings.search_popular != blank -%}
+      <div class="search-group">
+        <h3 class="search-group__heading">{{ 'sections.header.search_popular' | t }}</h3>
+        <ul class="search-links" role="list">
+          {%- for line in popular_lines -%}
+            {%- assign keyword = line | strip -%}
+            {%- if keyword != blank -%}
+              <li><a href="{{ routes.search_url }}?q={{ keyword | url_encode }}&options%5Bprefix%5D=last" class="search-link" data-search-popular>{{ keyword | escape }}</a></li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+    {%- if header_settings.search_help_link != blank and header_settings.search_help_label != blank -%}
+      <a href="{{ header_settings.search_help_link }}" class="search-help">
+        <span>
+          {%- if header_settings.search_help_heading != blank -%}<span class="search-help__heading">{{ header_settings.search_help_heading | escape }}</span>{%- endif -%}
+          <span class="search-help__label">{{ header_settings.search_help_label | escape }}</span>
+        </span>
+        <span class="chip-button" aria-hidden="true">{% render 'icon', icon: 'arrow' %}</span>
+      </a>
+    {%- endif -%}
+  </div>
+</div>
+<div class="search-results" data-search-results hidden></div>

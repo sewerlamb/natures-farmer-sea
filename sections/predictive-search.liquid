@@ -1,49 +1,67 @@
-{%- if predictive_search.performed -%}
-  <div id="predictive-search-results">
-    {%- assign total = predictive_search.resources.products.size | plus: predictive_search.resources.collections.size | plus: predictive_search.resources.pages.size | plus: predictive_search.resources.articles.size -%}
-    {%- if total == 0 -%}
-      <p class="predictive__empty">{{ 'search.no_results' | t: terms: predictive_search.terms | escape }}</p>
-    {%- else -%}
-      {%- if predictive_search.resources.products.size > 0 -%}
-        <h2 class="label">{{ 'search.products' | t }}</h2>
-        <ul class="predictive__list" role="listbox" aria-label="{{ 'search.products' | t }}">
-          {%- for product in predictive_search.resources.products -%}
-            <li role="option" aria-selected="false">
-              <a href="{{ product.url }}" class="predictive__item">
-                {%- if product.featured_media -%}
-                  {{ product.featured_media | image_url: width: 128 | image_tag: loading: 'lazy', alt: '', widths: '64, 128', sizes: '64px' }}
-                {%- endif -%}
-                <span>
-                  <span class="predictive__title">{{ product.title | escape }}</span>
-                  {%- if settings.predictive_search_show_price -%}
-                    {% render 'price', product: product, show_from: true %}
-                  {%- endif -%}
-                </span>
-              </a>
-            </li>
+{%- comment -%}
+  Results for the header search panel and sheet, fetched through the Section Rendering API
+  (`/search/suggest?q=...&section_id=predictive-search`) while the shopper types. The header
+  script also uses it to look up the closest products when a search matches none, and fills an
+  empty product list with the range so the panel never dead-ends. Styles live in base.css.
+{%- endcomment -%}
+{%- liquid
+  assign terms = predictive_search.terms
+  assign products = predictive_search.resources.products
+  assign queries = predictive_search.resources.queries
+  assign collections = predictive_search.resources.collections
+  assign pages = predictive_search.resources.pages
+  assign articles = predictive_search.resources.articles
+  assign learn_count = pages.size | plus: articles.size
+-%}
+<div class="search-layout" data-search-results-content>
+  <div class="search-layout__main">
+    <h2
+      class="search-layout__heading"
+      data-search-products-heading
+      data-closest="{{ 'search.closest' | t | escape }}"
+      data-no-match="{{ 'search.no_match' | t | escape }}"
+    >{{ 'search.products' | t }}</h2>
+    <ul class="search-products" role="list" data-search-products data-count="{{ products.size }}" data-count-label="{{ 'search.results_count' | t: count: products.size | escape }}">
+      {%- for product in products -%}
+        <li>{% render 'nav-product-card', product: product, show_price: settings.predictive_search_show_price %}</li>
+      {%- endfor -%}
+    </ul>
+    <a href="{{ routes.search_url }}?q={{ terms | url_encode }}&options%5Bprefix%5D=last" class="text-link search-layout__all">
+      {{- 'search.view_all' | t: terms: terms -}}
+      {% render 'icon', icon: 'arrow' %}
+    </a>
+  </div>
+  <div class="search-layout__aside">
+    <div class="search-group" data-search-suggestions-group{% if queries.size == 0 %} hidden{% endif %}>
+      <h3 class="search-group__heading">{{ 'search.suggestions' | t }}</h3>
+      <ul class="search-links" role="list" data-search-suggestions>
+        {%- for query in queries limit: 3 -%}
+          <li><a href="{{ query.url }}" class="search-link">{{ query.styled_text }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+    {%- if collections.size > 0 -%}
+      <div class="search-group">
+        <h3 class="search-group__heading">{{ 'search.collections' | t }}</h3>
+        <ul class="search-links" role="list">
+          {%- for collection in collections -%}
+            <li><a href="{{ collection.url }}" class="search-link">{{ collection.title | escape }}</a></li>
           {%- endfor -%}
         </ul>
-      {%- endif -%}
-      {%- liquid
-        assign others = ''
-      -%}
-      {%- if predictive_search.resources.collections.size > 0 or predictive_search.resources.pages.size > 0 or predictive_search.resources.articles.size > 0 -%}
-        <h2 class="label">{{ 'search.pages_and_more' | t }}</h2>
-        <ul class="predictive__list predictive__list--links" role="listbox" aria-label="{{ 'search.pages_and_more' | t }}">
-          {%- for collection in predictive_search.resources.collections -%}
-            <li role="option" aria-selected="false"><a href="{{ collection.url }}" class="predictive__item">{{ collection.title | escape }}</a></li>
+      </div>
+    {%- endif -%}
+    {%- if learn_count > 0 -%}
+      <div class="search-group">
+        <h3 class="search-group__heading">{{ 'search.learn' | t }}</h3>
+        <ul class="search-links" role="list">
+          {%- for article in articles -%}
+            <li><a href="{{ article.url }}" class="search-link">{{ article.title | escape }}</a></li>
           {%- endfor -%}
-          {%- for page in predictive_search.resources.pages -%}
-            <li role="option" aria-selected="false"><a href="{{ page.url }}" class="predictive__item">{{ page.title | escape }}</a></li>
-          {%- endfor -%}
-          {%- for article in predictive_search.resources.articles -%}
-            <li role="option" aria-selected="false"><a href="{{ article.url }}" class="predictive__item">{{ article.title | escape }}</a></li>
+          {%- for page in pages -%}
+            <li><a href="{{ page.url }}" class="search-link">{{ page.title | escape }}</a></li>
           {%- endfor -%}
         </ul>
-      {%- endif -%}
-      <a href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}&options%5Bprefix%5D=last" class="text-link predictive__all">
-        {{ 'search.view_all' | t: terms: predictive_search.terms | escape }} {% render 'icon', icon: 'arrow' %}
-      </a>
+      </div>
     {%- endif -%}
   </div>
-{%- endif -%}
+</div>

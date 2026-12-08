@@ -5,7 +5,15 @@
   if section.settings.overlap_home and template.name == 'index'
     assign overlap = true
   endif
+  assign search_placeholder = 'sections.header.search_placeholder' | t
+  assign search_collection = section.settings.search_collection
+  if search_collection == blank
+    assign search_collection = collections.all
+  endif
 -%}
+{%- capture search_start -%}
+  {% render 'search-start', header_settings: section.settings, range: search_collection, limit: section.settings.search_limit %}
+{%- endcapture -%}
 <header-menu class="header{% if overlap %} header--overlap{% endif %}">
   {%- comment -%} Dims the page while a menu dropdown is open. Lets the pointer through, so leaving the header still closes the menu. {%- endcomment -%}
   <div class="header__scrim" aria-hidden="true"></div>
@@ -120,17 +128,7 @@
                                 {%- if child.type == 'collection_link' -%}
                                   <ul class="mega__cards" role="list">
                                     {%- for item in child.object.products limit: 4 -%}
-                                      <li>
-                                        <a href="{{ item.url }}" class="mega__card">
-                                          <span class="mega__card-tile"{% if item.metafields.custom.tile_colour.value != blank %} style="--tile: {{ item.metafields.custom.tile_colour.value }}"{% endif %}>
-                                            {%- if item.featured_image -%}
-                                              {{ item.featured_image | image_url: width: 400 | image_tag: loading: 'lazy', alt: '', widths: '200, 300, 400', sizes: '200px' }}
-                                            {%- endif -%}
-                                          </span>
-                                          <span class="mega__card-title">{{ item.metafields.custom.sibling_name.value | default: item.title | escape }}</span>
-                                          {% render 'price', product: item, show_from: true %}
-                                        </a>
-                                      </li>
+                                      <li>{% render 'nav-product-card', product: item %}</li>
                                     {%- endfor -%}
                                   </ul>
                                 {%- endif -%}
@@ -206,15 +204,35 @@
       </div>
 
       <div class="header__icons">
-        {%- if section.settings.search_prompt != blank -%}
-          <button type="button" class="header__search-field" data-open-search aria-haspopup="dialog">
-            <span>{{ section.settings.search_prompt | escape }}</span>
-            <span class="visually-hidden">{{ 'sections.header.search' | t }}</span>
+        <form action="{{ routes.search_url }}" method="get" role="search" class="header__search" data-search-form>
+          <label for="HeaderSearchInput" class="visually-hidden">{{ 'sections.header.search_label' | t }}</label>
+          <input
+            id="HeaderSearchInput"
+            class="header__search-input"
+            type="search"
+            name="q"
+            placeholder="{{ section.settings.search_prompt | default: search_placeholder | escape }}"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            enterkeyhint="search"
+            aria-controls="SearchPanel"
+            aria-expanded="false"
+          >
+          <input type="hidden" name="options[prefix]" value="last">
+          <button
+            type="button"
+            class="icon-button header__search-toggle"
+            data-search-toggle
+            aria-label="{{ 'sections.header.search_label' | t }}"
+            data-label-open="{{ 'sections.header.search_label' | t }}"
+            data-label-close="{{ 'sections.header.search_close' | t }}"
+          >
+            <span class="header__search-icon header__search-icon--open">{% render 'icon', icon: 'search' %}</span>
+            <span class="header__search-icon header__search-icon--close">{% render 'icon', icon: 'close' %}</span>
           </button>
-        {%- endif -%}
-        <button type="button" class="icon-button" data-open-search aria-haspopup="dialog" aria-label="{{ 'sections.header.search' | t }}">
-          {% render 'icon', icon: 'search' %}
-        </button>
+        </form>
         {%- if shop.customer_accounts_enabled -%}
           <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="icon-button header__account" aria-label="{{ 'sections.header.account' | t }}">
             {% render 'icon', icon: 'account' %}
@@ -225,6 +243,15 @@
           <span class="cart-count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
           <span class="visually-hidden">{{ 'sections.header.cart_items' | t }}</span>
         </a>
+      </div>
+    </div>
+
+    {%- comment -%} Slides down from under the bar while the header search field has focus, like a menu dropdown {%- endcomment -%}
+    <div class="search-panel" id="SearchPanel" data-search-panel role="region" aria-label="{{ 'sections.header.search_label' | t }}" inert>
+      <div class="search-panel__sheet">
+        <div class="search-panel__body" data-search-body>
+          {{ search_start }}
+        </div>
       </div>
     </div>
   </div>
@@ -302,33 +329,35 @@
     </div>
   </dialog>
 
-  <dialog class="search-modal" data-search-modal aria-label="{{ 'sections.header.search' | t }}">
-    <predictive-search class="search-modal__inner">
-      <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
-        <label class="visually-hidden" for="HeaderSearch">{{ 'sections.header.search' | t }}</label>
+  {%- comment -%} Phones and touch tablets: the same search as a sheet over the header {%- endcomment -%}
+  <dialog class="search-sheet" data-search-sheet aria-label="{{ 'sections.header.search_label' | t }}">
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-sheet__bar" data-search-sheet-form>
+      <div class="search-sheet__field">
+        {% render 'icon', icon: 'search' %}
+        <label for="SheetSearchInput" class="visually-hidden">{{ 'sections.header.search_label' | t }}</label>
         <input
-          class="search-form__input"
-          id="HeaderSearch"
+          id="SheetSearchInput"
+          class="search-sheet__input"
           type="search"
           name="q"
-          placeholder="{{ 'sections.header.search_placeholder' | t }}"
+          placeholder="{{ section.settings.search_prompt | default: search_placeholder | escape }}"
           autocomplete="off"
           autocorrect="off"
           autocapitalize="off"
           spellcheck="false"
-          {% if settings.predictive_search_enabled %}
-            role="combobox"
-            aria-expanded="false"
-            aria-controls="PredictiveResults"
-            aria-autocomplete="list"
-          {% endif %}
+          enterkeyhint="search"
+          aria-controls="SheetSearchBody"
         >
-        <input type="hidden" name="options[prefix]" value="last">
-        <button type="submit" class="icon-button" aria-label="{{ 'sections.header.search' | t }}">{% render 'icon', icon: 'search' %}</button>
-        <button type="button" class="icon-button" data-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', icon: 'close' %}</button>
-      </form>
-      <div id="PredictiveResults" class="search-modal__results" data-results></div>
-    </predictive-search>
+        <button type="button" class="search-sheet__clear" data-search-clear hidden>{{ 'sections.header.search_clear' | t }}</button>
+      </div>
+      <input type="hidden" name="options[prefix]" value="last">
+      <button type="button" class="icon-button" data-search-sheet-close aria-label="{{ 'sections.header.search_close' | t }}">{% render 'icon', icon: 'close' %}</button>
+    </form>
+    <div class="search-sheet__window">
+      <div class="search-sheet__body" id="SheetSearchBody" data-search-body>
+        {{ search_start }}
+      </div>
+    </div>
   </dialog>
 </header-menu>
 
@@ -340,6 +369,16 @@
     { "type": "text", "id": "design_logo", "label": "Design logo file", "default": "v7-logo-white.png", "info": "Shows until a logo is picked above. A file name from the theme's assets." },
     { "type": "checkbox", "id": "sentence_case", "label": "Show menu links in sentence case", "default": true, "info": "SHOP shows as Shop." },
     { "type": "text", "id": "search_prompt", "label": "Search prompt on large screens", "default": "What are you looking for?" },
+    { "type": "header", "content": "Search" },
+    { "type": "paragraph", "content": "What the search panel shows before anyone types. The range is small, so it can show most of it." },
+    { "type": "collection", "id": "search_collection", "label": "Products to show", "info": "Leave empty to show all products." },
+    { "type": "range", "id": "search_limit", "min": 2, "max": 12, "step": 1, "label": "Number of products", "default": 8 },
+    { "type": "text", "id": "search_range_heading", "label": "Products heading", "default": "Our range" },
+    { "type": "textarea", "id": "search_needs", "label": "Shop by need", "default": "Gut | | gut, digestion, digestive\nSkin | | skin, collagen\nEnergy | | energy\nMetabolism | | metabolism\nHydration | /collections/hydration | hydration, hydrate, electrolytes", "info": "One need a line: name | link | words people might search for it. Leave the link empty to search for the name. When someone types one of the words, the need shows first in suggestions." },
+    { "type": "textarea", "id": "search_popular", "label": "Popular searches", "default": "Sea moss gel\nSea moss capsules\nKids sea moss\nHow to use sea moss", "info": "One search a line." },
+    { "type": "text", "id": "search_help_heading", "label": "Help link heading", "default": "Not sure where to start?" },
+    { "type": "text", "id": "search_help_label", "label": "Help link label", "default": "Find your gel" },
+    { "type": "url", "id": "search_help_link", "label": "Help link", "info": "For example the Find your gel page. Hidden until a link is set." },
     { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
     { "type": "checkbox", "id": "overlap_home", "label": "Float over the first section on the home page", "default": true }
   ],
