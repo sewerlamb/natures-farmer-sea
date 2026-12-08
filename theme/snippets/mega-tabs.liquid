@@ -7,7 +7,7 @@
   - goals: up to four photo cards
   - help: a list of links and up to two promo cards
   Accepts: link (the top-level menu link), blocks (the header's blocks), item_key (the link's title, lower case),
-  panel_index (the menu item's position)
+  panel_index (the menu item's position), transition (the header's "Menu tab transition" setting)
 {%- endcomment -%}
 {%- capture tabs -%}
   {%- assign tab_count = 0 -%}
@@ -37,7 +37,7 @@
   {%- endfor -%}
 {%- endcapture -%}
 
-<div class="mega__grid mega-tabs">
+<div class="mega__grid mega-tabs" data-tab-transition="{{ transition | default: 'fade' | escape }}">
   <div class="mega-tabs__rail">
     <ul class="mega-tabs__list" role="list">{{ tabs }}</ul>
     <a href="{{ link.url }}" class="button button--small mega-tabs__all">
