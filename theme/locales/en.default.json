@@ -60,7 +60,10 @@
       "account": "Account",
       "log_in": "Log in",
       "cart": "Open cart",
-      "cart_items": "items in cart"
+      "cart_items": "items in cart",
+      "show_submenu": "Show {{ title }} submenu",
+      "view_all": "View all",
+      "back": "Back"
     },
     "tabs": {
       "label": "Filter products"

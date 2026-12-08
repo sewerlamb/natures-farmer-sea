@@ -33,7 +33,8 @@
   document.addEventListener('click', (event) => {
     const closer = event.target.closest('[data-close]');
     if (closer) closer.closest('dialog')?.close();
-    if (event.target instanceof HTMLDialogElement && event.target.open) {
+    /* The menu drawer animates shut, so header-menu handles its backdrop clicks itself. */
+    if (event.target instanceof HTMLDialogElement && event.target.open && !event.target.matches('[data-menu-drawer]')) {
       const rect = event.target.getBoundingClientRect();
       const inside = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
       if (!inside) event.target.close();
@@ -277,51 +278,286 @@
   }
   customElements.define('quick-view-dialog', QuickViewDialog);
 
+  /*
+    Header navigation, matching the Deck the Halls header:
+    - Desktop (wide screens with a mouse): a dropdown opens as soon as the pointer rests on its menu
+      item and closes 150ms after the pointer leaves it, unless it comes back. The item label is a link;
+      the caret beside it toggles the dropdown for clicks and the keyboard. Escape closes it and puts
+      focus back on the caret; focus leaving the item closes it too. The page dims behind an open dropdown.
+    - Inside a dropdown, resting on (or focusing) a link on the left shows its pane. A pointer that is
+      only passing over links on its way across to the pane doesn't switch it. Up and down arrows move
+      between the links; right arrow steps into the pane.
+    - Over the home page hero the header is a floating card. As soon as the page scrolls it expands
+      to a full-width bar, while its contents stay where they are.
+    - Phones and touch tablets get the menu drawer: it slides in, items fade in one after another, and
+      each top-level item with children opens its own panel with back and close buttons. Escape steps
+      back out of a panel first, then closes the drawer.
+  */
+  const HOVER_LEAVE_DELAY = 150;
+  const PANE_DWELL = 60;
+  const PANE_PASSING_DWELL = 260;
+  const MEGA_SLIDE = 600;
+  const DRAWER_SPEED = 200;
+
   class HeaderMenu extends HTMLElement {
     connectedCallback() {
+      this.desktop = window.matchMedia('(min-width: 1024px) and (hover: hover)');
       this.menuDrawer = this.querySelector('[data-menu-drawer]');
       this.searchModal = this.querySelector('[data-search-modal]');
-      this.toggles = [...this.querySelectorAll('[data-mega-toggle]')];
+      this.items = [...this.querySelectorAll('[data-menu-item]')];
+      this.activeItem = null;
+      this.paneHeading = { x: 0, y: 0 };
+      this.lastMove = null;
+
+      this.items.forEach((item) => {
+        item.addEventListener('pointerenter', (event) => {
+          if (event.pointerType === 'touch' || !this.desktop.matches) return;
+          this.activate(item);
+        });
+        item.addEventListener('pointerleave', (event) => {
+          if (event.pointerType === 'touch' || item !== this.activeItem) return;
+          window.clearTimeout(this.leaveTimer);
+          this.leaveTimer = window.setTimeout(() => this.deactivate(item), HOVER_LEAVE_DELAY);
+        });
+        item.addEventListener('focusout', (event) => {
+          if (item !== this.activeItem) return;
+          if (event.relatedTarget instanceof Node && item.contains(event.relatedTarget)) return;
+          this.deactivate(item);
+        });
+      });
+
       this.addEventListener('click', (event) => {
         const toggle = event.target.closest('[data-mega-toggle]');
-        if (toggle) this.toggleMega(toggle);
-        if (event.target.closest('[data-open-menu]')) this.menuDrawer.showModal();
+        if (toggle) {
+          const item = toggle.closest('[data-menu-item]');
+          if (item === this.activeItem) this.deactivate(item);
+          else this.activate(item);
+        }
+        if (event.target.closest('[data-open-menu]')) this.openDrawer();
         if (event.target.closest('[data-open-search]')) {
-          this.closeMega();
+          if (this.activeItem) this.deactivate(this.activeItem);
           this.searchModal.showModal();
           this.searchModal.querySelector('input[type="search"]').focus();
         }
       });
+
       this.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && this.openToggle) {
-          const toggle = this.openToggle;
-          this.closeMega();
+        if (event.key === 'Escape' && this.activeItem) {
+          const toggle = this.activeItem.querySelector('[data-mega-toggle]');
+          this.deactivate(this.activeItem);
           toggle.focus();
+          return;
+        }
+        this.onPaneKeydown(event);
+      });
+
+      this.setUpPanes();
+      this.setUpDrawer();
+      this.setUpScroll();
+
+      // Dropdown images load up front so a panel never opens half empty
+      const preload = () => this.querySelectorAll('[data-mega-panel] img[loading="lazy"]').forEach((img) => img.removeAttribute('loading'));
+      if (document.readyState === 'complete') preload();
+      else window.addEventListener('load', preload, { once: true });
+
+      // A dropdown left open when the window narrows to the drawer layout closes
+      this.desktop.addEventListener('change', () => {
+        if (!this.desktop.matches && this.activeItem) this.deactivate(this.activeItem);
+        if (this.desktop.matches && this.menuDrawer.open) this.closeDrawer();
+      });
+    }
+
+    activate(item) {
+      window.clearTimeout(this.leaveTimer);
+      if (!item || item === this.activeItem) return;
+      const previous = this.activeItem;
+      if (previous) this.setExpanded(previous, false);
+      this.activeItem = item;
+      this.setExpanded(item, true);
+      window.clearTimeout(this.closingTimer);
+      this.classList.remove('is-closing');
+      this.classList.add('is-open');
+    }
+
+    deactivate(item = this.activeItem) {
+      if (!item || item !== this.activeItem) return;
+      window.clearTimeout(this.leaveTimer);
+      this.setExpanded(item, false);
+      this.activeItem = null;
+      this.classList.remove('is-open');
+      // The bar keeps square bottom corners until the panel has slid back up behind it
+      this.classList.add('is-closing');
+      window.clearTimeout(this.closingTimer);
+      this.closingTimer = window.setTimeout(() => this.classList.remove('is-closing'), MEGA_SLIDE);
+    }
+
+    setExpanded(item, open) {
+      item.querySelector('[data-mega-toggle]').setAttribute('aria-expanded', String(open));
+      item.querySelector('[data-mega-panel]').inert = !open;
+    }
+
+    /* Panes inside a dropdown */
+    setUpPanes() {
+      this.addEventListener('pointermove', (event) => {
+        if (event.pointerType === 'touch') return;
+        if (!event.target.closest('[data-mega-panel]')) {
+          this.lastMove = null;
+          return;
+        }
+        if (this.lastMove) {
+          // Smoothed, so one jittery event doesn't flip the heading
+          this.paneHeading = {
+            x: this.paneHeading.x * 0.5 + (event.clientX - this.lastMove.x) * 0.5,
+            y: this.paneHeading.y * 0.5 + (event.clientY - this.lastMove.y) * 0.5,
+          };
+        } else {
+          this.paneHeading = { x: 0, y: 0 };
+        }
+        this.lastMove = { x: event.clientX, y: event.clientY };
+      }, { passive: true });
+
+      this.addEventListener('pointerover', (event) => {
+        if (event.pointerType === 'touch') return;
+        const link = event.target.closest('[data-pane]');
+        if (!link) return;
+        const passing = this.paneHeading.x > 1 && this.paneHeading.x > Math.abs(this.paneHeading.y) * 0.5;
+        window.clearTimeout(this.paneTimer);
+        this.paneTimer = window.setTimeout(() => this.showPane(link), passing ? PANE_PASSING_DWELL : PANE_DWELL);
+      });
+
+      this.addEventListener('pointerout', (event) => {
+        if (event.target.closest('[data-pane]')) window.clearTimeout(this.paneTimer);
+      });
+
+      this.addEventListener('focusin', (event) => {
+        const link = event.target.closest('[data-pane]');
+        if (link) this.showPane(link);
+      });
+    }
+
+    showPane(link) {
+      const panel = link.closest('[data-mega-panel]');
+      if (!panel || link.hasAttribute('data-pane-current')) return;
+      panel.querySelectorAll('[data-pane]').forEach((other) => other.toggleAttribute('data-pane-current', other === link));
+      panel.querySelectorAll('[data-pane-id]').forEach((pane) => {
+        const active = pane.dataset.paneId === link.dataset.pane;
+        pane.toggleAttribute('data-active', active);
+        pane.inert = !active;
+      });
+    }
+
+    onPaneKeydown(event) {
+      const link = event.target.closest?.('[data-mega-panel] .mega__link');
+      if (!link) return;
+      const panel = link.closest('[data-mega-panel]');
+      const links = [...panel.querySelectorAll('.mega__link')];
+      const position = links.indexOf(link);
+      let target = null;
+      if (event.key === 'ArrowDown') target = links[position + 1];
+      if (event.key === 'ArrowUp') target = links[position - 1];
+      if (event.key === 'ArrowRight') target = panel.querySelector('[data-pane-id][data-active] a');
+      if (!target) return;
+      event.preventDefault();
+      target.focus();
+    }
+
+    /* Menu drawer */
+    setUpDrawer() {
+      const drawer = this.menuDrawer;
+      drawer.addEventListener('click', (event) => {
+        if (event.target.closest('[data-drawer-close]')) return this.closeDrawer();
+        const opener = event.target.closest('[data-submenu-open]');
+        if (opener) return this.openSubmenu(opener);
+        if (event.target.closest('[data-submenu-back]')) return this.closeSubmenu();
+        // A click on the page beside the drawer lands on the dialog itself, outside its box
+        if (event.target === drawer) {
+          const rect = drawer.getBoundingClientRect();
+          const inside = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
+          if (!inside) this.closeDrawer();
         }
       });
-      document.addEventListener('click', (event) => {
-        if (this.openToggle && !this.contains(event.target)) this.closeMega();
+      drawer.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        if (this.openSubmenuButton) this.closeSubmenu();
+        else this.closeDrawer();
       });
-      const onScroll = () => this.classList.toggle('is-stuck', this.getBoundingClientRect().top <= 0 && window.scrollY > 8);
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
+      drawer.addEventListener('close', () => this.resetDrawer());
     }
-    toggleMega(toggle) {
-      const wasOpen = toggle.getAttribute('aria-expanded') === 'true';
-      this.closeMega();
-      if (wasOpen) return;
-      toggle.setAttribute('aria-expanded', 'true');
-      document.getElementById(toggle.getAttribute('aria-controls')).hidden = false;
-      this.classList.add('is-open');
-      this.openToggle = toggle;
+
+    openDrawer() {
+      const drawer = this.menuDrawer;
+      if (drawer.open) return;
+      window.clearTimeout(this.drawerTimer);
+      drawer.classList.remove('is-open');
+      drawer.showModal();
+      document.documentElement.classList.add('menu-drawer-open');
+      // Next frame, so the slide in starts from off screen
+      window.requestAnimationFrame(() => window.requestAnimationFrame(() => drawer.classList.add('is-open')));
     }
-    closeMega() {
-      this.toggles.forEach((toggle) => {
-        toggle.setAttribute('aria-expanded', 'false');
-        document.getElementById(toggle.getAttribute('aria-controls')).hidden = true;
+
+    closeDrawer() {
+      const drawer = this.menuDrawer;
+      if (!drawer.open || !drawer.classList.contains('is-open')) return;
+      drawer.classList.remove('is-open');
+      this.drawerTimer = window.setTimeout(() => drawer.close(), DRAWER_SPEED);
+    }
+
+    resetDrawer() {
+      this.menuDrawer.classList.remove('is-open', 'has-submenu');
+      this.menuDrawer.querySelectorAll('[data-submenu]').forEach((submenu) => {
+        submenu.classList.remove('is-open');
+        submenu.inert = true;
       });
-      this.classList.remove('is-open');
-      this.openToggle = null;
+      this.menuDrawer.querySelectorAll('[data-submenu-open]').forEach((button) => button.setAttribute('aria-expanded', 'false'));
+      this.openSubmenuButton = null;
+      document.documentElement.classList.remove('menu-drawer-open');
+      this.querySelector('[data-open-menu]')?.focus();
+    }
+
+    openSubmenu(button) {
+      const submenu = document.getElementById(button.getAttribute('aria-controls'));
+      this.openSubmenuButton = button;
+      button.setAttribute('aria-expanded', 'true');
+      submenu.inert = false;
+      submenu.scrollTop = 0;
+      submenu.classList.add('is-open');
+      this.menuDrawer.classList.add('has-submenu');
+      window.setTimeout(() => submenu.querySelector('[data-submenu-back]')?.focus({ preventScroll: true }), DRAWER_SPEED);
+    }
+
+    closeSubmenu() {
+      const button = this.openSubmenuButton;
+      if (!button) return;
+      const submenu = document.getElementById(button.getAttribute('aria-controls'));
+      button.setAttribute('aria-expanded', 'false');
+      submenu.classList.remove('is-open');
+      submenu.inert = true;
+      this.menuDrawer.classList.remove('has-submenu');
+      this.openSubmenuButton = null;
+      button.focus({ preventScroll: true });
+    }
+
+    /* Floating card over the hero, full-width bar once the page scrolls */
+    setUpScroll() {
+      let frame = null;
+      const update = () => {
+        frame = null;
+        this.classList.toggle('is-scrolled', window.scrollY > 0);
+      };
+      window.addEventListener('scroll', () => {
+        if (frame === null) frame = window.requestAnimationFrame(update);
+      }, { passive: true });
+      update();
+
+      // The width the bar expands to, which keeps the header's contents in place while it does
+      const resize = new ResizeObserver(([entry]) => {
+        const width = entry.borderBoxSize?.[0]?.inlineSize ?? entry.contentRect.width;
+        this.style.setProperty('--header-full', `${width}px`);
+      });
+      resize.observe(this);
+
+      // Transitions only once the first layout has painted, so the card doesn't animate in on load
+      window.requestAnimationFrame(() => window.requestAnimationFrame(() => this.classList.add('is-ready')));
     }
   }
   customElements.define('header-menu', HeaderMenu);

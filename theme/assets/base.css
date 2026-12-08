@@ -198,16 +198,33 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
 .announcement-bar__pause { position: absolute; right: 4px; top: 0; width: 44px; height: 44px; border: 0; background: none; display: inline-flex; align-items: center; justify-content: center; }
 .announcement-bar__pause .icon { width: 16px; height: 16px; }
 
-/* Header */
+/* Header. Behaves like the Deck the Halls header: see HeaderMenu in global.js. */
 .shopify-section-group-header-group { position: relative; z-index: 30; }
-.shopify-section-header { position: sticky; top: 0; z-index: 30; }
-.header { display: block; padding: var(--space-2) var(--gutter) 0; transition: padding var(--dur-fast) linear; }
-.header--overlap { margin-bottom: calc((var(--header-height) + var(--space-2)) * -1); }
-.header.is-stuck { padding: 0; }
-.header__bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-4); height: var(--header-height); padding: 0 8px; border-radius: 10px; background: var(--color-surface-inverse); color: var(--color-text-inverse); max-width: var(--page-width); margin-inline: auto; transition: border-radius var(--dur-fast) linear; }
-.header.is-stuck .header__bar { border-radius: 0; max-width: none; }
-.header.is-open .header__bar { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-.header__nav { display: flex; align-items: center; }
+.shopify-section:has(> header-menu) { position: sticky; top: 0; z-index: 30; }
+.header {
+  display: block;
+  --card-edge: var(--gutter); --card-top: var(--space-2); --pad-start: 8px; --pad-end: 8px;
+  --bar-speed: 250ms; --bar-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --mega-speed: 600ms; --mega-ease: cubic-bezier(0.7, 0, 0.2, 1); --mega-fade: cubic-bezier(0.3, 1, 0.3, 1);
+  /* Side padding that keeps the contents where the floating card puts them, whatever width the bar is while
+     it expands: the card's content edge less the card's current margin. 100% resolves where it's used, against
+     the bar's current width. --header-full is the width the bar expands to, measured in global.js. */
+  --content-start: calc(var(--card-edge) + var(--pad-start) - (var(--header-full, 100vw) - 100%) / 2);
+  --content-end: calc(var(--card-edge) + var(--pad-end) - (var(--header-full, 100vw) - 100%) / 2);
+  --sheet-radius: 0px;
+}
+.header--overlap { margin-bottom: calc(var(--header-height) * -1); }
+/* Floating card: only over the home page hero, and only until the page scrolls */
+.header--overlap:not(.is-scrolled) { --sheet-radius: 10px; }
+.header__scrim { position: fixed; inset: 0; background: rgb(11 55 75 / 45%); opacity: 0; pointer-events: none; transition: opacity var(--mega-speed) var(--mega-ease); }
+.header.is-open .header__scrim { opacity: 1; }
+.header__bar { position: relative; top: 0; height: var(--header-height); margin-inline: 0; border-radius: 0; background: var(--color-surface-inverse); color: var(--color-text-inverse); }
+.header.is-scrolled .header__bar { box-shadow: 0 4px 18px rgb(0 0 0 / 10%); }
+.header--overlap:not(.is-scrolled) .header__bar { margin-inline: var(--card-edge); top: var(--card-top); border-radius: 10px; box-shadow: none; }
+.header.is-ready .header__bar { transition: margin-inline var(--bar-speed) var(--bar-ease), top var(--bar-speed) var(--bar-ease), border-radius var(--bar-speed) var(--bar-ease), box-shadow var(--bar-speed) var(--bar-ease); }
+.header.is-open .header__bar, .header.is-closing .header__bar { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.header__inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-4); height: 100%; padding-inline: var(--content-start) var(--content-end); }
+.header__nav { display: flex; align-items: center; align-self: stretch; }
 .header__links { display: none; }
 .header__logo { margin: 0; max-width: none; font-size: inherit; letter-spacing: 0; line-height: 1; }
 .header__logo a { display: block; text-decoration: none; }
@@ -220,36 +237,68 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
 .header__cart .cart-count { position: absolute; top: 2px; right: 0; }
 .mega { display: none; }
 @media (min-width: 1024px) {
-  .header { padding-top: var(--space-4); padding-inline: var(--margin); }
-  .header--overlap { margin-bottom: calc((var(--header-height) + var(--space-4)) * -1); }
-  .header__bar { padding: 0 12px 0 16px; }
-  .header__menu-toggle { display: none; }
-  .header__links { display: flex; align-items: center; }
-  .header__link { display: flex; align-items: center; height: 44px; padding: 0; border: 0; background: none; text-decoration: none; font-size: 16px; }
-  .header__link > span { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: var(--radius-pill); white-space: nowrap; transition: background-color var(--dur-fast) linear, color var(--dur-fast) linear; }
-  .header__link:hover > span, .header__link[aria-expanded='true'] > span { background: var(--color-accent); color: var(--color-surface-inverse); }
-  .header__link .icon { width: 16px; height: 16px; transition: transform 200ms var(--ease); }
-  .header__link[aria-expanded='true'] .icon { transform: rotate(180deg); }
+  .header { --card-edge: max(var(--margin), (var(--header-full, 100vw) - var(--page-width)) / 2); --card-top: var(--space-4); --pad-start: 16px; --pad-end: 12px; }
   .header__logo-image { width: 162px; }
   .header__search-field { display: inline-flex; align-items: center; height: 44px; padding: 0 4px 0 12px; border: 0; border-radius: 8px; background: none; color: inherit; font-size: 16px; white-space: nowrap; }
   .header__search-field:hover { background: rgb(253 249 246 / 12%); }
   .header__icons { gap: 2px; }
   .header__account { display: inline-flex; }
-  .mega:not([hidden]) { display: grid; grid-template-columns: 240px minmax(0, 1fr) 360px; gap: var(--space-6); padding: var(--space-6); background: var(--color-surface); color: var(--color-text); border-radius: 0 0 10px 10px; max-width: var(--page-width); margin-inline: auto; box-shadow: var(--shadow-overlay); }
-  .header.is-stuck .mega { max-width: none; border-radius: 0; }
+}
+/* The dropdown menu needs a mouse: touch tablets keep the drawer, as on Deck the Halls */
+@media (min-width: 1024px) and (hover: hover) {
+  .header__menu-toggle { display: none; }
+  .header__links { display: flex; align-items: stretch; height: 100%; }
+  .header__item { display: flex; align-items: center; }
+  .header__trigger { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: var(--radius-pill); white-space: nowrap; transition: background-color var(--dur-fast) linear, color var(--dur-fast) linear; }
+  .header__item:hover .header__trigger, .header__item:has([aria-expanded='true']) .header__trigger { background: var(--color-accent); color: var(--color-surface-inverse); }
+  .header__link { display: inline-flex; align-items: center; height: 100%; color: inherit; text-decoration: none; font-size: 16px; }
+  .header__disclosure { display: inline-flex; align-items: center; justify-content: center; height: 100%; margin-left: 2px; padding: 0 0 0 4px; border: 0; background: none; color: inherit; }
+  .header__disclosure .icon { width: 16px; height: 16px; transition: transform 200ms var(--ease); }
+  .header__disclosure[aria-expanded='true'] .icon { transform: rotate(180deg); }
+
+  /* Dropdown: a window under the bar that the sheet slides down through (and back up on close), with the
+     content fading in a beat after the sheet starts moving. Switching items, the new sheet slides down on top
+     of the one sliding away. */
+  .mega { display: block; position: absolute; top: 100%; left: 0; right: 0; z-index: 1; visibility: hidden; clip-path: inset(0 -100px -100px -100px); transition: visibility 0s linear var(--mega-speed); }
+  .header__item:has([aria-expanded='true']) > .mega { z-index: 2; visibility: visible; transition: visibility 0s; }
+  .mega__sheet { padding: var(--space-6) var(--content-end) var(--space-7) var(--content-start); background: var(--color-surface); color: var(--color-text); border-radius: 0 0 var(--sheet-radius) var(--sheet-radius); box-shadow: var(--shadow-overlay); transform: translateY(-100%); transition: transform var(--mega-speed) var(--mega-ease); }
+  .header__item:has([aria-expanded='true']) .mega__sheet { transform: translateY(0); }
+  .mega__grid > * { opacity: 0; transition: opacity var(--mega-speed) var(--mega-fade); }
+  .header__item:has([aria-expanded='true']) .mega__grid > * { opacity: 1; transition-delay: 0.1s; }
+  .mega__grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--space-6); }
+  .mega__grid--promo { grid-template-columns: 240px minmax(0, 1fr) 360px; }
   .mega__links { display: grid; gap: var(--space-3); align-content: start; }
   .mega__link { text-decoration: none; }
-  .mega__link:hover, .mega__sublinks a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .mega__sublinks { margin-top: 8px; display: grid; gap: 6px; }
+  .mega__link:hover, .mega__link:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+  /* Links that switch panes: the one showing its pane is full strength, the rest muted */
+  .mega__grid--panes .mega__link:not([data-pane-current]) { opacity: 0.55; }
+  .mega__grid--panes .mega__link:hover, .mega__grid--panes .mega__link:focus-visible { opacity: 1; }
+  .mega__pane:not([data-active]) { display: none; }
+  .mega__pane-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+  .mega__eyebrow { margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+  .mega__view-all .icon { width: 18px; height: 18px; }
+  .mega__view-all:hover .icon { transform: translateX(4px); }
+  .mega__sublinks { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin-bottom: var(--space-4); }
   .mega__sublinks a { text-decoration: none; }
+  .mega__sublinks a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .mega__cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+  .mega__card { display: grid; gap: 6px; align-content: start; text-decoration: none; }
+  .mega__card-tile { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-panel); background: var(--tile, var(--color-surface-cool)); }
+  .mega__card-tile img { width: 100%; height: 100%; object-fit: contain; padding: 8%; transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .mega__card:hover .mega__card-tile img { transform: scale(1.04); }
+  .mega__card-title { font-weight: 500; line-height: 1.3; }
+  .mega__card:hover .mega__card-title { text-decoration: underline; text-underline-offset: 4px; }
   .mega__products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3) var(--space-5); align-content: start; }
   .mega__product { display: flex; align-items: center; gap: var(--space-3); min-height: 44px; text-decoration: none; }
   .mega__product:hover { text-decoration: underline; text-underline-offset: 4px; }
   .mega__product-tile { width: 48px; height: 48px; border-radius: var(--radius-thumb); background: var(--tile, var(--color-surface-cool)); display: flex; align-items: center; justify-content: center; flex: none; overflow: hidden; }
   .mega__product-tile img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
-  .mega__promo { grid-column: 3; border-radius: var(--radius-panel); overflow: hidden; display: flex; flex-direction: column; }
+  .mega__promo { grid-column: -2; border-radius: var(--radius-panel); overflow: hidden; display: flex; flex-direction: column; }
   .mega__promo-image { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
   .mega__promo-body { padding: var(--space-5); display: grid; gap: var(--space-3); justify-items: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header__bar, .header__scrim, .mega, .mega__sheet, .mega__grid > * { transition-duration: 0s !important; transition-delay: 0s !important; }
 }
 
 /* Drawers and dialogs */
@@ -261,13 +310,35 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
 .drawer__header h2 { display: flex; align-items: center; gap: 8px; }
 @keyframes drawer-in { from { transform: translateX(100%); } }
 @keyframes drawer-in-left { from { transform: translateX(-100%); } }
-.menu-drawer__nav { flex: 1; overflow-y: auto; padding: var(--space-4) var(--space-5); }
+/* Menu drawer: slides in from the left, items fade in one after another, and each top-level item with
+   children opens its own panel over the list. Timings match the Deck the Halls drawer. */
+.menu-drawer { width: min(95vw, 440px); transform: translateX(-100%); transition: transform 200ms ease; overflow: hidden; }
+.menu-drawer[open] { animation: none; }
+.menu-drawer.is-open { transform: none; }
+.menu-drawer::backdrop { opacity: 0; transition: opacity 200ms ease; }
+.menu-drawer.is-open::backdrop { opacity: 1; }
+html.menu-drawer-open { overflow: hidden; }
+.menu-drawer__body { flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
+.menu-drawer.has-submenu .menu-drawer__body { overflow: hidden; }
+.menu-drawer__nav { padding: var(--space-4) var(--space-5); }
 .menu-drawer__nav > ul > li { border-bottom: 1px solid var(--color-border); }
-.menu-drawer__nav a, .menu-drawer__nav summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; text-decoration: none; }
-.menu-drawer__nav details ul { padding: 0 0 var(--space-3) var(--space-3); }
-.menu-drawer__nav details ul a { min-height: 44px; }
-.menu-drawer__group[open] summary .icon { transform: rotate(180deg); }
-.menu-drawer__extras { padding: var(--space-4) var(--space-5) var(--space-5); display: grid; gap: var(--space-4); }
+.menu-drawer__link { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 52px; padding: 0; border: 0; background: none; color: inherit; text-align: left; text-decoration: none; }
+.menu-drawer__link .icon { width: 20px; height: 20px; flex: none; }
+.menu-drawer.is-open .menu-drawer__item { animation: menu-drawer-item 200ms ease-in-out backwards; animation-delay: calc(200ms + (var(--i) - 1) * 100ms); }
+@keyframes menu-drawer-item { from { opacity: 0; transform: translateX(-0.5rem); } }
+.menu-drawer__submenu { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; overflow-y: auto; background: var(--color-surface); opacity: 0; visibility: hidden; transform: translateX(-5%); transition: transform 200ms ease, opacity 200ms ease, visibility 200ms ease; }
+.menu-drawer__submenu.is-open { opacity: 1; visibility: visible; transform: none; }
+.menu-drawer__subheader { position: sticky; top: 0; z-index: 1; display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: var(--space-2); padding: var(--space-3); border-bottom: 1px solid var(--color-border); background: var(--color-surface); }
+.menu-drawer__title { justify-self: center; padding: var(--space-2); font-weight: 500; text-align: center; text-decoration: none; }
+.menu-drawer .menu-drawer__sublist { display: grid; padding: var(--space-4) var(--space-5); }
+.menu-drawer__sublink { display: flex; align-items: center; min-height: 52px; text-decoration: none; }
+.menu-drawer__grandchildren { padding: 0 0 var(--space-3); }
+.menu-drawer__grandchildren a { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
+.menu-drawer__extras { margin-top: auto; padding: var(--space-4) var(--space-5) var(--space-5); display: grid; gap: var(--space-4); }
+@media (prefers-reduced-motion: reduce) {
+  .menu-drawer, .menu-drawer::backdrop, .menu-drawer__submenu { transition-duration: 0s; }
+  .menu-drawer.is-open .menu-drawer__item { animation: none; }
+}
 .menu-drawer__promo img { border-radius: var(--radius-panel); width: 100%; }
 .social-icons { display: flex; gap: 4px; }
 .search-modal { width: 100%; max-width: none; margin: 0; background: var(--color-surface); color: var(--color-text); max-height: 100dvh; overflow-y: auto; }
