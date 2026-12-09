@@ -69,18 +69,22 @@
           "settings": {
             "menu_item": "Shop",
             "label": "Shop by goal",
-            "title_1": "Gut",
+            "title_1": "Happy gut",
             "design_image_1": "v7-way-water.webp",
-            "title_2": "Skin",
+            "title_2": "Healthy skin",
             "design_image_2": "v7-way-off-the-spoon.webp",
-            "title_3": "Energy",
+            "title_3": "More energy",
             "design_image_3": "v7-way-smoothie.webp",
-            "title_4": "Hydration",
-            "collection_4": "hydration",
+            "title_4": "Daily wellness",
+            "collection_4": "daily-wellness",
             "colour_1": "#F7E9C9",
             "colour_2": "#F6DFE3",
             "colour_3": "#D5ECF3",
-            "colour_4": "#FCD9DA"
+            "colour_4": "#E4EBCF",
+            "collection_1": "happy-gut",
+            "collection_2": "healthy-skin",
+            "collection_3": "more-energy",
+            "design_image_4": "v7-raw-sea-moss-sand.webp"
           }
         },
         "shop_help": {

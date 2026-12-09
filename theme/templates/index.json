@@ -94,45 +94,41 @@
             "show_badge": false
           }
         },
-        "skin": {
-          "type": "tab",
-          "settings": {
-            "label": "Skin"
-          }
-        },
         "gut": {
           "type": "tab",
           "settings": {
-            "label": "Gut"
+            "label": "Happy gut",
+            "collection": "happy-gut"
+          }
+        },
+        "skin": {
+          "type": "tab",
+          "settings": {
+            "label": "Healthy skin",
+            "collection": "healthy-skin"
           }
         },
         "energy": {
           "type": "tab",
           "settings": {
-            "label": "Energy"
+            "label": "More energy",
+            "collection": "more-energy"
           }
         },
-        "metabolism": {
+        "wellness": {
           "type": "tab",
           "settings": {
-            "label": "Metabolism"
-          }
-        },
-        "hydration": {
-          "type": "tab",
-          "settings": {
-            "label": "Hydration",
-            "collection": "hydration"
+            "label": "Daily wellness",
+            "collection": "daily-wellness"
           }
         }
       },
       "block_order": [
         "best",
-        "skin",
         "gut",
+        "skin",
         "energy",
-        "metabolism",
-        "hydration"
+        "wellness"
       ],
       "settings": {
         "heading": "Find your jar.",
