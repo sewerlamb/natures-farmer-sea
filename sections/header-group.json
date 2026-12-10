@@ -144,7 +144,8 @@
       "settings": {
         "menu": "menu-2025",
         "mega_all_label": "Shop all",
-        "mega_all_link": "/collections/all"
+        "mega_all_link": "/collections/all",
+        "overlap_home": false
       }
     }
   },

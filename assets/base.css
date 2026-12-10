@@ -31,7 +31,8 @@ summary { cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 
 :focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; box-shadow: 0 0 0 4px var(--color-surface); }
-.scheme-deep :focus-visible, .header :focus-visible, .announcement-bar :focus-visible { outline-color: var(--color-text-inverse); box-shadow: 0 0 0 4px var(--color-surface-inverse); }
+.header__bar :focus-visible { outline-color: #000; box-shadow: 0 0 0 4px #fff; }
+.scheme-deep :focus-visible, .announcement-bar :focus-visible { outline-color: var(--color-text-inverse); box-shadow: 0 0 0 4px var(--color-surface-inverse); }
 main:focus { outline: none; }
 
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -218,7 +219,7 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
 .header--overlap:not(.is-scrolled) { --sheet-radius: 10px; }
 .header__scrim { position: fixed; inset: 0; background: rgb(16 36 50 / 55%); opacity: 0; pointer-events: none; transition: opacity var(--mega-speed) var(--mega-ease); }
 .header.is-open .header__scrim { opacity: 1; pointer-events: auto; }
-.header__bar { position: relative; top: 0; height: var(--header-height); margin-inline: 0; border-radius: 0; background: var(--color-surface-inverse); color: var(--color-text-inverse); }
+.header__bar { position: relative; top: 0; height: var(--header-height); margin-inline: 0; border-radius: 0; background: #fff; color: #000; border-bottom: 1px solid rgb(0 0 0 / 8%); }
 .header.is-scrolled .header__bar { box-shadow: 0 4px 18px rgb(0 0 0 / 10%); }
 .header--overlap:not(.is-scrolled) .header__bar { margin-inline: var(--card-edge); top: var(--card-top); border-radius: 10px; box-shadow: none; }
 .header.is-ready .header__bar { transition: margin-inline var(--bar-speed) var(--bar-ease), top var(--bar-speed) var(--bar-ease), border-radius var(--bar-speed) var(--bar-ease), box-shadow var(--bar-speed) var(--bar-ease); }
@@ -228,7 +229,7 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
 .header__links { display: none; }
 .header__logo { margin: 0; max-width: none; font-size: inherit; letter-spacing: 0; line-height: 1; }
 .header__logo a { display: block; text-decoration: none; }
-.header__logo-image { width: 120px; height: auto; }
+.header__logo-image { width: 120px; height: auto; filter: brightness(0); }
 .header__logo-text { font-family: var(--font-heading); font-size: 20px; }
 .header__icons { display: flex; justify-content: flex-end; align-items: center; }
 .header__account { display: none; }

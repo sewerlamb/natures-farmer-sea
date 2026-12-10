@@ -61,7 +61,6 @@
 {% stylesheet %}
   .hero { position: relative; overflow: hidden; }
   .hero--inset { margin: 0 var(--gutter); border-radius: var(--radius-section); }
-  .hero--full { border-radius: 0 0 var(--radius-section) var(--radius-section); }
   .hero__rail { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .hero__rail::-webkit-scrollbar { display: none; }
   .hero__slide { position: relative; flex: 0 0 100%; scroll-snap-align: start; min-height: min(86svh, 680px); display: flex; align-items: flex-start; background: var(--color-surface-cool); color: var(--color-text); }
@@ -72,7 +71,7 @@
     .hero__slide--dark { min-height: min(92svh, 760px); }
     .hero__slide--dark .hero__media { top: auto; height: 54%; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%); mask-image: linear-gradient(180deg, transparent 0%, #000 22%); }
     .hero__slide--dark .hero__media img { object-position: 80% 100%; }
-    .hero__slide--dark .hero__content { padding-top: 104px; }
+    .hero__slide--dark .hero__content { padding-top: var(--space-6); }
   }
   .hero__slide--light { background: var(--color-surface-inverse); }
   .hero__slide--light::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(11 55 75 / 35%) 0%, rgb(11 55 75 / 0%) 35%, rgb(11 55 75 / 70%) 100%); }
@@ -88,6 +87,7 @@
     .hero__slide { min-height: clamp(640px, 56.25vw, 900px); }
     .hero__slide--light { min-height: 720px; align-items: center; }
     .hero__content { padding-block: 248px var(--space-7); }
+    .hero__slide--dark .hero__content { padding-top: 168px; }
     .hero__slide--light .hero__content { padding-block: 140px var(--space-8); }
     .hero__text { font-size: 20px; line-height: 1.3; }
   }
@@ -100,7 +100,7 @@
   "max_blocks": 4,
   "settings": [
     { "type": "text", "id": "label", "label": "Accessible name", "default": "Welcome" },
-    { "type": "select", "id": "layout", "label": "Width", "default": "full", "options": [{ "value": "full", "label": "Full width, rounded bottom" }, { "value": "inset", "label": "Inset card" }] },
+    { "type": "select", "id": "layout", "label": "Width", "default": "full", "options": [{ "value": "full", "label": "Full width" }, { "value": "inset", "label": "Inset card" }] },
     { "type": "checkbox", "id": "main_heading", "label": "The first heading is the page's main heading", "default": false, "info": "Turn on when this is the top of the page and nothing else carries the page title." }
   ],
   "blocks": [
