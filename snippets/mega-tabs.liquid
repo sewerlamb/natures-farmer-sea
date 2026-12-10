@@ -56,9 +56,7 @@
 
 {%- capture shop_all -%}
   {%- if all_label != blank -%}
-    <a href="{{ all_href }}" class="text-link mega-tabs__all">
-      {{- all_label | escape }} {% render 'icon', icon: 'arrow' -%}
-    </a>
+    <a href="{{ all_href }}" class="button mega-tabs__all"><span>{{ all_label | escape }}</span></a>
   {%- endif -%}
 {%- endcapture -%}
 

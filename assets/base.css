@@ -342,7 +342,7 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
   .mega-tabs--dropdown .mega-tabs__tab[aria-selected='false']:hover { background: rgb(255 255 255 / 60%); }
 }
 .mega-tabs__pane:not([data-active]) { display: none; }
-.mega-tabs__all { color: var(--color-text); }
+.mega-tabs__all { justify-self: start; }
 
 /* Quiz card: Deep Sea, with a cream pill button */
 .mega-quiz { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); padding: var(--space-5); border-radius: 20px; }
