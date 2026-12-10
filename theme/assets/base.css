@@ -137,7 +137,21 @@ h5, .h5 { font-size: 18px; line-height: 1.3; }
 /* A text link with a chip, as on the V7 range tiles and recipe cards. */
 .chip-link { display: inline-flex; align-items: center; gap: 12px; font-weight: 500; text-decoration: none; }
 .chip-link .button__chip { background: var(--color-action); color: var(--color-action-inverse); }
-.chip-link:hover .icon-arrow { transform: translateX(4px); }
+/* Arrow roll on card buttons (snippets/arrow-roll.liquid): two arrows share one spot; on hover of the card the
+   first slides out to the right and the second slides in from the left, clipped by the round button. */
+.button__chip, .mega-card__chip, .mega-goal__chip { overflow: hidden; }
+.arrow-roll { display: grid; place-items: center; }
+.arrow-roll > .icon.icon-arrow { grid-area: 1 / 1; transition: transform 0.4s cubic-bezier(0.455, 0.03, 0.515, 0.955); }
+.arrow-roll > .icon.icon-arrow + .icon { transform: translateX(-200%); }
+@media (hover: hover) {
+  :is(a, .article-card):hover .arrow-roll > .icon.icon-arrow:first-child { transform: translateX(200%); }
+  :is(a, .article-card):hover .arrow-roll > .icon.icon-arrow + .icon { transform: translateX(0); transition-delay: 0.06s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrow-roll > .icon.icon-arrow { transition: none; }
+  :is(a, .article-card):hover .arrow-roll > .icon.icon-arrow:first-child { transform: none; }
+  .arrow-roll > .icon.icon-arrow + .icon, :is(a, .article-card):hover .arrow-roll > .icon.icon-arrow + .icon { display: none; }
+}
 .chip-button { width: 44px; height: 44px; border: 0; background: var(--color-action); color: var(--color-action-inverse); transition: background-color var(--dur-mid) var(--ease); }
 .chip-button:hover { background: var(--color-action-hover); }
 .chip-button--inverse { background: var(--color-action-inverse); color: var(--color-surface-inverse); }
@@ -367,7 +381,6 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
 .mega-goal__chip .icon { width: 16px; height: 16px; transition: transform var(--dur-mid) var(--ease); }
 @media (hover: hover) {
   .mega-goal:hover .mega-goal__chip { background: var(--color-action-hover); }
-  .mega-goal:hover .mega-goal__chip .icon { transform: translateX(3px); }
   .mega-goal:hover .mega-goal__media img { transform: scale(1.04); }
 }
 /* Small cards (five to a row, narrow desktops, phones): a smaller title, chip and inset, so a word like "wellness"
@@ -404,7 +417,6 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
   .mega-card:hover .mega-card__media--cutouts img { transform: translateY(-4px); }
   .mega-card:hover .mega-card__media--photo img { transform: scale(1.04); }
   .mega-card:hover .mega-card__chip { background: var(--color-action-hover); }
-  .mega-card:hover .mega-card__chip .icon { transform: translateX(3px); }
 }
 
 /* Help me choose: Learn links beside (on phones, above) two photo promos */
@@ -586,7 +598,6 @@ html.menu-drawer-open { overflow: hidden; }
 .article-card__title { font-size: 24px; line-height: 1.2; letter-spacing: -0.12px; }
 .article-card__excerpt { font-size: 16px; line-height: 1.4; margin: 0; }
 .article-card__more { margin-top: auto; padding-top: var(--space-3); }
-.article-card:hover .icon-arrow { transform: translateX(4px); }
 @media (min-width: 768px) {
   .article-card--row { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
   .article-card--row .article-card__media { aspect-ratio: auto; height: 100%; }
