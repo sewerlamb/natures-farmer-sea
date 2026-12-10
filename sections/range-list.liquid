@@ -31,6 +31,9 @@
                   <span class="range-tile__title">{{ range.name.value | escape }}</span>
                   {%- if range.tagline.value != blank and section.settings.card_style != 'photo' -%}<span>{{ range.tagline.value | escape }}</span>{%- endif -%}
                 </span>
+                {%- if section.settings.card_style == 'photo' -%}
+                  <span class="range-tile__arrow">{% render 'arrow-roll' %}</span>
+                {%- endif -%}
                 {%- unless section.settings.card_style == 'photo' -%}
                   <span class="chip-link">
                     <span>{{ range.button_label.value | default: range.name.value | escape }}</span>
@@ -65,6 +68,9 @@
                   <span class="range-tile__title">{{ title | escape }}</span>
                   {%- if block.settings.text != blank and section.settings.card_style != 'photo' -%}<span>{{ block.settings.text | escape }}</span>{%- endif -%}
                 </span>
+                {%- if section.settings.card_style == 'photo' -%}
+                  <span class="range-tile__arrow">{% render 'arrow-roll' %}</span>
+                {%- endif -%}
                 {%- if block.settings.button_label != blank and section.settings.card_style != 'photo' -%}
                   <span class="chip-link">
                     <span>{{ block.settings.button_label | escape }}</span>
@@ -103,6 +109,9 @@
   .range-list--photo .range-tile__body { position: absolute; left: 0; right: 0; bottom: 0; padding: var(--space-5); margin: 0; }
   .range-list--photo .range-tile__title { color: #fff; font-size: 24px; }
   .range-list--photo .design-placeholder { width: 100%; height: 100%; }
+  .range-list--photo .range-tile__body { align-items: flex-end; }
+  .range-tile__arrow { display: flex; flex: none; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 8px; background: #000; color: #fff; overflow: hidden; }
+  .range-tile__arrow .icon { width: 20px; height: 20px; }
   @media (min-width: 1024px) { .range-list--photo .range-tile__title { font-size: 28px; } }
 {% endstylesheet %}
 
