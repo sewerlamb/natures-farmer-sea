@@ -259,7 +259,7 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
      of the one sliding away. */
   .mega { display: block; position: absolute; top: 100%; left: 0; right: 0; z-index: 1; visibility: hidden; clip-path: inset(0 -100px -100px -100px); transition: visibility 0s linear var(--mega-speed); }
   .header__item:has([aria-expanded='true']) > .mega { z-index: 2; visibility: visible; transition: visibility 0s; }
-  .mega__sheet { padding: var(--space-6) var(--content-end) var(--space-7) var(--content-start); background: var(--color-surface); color: var(--color-text); border-radius: 0 0 var(--sheet-radius) var(--sheet-radius); box-shadow: var(--shadow-overlay); transform: translateY(-100%); transition: transform var(--mega-speed) var(--mega-ease); }
+  .mega__sheet { padding: var(--space-6) var(--content-end) var(--space-7) var(--content-start); background: #fff; color: var(--color-text); border-top: 1px solid rgb(0 0 0 / 8%); border-radius: 0 0 var(--sheet-radius) var(--sheet-radius); box-shadow: var(--shadow-overlay); transform: translateY(-100%); transition: transform var(--mega-speed) var(--mega-ease); }
   .header__item:has([aria-expanded='true']) .mega__sheet { transform: translateY(0); }
   .mega__grid > * { opacity: 0; transition: opacity var(--mega-speed) var(--mega-fade); }
   .header__item:has([aria-expanded='true']) .mega__grid > * { opacity: 1; transition-delay: 0.1s; }
@@ -298,6 +298,12 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
   .mega-tabs .mega-quiz { grid-column: 1 / span 3; grid-row: 2; margin-top: var(--space-6); }
   .mega-tabs__all { grid-column: 1 / span 3; grid-row: 3; align-self: end; margin-top: var(--space-5); }
   .mega-tabs__panes { grid-column: 4 / -1; grid-row: 1 / -1; min-width: 0; }
+  /* The rail sits in its own light grey column, flush to the sheet's left, top and bottom edges, with a thin line
+     halfway into the gap before the cards. The column is a grid item behind the rail's parts; it runs off
+     to the left and the sheet clips it at its edge. */
+  .mega__sheet:has(.mega-tabs) { overflow: clip; }
+  .mega-tabs { isolation: isolate; }
+  .mega-tabs::before { content: ''; grid-column: 1 / span 3; grid-row: 1 / -1; z-index: -1; margin: calc(var(--space-6) * -1) calc(var(--space-5) / -2) calc(var(--space-6) * -1) -100vw; background: #F5F5F4; border-right: 1px solid rgb(0 0 0 / 8%); }
   /* While switching tabs (see prepareTabTransition in global.js) the panes clip to their gliding height */
   .mega-tabs__panes[data-animating] { overflow: clip; }
 
@@ -351,7 +357,7 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
 }
 /* Narrow desktops: the rail takes four columns, so the quiz card's button keeps to one line, and the cards eight */
 @media (min-width: 1024px) and (max-width: 1279px) and (hover: hover) {
-  .mega-tabs__list, .mega-tabs .mega-quiz, .mega-tabs__all { grid-column: 1 / span 4; }
+  .mega-tabs__list, .mega-tabs .mega-quiz, .mega-tabs__all, .mega-tabs::before { grid-column: 1 / span 4; }
   .mega-tabs__panes { grid-column: 5 / -1; }
   .mega-goals { gap: var(--space-3); }
 }
@@ -404,6 +410,11 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
   .mega-help__promos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mega-promo { aspect-ratio: 1; padding: var(--space-5); }
   .mega-promo__heading { font-size: 24px; letter-spacing: -0.12px; }
+}
+/* Narrow desktops: the Help me choose cards get taller and their headings smaller, so the words clear the jars */
+@media (min-width: 1024px) and (max-width: 1279px) and (hover: hover) {
+  .mega-promo { aspect-ratio: 2 / 3; padding: var(--space-4); }
+  .mega-promo__heading { font-size: 18px; }
 }
 
 /* The menu drawer's sheet for a tabbed item: the drawer widens to the full screen, the tabs become a segmented
