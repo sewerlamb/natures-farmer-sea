@@ -175,7 +175,6 @@
                                 {%- if block.settings.link != blank and block.settings.link_label != blank -%}
                                   <a href="{{ block.settings.link }}" class="button button--inverse button--small">
                                     <span>{{ block.settings.link_label | escape }}</span>
-                                    <span class="button__chip">{% render 'icon', icon: 'arrow' %}</span>
                                   </a>
                                 {%- endif -%}
                               </div>

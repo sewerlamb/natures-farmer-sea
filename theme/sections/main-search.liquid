@@ -5,7 +5,7 @@
       <label class="visually-hidden" for="Search-{{ section.id }}">{{ 'sections.header.search_label' | t }}</label>
       <input class="field__input" type="search" id="Search-{{ section.id }}" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'sections.header.search_placeholder' | t }}">
       <input type="hidden" name="options[prefix]" value="last">
-      <button type="submit" class="button"><span>{{ 'sections.header.search_label' | t }}</span><span class="button__chip">{% render 'icon', icon: 'search' %}</span></button>
+      <button type="submit" class="button"><span>{{ 'sections.header.search_label' | t }}</span></button>
     </form>
     {%- if search.performed -%}
       {%- paginate search.results by section.settings.per_page -%}

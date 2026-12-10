@@ -48,7 +48,7 @@
         <label for="{{ form_id }}-body">{{ 'sections.contact.message' | t }}</label>
         <textarea class="field__input" id="{{ form_id }}-body" name="contact[body]" rows="6" required>{% if form.body %}{{ form.body }}{% endif %}</textarea>
       </div>
-      <button type="submit" class="button"><span>{{ section.settings.button_label | default: 'sections.contact.send' | t }}</span><span class="button__chip">{% render 'icon', icon: 'arrow' %}</span></button>
+      <button type="submit" class="button"><span>{{ section.settings.button_label | default: 'sections.contact.send' | t }}</span></button>
     {%- endform -%}
   </div>
 </section>

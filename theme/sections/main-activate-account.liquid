@@ -6,7 +6,7 @@
       {%- if form.errors -%}<div class="form-error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
       <div class="field"><label for="ActivatePassword">{{ 'customer.activate.password' | t }}</label><input class="field__input" type="password" id="ActivatePassword" name="customer[password]" autocomplete="new-password" required></div>
       <div class="field"><label for="ActivateConfirm">{{ 'customer.activate.confirm' | t }}</label><input class="field__input" type="password" id="ActivateConfirm" name="customer[password_confirmation]" autocomplete="new-password" required></div>
-      <button type="submit" class="button"><span>{{ 'customer.activate.submit' | t }}</span><span class="button__chip">{% render 'icon', icon: 'arrow' %}</span></button>
+      <button type="submit" class="button"><span>{{ 'customer.activate.submit' | t }}</span></button>
       <button type="submit" name="decline" class="text-link">{{ 'customer.activate.decline' | t }}</button>
     {%- endform -%}
   </div>

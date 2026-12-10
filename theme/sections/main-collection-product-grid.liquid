@@ -88,7 +88,7 @@
               </div>
               <div class="facets__footer">
                 <a href="{{ collection.url }}?sort_by={{ sort_by }}" class="text-link" data-facet-link>{{ 'sections.collection.clear_all' | t }}</a>
-                <button type="button" class="button" data-close><span>{{ 'sections.collection.apply' | t }}</span><span class="button__chip">{% render 'icon', icon: 'arrow' %}</span></button>
+                <button type="button" class="button" data-close><span>{{ 'sections.collection.apply' | t }}</span></button>
               </div>
             </dialog>
           {%- endif -%}
@@ -117,7 +117,7 @@
         {%- if collection.products.size == 0 -%}
           <div class="collection__empty">
             <p class="lead">{{ 'sections.collection.empty' | t }}</p>
-            <a href="{{ collection.url }}" class="button" data-facet-link><span>{{ 'sections.collection.clear_all' | t }}</span><span class="button__chip">{% render 'icon', icon: 'arrow' %}</span></a>
+            <a href="{{ collection.url }}" class="button" data-facet-link><span>{{ 'sections.collection.clear_all' | t }}</span></a>
           </div>
         {%- else -%}
           <h2 class="visually-hidden">{{ 'sections.collection.results' | t }}</h2>
@@ -136,7 +136,7 @@
                         {%- if block.settings.heading != blank -%}<h3 class="h4">{{ block.settings.heading }}</h3>{%- endif -%}
                         {%- if block.settings.text != blank -%}<p>{{ block.settings.text | escape }}</p>{%- endif -%}
                         {%- if block.settings.button_label != blank -%}
-                          <a href="{{ block.settings.button_link }}" class="button button--small"><span>{{ block.settings.button_label | escape }}</span><span class="button__chip">{% render 'icon', icon: 'arrow' %}</span></a>
+                          <a href="{{ block.settings.button_link }}" class="button button--small"><span>{{ block.settings.button_label | escape }}</span></a>
                         {%- endif -%}
                       </div>
                     </li>
@@ -164,7 +164,7 @@
 
 {% stylesheet %}
   .facets__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding-block: var(--space-3); border-block: 1px solid var(--color-border); }
-  .facets__open { padding: 0 18px; gap: 8px; min-height: 44px; }
+  .facets__open { padding: 0 18px; gap: 8px; }
   .facets__open .icon { width: 18px; height: 18px; }
   .facets__count { margin: 0; font-size: 14px; }
   .facets__sort { margin-left: auto; }

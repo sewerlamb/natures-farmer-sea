@@ -18,7 +18,7 @@
           <div class="field"><label for="Zip-{{ id }}">{{ 'customer.addresses.zip' | t }}</label><input class="field__input" type="text" id="Zip-{{ id }}" name="address[zip]" autocomplete="postal-code" autocapitalize="characters" value="{{ form.zip }}"></div>
           <div class="field"><label for="Phone-{{ id }}">{{ 'customer.addresses.phone' | t }}</label><input class="field__input" type="tel" id="Phone-{{ id }}" name="address[phone]" autocomplete="tel" value="{{ form.phone }}"></div>
           <label class="recipient__toggle">{{ form.set_as_default_checkbox }} <span>{{ 'customer.addresses.set_default' | t }}</span></label>
-          <button type="submit" class="button"><span>{{ 'customer.addresses.save' | t }}</span><span class="button__chip">{% render 'icon', icon: 'arrow' %}</span></button>
+          <button type="submit" class="button"><span>{{ 'customer.addresses.save' | t }}</span></button>
         {%- endform -%}
       </div>
     </details>
@@ -44,7 +44,7 @@
           <div class="field"><label for="Zip-{{ id }}">{{ 'customer.addresses.zip' | t }}</label><input class="field__input" type="text" id="Zip-{{ id }}" name="address[zip]" autocomplete="postal-code" autocapitalize="characters" value="{{ form.zip }}"></div>
           <div class="field"><label for="Phone-{{ id }}">{{ 'customer.addresses.phone' | t }}</label><input class="field__input" type="tel" id="Phone-{{ id }}" name="address[phone]" autocomplete="tel" value="{{ form.phone }}"></div>
           <label class="recipient__toggle">{{ form.set_as_default_checkbox }} <span>{{ 'customer.addresses.set_default' | t }}</span></label>
-          <button type="submit" class="button"><span>{{ 'customer.addresses.save' | t }}</span><span class="button__chip">{% render 'icon', icon: 'arrow' %}</span></button>
+          <button type="submit" class="button"><span>{{ 'customer.addresses.save' | t }}</span></button>
                 {%- endform -%}
               </div>
             </details>
