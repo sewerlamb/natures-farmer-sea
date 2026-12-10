@@ -102,7 +102,7 @@
   @media (min-width: 1024px) { .range-tile__media { height: 260px; } .range-tile__title { font-size: 32px; } }
 
   /* Photo cards: the photo fills the card, with a white title in the bottom left over a soft dark fade */
-  .range-list--photo .range-tile { position: relative; isolation: isolate; display: block; aspect-ratio: 4 / 3; padding: 0; overflow: hidden; background: var(--color-surface-inverse); color: #fff; }
+  .range-list--photo .range-tile { position: relative; isolation: isolate; display: block; aspect-ratio: 4 / 3; padding: 0; overflow: hidden; border-radius: 12px; background: var(--color-surface-inverse); color: #fff; }
   .range-list--photo .range-tile__media { position: absolute; inset: 0; z-index: -2; height: auto; }
   .range-list--photo .range-tile__media > img { border-radius: 0; }
   .range-list--photo .range-tile::after { content: ""; position: absolute; inset: 45% 0 0; z-index: -1; background: linear-gradient(to bottom, rgb(0 0 0 / 0), rgb(0 0 0 / 45%)); pointer-events: none; }
