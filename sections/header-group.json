@@ -71,16 +71,6 @@
             "label": "Shop by goal"
           }
         },
-        "shop_quiz": {
-          "type": "mega_quiz",
-          "settings": {
-            "menu_item": "Shop",
-            "heading": "Not sure which sea moss is right for you?",
-            "text": "Take our 60-second quiz and we'll match you to your perfect blend.",
-            "button_label": "Find my sea moss",
-            "link": "shopify://pages/sea-moss-quiz"
-          }
-        },
         "goal_gut": {
           "type": "mega_goal_card",
           "settings": {
@@ -120,6 +110,23 @@
             "colour": "#E4EBCF",
             "link": "/collections/daily-wellness"
           }
+        },
+        "shop_help": {
+          "type": "mega_tab_help",
+          "settings": {
+            "menu_item": "Shop",
+            "label": "Help me choose",
+            "links_heading": "Learn",
+            "links": "What is sea moss? | /pages/about-sea-moss\nThe science | /pages/lab-reports\nResults | /pages/our-results\nRecipes | /blogs/recipes",
+            "image_1": "shopify://shop_images/Mini_Taster_Pack.png",
+            "heading_1": "Not sure which gel is right for you?",
+            "button_1": "Try the taster pack",
+            "link_1": "shopify://products/mini-taster-pack",
+            "design_image_2": "v7-hero-jars-rock.webp",
+            "heading_2": "Can't decide? Try our bestsellers",
+            "button_2": "Bestsellers",
+            "link_2": "shopify://collections/most-popular"
+          }
         }
       },
       "block_order": [
@@ -129,7 +136,7 @@
         "goal_skin",
         "goal_energy",
         "goal_daily",
-        "shop_quiz",
+        "shop_help",
         "account",
         "promo",
         "social"
