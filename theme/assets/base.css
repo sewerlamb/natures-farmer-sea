@@ -322,6 +322,13 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
   .mega-card__chip .icon { width: 16px; height: 16px; transition: transform var(--dur-mid) var(--ease); }
   .mega-card:hover .mega-card__chip { background: var(--color-action-hover); }
   .mega-card:hover .mega-card__chip .icon { transform: translateX(3px); }
+  /* Goal cards: full-bleed square photo, title top left, arrow bottom left (Huel layout). */
+  .mega-card--goal { position: relative; display: block; padding: 0; aspect-ratio: 1; height: auto; overflow: hidden; isolation: isolate; }
+  .mega-card--goal .mega-card__media { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; z-index: -1; }
+  .mega-card--goal .mega-card__media img { border-radius: 0; }
+  .mega-card--goal .mega-card__footer { position: absolute; inset: 0; flex-direction: column; align-items: flex-start; justify-content: space-between; margin: 0; padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); }
+  .mega-card--goal .mega-card__title { color: #0B374B; padding-top: 2px; }
+  .mega-card--goal .mega-card__chip { width: 40px; height: 40px; }
 
   .mega-help { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-5); }
   .mega-help__links { padding: var(--space-3) 0 0 var(--space-2); }

@@ -141,7 +141,7 @@
                       {%- if card_image != blank -%}
                         {{ card_image | image_url: width: 640 | image_tag: loading: 'lazy', alt: '', widths: '320, 480, 640', sizes: '220px' }}
                       {%- elsif card_design != blank -%}
-                        <img src="{{ card_design | asset_url }}" alt="" width="1000" height="1250" loading="lazy">
+                        <img src="{{ card_design | asset_url }}" alt="" width="1000" height="1000" loading="lazy">
                       {%- endif -%}
                     </span>
                     <span class="mega-card__footer">
