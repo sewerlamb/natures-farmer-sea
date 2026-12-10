@@ -318,9 +318,13 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
 .header .mega-tabs .scheme-deep :focus-visible { outline-color: var(--color-text-inverse); box-shadow: 0 0 0 4px var(--color-surface-inverse); }
 .mega-tabs__tab { display: block; padding: 12px 16px; border: 0; border-radius: var(--radius-pill); background: none; color: var(--color-text-secondary); font-family: var(--font-body); font-size: 16px; font-weight: 500; line-height: 1.25; text-align: left; cursor: pointer; transition: background-color var(--dur-fast) linear, color var(--dur-fast) linear; }
 .mega-tabs__tab[aria-selected='true'] { background: var(--color-accent); color: var(--color-text); }
+/* Desktop dropdown: the chosen tab is a white card with soft corners on the grey rail */
+.mega-tabs--dropdown .mega-tabs__tab { border-radius: 8px; }
+.mega-tabs--dropdown .mega-tabs__tab[aria-selected='true'] { background: #fff; }
 @media (hover: hover) {
   .mega-tabs__tab:hover { color: var(--color-text); }
   .mega-tabs__tab[aria-selected='false']:hover { background: color-mix(in srgb, var(--color-accent) 40%, transparent); }
+  .mega-tabs--dropdown .mega-tabs__tab[aria-selected='false']:hover { background: rgb(255 255 255 / 60%); }
 }
 .mega-tabs__pane:not([data-active]) { display: none; }
 .mega-tabs__all { color: var(--color-text); }
