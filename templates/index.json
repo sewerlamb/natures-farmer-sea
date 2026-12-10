@@ -97,15 +97,15 @@
         "gut": {
           "type": "tab",
           "settings": {
-            "label": "Happy gut",
-            "collection": "happy-gut"
+            "label": "Gut health",
+            "collection": "gut-health"
           }
         },
         "skin": {
           "type": "tab",
           "settings": {
-            "label": "Healthy skin",
-            "collection": "healthy-skin"
+            "label": "Skin health",
+            "collection": "skin-health"
           }
         },
         "energy": {
