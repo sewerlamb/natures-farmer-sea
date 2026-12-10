@@ -141,11 +141,11 @@ h5, .h5 { font-size: 18px; line-height: 1.3; }
    first slides out to the right and the second slides in from the left, clipped by the round button. */
 .button__chip, .mega-card__chip, .mega-goal__chip { overflow: hidden; }
 .arrow-roll { display: grid; place-items: center; }
-.arrow-roll > .icon.icon-arrow { grid-area: 1 / 1; transition: transform 0.2s cubic-bezier(0.33, 1, 0.68, 1); }
+.arrow-roll > .icon.icon-arrow { grid-area: 1 / 1; transition: transform 0.3s cubic-bezier(0.33, 1, 0.68, 1); }
 .arrow-roll > .icon.icon-arrow + .icon { transform: translateX(-200%); }
 @media (hover: hover) {
   :is(a, .article-card):hover .arrow-roll > .icon.icon-arrow:first-child { transform: translateX(200%); }
-  :is(a, .article-card):hover .arrow-roll > .icon.icon-arrow + .icon { transform: translateX(0); transition-delay: 0.03s; }
+  :is(a, .article-card):hover .arrow-roll > .icon.icon-arrow + .icon { transform: translateX(0); transition-delay: 0.045s; }
 }
 @media (prefers-reduced-motion: reduce) {
   .arrow-roll > .icon.icon-arrow { transition: none; }
