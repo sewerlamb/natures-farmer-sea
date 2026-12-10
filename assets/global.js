@@ -283,10 +283,14 @@
     - Desktop (wide screens with a mouse): a dropdown opens as soon as the pointer rests on its menu
       item and closes 150ms after the pointer leaves it, unless it comes back. The item label is a link;
       the caret beside it toggles the dropdown for clicks and the keyboard. Escape closes it and puts
-      focus back on the caret; focus leaving the item closes it too. The page dims behind an open dropdown.
+      focus back on the caret; focus leaving the item closes it too. The page below the header dims behind an
+      open dropdown, and clicking the dim closes it.
     - Inside a dropdown, resting on (or focusing) a link or tab on the left shows its pane. A pointer that is
       only passing over links on its way across to the pane doesn't switch it. Up and down arrows move
       between the links; right arrow steps into the pane.
+    - The tabbed dropdown (Shop) is a tablist: clicking a tab, or focusing it with the arrow keys, Home or End,
+      shows its pane. In the menu drawer the same tabs open as a full-screen sheet with a segmented control,
+      switched by tapping or the left and right arrows. In the theme editor, selecting one of its blocks opens it.
     - Over the home page hero the header is a floating card. As soon as the page scrolls it expands
       to a full-width bar, while its contents stay where they are.
     - Phones and touch tablets get the menu drawer: it slides in, items fade in one after another, and
@@ -333,6 +337,9 @@
           else this.activate(item);
         }
         if (event.target.closest('[data-open-menu]')) this.openDrawer();
+        if (event.target.closest('[data-mega-scrim]')) this.deactivate();
+        const tab = event.target.closest('.mega-tabs__tab');
+        if (tab) this.showPane(tab);
       });
 
       this.addEventListener('keydown', (event) => {
@@ -348,6 +355,7 @@
       this.setUpPanes();
       this.setUpDrawer();
       this.setUpScroll();
+      if (window.Shopify?.designMode) this.setUpEditor();
 
       // Dropdown images load up front so a panel never opens half empty
       const preload = () => this.querySelectorAll('[data-mega-panel] img[loading="lazy"]').forEach((img) => img.removeAttribute('loading'));
@@ -412,7 +420,7 @@
 
       this.addEventListener('pointerover', (event) => {
         if (event.pointerType === 'touch') return;
-        const link = event.target.closest('[data-pane]');
+        const link = event.target.closest('[data-mega-panel] [data-pane]');
         if (!link) return;
         const passing = this.paneHeading.x > 1 && this.paneHeading.x > Math.abs(this.paneHeading.y) * 0.5;
         window.clearTimeout(this.paneTimer);
@@ -430,11 +438,19 @@
     }
 
     showPane(link) {
-      const panel = link.closest('[data-mega-panel]');
-      if (!panel || link.hasAttribute('data-pane-current')) return;
+      // A tabbed dropdown's tabs and panes, in the dropdown or the drawer's sheet; otherwise the dropdown's
+      const scope = link.closest('.mega-tabs, [data-mega-panel]');
+      if (!scope || link.hasAttribute('data-pane-current')) return;
       const transition = this.prepareTabTransition(link);
-      panel.querySelectorAll('[data-pane]').forEach((other) => other.toggleAttribute('data-pane-current', other === link));
-      panel.querySelectorAll('[data-pane-id]').forEach((pane) => {
+      scope.querySelectorAll('[data-pane]').forEach((other) => {
+        const current = other === link;
+        other.toggleAttribute('data-pane-current', current);
+        if (other.getAttribute('role') === 'tab') {
+          other.setAttribute('aria-selected', String(current));
+          other.tabIndex = current ? 0 : -1;
+        }
+      });
+      scope.querySelectorAll('[data-pane-id]').forEach((pane) => {
         const active = pane.dataset.paneId === link.dataset.pane;
         pane.toggleAttribute('data-active', active);
         pane.inert = !active;
@@ -470,10 +486,12 @@
     }
 
     onPaneKeydown(event) {
-      const link = event.target.closest?.('[data-mega-panel] :is(.mega__link, .mega-tabs__tab)');
+      const tab = event.target.closest?.('.mega-tabs__tab');
+      if (tab) return this.onTabKeydown(event, tab);
+      const link = event.target.closest?.('[data-mega-panel] .mega__link');
       if (!link) return;
       const panel = link.closest('[data-mega-panel]');
-      const links = [...panel.querySelectorAll('.mega__link, .mega-tabs__tab')];
+      const links = [...panel.querySelectorAll('.mega__link')];
       const position = links.indexOf(link);
       let target = null;
       if (event.key === 'ArrowDown') target = links[position + 1];
@@ -482,6 +500,41 @@
       if (!target) return;
       event.preventDefault();
       target.focus();
+    }
+
+    /* Tabs: the arrows along the tablist's orientation move between the tabs (wrapping round), as do Home and End.
+       In the dropdown's vertical rail, right arrow steps into the tab's pane. Focus shows the pane (see focusin). */
+    onTabKeydown(event, tab) {
+      const list = tab.closest('[role="tablist"]');
+      const tabs = [...list.querySelectorAll('[role="tab"]')];
+      const vertical = list.getAttribute('aria-orientation') === 'vertical';
+      const position = tabs.indexOf(tab);
+      let target = null;
+      if (event.key === (vertical ? 'ArrowDown' : 'ArrowRight')) target = tabs[(position + 1) % tabs.length];
+      if (event.key === (vertical ? 'ArrowUp' : 'ArrowLeft')) target = tabs[(position - 1 + tabs.length) % tabs.length];
+      if (event.key === 'Home') target = tabs[0];
+      if (event.key === 'End') target = tabs[tabs.length - 1];
+      if (vertical && event.key === 'ArrowRight') target = document.getElementById(tab.getAttribute('aria-controls'))?.querySelector('a');
+      if (!target) return;
+      event.preventDefault();
+      target.focus();
+      if (target.matches('[role="tab"]')) this.showPane(target);
+    }
+
+    /* Theme editor: selecting a block that sits in a dropdown (a menu tab, goal card or quiz card) opens the dropdown
+       on its tab, so edits show live; deselecting it closes the dropdown again. */
+    setUpEditor() {
+      document.addEventListener('shopify:block:select', (event) => {
+        const panel = this.isConnected && this.contains(event.target) && event.target.closest('[data-mega-panel]');
+        if (!panel || !this.desktop.matches) return;
+        this.activate(panel.closest('[data-menu-item]'));
+        const pane = event.target.closest('[data-pane-id]');
+        const tab = pane && panel.querySelector(`[data-pane="${pane.dataset.paneId}"]`);
+        if (tab) this.showPane(tab);
+      });
+      document.addEventListener('shopify:block:deselect', (event) => {
+        if (this.isConnected && this.contains(event.target) && event.target.closest('[data-mega-panel]')) this.deactivate();
+      });
     }
 
     /* Menu drawer */
@@ -526,7 +579,7 @@
     }
 
     resetDrawer() {
-      this.menuDrawer.classList.remove('is-open', 'has-submenu');
+      this.menuDrawer.classList.remove('is-open', 'has-submenu', 'has-sheet');
       this.menuDrawer.querySelectorAll('[data-submenu]').forEach((submenu) => {
         submenu.classList.remove('is-open');
         submenu.inert = true;
@@ -545,6 +598,7 @@
       submenu.scrollTop = 0;
       submenu.classList.add('is-open');
       this.menuDrawer.classList.add('has-submenu');
+      this.menuDrawer.classList.toggle('has-sheet', submenu.hasAttribute('data-sheet'));
       window.setTimeout(() => submenu.querySelector('[data-submenu-back]')?.focus({ preventScroll: true }), DRAWER_SPEED);
     }
 
@@ -555,7 +609,7 @@
       button.setAttribute('aria-expanded', 'false');
       submenu.classList.remove('is-open');
       submenu.inert = true;
-      this.menuDrawer.classList.remove('has-submenu');
+      this.menuDrawer.classList.remove('has-submenu', 'has-sheet');
       this.openSubmenuButton = null;
       button.focus({ preventScroll: true });
     }

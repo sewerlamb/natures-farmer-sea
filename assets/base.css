@@ -216,8 +216,8 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
 .header--overlap { margin-bottom: calc(var(--header-height) * -1); }
 /* Floating card: only over the home page hero, and only until the page scrolls */
 .header--overlap:not(.is-scrolled) { --sheet-radius: 10px; }
-.header__scrim { position: fixed; inset: 0; background: rgb(11 55 75 / 45%); opacity: 0; pointer-events: none; transition: opacity var(--mega-speed) var(--mega-ease); }
-.header.is-open .header__scrim { opacity: 1; }
+.header__scrim { position: fixed; inset: 0; background: rgb(16 36 50 / 55%); opacity: 0; pointer-events: none; transition: opacity var(--mega-speed) var(--mega-ease); }
+.header.is-open .header__scrim { opacity: 1; pointer-events: auto; }
 .header__bar { position: relative; top: 0; height: var(--header-height); margin-inline: 0; border-radius: 0; background: var(--color-surface-inverse); color: var(--color-text-inverse); }
 .header.is-scrolled .header__bar { box-shadow: 0 4px 18px rgb(0 0 0 / 10%); }
 .header--overlap:not(.is-scrolled) .header__bar { margin-inline: var(--card-edge); top: var(--card-top); border-radius: 10px; box-shadow: none; }
@@ -288,47 +288,17 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
   .mega__promo-image { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
   .mega__promo-body { padding: var(--space-5); display: grid; gap: var(--space-3); justify-items: start; }
 
-  /* Tabbed dropdown (Shop): the shape of Huel's Shop menu in the Farmer Sea look. The tabs are set like the other
-     dropdowns' links: the current one underlined, the rest muted. The tab's content sits beside them as tinted
-     range tiles (title and a Deep Sea arrow chip at the foot, like the homepage tiles), photo goal tiles and promos. */
-  .mega__sheet:has(.mega-tabs) { padding-top: var(--space-5); padding-bottom: var(--space-5); }
-  .mega-tabs { grid-template-columns: 240px minmax(0, 1fr); gap: var(--space-6); }
-  .mega-tabs__rail { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: var(--space-5); padding-top: var(--space-1); }
-  .mega-tabs__list { display: grid; gap: var(--space-3); justify-items: start; }
-  .mega-tabs__tab { padding: 0; border: 0; background: none; color: inherit; font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: 1.2; letter-spacing: -0.12px; text-align: left; text-decoration: none; text-underline-offset: 4px; cursor: pointer; transition: opacity var(--dur-fast) linear; }
-  .mega-tabs__tab:not([data-pane-current]) { opacity: 0.55; }
-  .mega-tabs__tab[data-pane-current], .mega-tabs__tab:hover, .mega-tabs__tab:focus-visible { opacity: 1; text-decoration: underline; }
-  .mega-tabs__panes { min-width: 0; }
+  /* Tabbed dropdown (Shop), desktop layout on a 12 column grid: the rail (tabs, quiz card, Shop all at the foot)
+     spans 3, the tab's content spans 9. Source order is tabs, Shop all, panes, quiz card, so the grid places the
+     quiz card and Shop all. The shared look of the parts is further down, outside this query. */
+  .mega__sheet:has(.mega-tabs) { padding-top: var(--space-6); padding-bottom: var(--space-6); }
+  .mega-tabs { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; gap: 0 var(--space-5); }
+  .mega-tabs__list { grid-column: 1 / span 3; grid-row: 1; display: flex; flex-direction: column; gap: var(--space-2); }
+  .mega-tabs .mega-quiz { grid-column: 1 / span 3; grid-row: 2; margin-top: var(--space-6); }
+  .mega-tabs__all { grid-column: 1 / span 3; grid-row: 3; align-self: end; margin-top: var(--space-5); }
+  .mega-tabs__panes { grid-column: 4 / -1; grid-row: 1 / -1; min-width: 0; }
   /* While switching tabs (see prepareTabTransition in global.js) the panes clip to their gliding height */
   .mega-tabs__panes[data-animating] { overflow: clip; }
-
-  .mega-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-3); }
-  .mega-card { display: flex; flex-direction: column; gap: var(--space-3); height: 100%; padding: var(--space-3) var(--space-3) var(--space-4); border-radius: var(--radius-panel); background: var(--tile, var(--color-surface-cool)); color: var(--color-text); text-decoration: none; }
-  .mega-card__media { display: flex; align-items: flex-end; justify-content: center; aspect-ratio: 5 / 6; overflow: hidden; }
-  .mega-card--goal .mega-card__media { aspect-ratio: 1; border-radius: var(--radius-thumb); }
-  .mega-card__media img { transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1); }
-  .mega-card__media--cutouts { padding: var(--space-4) var(--space-2) var(--space-1); }
-  .mega-card__media--cutouts img { width: auto; height: 78%; max-width: 40%; object-fit: contain; margin-inline: -3%; }
-  .mega-card__media--cutouts img:nth-child(2):not(:last-child) { position: relative; z-index: 1; height: 86%; }
-  .mega-card__media--cutouts img:only-child { height: 92%; max-width: 70%; }
-  .mega-card__media--photo img, .mega-card--goal .mega-card__media img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-thumb); }
-  /* Store photos are shot on white or pale backgrounds: multiplied, they take on the tile's tint */
-  .mega-card__media--photo img { mix-blend-mode: multiply; }
-  .mega-card:hover .mega-card__media--cutouts img { transform: translateY(-4px); }
-  .mega-card:hover .mega-card__media--photo img, .mega-card--goal:hover .mega-card__media img { transform: scale(1.04); }
-  .mega-card__footer { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-2); margin-top: auto; padding-left: var(--space-1); }
-  .mega-card__title { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 19px; line-height: 1.15; letter-spacing: -0.1px; text-wrap: balance; }
-  .mega-card__chip { display: flex; flex: none; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--color-action); color: var(--color-action-inverse); transition: background-color var(--dur-mid) var(--ease); }
-  .mega-card__chip .icon { width: 16px; height: 16px; transition: transform var(--dur-mid) var(--ease); }
-  .mega-card:hover .mega-card__chip { background: var(--color-action-hover); }
-  .mega-card:hover .mega-card__chip .icon { transform: translateX(3px); }
-  /* Goal cards: full-bleed square photo, title top left, arrow bottom left (Huel layout). */
-  .mega-card--goal { position: relative; display: block; padding: 0; aspect-ratio: 1; height: auto; overflow: hidden; isolation: isolate; }
-  .mega-card--goal .mega-card__media { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; z-index: -1; }
-  .mega-card--goal .mega-card__media img { border-radius: 0; }
-  .mega-card--goal .mega-card__footer { position: absolute; inset: 0; flex-direction: column; align-items: flex-start; justify-content: space-between; margin: 0; padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); }
-  .mega-card--goal .mega-card__title { color: #0B374B; padding-top: 2px; }
-  .mega-card--goal .mega-card__chip { width: 40px; height: 40px; }
 
   .mega-help { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-5); }
   .mega-help__links { padding: var(--space-3) 0 0 var(--space-2); }
@@ -350,6 +320,93 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
   .header__bar, .header__scrim, .mega, .mega__sheet, .mega__grid > * { transition-duration: 0s !important; transition-delay: 0s !important; }
 }
 
+/* Tabbed dropdown (Shop): the parts, shared by the desktop dropdown and the menu drawer's full-screen sheet.
+   See snippets/mega-tabs.liquid. */
+.header .mega-tabs :focus-visible { outline-color: var(--color-text); box-shadow: 0 0 0 4px var(--color-surface); }
+.header .mega-tabs .scheme-deep :focus-visible { outline-color: var(--color-text-inverse); box-shadow: 0 0 0 4px var(--color-surface-inverse); }
+.mega-tabs__tab { display: block; padding: 12px 16px; border: 0; border-radius: var(--radius-pill); background: none; color: var(--color-text-secondary); font-family: var(--font-body); font-size: 16px; font-weight: 500; line-height: 1.25; text-align: left; cursor: pointer; transition: background-color var(--dur-fast) linear, color var(--dur-fast) linear; }
+.mega-tabs__tab[aria-selected='true'] { background: var(--color-accent); color: var(--color-text); }
+@media (hover: hover) {
+  .mega-tabs__tab:hover { color: var(--color-text); }
+  .mega-tabs__tab[aria-selected='false']:hover { background: color-mix(in srgb, var(--color-accent) 40%, transparent); }
+}
+.mega-tabs__pane:not([data-active]) { display: none; }
+.mega-tabs__all { color: var(--color-text); }
+
+/* Quiz card: Deep Sea, with a cream pill button */
+.mega-quiz { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); padding: var(--space-5); border-radius: 20px; }
+.mega-quiz__heading { margin: 0; font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 22px; line-height: 1.2; letter-spacing: -0.1px; text-wrap: balance; }
+.mega-quiz__text { margin: 0; font-size: 14px; line-height: 1.45; }
+.mega-quiz__button { margin-top: var(--space-3); white-space: nowrap; }
+
+/* Goal cards: the whole card is the link. Title and descriptor at the top, the arrow chip top right (the title's
+   first line wraps around it), the image anchored to the foot and fading into the card colour at its top edge. */
+.mega-goals { display: grid; grid-template-columns: repeat(var(--goal-columns, 4), minmax(0, 1fr)); gap: var(--space-5); }
+.mega-goal { --goal-inset: 20px; --goal-chip: 40px; --goal-gap: var(--space-3); container-type: inline-size; position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; isolation: isolate; border-radius: var(--radius-panel); background: var(--tile, var(--color-surface-cool)); color: var(--color-text); text-decoration: none; }
+.mega-goal__media { position: absolute; inset: auto 0 0; z-index: -1; aspect-ratio: 1; }
+.mega-goal__media img { width: 100%; height: 100%; object-fit: cover; object-position: center bottom; transform-origin: center bottom; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%); mask-image: linear-gradient(to bottom, transparent, #000 22%); transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1); }
+.mega-goal__text { display: block; padding: var(--goal-inset) var(--goal-inset) 0; }
+.mega-goal__text::before { content: ''; float: right; width: calc(var(--goal-chip) + var(--goal-gap)); height: var(--goal-chip); }
+.mega-goal__title { display: block; font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 22px; line-height: 1.15; letter-spacing: -0.1px; text-wrap: balance; }
+.mega-goal__descriptor { display: block; margin-top: var(--space-1); font-size: 14px; line-height: 1.4; opacity: 0.7; }
+.mega-goal__chip { position: absolute; top: var(--goal-inset); right: var(--goal-inset); display: flex; align-items: center; justify-content: center; width: var(--goal-chip); height: var(--goal-chip); border-radius: 50%; background: var(--color-action); color: var(--color-action-inverse); transition: background-color var(--dur-mid) var(--ease); }
+.mega-goal__chip .icon { width: 16px; height: 16px; transition: transform var(--dur-mid) var(--ease); }
+@media (hover: hover) {
+  .mega-goal:hover .mega-goal__chip { background: var(--color-action-hover); }
+  .mega-goal:hover .mega-goal__chip .icon { transform: translateX(3px); }
+  .mega-goal:hover .mega-goal__media img { transform: scale(1.04); }
+}
+/* Small cards (five to a row, narrow desktops, phones): a smaller title, chip and inset, so a word like "wellness"
+   still fits beside the chip */
+@container (max-width: 200px) {
+  .mega-goal__text, .mega-goal__chip { --goal-inset: 12px; --goal-chip: 32px; --goal-gap: var(--space-2); }
+  .mega-goal__title { font-size: 17px; }
+  .mega-goal__descriptor { font-size: 13px; }
+}
+/* Narrow desktops: the rail takes four columns, so the quiz card's button keeps to one line, and the cards eight */
+@media (min-width: 1024px) and (max-width: 1279px) and (hover: hover) {
+  .mega-tabs__list, .mega-tabs .mega-quiz, .mega-tabs__all { grid-column: 1 / span 4; }
+  .mega-tabs__panes { grid-column: 5 / -1; }
+  .mega-goals { gap: var(--space-3); }
+}
+
+/* Range cards (Shop by collection): tinted tiles of cut-outs or a store photo, title and arrow chip at the foot */
+.mega-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-3); }
+.mega-card { display: flex; flex-direction: column; gap: var(--space-3); height: 100%; padding: var(--space-3) var(--space-3) var(--space-4); border-radius: var(--radius-panel); background: var(--tile, var(--color-surface-cool)); color: var(--color-text); text-decoration: none; }
+.mega-card__media { display: flex; align-items: flex-end; justify-content: center; aspect-ratio: 5 / 6; overflow: hidden; }
+.mega-card__media img { transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1); }
+.mega-card__media--cutouts { padding: var(--space-4) var(--space-2) var(--space-1); }
+.mega-card__media--cutouts img { width: auto; height: 78%; max-width: 40%; object-fit: contain; margin-inline: -3%; }
+.mega-card__media--cutouts img:nth-child(2):not(:last-child) { position: relative; z-index: 1; height: 86%; }
+.mega-card__media--cutouts img:only-child { height: 92%; max-width: 70%; }
+.mega-card__media--photo img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-thumb); }
+/* Store photos are shot on white or pale backgrounds: multiplied, they take on the tile's tint */
+.mega-card__media--photo img { mix-blend-mode: multiply; }
+.mega-card__footer { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-2); margin-top: auto; padding-left: var(--space-1); }
+.mega-card__title { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 19px; line-height: 1.15; letter-spacing: -0.1px; text-wrap: balance; }
+.mega-card__chip { display: flex; flex: none; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--color-action); color: var(--color-action-inverse); transition: background-color var(--dur-mid) var(--ease); }
+.mega-card__chip .icon { width: 16px; height: 16px; transition: transform var(--dur-mid) var(--ease); }
+@media (hover: hover) {
+  .mega-card:hover .mega-card__media--cutouts img { transform: translateY(-4px); }
+  .mega-card:hover .mega-card__media--photo img { transform: scale(1.04); }
+  .mega-card:hover .mega-card__chip { background: var(--color-action-hover); }
+  .mega-card:hover .mega-card__chip .icon { transform: translateX(3px); }
+}
+
+/* The menu drawer's sheet for a tabbed item: the drawer widens to the full screen, the tabs become a segmented
+   control, the quiz card comes first, and the cards sit two (or more, on tablets) to a row. */
+.menu-drawer.has-sheet { width: 100vw; }
+.menu-drawer__sheet { padding: var(--space-4) var(--space-5) var(--space-6); }
+.mega-tabs--drawer { display: flex; flex-direction: column; gap: var(--space-4); }
+.mega-tabs--drawer .mega-tabs__list { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-1); padding: var(--space-1); border: 1px solid var(--color-border); border-radius: var(--radius-pill); }
+.mega-tabs--drawer .mega-tabs__tab { min-height: 44px; padding: 10px 12px; font-size: 14px; text-align: center; }
+.mega-tabs--drawer .mega-goals, .mega-tabs--drawer .mega-cards { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-3); }
+.mega-tabs--drawer .mega-goal { aspect-ratio: 1; }
+/* Square cards are short for a full-width photo: it sits smaller at the foot, its sides fading into the card too, so the title clears it */
+.mega-tabs--drawer .mega-goal__media { inset: auto 13% 0; }
+.mega-tabs--drawer .mega-goal__media img { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 22%), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.mega-tabs--drawer .mega-tabs__all { align-self: flex-start; }
+
 /* Drawers and dialogs */
 .drawer { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(100%, 440px); height: 100dvh; max-height: 100dvh; background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-overlay); flex-direction: column; }
 .drawer[open] { display: flex; animation: drawer-in var(--dur-slow) var(--ease); }
@@ -361,7 +418,7 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
 @keyframes drawer-in-left { from { transform: translateX(-100%); } }
 /* Menu drawer: slides in from the left, items fade in one after another, and each top-level item with
    children opens its own panel over the list. Timings match the Deck the Halls drawer. */
-.menu-drawer { width: min(95vw, 440px); transform: translateX(-100%); transition: transform 200ms ease; overflow: hidden; }
+.menu-drawer { width: min(95vw, 440px); transform: translateX(-100%); transition: transform 200ms ease, width 200ms ease; overflow: hidden; }
 .menu-drawer[open] { animation: none; }
 .menu-drawer.is-open { transform: none; }
 .menu-drawer::backdrop { opacity: 0; transition: opacity 200ms ease; }

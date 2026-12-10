@@ -68,53 +68,76 @@
           "type": "mega_tab_goals",
           "settings": {
             "menu_item": "Shop",
-            "label": "Shop by goal",
-            "title_1": "Gut health",
-            "design_image_1": "goal-gut-health.jpg",
-            "title_2": "Skin health",
-            "design_image_2": "goal-skin-health.jpg",
-            "title_3": "More energy",
-            "design_image_3": "goal-more-energy.jpg",
-            "title_4": "Daily wellness",
-            "collection_4": "daily-wellness",
-            "colour_1": "#F7E9C9",
-            "colour_2": "#F6DFE3",
-            "colour_3": "#D5ECF3",
-            "colour_4": "#E4EBCF",
-            "collection_1": "gut-health",
-            "collection_2": "skin-health",
-            "collection_3": "more-energy",
-            "design_image_4": "goal-daily-wellness.jpg"
+            "label": "Shop by goal"
           }
         },
-        "shop_help": {
-          "type": "mega_tab_help",
+        "shop_quiz": {
+          "type": "mega_quiz",
           "settings": {
             "menu_item": "Shop",
-            "label": "Help me choose",
-            "links_heading": "Learn",
-            "links": "What is sea moss? | /pages/about-sea-moss\nThe science | /pages/lab-reports\nResults | /pages/our-results\nRecipes | /blogs/recipes",
-            "image_1": "shopify://shop_images/Mini_Taster_Pack.png",
-            "heading_1": "Not sure which gel is right for you?",
-            "button_1": "Try the taster pack",
-            "link_1": "shopify://products/mini-taster-pack",
-            "design_image_2": "v7-hero-jars-rock.webp",
-            "heading_2": "Can't decide? Try our bestsellers",
-            "button_2": "Bestsellers",
-            "link_2": "shopify://collections/most-popular"
+            "heading": "Not sure which sea moss is right for you?",
+            "text": "Take our 60-second quiz and we'll match you to your perfect blend.",
+            "button_label": "Find my sea moss",
+            "link": "shopify://pages/sea-moss-quiz"
+          }
+        },
+        "goal_gut": {
+          "type": "mega_goal_card",
+          "settings": {
+            "title": "Gut health",
+            "descriptor": "",
+            "design_image": "goal-gut-health.jpg",
+            "colour": "#F7E9C9",
+            "link": "/collections/gut-health"
+          }
+        },
+        "goal_skin": {
+          "type": "mega_goal_card",
+          "settings": {
+            "title": "Skin health",
+            "descriptor": "",
+            "design_image": "goal-skin-health.jpg",
+            "colour": "#F6DFE3",
+            "link": "/collections/skin-health"
+          }
+        },
+        "goal_energy": {
+          "type": "mega_goal_card",
+          "settings": {
+            "title": "More energy",
+            "descriptor": "",
+            "design_image": "goal-more-energy.jpg",
+            "colour": "#D5ECF3",
+            "link": "/collections/more-energy"
+          }
+        },
+        "goal_daily": {
+          "type": "mega_goal_card",
+          "settings": {
+            "title": "Daily wellness",
+            "descriptor": "",
+            "design_image": "goal-daily-wellness.jpg",
+            "colour": "#E4EBCF",
+            "link": "/collections/daily-wellness"
           }
         }
       },
       "block_order": [
         "shop_collections",
         "shop_goals",
-        "shop_help",
+        "goal_gut",
+        "goal_skin",
+        "goal_energy",
+        "goal_daily",
+        "shop_quiz",
         "account",
         "promo",
         "social"
       ],
       "settings": {
-        "menu": "menu-2025"
+        "menu": "menu-2025",
+        "mega_all_label": "Shop all",
+        "mega_all_link": "/collections/all"
       }
     }
   },
