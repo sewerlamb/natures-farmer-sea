@@ -1,5 +1,5 @@
 {%- comment -%}
   Round-button arrow that rolls on hover: the arrow slides out to the right and a second one slides in from the
-  left to take its place. The button around it clips both. Styles in base.css (.arrow-roll).
+  left to take its place. The button around it clips both. Styles in base.css (.arrow-roll). Pass weight: 'bold' for the heavier arrow.
 {%- endcomment -%}
-<span class="arrow-roll">{% render 'icon', icon: 'arrow' %}{% render 'icon', icon: 'arrow' %}</span>
+<span class="arrow-roll">{% render 'icon', icon: 'arrow', weight: weight %}{% render 'icon', icon: 'arrow', weight: weight %}</span>

@@ -32,7 +32,7 @@
                   {%- if range.tagline.value != blank and section.settings.card_style != 'photo' -%}<span>{{ range.tagline.value | escape }}</span>{%- endif -%}
                 </span>
                 {%- if section.settings.card_style == 'photo' -%}
-                  <span class="range-tile__arrow">{% render 'arrow-roll' %}</span>
+                  <span class="range-tile__arrow">{% render 'arrow-roll', weight: 'bold' %}</span>
                 {%- endif -%}
                 {%- unless section.settings.card_style == 'photo' -%}
                   <span class="chip-link">
@@ -69,7 +69,7 @@
                   {%- if block.settings.text != blank and section.settings.card_style != 'photo' -%}<span>{{ block.settings.text | escape }}</span>{%- endif -%}
                 </span>
                 {%- if section.settings.card_style == 'photo' -%}
-                  <span class="range-tile__arrow">{% render 'arrow-roll' %}</span>
+                  <span class="range-tile__arrow">{% render 'arrow-roll', weight: 'bold' %}</span>
                 {%- endif -%}
                 {%- if block.settings.button_label != blank and section.settings.card_style != 'photo' -%}
                   <span class="chip-link">
