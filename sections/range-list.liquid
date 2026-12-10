@@ -112,6 +112,9 @@
   .range-list--photo .range-tile__body { align-items: flex-end; }
   .range-tile__arrow { display: flex; flex: none; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 8px; background: #000; color: #fff; overflow: hidden; }
   .range-tile__arrow .icon { width: 20px; height: 20px; }
+  /* Photo cards zoom to 110% from the centre on hover, with no lift */
+  @media (hover: hover) { .range-list--photo .range-tile:hover .range-tile__media > img { transform: scale(1.1); } }
+  @media (prefers-reduced-motion: reduce) { .range-list--photo .range-tile:hover .range-tile__media > img { transform: none; } }
   @media (min-width: 1024px) { .range-list--photo .range-tile__title { font-size: 28px; } }
 {% endstylesheet %}
 
