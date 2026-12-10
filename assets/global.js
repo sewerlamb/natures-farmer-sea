@@ -221,12 +221,14 @@
       if (!variant) {
         button.disabled = true;
         label.textContent = strings.unavailable;
+        window.rollButtonLabel?.(label);
         return;
       }
       idInput.value = variant.id;
       idInput.dispatchEvent(new Event('change', { bubbles: true }));
       button.disabled = !variant.available;
       label.textContent = variant.available ? strings.addToCart : strings.soldOut;
+      window.rollButtonLabel?.(label);
       this.dispatchEvent(new CustomEvent('variant:change', { bubbles: true, detail: { variant } }));
     }
   }
@@ -790,4 +792,65 @@
     dialog.showModal();
     dialog.addEventListener('close', () => { frame.replaceChildren(); trigger.focus(); }, { once: true });
   });
+})();
+
+/* Button label roll: on hover each letter of a .button's label rolls up and a copy rolls in from below, one
+   letter after another. The label is split into letters here; a hidden plain copy keeps it readable to screen
+   readers. Labels with anything but text in them are left alone. */
+(() => {
+  const split = (label) => {
+    const text = label.textContent.trim();
+    if (!text) return;
+    const plain = document.createElement('span');
+    plain.className = 'visually-hidden';
+    plain.textContent = text;
+    const roll = document.createElement('span');
+    roll.className = 'roll';
+    roll.setAttribute('aria-hidden', 'true');
+    let i = 0;
+    text.split(/(\s+)/).forEach((part) => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) { roll.append(' '); return; }
+      const word = document.createElement('span');
+      word.className = 'roll__word';
+      for (const char of part) {
+        const cell = document.createElement('span');
+        cell.className = 'roll__char';
+        const glyph = document.createElement('span');
+        glyph.className = 'roll__glyph';
+        glyph.style.setProperty('--i', i++);
+        glyph.textContent = char;
+        cell.append(glyph);
+        word.append(cell);
+      }
+      roll.append(word);
+    });
+    label.replaceChildren(plain, roll);
+    label.dataset.roll = '';
+  };
+  const textOnly = (el) => [...el.childNodes].every((n) => n.nodeType === Node.TEXT_NODE);
+  const setUp = (button) => {
+    if (button.classList.contains('skip-link') || button.querySelector('[data-roll]')) return;
+    const loose = [...button.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
+    if (loose.length) {
+      const label = document.createElement('span');
+      loose[0].before(label);
+      label.append(...loose);
+      split(label);
+      return;
+    }
+    const label = [...button.children].find((el) => el.tagName === 'SPAN' && !el.classList.contains('button__chip') && !el.classList.contains('visually-hidden') && textOnly(el) && el.textContent.trim());
+    if (label) split(label);
+  };
+  const scan = (root) => {
+    if (root.nodeType !== Node.ELEMENT_NODE) return;
+    if (root.matches('.button')) setUp(root);
+    root.querySelectorAll('.button').forEach(setUp);
+  };
+  window.rollButtonLabel = (label) => { delete label.dataset.roll; split(label); };
+  const start = () => {
+    scan(document.body);
+    new MutationObserver((records) => records.forEach((r) => r.addedNodes.forEach(scan))).observe(document.body, { childList: true, subtree: true });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
