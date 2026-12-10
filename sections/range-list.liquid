@@ -33,7 +33,7 @@
                 </span>
                 <span class="chip-link">
                   <span>{{ range.button_label.value | default: range.name.value | escape }}</span>
-                  <span class="button__chip">{% render 'icon', icon: 'arrow' %}</span>
+                  <span class="button__chip">{% render 'arrow-roll' %}</span>
                 </span>
               </span>
             </a>
@@ -64,7 +64,7 @@
                 {%- if block.settings.button_label != blank -%}
                   <span class="chip-link">
                     <span>{{ block.settings.button_label | escape }}</span>
-                    <span class="button__chip">{% render 'icon', icon: 'arrow' %}</span>
+                    <span class="button__chip">{% render 'arrow-roll' %}</span>
                   </span>
                 {%- endif -%}
               </span>
