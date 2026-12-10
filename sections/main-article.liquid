@@ -53,7 +53,7 @@
           <div class="field"><label for="Comment-name">{{ 'blogs.article.comment_name' | t }}</label><input class="field__input" type="text" id="Comment-name" name="comment[author]" autocomplete="name" required value="{{ form.author }}"></div>
           <div class="field"><label for="Comment-email">{{ 'blogs.article.comment_email' | t }}</label><input class="field__input" type="email" id="Comment-email" name="comment[email]" autocomplete="email" autocapitalize="off" required value="{{ form.email }}"></div>
           <div class="field"><label for="Comment-body">{{ 'blogs.article.comment_body' | t }}</label><textarea class="field__input" id="Comment-body" name="comment[body]" rows="5" required>{{ form.body }}</textarea></div>
-          <button type="submit" class="button"><span>{{ 'blogs.article.comment_submit' | t }}</span><span class="button__chip">{% render 'icon', icon: 'arrow' %}</span></button>
+          <button type="submit" class="button"><span>{{ 'blogs.article.comment_submit' | t }}</span></button>
         {%- endform -%}
       </section>
     {%- endif -%}

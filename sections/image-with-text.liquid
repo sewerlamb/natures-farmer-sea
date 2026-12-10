@@ -32,7 +32,6 @@
               {%- if block.settings.label != blank -%}
                 <a href="{{ block.settings.link }}" class="button" {{ block.shopify_attributes }}>
                   <span>{{ block.settings.label | escape }}</span>
-                  <span class="button__chip">{% render 'icon', icon: 'arrow' %}</span>
                 </a>
               {%- endif -%}
             {%- when '@app' -%}

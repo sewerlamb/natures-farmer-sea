@@ -48,7 +48,6 @@
       {%- if quiz.settings.button_label != blank -%}
         <a href="{{ quiz.settings.link | default: all_href }}" class="button button--small mega-quiz__button">
           <span>{{ quiz.settings.button_label | escape }}</span>
-          <span class="button__chip">{% render 'icon', icon: 'arrow' %}</span>
         </a>
       {%- endif -%}
     </div>
@@ -253,7 +252,6 @@
                     {%- if block.settings[button_key] != blank -%}
                       <span class="button button--small mega-promo__button">
                         <span>{{ block.settings[button_key] | escape }}</span>
-                        <span class="button__chip">{% render 'icon', icon: 'arrow' %}</span>
                       </span>
                     {%- endif -%}
                   </a>

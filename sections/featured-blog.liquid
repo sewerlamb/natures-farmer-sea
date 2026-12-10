@@ -10,7 +10,6 @@
       {%- if blog != blank and section.settings.button_label != blank -%}
         <a href="{{ blog.url }}" class="button button--outline">
           <span>{{ section.settings.button_label | escape }}</span>
-          <span class="button__chip">{% render 'icon', icon: 'arrow' %}</span>
         </a>
       {%- endif -%}
     </div>

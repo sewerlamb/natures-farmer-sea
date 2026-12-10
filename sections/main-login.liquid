@@ -7,7 +7,7 @@
         {%- if form.posted_successfully? -%}<p role="status">{{ 'customer.login.recover_success' | t }}</p>{%- endif -%}
         {%- if form.errors -%}<div class="form-error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
         <div class="field"><label for="RecoverEmail">{{ 'customer.login.email' | t }}</label><input class="field__input" type="email" id="RecoverEmail" name="email" autocomplete="email" autocapitalize="off" required></div>
-        <button type="submit" class="button"><span>{{ 'customer.login.recover_submit' | t }}</span><span class="button__chip">{% render 'icon', icon: 'arrow' %}</span></button>
+        <button type="submit" class="button"><span>{{ 'customer.login.recover_submit' | t }}</span></button>
         <a href="#login" class="text-link">{{ 'customer.login.cancel' | t }}</a>
       {%- endform -%}
     </div>
@@ -20,7 +20,7 @@
           <div class="field"><label for="CustomerPassword">{{ 'customer.login.password' | t }}</label><input class="field__input" type="password" id="CustomerPassword" name="customer[password]" autocomplete="current-password" required></div>
           <a href="#recover" class="text-link">{{ 'customer.login.forgot' | t }}</a>
         {%- endif -%}
-        <button type="submit" class="button"><span>{{ 'customer.login.submit' | t }}</span><span class="button__chip">{% render 'icon', icon: 'arrow' %}</span></button>
+        <button type="submit" class="button"><span>{{ 'customer.login.submit' | t }}</span></button>
         <a href="{{ routes.account_register_url }}" class="text-link">{{ 'customer.login.create' | t }}</a>
       {%- endform -%}
       {%- if shop.checkout.guest_login -%}
