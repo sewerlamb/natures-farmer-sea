@@ -14,7 +14,7 @@
     {%- if section.settings.heading != blank -%}
       <div class="section__header"><h2>{{ section.settings.heading }}</h2></div>
     {%- endif -%}
-    <ul class="range-list" role="list">
+    <ul class="range-list{% if section.settings.card_style == 'photo' %} range-list--photo{% endif %}" role="list">
       {%- if use_ranges -%}
         {%- for range in ranges -%}
           <li>
@@ -29,12 +29,14 @@
               <span class="range-tile__body">
                 <span class="range-tile__text">
                   <span class="range-tile__title">{{ range.name.value | escape }}</span>
-                  {%- if range.tagline.value != blank -%}<span>{{ range.tagline.value | escape }}</span>{%- endif -%}
+                  {%- if range.tagline.value != blank and section.settings.card_style != 'photo' -%}<span>{{ range.tagline.value | escape }}</span>{%- endif -%}
                 </span>
-                <span class="chip-link">
-                  <span>{{ range.button_label.value | default: range.name.value | escape }}</span>
-                  <span class="button__chip">{% render 'arrow-roll' %}</span>
-                </span>
+                {%- unless section.settings.card_style == 'photo' -%}
+                  <span class="chip-link">
+                    <span>{{ range.button_label.value | default: range.name.value | escape }}</span>
+                    <span class="button__chip">{% render 'arrow-roll' %}</span>
+                  </span>
+                {%- endunless -%}
               </span>
             </a>
           </li>
@@ -44,9 +46,11 @@
           {%- assign title = block.settings.title | default: block.settings.collection.title -%}
           <li {{ block.shopify_attributes }}>
             <a href="{{ block.settings.collection.url | default: '#' }}" class="range-tile"{% if block.settings.colour != blank %} style="--tile: {{ block.settings.colour }}"{% endif %}>
-              <span class="range-tile__media{% if block.settings.image == blank and block.settings.design_images != blank %} range-tile__media--jars{% endif %}">
+              <span class="range-tile__media{% if block.settings.image == blank and block.settings.design_photo == blank and block.settings.design_images != blank %} range-tile__media--jars{% endif %}">
                 {%- if block.settings.image != blank -%}
                   {% render 'image', image: block.settings.image, sizes: '(min-width: 1024px) 33vw, 100vw', widths: '480, 720, 960' %}
+                {%- elsif block.settings.design_photo != blank -%}
+                  <img src="{{ block.settings.design_photo | strip | asset_url }}" alt="" width="1448" height="1086" loading="lazy">
                 {%- elsif block.settings.design_images != blank -%}
                   {%- assign files = block.settings.design_images | split: ',' -%}
                   {%- for file in files -%}
@@ -59,9 +63,9 @@
               <span class="range-tile__body">
                 <span class="range-tile__text">
                   <span class="range-tile__title">{{ title | escape }}</span>
-                  {%- if block.settings.text != blank -%}<span>{{ block.settings.text | escape }}</span>{%- endif -%}
+                  {%- if block.settings.text != blank and section.settings.card_style != 'photo' -%}<span>{{ block.settings.text | escape }}</span>{%- endif -%}
                 </span>
-                {%- if block.settings.button_label != blank -%}
+                {%- if block.settings.button_label != blank and section.settings.card_style != 'photo' -%}
                   <span class="chip-link">
                     <span>{{ block.settings.button_label | escape }}</span>
                     <span class="button__chip">{% render 'arrow-roll' %}</span>
@@ -90,6 +94,16 @@
   @media (max-width: 767px) { .range-tile__body { flex-direction: column; align-items: flex-start; } }
   @media (min-width: 768px) { .range-list { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
   @media (min-width: 1024px) { .range-tile__media { height: 260px; } .range-tile__title { font-size: 32px; } }
+
+  /* Photo cards: the photo fills the card, with a white title in the bottom left over a soft dark fade */
+  .range-list--photo .range-tile { position: relative; isolation: isolate; display: block; aspect-ratio: 4 / 3; padding: 0; overflow: hidden; background: var(--color-surface-inverse); color: #fff; }
+  .range-list--photo .range-tile__media { position: absolute; inset: 0; z-index: -2; height: auto; }
+  .range-list--photo .range-tile__media > img { border-radius: 0; }
+  .range-list--photo .range-tile::after { content: ""; position: absolute; inset: 45% 0 0; z-index: -1; background: linear-gradient(to bottom, rgb(0 0 0 / 0), rgb(0 0 0 / 45%)); pointer-events: none; }
+  .range-list--photo .range-tile__body { position: absolute; left: 0; right: 0; bottom: 0; padding: var(--space-5); margin: 0; }
+  .range-list--photo .range-tile__title { color: #fff; font-size: 24px; }
+  .range-list--photo .design-placeholder { width: 100%; height: 100%; }
+  @media (min-width: 1024px) { .range-list--photo .range-tile__title { font-size: 28px; } }
 {% endstylesheet %}
 
 {% schema %}
@@ -109,6 +123,16 @@
       ],
       "default": "ranges",
       "info": "With Range entries, a new range shows up here by itself. If there are no Range entries yet, the tiles below are used."
+    },
+    {
+      "type": "select",
+      "id": "card_style",
+      "label": "Card style",
+      "options": [
+        { "value": "tile", "label": "Coloured tile with text and button" },
+        { "value": "photo", "label": "Full photo with title only" }
+      ],
+      "default": "tile"
     }
   ],
   "blocks": [
@@ -118,6 +142,7 @@
       "settings": [
         { "type": "collection", "id": "collection", "label": "Collection" },
         { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "design_photo", "label": "Design photo file", "info": "One photo from the theme's assets, shown until an image is picked above. Best for the full photo card style." },
         { "type": "text", "id": "design_images", "label": "Design image files", "info": "Shows until an image is picked above. File names from the theme's assets, separated by commas." },
         { "type": "color", "id": "colour", "label": "Tile colour" },
         { "type": "text", "id": "title", "label": "Title" },

@@ -52,7 +52,8 @@
             "button_label": "Shop gels",
             "text": "Seven gels, made fresh daily.",
             "colour": "#E8EBD4",
-            "design_images": "v7-jar-og.webp, v7-jar-glow-state.webp, v7-jar-blue-tongue-wizard.webp"
+            "design_images": "v7-jar-og.webp, v7-jar-glow-state.webp, v7-jar-blue-tongue-wizard.webp",
+            "design_photo": "range-gels.jpg"
           }
         },
         "skin": {
@@ -61,7 +62,8 @@
             "title": "Skincare",
             "button_label": "Shop skincare",
             "text": "A serum, cleanser, moisturiser and gel mask.",
-            "colour": "#DDE8EA"
+            "colour": "#DDE8EA",
+            "design_photo": "range-skincare.jpg"
           }
         },
         "supps": {
@@ -71,7 +73,8 @@
             "button_label": "Shop supplements",
             "collection": "sea-moss-capsules",
             "text": "Sea moss in a capsule.",
-            "colour": "#F7E9C9"
+            "colour": "#F7E9C9",
+            "design_photo": "range-supplements.jpg"
           }
         }
       },
@@ -82,7 +85,8 @@
       ],
       "settings": {
         "heading": "Shop by range",
-        "source": "ranges"
+        "source": "ranges",
+        "card_style": "photo"
       }
     },
     "tabs": {
