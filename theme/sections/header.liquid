@@ -7,8 +7,8 @@
   endif
 -%}
 <header-menu class="header{% if overlap %} header--overlap{% endif %}">
-  {%- comment -%} Dims the page while a menu dropdown is open. Lets the pointer through, so leaving the header still closes the menu. {%- endcomment -%}
-  <div class="header__scrim" aria-hidden="true"></div>
+  {%- comment -%} Dims the page below the header while a menu dropdown is open. Clicking it closes the dropdown; the pointer moving onto it closes a dropdown opened by hover, as leaving the header always has. {%- endcomment -%}
+  <div class="header__scrim" data-mega-scrim aria-hidden="true"></div>
 
   <div class="header__bar">
     <div class="header__inner">
@@ -74,7 +74,7 @@
                 <div class="mega" data-mega-panel inert>
                   <div class="mega__sheet" id="{{ panel_id }}">
                     {%- if has_tabs -%}
-                      {% render 'mega-tabs', link: link, blocks: section.blocks, item_key: item_key, panel_index: panel_index %}
+                      {% render 'mega-tabs', link: link, blocks: section.blocks, item_key: item_key, panel_index: panel_index, context: 'dropdown', all_label: section.settings.mega_all_label, all_link: section.settings.mega_all_link %}
                     {%- else -%}
                     <div class="mega__grid{% if has_panes %} mega__grid--panes{% endif %}{% if has_promo %} mega__grid--promo{% endif %}">
                       <ul class="mega__links" role="list">
@@ -240,18 +240,34 @@
               else
                 assign link_title = link.title | escape
               endif
+              # A menu item with "Menu tab" blocks opens a full-screen sheet of its tabbed dropdown (see the mega-tabs snippet)
+              assign item_key = link.title | downcase | strip
+              assign has_tabs = false
+              for block in section.blocks
+                if block.type contains 'mega_tab_'
+                  assign block_key = block.settings.menu_item | downcase | strip
+                  if block_key == item_key
+                    assign has_tabs = true
+                  endif
+                endif
+              endfor
             -%}
             <li class="menu-drawer__item" style="--i: {{ forloop.index }};">
-              {%- if link.links.size > 0 -%}
+              {%- if link.links.size > 0 or has_tabs -%}
                 <button type="button" class="menu-drawer__link h4" data-submenu-open aria-expanded="false" aria-controls="DrawerSubmenu-{{ forloop.index }}">
                   {{- link_title }} {% render 'icon', icon: 'chevron-right' %}
                 </button>
-                <div class="menu-drawer__submenu" id="DrawerSubmenu-{{ forloop.index }}" data-submenu inert>
+                <div class="menu-drawer__submenu{% if has_tabs %} menu-drawer__submenu--sheet{% endif %}" id="DrawerSubmenu-{{ forloop.index }}" data-submenu{% if has_tabs %} data-sheet{% endif %} inert>
                   <div class="menu-drawer__subheader">
                     <button type="button" class="icon-button" data-submenu-back aria-label="{{ 'sections.header.back' | t }}">{% render 'icon', icon: 'chevron-left' %}</button>
                     <a href="{{ link.url }}" class="menu-drawer__title">{{ link_title }}</a>
                     <button type="button" class="icon-button" data-drawer-close aria-label="{{ 'sections.header.close_menu' | t }}">{% render 'icon', icon: 'close' %}</button>
                   </div>
+                  {%- if has_tabs -%}
+                    <div class="menu-drawer__sheet">
+                      {% render 'mega-tabs', link: link, blocks: section.blocks, item_key: item_key, panel_index: forloop.index, context: 'drawer', all_label: section.settings.mega_all_label, all_link: section.settings.mega_all_link %}
+                    </div>
+                  {%- else -%}
                   <ul class="menu-drawer__sublist" role="list">
                     {%- for child in link.links -%}
                       <li>
@@ -266,6 +282,7 @@
                       </li>
                     {%- endfor -%}
                   </ul>
+                  {%- endif -%}
                 </div>
               {%- else -%}
                 <a href="{{ link.url }}" class="menu-drawer__link h4">{{ link_title }}</a>
@@ -307,7 +324,11 @@
     { "type": "text", "id": "design_logo", "label": "Design logo file", "default": "v7-logo-white.png", "info": "Shows until a logo is picked above. A file name from the theme's assets." },
     { "type": "checkbox", "id": "sentence_case", "label": "Show menu links in sentence case", "default": true, "info": "SHOP shows as Shop." },
     { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
-    { "type": "checkbox", "id": "overlap_home", "label": "Float over the first section on the home page", "default": true }
+    { "type": "checkbox", "id": "overlap_home", "label": "Float over the first section on the home page", "default": true },
+    { "type": "header", "content": "Tabbed dropdown" },
+    { "type": "paragraph", "content": "A menu item with Menu tab blocks (Shop) gets the tabbed dropdown. Its goal cards and quiz card are blocks too." },
+    { "type": "text", "id": "mega_all_label", "label": "Shop all label", "default": "Shop all", "info": "Sits at the foot of the dropdown's left column. Leave empty to hide it." },
+    { "type": "url", "id": "mega_all_link", "label": "Shop all link", "default": "/collections/all", "info": "Goal cards and the quiz card without a link of their own go here too." }
   ],
   "blocks": [
     {
@@ -326,34 +347,32 @@
       "settings": [
         { "type": "text", "id": "menu_item", "label": "Show under menu item", "default": "Shop", "info": "Type the menu item's title, for example Shop. Its dropdown shows these tabs in block order instead of its usual panes." },
         { "type": "text", "id": "label", "label": "Tab label", "default": "Shop by goal" },
-        { "type": "header", "content": "Card 1" },
-        { "type": "text", "id": "title_1", "label": "Title", "info": "Leave empty to hide the card." },
-        { "type": "image_picker", "id": "image_1", "label": "Image" },
-        { "type": "text", "id": "design_image_1", "label": "Design image file", "info": "Shows until an image is picked. A file name from the theme's assets." },
-        { "type": "color", "id": "colour_1", "label": "Tile colour" },
-        { "type": "collection", "id": "collection_1", "label": "Collection", "info": "Links the card here, and gives it the collection's image when it has none." },
-        { "type": "url", "id": "link_1", "label": "Link", "info": "Overrides the collection. With neither, the card links to the menu item." },
-        { "type": "header", "content": "Card 2" },
-        { "type": "text", "id": "title_2", "label": "Title", "info": "Leave empty to hide the card." },
-        { "type": "image_picker", "id": "image_2", "label": "Image" },
-        { "type": "text", "id": "design_image_2", "label": "Design image file", "info": "Shows until an image is picked. A file name from the theme's assets." },
-        { "type": "color", "id": "colour_2", "label": "Tile colour" },
-        { "type": "collection", "id": "collection_2", "label": "Collection", "info": "Links the card here, and gives it the collection's image when it has none." },
-        { "type": "url", "id": "link_2", "label": "Link", "info": "Overrides the collection. With neither, the card links to the menu item." },
-        { "type": "header", "content": "Card 3" },
-        { "type": "text", "id": "title_3", "label": "Title", "info": "Leave empty to hide the card." },
-        { "type": "image_picker", "id": "image_3", "label": "Image" },
-        { "type": "text", "id": "design_image_3", "label": "Design image file", "info": "Shows until an image is picked. A file name from the theme's assets." },
-        { "type": "color", "id": "colour_3", "label": "Tile colour" },
-        { "type": "collection", "id": "collection_3", "label": "Collection", "info": "Links the card here, and gives it the collection's image when it has none." },
-        { "type": "url", "id": "link_3", "label": "Link", "info": "Overrides the collection. With neither, the card links to the menu item." },
-        { "type": "header", "content": "Card 4" },
-        { "type": "text", "id": "title_4", "label": "Title", "info": "Leave empty to hide the card." },
-        { "type": "image_picker", "id": "image_4", "label": "Image" },
-        { "type": "text", "id": "design_image_4", "label": "Design image file", "info": "Shows until an image is picked. A file name from the theme's assets." },
-        { "type": "color", "id": "colour_4", "label": "Tile colour" },
-        { "type": "collection", "id": "collection_4", "label": "Collection", "info": "Links the card here, and gives it the collection's image when it has none." },
-        { "type": "url", "id": "link_4", "label": "Link", "info": "Overrides the collection. With neither, the card links to the menu item." }
+        { "type": "paragraph", "content": "Shows the Menu goal card blocks, in block order. Add, remove and reorder those to change the cards." }
+      ]
+    },
+    {
+      "type": "mega_goal_card",
+      "name": "Menu goal card",
+      "limit": 6,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Goal", "info": "Leave empty to hide the card." },
+        { "type": "text", "id": "descriptor", "label": "Short descriptor", "info": "Optional. One short line under the title." },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Sits at the foot of the card. Square images with empty space at the top work best." },
+        { "type": "text", "id": "design_image", "label": "Design image file", "info": "Shows until an image is picked. A file name from the theme's assets." },
+        { "type": "color", "id": "colour", "label": "Background colour", "default": "#DDE8EA" },
+        { "type": "url", "id": "link", "label": "Link", "info": "With none, the card goes to the Shop all link." }
+      ]
+    },
+    {
+      "type": "mega_quiz",
+      "name": "Menu quiz card",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "menu_item", "label": "Show under menu item", "default": "Shop", "info": "Type the menu item's title, for example Shop. Sits in its tabbed dropdown's left column, and first in the mobile menu's sheet." },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Not sure which sea moss is right for you?" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Take our 60-second quiz and we'll match you to your perfect blend." },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Find my sea moss" },
+        { "type": "url", "id": "link", "label": "Button link", "info": "With none, the button goes to the Shop all link." }
       ]
     },
     {

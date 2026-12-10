@@ -1,50 +1,106 @@
 {%- comment -%}
-  Tabbed dropdown for one top-level menu item, laid out like Huel's Shop menu: a column of tabs on the left,
-  set like the other dropdowns' links, with a "Shop all" button at the bottom, and the hovered (or focused)
-  tab's content on the right.
-  The tabs are the header's "Menu tab" blocks set to this menu item, in block order:
-  - collections: a card for each link under the menu item in the menu
-  - goals: up to four photo cards
-  - help: a list of links and up to two promo cards
+  Tabbed dropdown for one top-level menu item (Shop). Rendered twice: as the desktop dropdown, and as the
+  full-screen sheet the menu drawer opens for the item on phones and touch tablets.
+  - Tabs: the header's "Menu tab" blocks set to this menu item, in block order, as a tablist. On desktop
+    they're a stacked column of pills in the left rail; in the drawer, a segmented control across the top.
+  - Panes: collections shows a card for each link under the menu item in the menu; goals shows the header's
+    "Menu goal card" blocks (up to 6); help shows a list of links and up to two promos.
+  - Quiz card: the header's "Menu quiz card" block set to this menu item.
+  - Shop all: a text link to the header's "Shop all" setting.
+  Source order is the tab order: on desktop tabs, Shop all, the cards, then the quiz card (the grid places the
+  quiz card and Shop all in the rail); in the drawer tabs, the quiz card, the cards, then Shop all.
   Accepts: link (the top-level menu link), blocks (the header's blocks), item_key (the link's title, lower case),
-  panel_index (the menu item's position)
+  panel_index (the menu item's position), context ('dropdown' or 'drawer'), all_label, all_link
 {%- endcomment -%}
-{%- capture tabs -%}
-  {%- assign tab_count = 0 -%}
-  {%- for block in blocks -%}
-    {%- liquid
-      unless block.type contains 'mega_tab_'
-        continue
-      endunless
+{%- liquid
+  if context == 'drawer'
+    assign id_prefix = 'DrawerTabs-' | append: panel_index
+    assign orientation = 'horizontal'
+    assign goal_sizes = '(min-width: 768px) 25vw, 50vw'
+  else
+    assign id_prefix = 'MegaTabs-' | append: panel_index
+    assign orientation = 'vertical'
+    assign goal_sizes = '(min-width: 1440px) 240px, 18vw'
+  endif
+  assign all_href = all_link | default: routes.all_products_collection_url
+  assign goal_cards = blocks | where: 'type', 'mega_goal_card'
+  assign quiz = nil
+  for block in blocks
+    if block.type == 'mega_quiz'
       assign block_key = block.settings.menu_item | downcase | strip
-      if block_key != item_key
-        continue
+      if block_key == item_key
+        assign quiz = block
+        break
       endif
-      assign tab_count = tab_count | plus: 1
-      assign pane_id = panel_index | append: '-' | append: forloop.index
-    -%}
-    <li>
+    endif
+  endfor
+-%}
+
+{%- capture quiz_card -%}
+  {%- if quiz -%}
+    <div class="mega-quiz scheme-deep" {{ quiz.shopify_attributes }}>
+      {%- if quiz.settings.heading != blank -%}
+        <p class="mega-quiz__heading">{{ quiz.settings.heading | escape }}</p>
+      {%- endif -%}
+      {%- if quiz.settings.text != blank -%}
+        <p class="mega-quiz__text">{{ quiz.settings.text | escape }}</p>
+      {%- endif -%}
+      {%- if quiz.settings.button_label != blank -%}
+        <a href="{{ quiz.settings.link | default: all_href }}" class="button button--small mega-quiz__button">
+          <span>{{ quiz.settings.button_label | escape }}</span>
+          <span class="button__chip">{% render 'icon', icon: 'arrow' %}</span>
+        </a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture shop_all -%}
+  {%- if all_label != blank -%}
+    <a href="{{ all_href }}" class="text-link mega-tabs__all">
+      {{- all_label | escape }} {% render 'icon', icon: 'arrow' -%}
+    </a>
+  {%- endif -%}
+{%- endcapture -%}
+
+<div class="mega__grid mega-tabs mega-tabs--{{ context | default: 'dropdown' }}">
+  <div class="mega-tabs__list" role="tablist" aria-label="{{ link.title | escape }}" aria-orientation="{{ orientation }}">
+    {%- assign tab_count = 0 -%}
+    {%- for block in blocks -%}
+      {%- liquid
+        unless block.type contains 'mega_tab_'
+          continue
+        endunless
+        assign block_key = block.settings.menu_item | downcase | strip
+        if block_key != item_key
+          continue
+        endif
+        assign tab_count = tab_count | plus: 1
+        assign pane_id = id_prefix | append: '-' | append: forloop.index
+      -%}
       <button
         type="button"
+        role="tab"
         class="mega-tabs__tab"
+        id="{{ pane_id }}-tab"
         data-pane="{{ pane_id }}"
-        aria-controls="MegaPane-{{ pane_id }}"
-        {% if tab_count == 1 %}data-pane-current{% endif %}
+        aria-controls="{{ pane_id }}-panel"
+        {% if tab_count == 1 %}
+          aria-selected="true" data-pane-current
+        {% else %}
+          aria-selected="false" tabindex="-1"
+        {% endif %}
       >
         {{- block.settings.label | escape -}}
       </button>
-    </li>
-  {%- endfor -%}
-{%- endcapture -%}
-
-<div class="mega__grid mega-tabs">
-  <div class="mega-tabs__rail">
-    <ul class="mega-tabs__list" role="list">{{ tabs }}</ul>
-    <a href="{{ link.url }}" class="button button--small mega-tabs__all">
-      <span>{{ 'sections.header.shop_all' | t }}</span>
-      <span class="button__chip">{% render 'icon', icon: 'arrow' %}</span>
-    </a>
+    {%- endfor -%}
   </div>
+
+  {%- if context == 'drawer' -%}
+    {{ quiz_card }}
+  {%- else -%}
+    {{ shop_all }}
+  {%- endif -%}
 
   <div class="mega-tabs__panes">
     {%- assign tab_count = 0 -%}
@@ -58,11 +114,13 @@
           continue
         endif
         assign tab_count = tab_count | plus: 1
-        assign pane_id = panel_index | append: '-' | append: forloop.index
+        assign pane_id = id_prefix | append: '-' | append: forloop.index
       -%}
       <div
         class="mega__pane mega-tabs__pane"
-        id="MegaPane-{{ pane_id }}"
+        role="tabpanel"
+        id="{{ pane_id }}-panel"
+        aria-labelledby="{{ pane_id }}-tab"
         data-pane-id="{{ pane_id }}"
         {% if tab_count == 1 %}data-active{% else %}inert{% endif %}
         {{ block.shopify_attributes }}
@@ -113,41 +171,33 @@
             </ul>
 
           {%- when 'mega_tab_goals' -%}
-            <ul class="mega-cards" role="list">
-              {%- for i in (1..4) -%}
+            {%- assign goal_columns = goal_cards.size | at_most: 5 -%}
+            <ul class="mega-goals" role="list" style="--goal-columns: {{ goal_columns }};">
+              {%- for card in goal_cards limit: 6 -%}
                 {%- liquid
-                  assign title_key = 'title_' | append: i
-                  assign card_title = block.settings[title_key]
-                  if card_title == blank
+                  if card.settings.title == blank
                     continue
                   endif
-                  assign collection_key = 'collection_' | append: i
-                  assign link_key = 'link_' | append: i
-                  assign image_key = 'image_' | append: i
-                  assign design_key = 'design_image_' | append: i
-                  assign card_collection = block.settings[collection_key]
-                  assign card_link = block.settings[link_key] | default: card_collection.url | default: link.url
-                  assign card_image = block.settings[image_key]
-                  assign card_design = block.settings[design_key] | strip
-                  assign colour_key = 'colour_' | append: i
-                  assign card_colour = block.settings[colour_key]
-                  if card_image == blank and card_design == blank
-                    assign card_image = card_collection.featured_image
-                  endif
+                  assign card_colour = card.settings.colour
+                  assign card_image = card.settings.image
+                  assign card_design = card.settings.design_image | strip
                 -%}
-                <li>
-                  <a href="{{ card_link }}" class="mega-card mega-card--goal"{% if card_colour != blank and card_colour != 'rgba(0,0,0,0)' %} style="--tile: {{ card_colour }};"{% endif %}>
-                    <span class="mega-card__media">
+                <li {{ card.shopify_attributes }}>
+                  <a href="{{ card.settings.link | default: all_href }}" class="mega-goal"{% if card_colour != blank and card_colour != 'rgba(0,0,0,0)' %} style="--tile: {{ card_colour }};"{% endif %}>
+                    <span class="mega-goal__media">
                       {%- if card_image != blank -%}
-                        {{ card_image | image_url: width: 640 | image_tag: loading: 'lazy', alt: '', widths: '320, 480, 640', sizes: '220px' }}
+                        {{ card_image | image_url: width: 640 | image_tag: loading: 'lazy', alt: '', widths: '320, 480, 640', sizes: goal_sizes }}
                       {%- elsif card_design != blank -%}
                         <img src="{{ card_design | asset_url }}" alt="" width="1000" height="1000" loading="lazy">
                       {%- endif -%}
                     </span>
-                    <span class="mega-card__footer">
-                      <span class="mega-card__title">{{ card_title | escape }}</span>
-                      <span class="mega-card__chip" aria-hidden="true">{% render 'icon', icon: 'arrow' %}</span>
+                    <span class="mega-goal__text">
+                      <span class="mega-goal__title">{{ card.settings.title | escape }}</span>
+                      {%- if card.settings.descriptor != blank -%}
+                        <span class="mega-goal__descriptor">{{ card.settings.descriptor | escape }}</span>
+                      {%- endif -%}
                     </span>
+                    <span class="mega-goal__chip" aria-hidden="true">{% render 'icon', icon: 'arrow' %}</span>
                   </a>
                 </li>
               {%- endfor -%}
@@ -214,4 +264,10 @@
       </div>
     {%- endfor -%}
   </div>
+
+  {%- if context == 'drawer' -%}
+    {{ shop_all }}
+  {%- else -%}
+    {{ quiz_card }}
+  {%- endif -%}
 </div>
