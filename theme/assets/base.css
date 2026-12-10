@@ -381,7 +381,6 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
 .mega-goal__chip .icon { width: 16px; height: 16px; transition: transform var(--dur-mid) var(--ease); }
 @media (hover: hover) {
   .mega-goal:hover .mega-goal__chip { background: var(--color-action-hover); }
-  .mega-goal:hover .mega-goal__media img { transform: scale(1.04); }
 }
 /* Small cards (five to a row, narrow desktops, phones): a smaller title, chip and inset, so a word like "wellness"
    still fits beside the chip */
@@ -414,8 +413,6 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
 .mega-card__chip { display: flex; flex: none; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--color-action); color: var(--color-action-inverse); transition: background-color var(--dur-mid) var(--ease); }
 .mega-card__chip .icon { width: 16px; height: 16px; transition: transform var(--dur-mid) var(--ease); }
 @media (hover: hover) {
-  .mega-card:hover .mega-card__media--cutouts img { transform: translateY(-4px); }
-  .mega-card:hover .mega-card__media--photo img { transform: scale(1.04); }
   .mega-card:hover .mega-card__chip { background: var(--color-action-hover); }
 }
 
@@ -630,3 +627,16 @@ html.menu-drawer-open { overflow: hidden; }
 .recipient__fields { display: grid; gap: var(--space-3); }
 .recipient__fields .field { margin: 0; }
 
+/* Card hover, after Huel's goal tiles: the picture grows to 110% and lifts by 5% of its height, over 0.3s on
+   Material's standard curve. On a cover photo that keeps the bottom edge in place. The arrow roll runs alongside. */
+.mega-card__media img, .mega-goal__media img, .range-tile__media > img, .article-card__image {
+  transform-origin: 50% 50%; transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@media (hover: hover) {
+  .mega-card:hover .mega-card__media img, .mega-goal:hover .mega-goal__media img, .range-tile:hover .range-tile__media > img, .article-card:hover .article-card__image {
+    transform: translateY(-5%) scale(1.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mega-card:hover .mega-card__media img, .mega-goal:hover .mega-goal__media img, .range-tile:hover .range-tile__media > img, .article-card:hover .article-card__image { transform: none; }
+}
