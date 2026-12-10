@@ -244,14 +244,14 @@
                       {%- if promo_image != blank -%}
                         {{ promo_image | image_url: width: 800 | image_tag: loading: 'lazy', alt: '', widths: '400, 600, 800', sizes: '320px' }}
                       {%- elsif promo_design != blank -%}
-                        <img src="{{ promo_design | asset_url }}" alt="" width="1000" height="1110" loading="lazy">
+                        <img src="{{ promo_design | asset_url }}" alt="" width="1000" height="1000" loading="lazy">
                       {%- endif -%}
                     </span>
                     {%- if promo_heading != blank -%}
                       <span class="mega-promo__heading">{{ promo_heading | escape }}</span>
                     {%- endif -%}
                     {%- if block.settings[button_key] != blank -%}
-                      <span class="button button--small button--inverse mega-promo__button">
+                      <span class="button button--small mega-promo__button">
                         <span>{{ block.settings[button_key] | escape }}</span>
                         <span class="button__chip">{% render 'icon', icon: 'arrow' %}</span>
                       </span>
