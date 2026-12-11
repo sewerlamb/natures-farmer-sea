@@ -19,7 +19,8 @@
           "type": "sibling_picker",
           "settings": {
             "label": "Choose your gel",
-            "save_property": true
+            "save_property": true,
+            "style": "dropdown"
           }
         },
         "text_QeMrtf": {
@@ -34,7 +35,9 @@
         },
         "buy_buttons": {
           "type": "buy_buttons",
-          "settings": {}
+          "settings": {
+            "picker_style": "dropdown"
+          }
         },
         "buy_buttons_adv": {
           "type": "advisory",
@@ -44,7 +47,8 @@
           "type": "icon_text",
           "settings": {
             "icon": "check",
-            "text": "<p>Pickup available at Natures Farmer Sea Warehouse</p><p>Usually ready in 24 hours</p>"
+            "text": "<p>Pickup available at Natures Farmer Sea Warehouse</p><p>Usually ready in 24 hours</p>",
+            "style": "panel"
           }
         },
         "description": {
@@ -73,25 +77,58 @@
             "heading": "How to Enjoy",
             "content": "<p>{{ product.metafields.custom.how_to_enjoy | metafield_tag }}</p>"
           }
+        },
+        "stock": {
+          "type": "inventory",
+          "settings": {
+            "show_in_stock": true
+          }
+        },
+        "delivery": {
+          "type": "shipping",
+          "settings": {
+            "icon": "truck",
+            "title": "Made fresh, shipped Monday to Thursday",
+            "link_label": "Delivery information",
+            "link": "/policies/shipping-policy"
+          }
+        },
+        "details_heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Product details"
+          }
+        },
+        "pairs": {
+          "type": "complementary",
+          "settings": {
+            "heading": "Pair it with",
+            "limit": 1
+          }
         }
       },
       "block_order": [
         "rating_AeRdFJ",
         "product_name_xkPbAa",
         "price",
+        "stock",
         "product_sibling_in6Jjz",
         "text_QeMrtf",
         "recharge_subscriptions_subscription_widget_v2_9zPaUF",
         "buy_buttons",
         "buy_buttons_adv",
         "icon_text_FLDfAE",
+        "delivery",
+        "details_heading",
         "description",
         "collapsible-row-1",
         "collapsible-row-0",
-        "collapsible_tab_BYAF97"
+        "collapsible_tab_BYAF97",
+        "pairs"
       ],
       "settings": {
-        "sticky_atc": true
+        "sticky_atc": true,
+        "gallery_layout": "stack"
       }
     },
     "1743934202e9e48d56": {
@@ -181,14 +218,62 @@
         "layout": "rail",
         "limit": 8
       }
+    },
+    "pdp_trust": {
+      "type": "multicolumn",
+      "blocks": {
+        "r1": {
+          "type": "column",
+          "settings": {
+            "icon": "truck",
+            "title": "Shipped <em>Monday to Thursday</em>",
+            "text": "<p>Made fresh to order and sent early in the week, so it never sits idle over the weekend.</p>",
+            "link_label": "Delivery information",
+            "link": "/policies/shipping-policy"
+          }
+        },
+        "r2": {
+          "type": "column",
+          "settings": {
+            "icon": "card",
+            "title": "<em>Secure</em> checkout",
+            "text": "<p>Pay with all major cards and digital wallets through Shopify's encrypted checkout.</p>",
+            "link_label": "Questions",
+            "link": "shopify://pages/faqs"
+          }
+        },
+        "r3": {
+          "type": "column",
+          "settings": {
+            "icon": "return",
+            "title": "Subscribe and <em>save</em>",
+            "text": "<p>Save 10% from your first order, 15% after your second and 20% after your fifth.</p>",
+            "link_label": "How it works",
+            "link": "shopify://pages/subscription"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "settings": {
+        "style": "cards",
+        "heading": "",
+        "text": "",
+        "image_style": "icon",
+        "scheme": "sand"
+      }
     }
   },
   "order": [
     "main",
-    "1743934202e9e48d56",
     "331e6fca_2947_4a19_89c5_9396be0d666a",
     "custom_liquid_Qnpr7J",
     "rich_text_cBiRGY",
-    "featured_collection_gitXG3"
+    "featured_collection_gitXG3",
+    "pdp_trust",
+    "1743934202e9e48d56"
   ]
 }

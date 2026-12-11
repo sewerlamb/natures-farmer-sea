@@ -19,7 +19,8 @@
           "type": "sibling_picker",
           "settings": {
             "label": "Choose your gel",
-            "save_property": true
+            "save_property": true,
+            "style": "dropdown"
           }
         },
         "recharge_subscriptions_subscription_widget_v2_9zPaUF": {
@@ -28,7 +29,9 @@
         },
         "buy_buttons": {
           "type": "buy_buttons",
-          "settings": {}
+          "settings": {
+            "picker_style": "dropdown"
+          }
         },
         "buy_buttons_adv": {
           "type": "advisory",
@@ -38,21 +41,24 @@
           "type": "icon_text",
           "settings": {
             "icon": "check",
-            "text": "<p>Your gel is made fresh to order with a healthy 4 week shelf life.</p>"
+            "text": "<p>Your gel is made fresh to order with a healthy 4 week shelf life.</p>",
+            "style": "panel"
           }
         },
         "icon_text_wLtjyR": {
           "type": "icon_text",
           "settings": {
             "icon": "check",
-            "text": "<p>Hand-crafted daily in Burleigh Heads.</p>"
+            "text": "<p>Hand-crafted daily in Burleigh Heads.</p>",
+            "style": "panel"
           }
         },
         "icon_text_FLDfAE": {
           "type": "icon_text",
           "settings": {
             "icon": "check",
-            "text": "<p>Pickup available at Natures Farmer Sea Warehouse. Usually ready in 24 hours.</p>"
+            "text": "<p>Pickup available at Natures Farmer Sea Warehouse. Usually ready in 24 hours.</p>",
+            "style": "panel"
           }
         },
         "text_jb3YBr": {
@@ -93,12 +99,41 @@
             "heading": "How to Enjoy",
             "content": "<p>{{ product.metafields.custom.how_to_enjoy | metafield_tag }}</p>"
           }
+        },
+        "stock": {
+          "type": "inventory",
+          "settings": {
+            "show_in_stock": true
+          }
+        },
+        "delivery": {
+          "type": "shipping",
+          "settings": {
+            "icon": "truck",
+            "title": "Made fresh, shipped Monday to Thursday",
+            "link_label": "Delivery information",
+            "link": "/policies/shipping-policy"
+          }
+        },
+        "details_heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Product details"
+          }
+        },
+        "pairs": {
+          "type": "complementary",
+          "settings": {
+            "heading": "Pair it with",
+            "limit": 1
+          }
         }
       },
       "block_order": [
         "rating_AeRdFJ",
         "product_name_xkPbAa",
         "price",
+        "stock",
         "product_sibling_in6Jjz",
         "recharge_subscriptions_subscription_widget_v2_9zPaUF",
         "buy_buttons",
@@ -108,13 +143,17 @@
         "icon_text_FLDfAE",
         "text_jb3YBr",
         "html_8fdHUB",
+        "delivery",
+        "details_heading",
         "description",
         "collapsible-row-1",
         "collapsible-row-0",
-        "collapsible_tab_BYAF97"
+        "collapsible_tab_BYAF97",
+        "pairs"
       ],
       "settings": {
-        "sticky_atc": true
+        "sticky_atc": true,
+        "gallery_layout": "stack"
       }
     },
     "promotion_banner_aYVQUa": {
@@ -210,7 +249,10 @@
       ],
       "settings": {
         "heading": "Ingredients We Use",
-        "use_product_faqs": false
+        "use_product_faqs": false,
+        "layout": "cards",
+        "scheme": "salt",
+        "open_first": true
       }
     },
     "custom_liquid_fczrLU": {
@@ -320,7 +362,10 @@
         "heading": "Frequently Asked Questions",
         "button_label": "View all",
         "button_link": "shopify://pages/faqs",
-        "use_product_faqs": false
+        "use_product_faqs": false,
+        "layout": "cards",
+        "scheme": "sand",
+        "open_first": true
       }
     },
     "1743934202e9e48d56": {
@@ -343,19 +388,371 @@
         "include_margins": true,
         "anchor": "Reviews"
       }
+    },
+    "pdp_trust": {
+      "type": "multicolumn",
+      "blocks": {
+        "r1": {
+          "type": "column",
+          "settings": {
+            "icon": "truck",
+            "title": "Shipped <em>Monday to Thursday</em>",
+            "text": "<p>Made fresh to order and sent early in the week, so it never sits idle over the weekend.</p>",
+            "link_label": "Delivery information",
+            "link": "/policies/shipping-policy"
+          }
+        },
+        "r2": {
+          "type": "column",
+          "settings": {
+            "icon": "card",
+            "title": "<em>Secure</em> checkout",
+            "text": "<p>Pay with all major cards and digital wallets through Shopify's encrypted checkout.</p>",
+            "link_label": "Questions",
+            "link": "shopify://pages/faqs"
+          }
+        },
+        "r3": {
+          "type": "column",
+          "settings": {
+            "icon": "return",
+            "title": "Subscribe and <em>save</em>",
+            "text": "<p>Save 10% from your first order, 15% after your second and 20% after your fifth.</p>",
+            "link_label": "How it works",
+            "link": "shopify://pages/subscription"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "settings": {
+        "style": "cards",
+        "heading": "",
+        "text": "",
+        "image_style": "icon",
+        "scheme": "sand"
+      }
+    },
+    "pdp_ticker": {
+      "type": "ticker",
+      "blocks": {
+        "t1": {
+          "type": "item",
+          "settings": {
+            "icon": "sparkle",
+            "text": "Made fresh to order"
+          }
+        },
+        "t2": {
+          "type": "item",
+          "settings": {
+            "icon": "pin",
+            "text": "Hand-crafted in Burleigh Heads"
+          }
+        },
+        "t3": {
+          "type": "item",
+          "settings": {
+            "icon": "wave",
+            "text": "Zero ocean taste"
+          }
+        },
+        "t4": {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "text": "Lab tested"
+          }
+        },
+        "t5": {
+          "type": "item",
+          "settings": {
+            "icon": "laurel",
+            "text": "5x award winning"
+          }
+        },
+        "t6": {
+          "type": "item",
+          "settings": {
+            "icon": "jar",
+            "text": "Recyclable glass jars"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "settings": {
+        "scheme": "deep",
+        "duration": 40
+      }
+    },
+    "pdp_wide": {
+      "type": "media-carousel",
+      "blocks": {
+        "w1": {
+          "type": "slide",
+          "settings": {
+            "design_image": "range-gels.jpg",
+            "alt": "A spoonful of sea moss gel",
+            "heading": "Made <em>fresh</em> to order",
+            "text": "Your gel is made fresh to order and hand-crafted daily in Burleigh Heads."
+          }
+        },
+        "w2": {
+          "type": "slide",
+          "settings": {
+            "design_image": "v7-hero-jars-rock.webp",
+            "alt": "Sea moss gel jars on a rock by the beach",
+            "heading": "<em>Zero</em> ocean taste",
+            "text": "From citrus to a unique floral blend, every gel carries subtle hints of all-natural botanicals and no ocean flavour."
+          }
+        },
+        "w3": {
+          "type": "slide",
+          "settings": {
+            "design_image": "v7-raw-sea-moss-sand.webp",
+            "alt": "Raw sea moss on the sand",
+            "heading": "<em>Ocean-harvested</em> sea moss",
+            "text": "From the pristine waters of St Lucia in the Caribbean, carefully washed and sun-dried before it becomes gel."
+          }
+        },
+        "w4": {
+          "type": "slide",
+          "settings": {
+            "design_image": "help-taster-pack.jpg",
+            "alt": "Three sea moss gel jars",
+            "heading": "Shipped <em>Monday to Thursday</em>",
+            "text": "So your jar never sits idle in transit over the weekend."
+          }
+        }
+      },
+      "block_order": [
+        "w1",
+        "w2",
+        "w3",
+        "w4"
+      ],
+      "settings": {
+        "style": "wide",
+        "eyebrow_icon": "sparkle",
+        "eyebrow": "Thoughtfully made",
+        "heading": "Every <em>spoonful</em> counts",
+        "text": "Real ingredients, made fresh to order and sent out the same week.",
+        "start": 2,
+        "scheme": "salt"
+      }
+    },
+    "pdp_showcase": {
+      "type": "feature-showcase",
+      "blocks": {
+        "f1": {
+          "type": "feature",
+          "settings": {
+            "icon": "leaf",
+            "title": "Ocean-harvested",
+            "text": "Sea moss from the pristine waters of St Lucia in the Caribbean."
+          }
+        },
+        "f2": {
+          "type": "feature",
+          "settings": {
+            "icon": "drop",
+            "title": "Alkaline filtered water",
+            "text": "Blended with alkaline filtered water for a smooth, gel-like texture."
+          }
+        },
+        "f3": {
+          "type": "feature",
+          "settings": {
+            "icon": "wave",
+            "title": "Zero ocean taste",
+            "text": "Subtle hints of all-natural botanicals, never a taste of the sea."
+          }
+        },
+        "f4": {
+          "type": "feature",
+          "settings": {
+            "icon": "shield",
+            "title": "Lab tested",
+            "text": "Tested for bacteria and heavy metals, with the reports online."
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ],
+      "settings": {
+        "heading": "<em>Made</em> down to the detail",
+        "text": "What goes into every jar, and what stays out of it.",
+        "use_product_jar": true,
+        "design_image": "v7-jar-og.webp",
+        "scheme": "sand"
+      }
+    },
+    "pdp_cards": {
+      "type": "media-carousel",
+      "blocks": {
+        "c1": {
+          "type": "slide",
+          "settings": {
+            "design_image": "v7-way-off-the-spoon.webp",
+            "alt": "Sea moss gel on a spoon",
+            "heading": "Straight off the <em>spoon</em>",
+            "text": "The quickest way: two tablespoons, any time of day."
+          }
+        },
+        "c2": {
+          "type": "slide",
+          "settings": {
+            "design_image": "v7-way-smoothie.webp",
+            "alt": "Sea moss gel in a smoothie",
+            "heading": "Blended into <em>smoothies</em>",
+            "text": "Stir a spoonful through your morning blend."
+          }
+        },
+        "c3": {
+          "type": "slide",
+          "settings": {
+            "design_image": "v7-way-water.webp",
+            "alt": "Sea moss gel in a glass of water",
+            "heading": "Stirred into <em>water</em>",
+            "text": "Mix it through a glass of water or juice."
+          }
+        },
+        "c4": {
+          "type": "slide",
+          "settings": {
+            "design_image": "v7-recipe-crumble.webp",
+            "alt": "Apple crumble made with sea moss gel",
+            "heading": "Baked into <em>breakfast</em>",
+            "text": "Try it in our apple crumble breakfast.",
+            "link_label": "Recipes",
+            "link": "shopify://blogs/recipes"
+          }
+        },
+        "c5": {
+          "type": "slide",
+          "settings": {
+            "design_image": "v7-recipe-roll-ups.webp",
+            "alt": "Fruit roll-ups made with sea moss gel",
+            "heading": "Made into <em>snacks</em>",
+            "text": "Dips, ice blocks, roll-ups: get creative and tag @naturesfarmersea."
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "settings": {
+        "style": "cards",
+        "eyebrow_icon": "heart",
+        "eyebrow": "Made for every day",
+        "heading": "<em>Built for</em> your routine",
+        "text": "We recommend two tablespoons a day. Here's how people enjoy theirs.",
+        "scheme": "salt"
+      }
+    },
+    "pdp_bento": {
+      "type": "bento-grid",
+      "blocks": {
+        "b1": {
+          "type": "tile",
+          "settings": {
+            "design_image": "help-taster-pack.jpg",
+            "image_style": "photo",
+            "heading": "Lab <em>tested</em>",
+            "text": "Tested for bacteria and heavy metals. See the reports.",
+            "link": "shopify://pages/lab-reports"
+          }
+        },
+        "b2": {
+          "type": "tile",
+          "settings": {
+            "design_image": "v7-raw-sea-moss-sand.webp",
+            "image_style": "photo",
+            "heading": "Trace <em>minerals</em>",
+            "text": "Independent lab testing confirms a diverse range of trace minerals, including iodine."
+          }
+        },
+        "b3": {
+          "type": "tile",
+          "settings": {
+            "design_image": "v7-jar-glow-state.webp",
+            "image_style": "cutout",
+            "heading": "<em>Recyclable</em> glass jars",
+            "text": "Every gel comes in a 100% recyclable glass jar, ready to reuse."
+          }
+        },
+        "b4": {
+          "type": "tile",
+          "settings": {
+            "design_image": "v7-jar-blue-tongue-wizard.webp",
+            "image_style": "cutout",
+            "heading": "<em>Compostable</em> mailers",
+            "text": "Australian-made recyclable boxes and home-compostable mailers.",
+            "link": "shopify://pages/sustainability"
+          }
+        },
+        "b5": {
+          "type": "tile",
+          "settings": {
+            "design_image": "v7-jar-green-warrior.webp",
+            "image_style": "cutout",
+            "heading": "<em>Nothing</em> artificial",
+            "text": "No fillers and nothing artificial, just the good stuff."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "settings": {
+        "badge_icon": "laurel",
+        "badge_strong": "5x",
+        "badge_text": "Award winning",
+        "heading": "<em>Small jars,</em> high standards",
+        "text": "People's Choice winner at the Naturally Good Awards 2024.",
+        "scheme": "sand"
+      }
     }
   },
   "order": [
     "main",
-    "promotion_banner_aYVQUa",
-    "custom_liquid_RMxNPx",
+    "pdp_ticker",
+    "pdp_wide",
     "faq_EBv1",
+    "pdp_showcase",
+    "pdp_cards",
+    "promotion_banner_aYVQUa",
     "custom_liquid_fczrLU",
     "promotion_banner_AGXF4J",
+    "video_T34icU",
+    "pdp_bento",
+    "custom_liquid_RMxNPx",
+    "1743934202e9e48d56",
+    "faq_rJgYrc",
     "featured_collection_gitXG3",
     "rich_text_cBiRGY",
-    "video_T34icU",
-    "faq_rJgYrc",
-    "1743934202e9e48d56"
+    "pdp_trust"
   ]
 }
