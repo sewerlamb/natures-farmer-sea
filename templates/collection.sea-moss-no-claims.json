@@ -49,8 +49,8 @@
         "promotion_block_xCcTxT"
       ],
       "settings": {
-        "products_per_page": 18,
-        "columns_desktop": "3",
+        "products_per_page": 24,
+        "columns_desktop": "4",
         "enable_filtering": true,
         "enable_sorting": true,
         "show_count": true
