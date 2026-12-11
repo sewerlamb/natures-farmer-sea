@@ -638,8 +638,8 @@
         "b1": {
           "type": "tile",
           "settings": {
-            "design_image": "help-taster-pack.jpg",
-            "image_style": "photo",
+            "design_image": "v7-four-jars.png",
+            "image_style": "cutout",
             "heading": "Lab <em>tested</em>",
             "text": "Tested for bacteria and heavy metals. See the reports.",
             "link": "shopify://pages/lab-reports"
