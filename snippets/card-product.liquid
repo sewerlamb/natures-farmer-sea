@@ -70,7 +70,22 @@
   </div>
 {%- else -%}
   <div class="card-product" data-product-card{% if tile_colour != blank %} style="--tile: {{ tile_colour }}"{% endif %}>
+    {%- liquid
+      assign extra_slides = 0
+      for media in card_product.media offset: 1
+        if media.preview_image != blank
+          assign extra_slides = extra_slides | plus: 1
+        endif
+      endfor
+      if hover_image != blank
+        assign extra_slides = extra_slides | plus: 1
+      endif
+    -%}
+    <card-slider class="card-product__top">
     <a href="{{ card_product.url }}" class="card-product__media" tabindex="-1" aria-hidden="true">
+      <span class="card-product__slider">
+        <span class="card-product__track" data-card-track>
+          <span class="card-product__slide">
       {%- if tile_image != blank -%}
         {% render 'image', image: tile_image, sizes: card_sizes, class: 'card-product__image', alt: '', priority: priority, widths: '240, 360, 480, 640' %}
       {%- elsif design_image != blank -%}
@@ -80,9 +95,21 @@
       {%- else -%}
         <span class="design-placeholder">{{ card_product.title | escape }}</span>
       {%- endif -%}
-      {%- if hover_image != blank -%}
-        {% render 'image', image: hover_image, sizes: card_sizes, class: 'card-product__image card-product__image--hover', alt: '', widths: '240, 360, 480, 640, 800' %}
-      {%- endif -%}
+          </span>
+          {%- comment -%}
+            The rest of the product's photos follow as slides, the hover image first. The first product image is
+            the packshot the card already shows, so it is skipped.
+          {%- endcomment -%}
+          {%- if hover_image != blank -%}
+            <span class="card-product__slide">{% render 'image', image: hover_image, sizes: card_sizes, class: 'card-product__image card-product__image--photo', alt: '', widths: '240, 360, 480, 640, 800' %}</span>
+          {%- endif -%}
+          {%- for media in card_product.media offset: 1 -%}
+            {%- if media.preview_image != blank -%}
+              <span class="card-product__slide">{% render 'image', image: media.preview_image, sizes: card_sizes, class: 'card-product__image card-product__image--photo', alt: '', widths: '240, 360, 480, 640, 800' %}</span>
+            {%- endif -%}
+          {%- endfor -%}
+        </span>
+      </span>
       <span class="card-product__badges">
         <span>
           {%- if card_product.available == false -%}
@@ -98,6 +125,17 @@
         {%- endif -%}
       </span>
     </a>
+    {%- if extra_slides > 0 -%}
+      <div class="card-product__arrows">
+        <button type="button" class="card-product__arrow card-product__arrow--prev" data-card-prev aria-label="{{ 'products.product.previous_image' | t }}">
+          <span class="card-product__arrow-icon">{% render 'icon', icon: 'arrow' %}</span>
+        </button>
+        <button type="button" class="card-product__arrow card-product__arrow--next" data-card-next aria-label="{{ 'products.product.next_image' | t }}">
+          <span class="card-product__arrow-icon">{% render 'icon', icon: 'arrow' %}</span>
+        </button>
+      </div>
+    {%- endif -%}
+    </card-slider>
 
     {%- liquid
       assign rating = card_product.metafields.reviews.rating.value

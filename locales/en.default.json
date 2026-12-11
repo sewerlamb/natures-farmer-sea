@@ -158,7 +158,9 @@
         "message": "Message (optional)",
         "send_on": "Send on (optional)"
       },
-      "tax_included": "Tax included."
+      "tax_included": "Tax included.",
+      "previous_image": "Previous image",
+      "next_image": "Next image"
     }
   },
   "cart": {

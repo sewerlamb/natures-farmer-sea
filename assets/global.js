@@ -802,6 +802,71 @@
   }
   customElements.define('slide-rail', SlideRail);
 
+  /* Product card image slider, after Highseller's cards: a looping row of the product's photos moved by two
+     arrows (no swiping, as there). The first and last slides are cloned onto the far ends so the row can keep
+     going in one direction; once it lands on a clone it jumps back to the real slide without animating. */
+  class CardSlider extends HTMLElement {
+    connectedCallback() {
+      if (this.track) return;
+      this.track = this.querySelector('[data-card-track]');
+      const slides = this.track ? [...this.track.children] : [];
+      if (slides.length < 2) return;
+      this.count = slides.length;
+      const head = slides[slides.length - 1].cloneNode(true);
+      const tail = slides[0].cloneNode(true);
+      [head, tail].forEach((clone) => clone.setAttribute('aria-hidden', 'true'));
+      this.track.prepend(head);
+      this.track.append(tail);
+      this.index = 1;
+      this.place(false);
+      this.querySelector('[data-card-prev]')?.addEventListener('click', (event) => this.go(-1, event.currentTarget));
+      this.querySelector('[data-card-next]')?.addEventListener('click', (event) => this.go(1, event.currentTarget));
+      this.track.addEventListener('transitionend', (event) => {
+        if (event.target !== this.track) return;
+        this.settle();
+      });
+      const warm = () => this.loadAround();
+      this.closest('.card-product')?.addEventListener('pointerenter', warm);
+      this.addEventListener('focusin', warm);
+    }
+    place(animate) {
+      this.track.classList.toggle('is-sliding', animate && !reducedMotion.matches);
+      this.track.style.transform = `translateX(${-100 * this.index}%)`;
+    }
+    settle() {
+      this.track.classList.remove('is-sliding');
+      if (this.index === 0 || this.index === this.count + 1) {
+        this.index = this.index === 0 ? this.count : 1;
+        this.place(false);
+      }
+      this.loadAround();
+    }
+    go(step, button) {
+      /* A click while the row is still on a clone (mid-animation) first snaps to the real slide. */
+      if (this.index === 0 || this.index === this.count + 1) {
+        this.settle();
+        this.track.getBoundingClientRect();
+      }
+      this.index += step;
+      this.place(true);
+      if (reducedMotion.matches) this.settle();
+      this.loadAround();
+      if (button) {
+        button.classList.remove('is-nudging');
+        void button.offsetWidth;
+        button.classList.add('is-nudging');
+        button.addEventListener('animationend', () => button.classList.remove('is-nudging'), { once: true });
+      }
+    }
+    /* Photos past the first are lazy and off to the side, so the browser would not fetch them until they slide
+       in; start the neighbours loading as soon as the card is hovered and after every move. */
+    loadAround() {
+      const slides = this.track.children;
+      [this.index - 1, this.index, this.index + 1].forEach((i) => slides[i]?.querySelector('img[loading="lazy"]')?.setAttribute('loading', 'eager'));
+    }
+  }
+  customElements.define('card-slider', CardSlider);
+
   /* Tabs: the heading is the filter. */
   class TabGroup extends HTMLElement {
     connectedCallback() {

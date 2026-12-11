@@ -212,8 +212,40 @@ li:has(> .card-product) { container-type: inline-size; }
 .card-product__media { position: relative; display: flex; align-items: center; justify-content: center; height: calc(calc(100 * var(--u)) - var(--cp-pad)); }
 .card-product__image { width: auto; max-width: 42%; height: 56%; object-fit: contain; transition: opacity var(--dur-mid) var(--ease); }
 .card-product__image--photo { width: 100%; max-width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-panel); }
-.card-product__image--hover { position: absolute; inset: 0; width: 100%; max-width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-panel); opacity: 0; }
-@media (hover: hover) { .card-product:hover .card-product__image--hover { opacity: 1; } }
+/* Image slider, after Highseller's cards. The product's photos sit in a looping row; the window runs to the card's
+   edges so a slide travels the full card width (500ms, like Swiper's default ease). The arrows wait just past the
+   card's edges and slide in over 450ms when the pointer is on the card; on touch screens they always show.
+   A click nudges the arrow's icon out one side and back in from the other. */
+.card-product { overflow: clip; }
+.card-product__top { display: block; position: relative; }
+.card-product__slider { position: absolute; top: 0; bottom: 0; left: calc(-1 * var(--cp-pad)); right: calc(-1 * var(--cp-pad)); overflow: hidden; }
+.card-product__track { display: flex; height: 100%; will-change: transform; }
+.card-product__track.is-sliding { transition: transform 500ms ease; }
+.card-product__slide { flex: 0 0 100%; display: flex; align-items: center; justify-content: center; min-width: 0; height: 100%; padding-inline: var(--cp-pad); }
+.card-product__badges { z-index: 1; }
+.card-product__arrows { --arrow: 24px; position: absolute; z-index: 2; top: calc(50% - var(--arrow) / 2); left: 0; right: 0; display: flex; justify-content: space-between; pointer-events: none; }
+.card-product__arrow {
+  position: relative; display: flex; align-items: center; justify-content: center; width: var(--arrow); height: var(--arrow); padding: 0; border: 0; border-radius: 50%;
+  background: rgb(102 102 102 / 50%); color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); cursor: pointer; pointer-events: auto; isolation: isolate;
+  will-change: transform; backface-visibility: hidden; transition: transform 450ms cubic-bezier(0.33, 0, 0.2, 1), opacity 300ms;
+}
+.card-product__arrow::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; }
+.card-product__arrow::before { content: ''; position: absolute; top: 50%; left: 50%; z-index: -1; width: 150%; aspect-ratio: 1; border-radius: 50%; background: rgb(102 102 102 / 40%); transform: translate(-50%, -50%) scale(0); transition: transform 500ms cubic-bezier(0.33, 1, 0.68, 1); }
+.card-product__arrow:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.card-product__arrow-icon { display: flex; width: 12px; height: 12px; overflow: hidden; }
+.card-product__arrow-icon .icon { flex: none; width: 12px; height: 12px; }
+.card-product__arrow--prev .icon { transform: rotate(180deg); }
+.card-product__arrow.is-nudging .icon { animation: card-arrow-nudge 500ms cubic-bezier(0.65, 0, 0.35, 1); }
+.card-product__arrow--prev.is-nudging .icon { animation-name: card-arrow-nudge-prev; }
+@keyframes card-arrow-nudge { 0% { transform: translateX(0); } 45% { transform: translateX(100%); } 45.01% { transform: translateX(-100%); } 100% { transform: translateX(0); } }
+@keyframes card-arrow-nudge-prev { 0% { transform: rotate(180deg) translateX(0); } 45% { transform: rotate(180deg) translateX(100%); } 45.01% { transform: rotate(180deg) translateX(-100%); } 100% { transform: rotate(180deg) translateX(0); } }
+@media (hover: hover) { .card-product__arrow:hover::before { transform: translate(-50%, -50%) scale(1); } }
+@media (pointer: fine) {
+  .card-product__arrow--prev { transform: translateX(calc(-100% - var(--cp-pad))); }
+  .card-product__arrow--next { transform: translateX(calc(100% + var(--cp-pad))); }
+  .card-product:hover .card-product__arrow, .card-product:has(:focus-visible) .card-product__arrow { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .card-product__track.is-sliding { transition: none; } .card-product__arrow.is-nudging .icon { animation: none; } }
 /* Badges sit in the corners, inset by the card padding */
 .card-product__badges { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: calc(1.6 * var(--u)); pointer-events: none; }
 /* Tags are small squared labels, as on Highseller's cards: dark for sale or sold out, white for the benefit */
