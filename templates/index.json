@@ -833,7 +833,8 @@
         "design_image_alt": "Ocean Fresh cleanser, Ocean Glow serum, Ocean Embrace moisturiser and Ocean Me Time gel mask packed in a tan leather bag on linen",
         "mobile_focus": 80,
         "width": "full",
-        "flush_top": true
+        "flush_top": true,
+        "text_colour": "light"
       }
     }
   },
