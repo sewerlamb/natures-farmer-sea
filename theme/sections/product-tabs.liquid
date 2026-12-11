@@ -52,7 +52,7 @@
         </div>
       {%- endfor -%}
       {%- if section.settings.show_footnote and settings.claims_footnote != blank -%}
-        <p class="caption text-secondary product-tabs__note">{{ settings.claims_footnote | escape }}</p>
+        <p class="caption text-secondary product-tabs__note">{{ settings.claims_footnote | remove: '^' | escape }}</p>
       {%- endif -%}
     </tab-group>
   </div>

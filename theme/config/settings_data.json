@@ -147,6 +147,7 @@
     "card_benefits": "hydration-hydrate-glow | drop: Electrolyte balance^ | sparkle: Collagen formation^\nsea-moss-gel-beauty-biome | sparkle: Healthy skin^ | leaf: Digestion support^\nsea-moss-gel-ginger-ninja-1 | bolt: Energy metabolism^ | heart: Healthy nervous system^\nsea-moss-gel-purple-butterfly-nz | focus: Cognitive function^ | heart: Thyroid processes^\nsea-moss-gel-green-warrior-nz | bolt: Natural energy^ | leaf: 90% RDI fibre per serve\nsea-moss-gel-the-og-nz | leaf: Digestion support^ | sparkle: Healthy skin^\nsea-moss-gel-blue-tongue-wizard-nz | bolt: Natural energy^ | shield: Immune support^\nsea-moss-gel-glow-state-nz | sparkle: Healthy skin^ | heart: Collagen formation^\nirish-sea-moss-capsules | leaf: 100% Irish moss, no fillers | check: Zero ocean taste",
     "color_surface_warm": "#F5F3F0",
     "card_background": "sand",
-    "color_surface": "#FFFFFF"
+    "color_surface": "#FFFFFF",
+    "card_show_rating": false
   }
 }
