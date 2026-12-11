@@ -642,7 +642,7 @@
         "b3": {
           "type": "tile",
           "settings": {
-            "design_image": "v7-jar-glow-state.webp",
+            "design_image": "v7-empty-glass-jar.png",
             "image_style": "cutout",
             "heading": "<em>Recyclable</em> glass jars",
             "text": "Every gel comes in a 100% recyclable glass jar, ready to reuse."
