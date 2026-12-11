@@ -129,7 +129,7 @@
         "limit": 4,
         "view_all_label": "",
         "badge_label": "Best seller",
-        "show_footnote": true
+        "show_footnote": false
       }
     },
     "offer": {
