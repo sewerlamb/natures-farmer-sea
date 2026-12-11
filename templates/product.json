@@ -225,7 +225,7 @@
       ],
       "settings": {
         "use_product_videos": true,
-        "card_style": "creator",
+        "card_style": "plain",
         "header_align": "center",
         "eyebrow_icon": "verified",
         "eyebrow": "Loved by our community"
