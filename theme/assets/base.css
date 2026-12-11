@@ -206,13 +206,14 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
 /* Tags are small squared labels, as on Highseller's cards: dark for sale or sold out, white for the benefit */
 .card-product__badges .pill { min-height: 26px; padding: 3px 10px; border-radius: 4px; font-size: 13px; }
 .card-product__badges .pill--surface { background: #fff; }
-.card-product__info { display: flex; flex-direction: column; gap: var(--space-4); flex: 1; }
-.card-product__heading { display: flex; flex-direction: column; gap: 4px; min-height: 96px; }
+.card-product__info { display: flex; flex-direction: column; gap: var(--space-4); }
+.card-product__heading { display: flex; flex-direction: column; gap: 4px; }
 .card-product__title { font-size: 20px; line-height: 1.2; letter-spacing: -0.12px; }
 /* Ruled list between the name and the price: rating and advisory note, each with a small icon */
-.card-product__facts { display: grid; align-content: start; gap: 8px; flex: 1; margin: 0; padding: var(--space-3) 0 0; list-style: none; border-top: 1px solid rgb(0 0 0 / 10%); }
-.card-product__fact { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; line-height: 1.4; }
-.card-product__fact .icon { flex: none; width: 16px; height: 16px; margin-top: 2px; }
+/* Spacing after Highseller's cards: the rules hug the list (14px above it, 12px below) and the rows sit tight */
+.card-product__facts { display: grid; align-content: start; gap: 4px; margin: 0; padding: 14px 0 12px; list-style: none; border-top: 1px solid rgb(0 0 0 / 10%); border-bottom: 1px solid rgb(0 0 0 / 10%); }
+.card-product__fact { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; line-height: 1.35; }
+.card-product__fact .icon { flex: none; width: 16px; height: 16px; margin-top: 1px; }
 .card-product__rating { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 14px; font-weight: 500; }
 .card-product__rating .icon { width: 14px; height: 14px; }
 .card-product__link { text-decoration: none; }
@@ -225,7 +226,24 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
 .card-product__benefit, .card-product__taste { font-size: 15px; line-height: 1.4; margin: 0; color: var(--color-text-secondary); }
 .card-product__taste { color: var(--color-text-secondary); font-size: 14px; }
 .card-product__advisory { font-size: 14px; font-weight: 500; color: var(--color-text); }
-.card-product__buy { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: var(--space-3); border-top: 1px solid rgb(0 0 0 / 10%); font-weight: 500; }
+.card-product__buy { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; font-weight: 500; }
+/* In a product grid, each card's image, name, list and price share rows with its neighbours, so both rules
+   line up across the row while hugging the text (CSS subgrid). Rails that scroll sideways on phones only do
+   this once they become a grid on desktop. A promo tile in a collection grid spans the same four rows. */
+@supports (grid-template-rows: subgrid) {
+  :is(.collection__grid, .featured-collection .grid) > li:has(> .card-product) { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+  :is(.collection__grid, .featured-collection .grid) > li > .card-product { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; row-gap: var(--space-4); }
+  :is(.collection__grid, .featured-collection .grid) > li > .card-product > .card-product__info { display: contents; }
+  .collection__grid > .promo-tile { grid-row: span 4; }
+  @media (min-width: 1024px) {
+    .product-tabs__rail > li:has(> .card-product) { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+    .product-tabs__rail > li > .card-product { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; row-gap: var(--space-4); }
+    .product-tabs__rail > li > .card-product > .card-product__info { display: contents; }
+  }
+  :is(.collection__grid, .featured-collection .grid) > li > .card-product .card-product__buy { align-self: end; }
+  @media (min-width: 1024px) { .product-tabs__rail > li > .card-product .card-product__buy { align-self: end; } }
+}
+
 @media (min-width: 1024px) {
   .card-product { padding: var(--space-5); }
   .card-product__title { font-size: 22px; }
