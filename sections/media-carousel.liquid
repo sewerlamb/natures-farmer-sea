@@ -1,7 +1,7 @@
 {%- comment -%}
   Image carousel with words on the pictures, after Highseller's product page. Two looks:
   - Wide: one big landscape slide centred, its neighbours peeking in at the screen edges.
-  - Cards: portrait cards from the page margin, running off the right edge.
+  - Cards: portrait cards starting at the page margin, running edge to edge of the screen when scrolled.
   Round arrows and dots sit under the track (slide-rail in global.js). Swipe and scroll work without JavaScript.
   Each slide takes an uploaded image, or a theme asset file until one is picked.
 {%- endcomment -%}
@@ -66,9 +66,9 @@
   .media-carousel--wide .media-carousel__track { --slide: 86vw; padding-inline: calc((100vw - var(--slide)) / 2); scroll-padding-inline: calc((100vw - var(--slide)) / 2); }
   .media-carousel--wide .media-carousel__slide { width: var(--slide); aspect-ratio: 4 / 5; scroll-snap-align: center; }
 
-  /* Cards: from the page margin, off the right edge */
+  /* Cards: start in line with the page margin, then run edge to edge of the screen as you scroll */
   .media-carousel--cards .media-carousel__rail { container-type: inline-size; }
-  .media-carousel--cards .media-carousel__track { margin-right: calc((100% - 100vw) / 2); padding-right: var(--margin); }
+  .media-carousel--cards .media-carousel__track { --bleed: calc((100vw - 100cqw) / 2); margin-inline: calc(var(--bleed) * -1); padding-inline: var(--bleed); scroll-padding-inline: var(--bleed); }
   .media-carousel--cards .media-carousel__slide { width: 80cqw; aspect-ratio: 3 / 4; }
 
   @media (min-width: 768px) {
