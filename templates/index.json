@@ -293,6 +293,7 @@
     },
     "hydrate_moments": {
       "type": "multicolumn",
+      "disabled": true,
       "blocks": {
         "c1": {
           "type": "column",
@@ -358,6 +359,7 @@
     },
     "hydrate_details": {
       "type": "image-with-text",
+      "disabled": true,
       "blocks": {
         "d1": {
           "type": "detail",
