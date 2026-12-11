@@ -1,6 +1,7 @@
 {%- comment -%}
-  Product card used by every range. Matches the V7 card: the whole card is tinted, the jar sits
-  at the bottom of the image area, then benefit pill, short name, rating, claim, note, price and add.
+  Product card used by every range. Laid out after Highseller's bestseller cards, in NFS colours: the
+  whole card is tinted; a sale or sold-out tag top left and the benefit tag top right; the product small
+  and centred; name and claim; a ruled list of rating and advisory note; then price and add.
   Accepts: card_product (required), sizes, priority, heading_tag (default h3), show_badge, badge_label.
   Data: custom.tile_colour, custom.tile_image, custom.hover_image, custom.taste,
         custom.selling_proposition, custom.primary_benefit, custom.advisory_note.
@@ -80,37 +81,53 @@
         {% render 'image', image: hover_image, sizes: card_sizes, class: 'card-product__image card-product__image--hover', alt: '', widths: '240, 360, 480, 640, 800' %}
       {%- endif -%}
       <span class="card-product__badges">
-        {%- if card_product.available == false -%}
-          <span class="pill pill--inverse">{{ settings.card_sold_out_label | escape }}</span>
-        {%- elsif card_product.compare_at_price > card_product.price -%}
-          <span class="pill pill--inverse">{{ settings.card_sale_label | escape }}</span>
-        {%- elsif show_badge and badge_label != blank -%}
-          <span class="pill pill--inverse">{{ badge_label | escape }}</span>
+        <span>
+          {%- if card_product.available == false -%}
+            <span class="pill pill--inverse">{{ settings.card_sold_out_label | escape }}</span>
+          {%- elsif card_product.compare_at_price > card_product.price -%}
+            <span class="pill pill--inverse">{{ settings.card_sale_label | escape }}</span>
+          {%- elsif show_badge and badge_label != blank -%}
+            <span class="pill pill--inverse">{{ badge_label | escape }}</span>
+          {%- endif -%}
+        </span>
+        {%- if pill != blank -%}
+          <span class="pill pill--surface">{{ pill | escape }}</span>
         {%- endif -%}
       </span>
     </a>
 
+    {%- liquid
+      assign rating = card_product.metafields.reviews.rating.value
+      assign rating_count = card_product.metafields.reviews.rating_count.value | default: 0
+      assign show_rating_row = false
+      if settings.card_show_rating and rating != blank and rating_count > 0
+        assign show_rating_row = true
+      endif
+      assign note = card_product.metafields.custom.advisory_note.value | default: design_note
+    -%}
     <div class="card-product__info">
-      {%- if pill != blank -%}
-        <span class="pill pill--surface">{{ pill | escape }}</span>
-      {%- endif -%}
-      <{{ tag }} class="card-product__title">
-        <a href="{{ card_product.url }}" class="card-product__link">{{ title | escape }}</a>
-      </{{ tag }}>
-      {%- if settings.card_show_rating -%}
-        {% render 'rating', product: card_product %}
-      {%- endif -%}
-      {%- if settings.card_show_taste and taste != blank -%}
-        <p class="card-product__taste">{{ taste | escape }}</p>
-      {%- endif -%}
-      {%- if settings.card_show_benefit and benefit_line != blank -%}
-        <p class="card-product__benefit">{{ benefit_line | escape }}</p>
-      {%- endif -%}
-      {%- if card_product.metafields.custom.advisory_note.value != blank -%}
-        {% render 'advisory', product: card_product, class: 'card-product__advisory' %}
-      {%- elsif design_note != blank -%}
-        <p class="advisory card-product__advisory">{{ design_note | escape }}</p>
-      {%- endif -%}
+      <div class="card-product__heading">
+        <{{ tag }} class="card-product__title">
+          <a href="{{ card_product.url }}" class="card-product__link">{{ title | escape }}</a>
+        </{{ tag }}>
+        {%- if settings.card_show_benefit and benefit_line != blank -%}
+          <p class="card-product__benefit">{{ benefit_line | escape }}</p>
+        {%- endif -%}
+        {%- if settings.card_show_taste and taste != blank -%}
+          <p class="card-product__taste">{{ taste | escape }}</p>
+        {%- endif -%}
+      </div>
+      <ul class="card-product__facts" role="list">
+          {%- if show_rating_row -%}
+            {%- assign rating_value = rating.rating | round: 1 -%}
+            <li class="card-product__fact" role="img" aria-label="{{ 'products.product.rating_label' | t: rating: rating_value, max: rating.scale_max, count: rating_count }}">
+              {% render 'icon', icon: 'star' %}<span aria-hidden="true">{{ rating_value }} ({{ rating_count }} reviews)</span>
+            </li>
+          {%- endif -%}
+          {%- if note != blank -%}
+            <li class="card-product__fact card-product__fact--note">{% render 'icon', icon: 'info' %}<span>{{ note | escape }}</span></li>
+          {%- endif -%}
+      </ul>
     </div>
 
     <div class="card-product__buy">
