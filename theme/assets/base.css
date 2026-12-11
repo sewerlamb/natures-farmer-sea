@@ -193,60 +193,88 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
 .rating__stars { letter-spacing: 1px; background: linear-gradient(90deg, currentColor var(--rating), rgb(128 128 128 / 35%) var(--rating)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .rating__text { color: var(--color-text-secondary); }
 
-/* Product card (V7): the whole card takes the product's tint. */
-.card-product { display: flex; flex-direction: column; gap: var(--space-4); height: 100%; padding: var(--space-4); border-radius: 12px; background: var(--tile, var(--color-surface-cool)); }
-/* Packshots sit small and centred, with plenty of space around them (after Highseller's bestseller grid:
-   the product takes about 55% of the height and no more than 42% of the width) */
-.card-product__media { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1; }
+/* Product card (V7): the whole card takes the product's tint (or sand, per Theme settings).
+   Sizes and spacing follow Highseller's bestseller cards and scale with the card's own width: the list item
+   holding the card is a size container, so calc(1 * var(--u)) is 1% of the card's width. Floors keep text readable on
+   small cards: 12px for the name, 10px for body text. At a 366px card these land on Highseller's tokens:
+   24px padding, 14px name, 14px subtitle, 12px list text on a 22px pitch, 16px gaps between groups. */
+li:has(> .card-product) { container-type: inline-size; }
+.card-product {
+  --u: 1cqw;
+  --cp-pad: max(12px, calc(6.5 * var(--u)));
+  --cp-group: calc(4.4 * var(--u));
+  --cp-body: max(10px, calc(3.3 * var(--u)));
+  --cp-sub: max(10px, calc(3.85 * var(--u)));
+  position: relative; display: flex; flex-direction: column; gap: 0; height: 100%; padding: var(--cp-pad); border-radius: 12px; background: var(--tile, var(--color-surface-cool));
+}
+/* The image area runs from the top of the card to one card-width down; the name starts one padding below
+   it (about 1.07x the card width from the top). Packshots sit centred at about half that height. */
+.card-product__media { position: relative; display: flex; align-items: center; justify-content: center; height: calc(calc(100 * var(--u)) - var(--cp-pad)); }
 .card-product__image { width: auto; max-width: 42%; height: 56%; object-fit: contain; transition: opacity var(--dur-mid) var(--ease); }
 .card-product__image--photo { width: 100%; max-width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-panel); }
 .card-product__image--hover { position: absolute; inset: 0; width: 100%; max-width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-panel); opacity: 0; }
 @media (hover: hover) { .card-product:hover .card-product__image--hover { opacity: 1; } }
-.card-product__badges { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; pointer-events: none; }
+/* Badges sit in the corners, inset by the card padding */
+.card-product__badges { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: calc(1.6 * var(--u)); pointer-events: none; }
 /* Tags are small squared labels, as on Highseller's cards: dark for sale or sold out, white for the benefit */
-.card-product__badges .pill { min-height: 26px; padding: 3px 10px; border-radius: 4px; font-size: 13px; }
+.card-product__badges .pill { min-height: max(20px, calc(6.5 * var(--u))); padding: calc(1.1 * var(--u)) calc(3.3 * var(--u)); border-radius: 4px; font-size: var(--cp-body); line-height: 1; }
 .card-product__badges .pill--surface { background: #fff; }
-.card-product__info { display: flex; flex-direction: column; gap: var(--space-4); }
-.card-product__heading { display: flex; flex-direction: column; gap: 4px; }
-.card-product__title { font-size: 20px; line-height: 1.2; letter-spacing: -0.12px; }
-/* Ruled list between the name and the price: rating and advisory note, each with a small icon */
-/* Spacing after Highseller's cards: the rules hug the list (14px above it, 12px below) and the rows sit tight */
-.card-product__facts { display: grid; align-content: start; gap: 4px; margin: 0; padding: 14px 0 12px; list-style: none; border-top: 1px solid rgb(0 0 0 / 10%); border-bottom: 1px solid rgb(0 0 0 / 10%); }
-.card-product__fact { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; line-height: 1.35; }
-.card-product__fact .icon { flex: none; width: 16px; height: 16px; margin-top: 1px; }
-.card-product__rating { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 14px; font-weight: 500; }
-.card-product__rating .icon { width: 14px; height: 14px; }
+.card-product__info { display: flex; flex-direction: column; gap: 0; flex: 1; }
+.card-product__heading { display: flex; flex-direction: column; gap: calc(1.1 * var(--u)); padding: var(--cp-pad) 0 var(--cp-group); }
+.card-product__title { font-size: max(12px, calc(4.2 * var(--u))); line-height: 1.2; font-weight: 500; letter-spacing: 0; }
+/* Ruled list between the name and the price: benefits and advisory note, each with a small icon.
+   The rules hug the list: about calc(3.3 * var(--u)) above the first row and below the last, rows on a calc(6 * var(--u)) pitch. */
+.card-product__facts { display: grid; align-content: start; gap: calc(1.1 * var(--u)); margin: 0 0 var(--cp-group); padding: calc(3.3 * var(--u)) 0; list-style: none; border-top: 1px solid rgb(0 0 0 / 10%); border-bottom: 1px solid rgb(0 0 0 / 10%); }
+.card-product__fact { display: flex; align-items: flex-start; gap: calc(1.6 * var(--u)); font-size: var(--cp-body); line-height: 1.5; }
+.card-product__fact .icon { flex: none; width: max(12px, calc(4.4 * var(--u))); height: max(12px, calc(4.4 * var(--u))); margin-top: calc((1.5em - max(12px, calc(4.4 * var(--u)))) / 2); }
+.card-product__rating { display: flex; align-items: center; gap: calc(1.6 * var(--u)); margin: 0; font-size: var(--cp-sub); line-height: 1.5; font-weight: 500; }
+.card-product__rating .icon { width: 1em; height: 1em; }
 .card-product__link { text-decoration: none; }
 .card-product__link::after { content: ''; position: absolute; inset: 0; }
-.card-product { position: relative; }
 .card-product__buy, .card-product .chip-button, .card-product__form { position: relative; z-index: 1; }
 .card-product__link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .card-product .rating { font-weight: 500; }
 .card-product .rating__text { color: inherit; }
-.card-product__benefit, .card-product__taste { font-size: 15px; line-height: 1.4; margin: 0; color: var(--color-text-secondary); }
-.card-product__taste { color: var(--color-text-secondary); font-size: 14px; }
-.card-product__advisory { font-size: 14px; font-weight: 500; color: var(--color-text); }
-.card-product__buy { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; font-weight: 500; }
+.card-product__benefit, .card-product__taste { font-size: var(--cp-sub); line-height: 1.5; margin: 0; color: var(--color-text-secondary); }
+.card-product__advisory { font-weight: 500; color: var(--color-text); }
+/* Price and add button: the button shrinks to about calc(10 * var(--u)) and stays centred on the price line */
+.card-product__buy { display: flex; align-items: center; justify-content: space-between; gap: calc(3.3 * var(--u)); margin-top: auto; font-size: var(--cp-sub); line-height: 1.2; font-weight: 500; }
+.card-product__buy .price, .card-product__buy .price * { font-size: inherit; line-height: inherit; }
+.card-product__buy .chip-button { width: max(28px, calc(10 * var(--u))); height: max(28px, calc(10 * var(--u))); }
+.card-product__buy .chip-button .icon { width: 50%; height: 50%; }
 /* In a product grid, each card's image, name, list and price share rows with its neighbours, so both rules
-   line up across the row while hugging the text (CSS subgrid). Rails that scroll sideways on phones only do
-   this once they become a grid on desktop. A promo tile in a collection grid spans the same four rows. */
+   and the price line up across the row while hugging the text (CSS subgrid). Rails that scroll sideways on
+   phones only do this once they become a grid on desktop. A promo tile in a collection grid spans the same
+   four rows. Spacing between the rows comes from the padding and margins above, not from row gaps. */
 @supports (grid-template-rows: subgrid) {
-  :is(.collection__grid, .featured-collection .grid) > li:has(> .card-product) { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
-  :is(.collection__grid, .featured-collection .grid) > li > .card-product { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; row-gap: var(--space-4); }
+  /* A size container can't pass rows through to a subgrid, so here the grid itself is the container and
+     --u is worked out from its width, column count and gutter. */
+  :is(.collection__grid, .featured-collection .grid) { container-type: inline-size; --cols: 2; }
+  :is(.collection__grid, .featured-collection .grid) > li:has(> .card-product) { container-type: normal; display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+  :is(.collection__grid, .featured-collection .grid) > li > .card-product { --u: calc((100cqw - (var(--cols) - 1) * var(--gutter)) / var(--cols) / 100); display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; row-gap: 0; }
   :is(.collection__grid, .featured-collection .grid) > li > .card-product > .card-product__info { display: contents; }
-  .collection__grid > .promo-tile { grid-row: span 4; }
-  @media (min-width: 1024px) {
-    .product-tabs__rail > li:has(> .card-product) { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
-    .product-tabs__rail > li > .card-product { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; row-gap: var(--space-4); }
-    .product-tabs__rail > li > .card-product > .card-product__info { display: contents; }
-  }
   :is(.collection__grid, .featured-collection .grid) > li > .card-product .card-product__buy { align-self: end; }
-  @media (min-width: 1024px) { .product-tabs__rail > li > .card-product .card-product__buy { align-self: end; } }
-}
-
-@media (min-width: 1024px) {
-  .card-product { padding: var(--space-5); }
-  .card-product__title { font-size: 22px; }
+  .collection__grid > .promo-tile { grid-row: span 4; }
+  @media (min-width: 768px) { :is(.collection__grid, .featured-collection .grid) { --cols: 3; } }
+  @media (min-width: 1024px) {
+    :is(.collection__grid, .featured-collection .grid) { --cols: 4; }
+    .collection__grid.collection__grid--3, .featured-collection .grid.grid--3 { --cols: 3; }
+    .featured-collection .grid.featured-collection__grid { --cols: 2; }
+  }
+  /* Swipe rails of cards become a one-row grid that still scrolls sideways, so cards line up there too.
+     Columns match the rail's item widths (78% on phones, a third on tablets, a quarter on desktop); --card-w
+     is the same width in container units, for the card's own sizing. */
+  .rail:has(> li > .card-product) { --card-w: 78cqw; container-type: inline-size; display: grid; grid-auto-flow: column; grid-template-rows: repeat(4, auto); grid-auto-columns: 78%; row-gap: 0; }
+  .rail > li:has(> .card-product) { container-type: normal; display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+  .rail > li > .card-product { --u: calc(var(--card-w) / 100); display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; row-gap: 0; }
+  .rail > li > .card-product > .card-product__info { display: contents; }
+  .rail > li > .card-product .card-product__buy { align-self: end; }
+  @media (min-width: 768px) { .rail:has(> li > .card-product) { --card-w: calc((100cqw - var(--gutter) * 2) / 3); grid-auto-columns: calc((100% - var(--gutter) * 2) / 3); } }
+  @media (min-width: 1024px) {
+    .rail:has(> li > .card-product) { --card-w: calc((100cqw - var(--gutter) * 3) / 4); grid-auto-columns: calc((100% - var(--gutter) * 3) / 4); }
+    /* The homepage tabs stop scrolling on desktop: four to a row, wrapping onto new rows */
+    .rail.product-tabs__rail:has(> li > .card-product) { grid-auto-flow: row; grid-template-rows: none; grid-auto-rows: auto; }
+  }
 }
 .placeholder-svg { width: 100%; height: 100%; background: var(--color-surface-cool); fill: var(--color-text-secondary); }
 /* Empty slot, drawn like the V7 placeholders until an image is added. */
