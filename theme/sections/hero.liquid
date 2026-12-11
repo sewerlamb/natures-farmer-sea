@@ -87,7 +87,7 @@
               {%- endif -%}
             </div>
             {%- if block.settings.show_stars and review_rating != blank -%}
-              <div class="hero__proof" role="img" aria-label="Rated {{ review_rating }} out of 5 from {{ review_count }} reviews" style="--star-colour: {{ section.settings.star_colour }};">
+              <div class="hero__proof" role="img" aria-label="Rated {{ review_rating }} out of 5 from {{ review_count }} reviews"{% if section.settings.star_colour != blank and section.settings.star_colour.alpha != 0.0 %} style="--star-colour: {{ section.settings.star_colour }};"{% endif %}>
                 <span class="hero__rating" aria-hidden="true">
                   <span class="hero__stars">{%- for i in (1..5) -%}{% render 'icon', icon: 'star' %}{%- endfor -%}</span>
                   <span class="hero__score">{{ review_rating }}</span>
@@ -133,7 +133,7 @@
   /* Review proof: two fixed-height lines, so nothing shifts when the numbers render */
   .hero__proof { display: grid; gap: 2px; font-size: 14px; line-height: 20px; }
   .hero__rating { display: flex; align-items: center; gap: 6px; height: 20px; font-weight: 500; }
-  .hero__stars { display: flex; gap: 1px; color: var(--star-colour, #C8A75A); }
+  .hero__stars { display: flex; gap: 1px; color: var(--star-colour, currentColor); }
   .hero__stars .icon { width: 14px; height: 14px; }
   .hero__count { height: 20px; color: var(--color-text-secondary); }
   .hero__slide--light .hero__count { color: var(--color-text-inverse-secondary); }
@@ -182,7 +182,7 @@
     { "type": "header", "content": "Review proof" },
     { "type": "text", "id": "rating", "label": "Rating", "default": "4.8", "info": "Used when Judge.me's shop-wide rating isn't available." },
     { "type": "text", "id": "review_count", "label": "Review count", "default": "10,000+", "info": "Used when Judge.me's shop-wide count isn't available." },
-    { "type": "color", "id": "star_colour", "label": "Star colour", "default": "#C8A75A" },
+    { "type": "color", "id": "star_colour", "label": "Star colour", "info": "Leave empty for the text colour (Deep Sea)." },
     { "type": "text", "id": "label", "label": "Accessible name", "default": "Welcome" },
     { "type": "select", "id": "layout", "label": "Width", "default": "full", "options": [{ "value": "full", "label": "Full width" }, { "value": "inset", "label": "Inset card" }] },
     { "type": "select", "id": "height", "label": "Height", "default": "screen", "options": [{ "value": "screen", "label": "Tall, photo cropped to fill" }, { "value": "fit", "label": "Fit the photo" }], "info": "Fit the photo uses the first slide's proportions on desktop. Phones show the words first, then a crop from the right of the photo." },
