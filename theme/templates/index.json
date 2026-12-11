@@ -235,44 +235,52 @@
           "type": "coming_soon",
           "settings": {
             "name": "Ocean Glow",
+            "design_image": "skin-ocean-glow.webp",
             "pill": "Serum",
-            "line": "Sea moss serum · 30 mL",
-            "colour": "#DDE8EA"
+            "line": "Sea moss facial serum · 60 mL",
+            "benefit_1": "drop: Hydrates skin",
+            "benefit_2": "sparkle: Plumps skin"
           }
         },
         "fresh": {
           "type": "coming_soon",
           "settings": {
             "name": "Ocean Fresh",
+            "design_image": "skin-ocean-fresh.webp",
             "pill": "Cleanser",
-            "line": "Sea moss cleanser · 150 mL",
-            "colour": "#DDE8EA"
+            "line": "Sea moss hydrating facial cleanser · 160 mL",
+            "benefit_1": "leaf: Gently cleanses",
+            "benefit_2": "drop: Hydrates skin"
           }
         },
-        "dew": {
+        "embrace": {
           "type": "coming_soon",
           "settings": {
-            "name": "Ocean Dew",
+            "name": "Ocean Embrace",
+            "design_image": "skin-ocean-embrace.webp",
             "pill": "Moisturiser",
-            "line": "Sea moss moisturiser · 50 mL",
-            "colour": "#DDE8EA"
+            "line": "Sea moss daily moisturiser · 60 g",
+            "benefit_1": "drop: Hydrates skin",
+            "benefit_2": "sparkle: Softens skin"
           }
         },
-        "calm": {
+        "me_time": {
           "type": "coming_soon",
           "settings": {
-            "name": "Ocean Calm",
+            "name": "Ocean Me Time",
+            "design_image": "skin-ocean-me-time.webp",
             "pill": "Gel mask",
-            "line": "Sea moss gel face mask · 75 mL",
-            "colour": "#DDE8EA"
+            "line": "Sea moss gel mask · 120 g",
+            "benefit_1": "drop: Hydrates skin",
+            "benefit_2": "sparkle: Refreshes skin"
           }
         }
       },
       "block_order": [
         "glow",
         "fresh",
-        "dew",
-        "calm"
+        "embrace",
+        "me_time"
       ]
     },
     "capsules": {
