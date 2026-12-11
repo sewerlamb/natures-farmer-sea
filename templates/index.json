@@ -16,25 +16,10 @@
             "text_colour": "dark",
             "design_image_size": "2172x724"
           }
-        },
-        "hydrate": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/Web_Banners.webp",
-            "image_mobile": "shopify://shop_images/Mobile_Hydration_Banner-4.webp",
-            "heading": "Hydrate & Glow",
-            "text": "Essential minerals, collagen amino acids and Vitamin C to support hydration and collagen formation.",
-            "button_label": "Shop Hydrate & Glow",
-            "button_link": "shopify://collections/hydration",
-            "show_stars": false,
-            "proof": "",
-            "text_colour": "light"
-          }
         }
       },
       "block_order": [
-        "main",
-        "hydrate"
+        "main"
       ],
       "settings": {
         "main_heading": true,
