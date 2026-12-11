@@ -719,7 +719,7 @@
         "owned": {
           "type": "item",
           "settings": {
-            "icon": "pin",
+            "icon": "australia",
             "label": "Australian Owned"
           }
         }
