@@ -53,7 +53,7 @@ BENTO = {"type": "bento-grid", "blocks": {
     "b4": {"type": "tile", "settings": {"design_image": "v7-jar-blue-tongue-wizard.webp", "image_style": "cutout", "heading": "<em>Compostable</em> mailers", "text": "Australian-made recyclable boxes and home-compostable mailers.", "link": "shopify://pages/sustainability"}},
     "b5": {"type": "tile", "settings": {"design_image": "v7-jar-green-warrior.webp", "image_style": "cutout", "heading": "<em>Nothing</em> artificial", "text": "No fillers and nothing artificial, just the good stuff."}}},
     "block_order": ["b1", "b2", "b3", "b4", "b5"],
-    "settings": {"badge_icon": "laurel", "badge_strong": "5x", "badge_text": "Award winning", "heading": "<em>Small jars,</em> high standards", "text": "People's Choice winner at the Naturally Good Awards 2024.", "scheme": "sand"}}
+    "settings": {"badge_icon": "laurel", "badge_strong": "5x", "badge_text": "award winning", "heading": "<em>Small jars,</em> high standards", "text": "People's Choice winner at the Naturally Good Awards 2024.", "scheme": "sand"}}
 
 TRUST = {"type": "multicolumn", "blocks": {
     "r1": {"type": "column", "settings": {"icon": "truck", "title": "Shipped <em>Monday to Thursday</em>", "text": "<p>Made fresh to order and sent early in the week, so it never sits idle over the weekend.</p>", "link_label": "Delivery information", "link": "/policies/shipping-policy"}},
