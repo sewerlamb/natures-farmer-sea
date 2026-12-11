@@ -633,8 +633,8 @@
         "b2": {
           "type": "tile",
           "settings": {
-            "design_image": "v7-raw-sea-moss-sand.webp",
-            "image_style": "photo",
+            "design_image": "v7-raw-sea-moss-cluster.png",
+            "image_style": "cutout",
             "heading": "Trace <em>minerals</em>",
             "text": "Independent lab testing confirms a diverse range of trace minerals, including iodine."
           }
