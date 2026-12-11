@@ -41,7 +41,7 @@
     <p>The bundle banner's countdown has ended, so the section is hidden on the store. Change the end date or the offer type to show it again.</p>
   </div>
 {%- elsif hide_section == false -%}
-<section class="section bundle-banner-section">
+<section class="section bundle-banner-section{% if section.settings.flush_top %} section--flush-top{% endif %}">
   <bundle-banner
     class="bundle-banner bundle-banner--{{ section.settings.width }}{% if timed %} is-timed{% endif %}"
     {% if timed %}data-end="{{ end_iso }}" data-when-ended="{{ section.settings.when_ended }}"{% endif %}
@@ -146,8 +146,7 @@
   /* Wide screens: the whole photo at its own proportions, so the bag never slides under the words.
      The words sit on the open linen on the left, the countdown at the bottom right. */
   @media (min-width: 1280px) {
-    .bundle-banner__card { display: flex; align-items: flex-end; }
-    .bundle-banner__card::before { content: ''; display: block; width: 0; padding-bottom: 37.5%; }
+    .bundle-banner__card { display: flex; align-items: flex-end; aspect-ratio: 8 / 3; }
     .bundle-banner__media { position: absolute; inset: 0; aspect-ratio: auto; }
     .bundle-banner__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(244 236 225 / 80%) 0%, rgb(244 236 225 / 55%) 26%, rgb(244 236 225 / 0%) 40%); }
     .bundle-banner__media img { object-position: 50% 50%; }
@@ -164,6 +163,15 @@
     .bundle-banner__timer { grid-template-columns: repeat(4, 72px); }
     .bundle-banner__unit { padding: 14px 6px 12px; }
     .bundle-banner__value { font-size: 32px; }
+  }
+
+  /* Full width: the band runs edge to edge; the words and the countdown line up with the page's content,
+     pulled in on very wide screens so the words stay on the linen. Very wide screens crop the photo's top and bottom. */
+  @media (min-width: 1280px) {
+    .bundle-banner--full { --band-inset: clamp(var(--margin), calc((100vw - var(--page-width)) / 2 + var(--margin)), max(var(--margin), 12vw)); }
+    .bundle-banner--full .bundle-banner__card { max-height: 760px; }
+    .bundle-banner--full .bundle-banner__body { padding-inline: var(--band-inset); }
+    .bundle-banner--full .bundle-banner__timer { right: var(--band-inset); bottom: var(--space-7); }
   }
 {% endstylesheet %}
 
@@ -262,7 +270,8 @@
     {
       "type": "select", "id": "width", "label": "Width", "default": "page",
       "options": [{ "value": "page", "label": "Inset card" }, { "value": "full", "label": "Full width" }]
-    }
+    },
+    { "type": "checkbox", "id": "flush_top", "label": "Remove the space above", "default": false, "info": "Sits the banner closer to the section above." }
   ],
   "presets": [{ "name": "Bundle banner" }]
 }
