@@ -8,6 +8,26 @@
     assign size_parts = first.settings.design_image_size | split: 'x'
     assign hero_ratio = size_parts[0] | times: 1.0 | divided_by: size_parts[1]
   endif
+
+  # Review proof: Judge.me's live shop-wide rating and count when it provides them, else the section settings
+  assign review_rating = section.settings.rating
+  assign review_count = section.settings.review_count
+  assign live_rating = shop.metafields.judgeme.all_reviews_rating.value | default: shop.metafields.judgeme.all_reviews_rating
+  assign live_count = shop.metafields.judgeme.all_reviews_count.value | default: shop.metafields.judgeme.all_reviews_count
+  if live_rating != blank and live_count != blank
+    assign live_count_number = live_count | times: 1
+    if live_count_number > 0
+      assign review_rating = live_rating | times: 1.0 | round: 1
+      # The exact count with a thousands comma, for example 1,284
+      if live_count_number >= 1000
+        assign thousands = live_count_number | divided_by: 1000
+        assign remainder = live_count_number | modulo: 1000 | plus: 1000 | append: '' | slice: 1, 3
+        assign review_count = thousands | append: ',' | append: remainder
+      else
+        assign review_count = live_count_number
+      endif
+    endif
+  endif
 -%}
 <section class="hero hero--{{ section.settings.layout }} hero--height-{{ section.settings.height | default: 'screen' }}" style="--hero-ratio: {{ hero_ratio }};" aria-label="{{ section.settings.label | escape }}">
   <div class="hero__rail{% if section.blocks.size > 1 %} hero__rail--multi{% endif %}">
@@ -54,21 +74,30 @@
           {%- if block.settings.text != blank -%}
             <p class="hero__text">{{ block.settings.text | escape | newline_to_br }}</p>
           {%- endif -%}
-          <div class="hero__actions">
-            {%- if block.settings.button_label != blank -%}
-              <a href="{{ block.settings.button_link }}" class="button{% if block.settings.text_colour == 'light' %} button--inverse{% endif %}">
-                <span>{{ block.settings.button_label | escape }}</span>
-              </a>
-            {%- endif -%}
-            {%- if block.settings.button_2_label != blank -%}
-              <a href="{{ block.settings.button_2_link }}" class="button button--outline">{{ block.settings.button_2_label | escape }}</a>
+          {%- comment -%} The button and the review proof sit side by side; phones stack them. {%- endcomment -%}
+          <div class="hero__cta">
+            <div class="hero__actions">
+              {%- if block.settings.button_label != blank -%}
+                <a href="{{ block.settings.button_link }}" class="button{% if block.settings.text_colour == 'light' %} button--inverse{% endif %}">
+                  <span>{{ block.settings.button_label | escape }}</span>
+                </a>
+              {%- endif -%}
+              {%- if block.settings.button_2_label != blank -%}
+                <a href="{{ block.settings.button_2_link }}" class="button button--outline">{{ block.settings.button_2_label | escape }}</a>
+              {%- endif -%}
+            </div>
+            {%- if block.settings.show_stars and review_rating != blank -%}
+              <div class="hero__proof" role="img" aria-label="Rated {{ review_rating }} out of 5 from {{ review_count }} reviews" style="--star-colour: {{ section.settings.star_colour }};">
+                <span class="hero__rating" aria-hidden="true">
+                  <span class="hero__stars">{%- for i in (1..5) -%}{% render 'icon', icon: 'star' %}{%- endfor -%}</span>
+                  <span class="hero__score">{{ review_rating }}</span>
+                </span>
+                <span class="hero__count" aria-hidden="true">{{ review_count }} verified reviews</span>
+              </div>
             {%- endif -%}
           </div>
           {%- if block.settings.proof != blank -%}
-            <p class="hero__proof">
-              {%- if block.settings.show_stars -%}<span class="hero__stars" aria-hidden="true">★★★★★</span>{%- endif -%}
-              {{ block.settings.proof | escape }}
-            </p>
+            <p class="hero__note">{{ block.settings.proof | escape }}</p>
           {%- endif -%}
         </div>
       </div>
@@ -98,9 +127,21 @@
   .hero__heading { max-width: 560px; }
   .hero__heading em, .section em { font-style: italic; }
   .hero__text { max-width: 560px; margin: 0; font-size: 18px; line-height: 1.3; letter-spacing: -0.2px; }
-  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
-  .hero__proof { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; font-weight: 500; margin: var(--space-2) 0 0; }
-  .hero__stars { letter-spacing: 2px; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  /* 32px from the heading to the button row (16px grid gap plus 16px here) */
+  .hero__cta { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; margin-top: var(--space-4); }
+  /* Review proof: two fixed-height lines, so nothing shifts when the numbers render */
+  .hero__proof { display: grid; gap: 2px; font-size: 14px; line-height: 20px; }
+  .hero__rating { display: flex; align-items: center; gap: 6px; height: 20px; font-weight: 500; }
+  .hero__stars { display: flex; gap: 1px; color: var(--star-colour, #C8A75A); }
+  .hero__stars .icon { width: 14px; height: 14px; }
+  .hero__count { height: 20px; color: var(--color-text-secondary); }
+  .hero__slide--light .hero__count { color: var(--color-text-inverse-secondary); }
+  .hero__note { margin: 0; font-size: 14px; }
+  @media (min-width: 768px) {
+    .hero__cta { flex-direction: row; align-items: center; gap: 20px; }
+    .hero__heading { line-height: 1.05; letter-spacing: -0.01em; font-size: 41px; }
+  }
   @media (min-width: 1024px) {
     .hero__slide { min-height: clamp(640px, 56.25vw, 900px); }
     .hero__slide--light { min-height: 720px; align-items: center; }
@@ -124,8 +165,11 @@
     .hero--height-fit .hero__slide, .hero--height-fit .hero__slide--light { min-height: auto; aspect-ratio: var(--hero-ratio); align-items: center; }
     .hero--height-fit .hero__slide--dark .hero__media img { object-position: 50% 50%; }
     .hero--height-fit .hero__slide .hero__content, .hero--height-fit .hero__slide--dark .hero__content { padding-block: var(--space-6); }
-    .hero--height-fit .hero__heading { max-width: min(560px, 32vw); font-size: clamp(32px, 3vw, 56px); }
-    .hero--height-fit .hero__proof { max-width: calc(37vw - var(--margin) - 16px); }
+    /* The words line up with the nav's first link: the header card's edge, its 16px inner padding and the
+       link's 14px padding. A column of at most 520px, centred top to bottom; the heading is 15% smaller. */
+    .hero--height-fit .hero__slide .hero__content { max-width: none; margin: 0; padding-inline: calc(max(var(--margin), (100% - var(--page-width)) / 2) + 30px) var(--margin); }
+    .hero--height-fit .hero__content > * { max-width: min(520px, 36vw); }
+    .hero--height-fit .hero__heading { font-size: clamp(27px, 2.55vw, 48px); }
   }
 {% endstylesheet %}
 
@@ -135,6 +179,10 @@
   "tag": "div",
   "max_blocks": 4,
   "settings": [
+    { "type": "header", "content": "Review proof" },
+    { "type": "text", "id": "rating", "label": "Rating", "default": "4.8", "info": "Used when Judge.me's shop-wide rating isn't available." },
+    { "type": "text", "id": "review_count", "label": "Review count", "default": "10,000+", "info": "Used when Judge.me's shop-wide count isn't available." },
+    { "type": "color", "id": "star_colour", "label": "Star colour", "default": "#C8A75A" },
     { "type": "text", "id": "label", "label": "Accessible name", "default": "Welcome" },
     { "type": "select", "id": "layout", "label": "Width", "default": "full", "options": [{ "value": "full", "label": "Full width" }, { "value": "inset", "label": "Inset card" }] },
     { "type": "select", "id": "height", "label": "Height", "default": "screen", "options": [{ "value": "screen", "label": "Tall, photo cropped to fill" }, { "value": "fit", "label": "Fit the photo" }], "info": "Fit the photo uses the first slide's proportions on desktop. Phones show the words first, then a crop from the right of the photo." },
@@ -158,8 +206,8 @@
         { "type": "url", "id": "button_link", "label": "Button link" },
         { "type": "text", "id": "button_2_label", "label": "Second button label" },
         { "type": "url", "id": "button_2_link", "label": "Second button link" },
-        { "type": "checkbox", "id": "show_stars", "label": "Show stars before the proof line", "default": true },
-        { "type": "text", "id": "proof", "label": "Proof line", "default": "[Review count] verified reviews" }
+        { "type": "checkbox", "id": "show_stars", "label": "Show the review rating beside the button", "default": true },
+        { "type": "text", "id": "proof", "label": "Extra line under the button", "info": "Optional. The rating and review count come from the section's Review proof settings." }
       ]
     }
   ],
