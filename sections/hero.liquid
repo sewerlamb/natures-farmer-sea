@@ -134,7 +134,9 @@
   .hero__proof { display: grid; gap: 2px; font-size: 14px; line-height: 20px; }
   .hero__rating { display: flex; align-items: center; gap: 6px; height: 20px; font-weight: 500; }
   .hero__stars { display: flex; gap: 1px; color: var(--star-colour, currentColor); }
-  .hero__stars .icon { width: 14px; height: 14px; }
+  .hero__stars .icon { width: 16px; height: 16px; }
+  /* A five-point star's centre of mass sits about 0.6px below its box's middle at 16px; drop the score to meet it */
+  .hero__score { position: relative; top: 0.5px; }
   .hero__count { height: 20px; color: var(--color-text-secondary); }
   .hero__slide--light .hero__count { color: var(--color-text-inverse-secondary); }
   .hero__note { margin: 0; font-size: 14px; }
