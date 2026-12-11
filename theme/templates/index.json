@@ -804,6 +804,28 @@
         "text": "We recommend two tablespoons a day. Here's how people enjoy theirs.",
         "scheme": "salt"
       }
+    },
+    "skincare_bundle": {
+      "type": "bundle-banner",
+      "settings": {
+        "mode": "showcase",
+        "eyebrow": "The skincare bundle",
+        "heading": "Your whole routine, <em>in one bag</em>",
+        "text": "Cleanser, serum, moisturiser and gel mask, all made with sea moss. Four everyday essentials, morning to night, together in one bundle.",
+        "button_label": "Shop the bundle",
+        "button_link": "shopify://collections/all",
+        "timed_eyebrow": "Limited-time offer",
+        "timed_text": "All four sea moss essentials, together for less. Your full routine, morning to night, in one bundle, for a short time only.",
+        "end_date": "2026-12-31",
+        "end_time": "23:59",
+        "timezone": "+11:00",
+        "when_ended": "showcase",
+        "timer_label": "Offer ends in",
+        "design_image": "bundle-skincare-bag.webp",
+        "design_image_alt": "Ocean Fresh cleanser, Ocean Glow serum, Ocean Embrace moisturiser and Ocean Me Time gel mask packed in a tan leather bag on linen",
+        "mobile_focus": 80,
+        "width": "page"
+      }
     }
   },
   "order": [
@@ -814,6 +836,7 @@
     "offer",
     "headline",
     "skincare",
+    "skincare_bundle",
     "capsules",
     "hydrate_moments",
     "hydrate_details",
