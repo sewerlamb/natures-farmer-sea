@@ -211,17 +211,19 @@ li:has(> .card-product) { container-type: inline-size; }
    it (about 1.07x the card width from the top). Packshots sit centred at about half that height. */
 .card-product__media { position: relative; display: flex; align-items: center; justify-content: center; height: calc(calc(100 * var(--u)) - var(--cp-pad)); }
 .card-product__image { width: auto; max-width: 42%; height: 56%; object-fit: contain; transition: opacity var(--dur-mid) var(--ease); }
-.card-product__image--photo { width: 100%; max-width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-panel); }
+.card-product__image--photo { width: 100%; max-width: 100%; height: 100%; object-fit: cover; }
 /* Image slider, after Highseller's cards. The product's photos sit in a looping row; the window runs to the card's
-   edges so a slide travels the full card width (500ms, like Swiper's default ease). The arrows wait just past the
+   top and side edges so a slide travels the full card width and photos fill the top of the card (500ms, like Swiper's default ease). The arrows wait just past the
    card's edges and slide in over 450ms when the pointer is on the card; on touch screens they always show.
    A click nudges the arrow's icon out one side and back in from the other. */
 .card-product { overflow: clip; }
 .card-product__top { display: block; position: relative; }
-.card-product__slider { position: absolute; top: 0; bottom: 0; left: calc(-1 * var(--cp-pad)); right: calc(-1 * var(--cp-pad)); overflow: hidden; }
+.card-product__slider { position: absolute; top: calc(-1 * var(--cp-pad)); bottom: 0; left: calc(-1 * var(--cp-pad)); right: calc(-1 * var(--cp-pad)); overflow: hidden; }
 .card-product__track { display: flex; height: 100%; will-change: transform; }
 .card-product__track.is-sliding { transition: transform 500ms ease; }
-.card-product__slide { flex: 0 0 100%; display: flex; align-items: center; justify-content: center; min-width: 0; height: 100%; padding-inline: var(--cp-pad); }
+.card-product__slide { flex: 0 0 100%; display: flex; align-items: center; justify-content: center; min-width: 0; height: 100%; padding: var(--cp-pad) var(--cp-pad) 0; }
+/* Photos run edge to edge across the top of the card, square-cornered apart from the card's own corners, as on Highseller. */
+.card-product__slide:has(> .card-product__image--photo) { padding: 0; }
 .card-product__badges { z-index: 1; }
 .card-product__arrows { --arrow: 24px; position: absolute; z-index: 2; top: calc(50% - var(--arrow) / 2); left: 0; right: 0; display: flex; justify-content: space-between; pointer-events: none; }
 .card-product__arrow {
