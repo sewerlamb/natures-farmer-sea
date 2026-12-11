@@ -26,7 +26,7 @@ p { margin: 0 0 1em; }
 p:last-child { margin-bottom: 0; }
 [hidden] { display: none !important; }
 dialog { padding: 0; border: 0; color: inherit; max-width: none; max-height: none; }
-dialog::backdrop { background: rgb(11 55 75 / 45%); }
+dialog::backdrop { background: var(--scrim, rgb(16 36 50 / 55%)); }
 summary { cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 
@@ -306,7 +306,7 @@ li:has(> .card-product) { container-type: inline-size; }
 .header--overlap { margin-bottom: calc(var(--header-height) * -1); }
 /* Floating card: only over the home page hero, and only until the page scrolls */
 .header--overlap:not(.is-scrolled) { --sheet-radius: 10px; }
-.header__scrim { position: fixed; inset: 0; background: rgb(16 36 50 / 55%); opacity: 0; pointer-events: none; transition: opacity var(--mega-speed) var(--mega-ease); }
+.header__scrim { position: fixed; inset: 0; background: var(--scrim); opacity: 0; pointer-events: none; transition: opacity var(--mega-speed) var(--mega-ease); }
 .header.is-open .header__scrim { opacity: 1; pointer-events: auto; }
 .header__bar { position: relative; top: 0; height: var(--header-height); margin-inline: 0; border-radius: 0; background: #fff; color: #000; border-bottom: 1px solid rgb(0 0 0 / 8%); }
 .header.is-scrolled .header__bar { box-shadow: 0 4px 18px rgb(0 0 0 / 10%); }

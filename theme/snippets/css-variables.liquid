@@ -35,6 +35,8 @@
     --color-border: {{ settings.color_border }};
     --color-error: {{ settings.color_error }};
     --shadow-overlay: 0 16px 48px rgb({{ settings.color_surface_inverse.red }} {{ settings.color_surface_inverse.green }} {{ settings.color_surface_inverse.blue }} / 18%);
+    /* One dark scrim behind every overlay: nav menu, drawers, dialogs */
+    --scrim: rgb(16 36 50 / 55%);
 
     --page-width: {{ settings.page_width }}px;
     --chat-offset: {{ settings.chat_offset }}px;

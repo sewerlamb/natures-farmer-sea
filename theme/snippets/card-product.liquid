@@ -1,7 +1,7 @@
 {%- comment -%}
   Product card used by every range. Laid out after Highseller's bestseller cards, in NFS colours: the
   whole card is tinted; a sale or sold-out tag top left and the benefit tag top right; the product small
-  and centred; name and claim; a ruled list of rating and advisory note; then price and add.
+  and centred; name and claim; a ruled list of benefits; then price and add.
   Accepts: card_product (required), sizes, priority, heading_tag (default h3), show_badge, badge_label.
   Data: custom.tile_colour, custom.tile_image, custom.hover_image, custom.taste,
         custom.selling_proposition, custom.primary_benefit, custom.advisory_note.
@@ -147,9 +147,7 @@
               <li class="card-product__fact">{% render 'icon', icon: row_icon %}<span>{{ row_text | escape }}</span></li>
             {%- endif -%}
           {%- endfor -%}
-          {%- if note != blank -%}
-            <li class="card-product__fact card-product__fact--note">{% render 'icon', icon: 'info' %}<span>{{ note | escape }}</span></li>
-          {%- endif -%}
+          {%- comment -%} The advisory note (such as pregnancy) shows on the product page, not on cards. {%- endcomment -%}
       </ul>
     </div>
 
