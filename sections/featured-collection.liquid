@@ -33,15 +33,56 @@
           {%- else -%}
             {%- if section.blocks.size > 0 -%}
               {%- for block in section.blocks -%}
+                {%- liquid
+                  assign card_link = block.settings.link | default: section.settings.button_link
+                  assign card_colour = block.settings.colour
+                  if settings.card_background == 'sand'
+                    assign card_colour = 'var(--color-surface-warm)'
+                  endif
+                -%}
                 <li {{ block.shopify_attributes }}>
-                  <div class="card-product"{% if block.settings.colour != blank %} style="--tile: {{ block.settings.colour }}"{% endif %}>
-                    <div class="card-product__media"><span class="design-placeholder">[{{ block.settings.name | escape }} product photo]</span></div>
-                    <div class="card-product__info">
-                      {%- if block.settings.pill != blank -%}<span class="pill pill--surface">{{ block.settings.pill | escape }}</span>{%- endif -%}
-                      <h3 class="card-product__title">{{ block.settings.name | escape }}</h3>
-                      {%- if block.settings.line != blank -%}<p class="card-product__benefit">{{ block.settings.line | escape }}</p>{%- endif -%}
+                  <div class="card-product"{% if card_colour != blank %} style="--tile: {{ card_colour }}"{% endif %}>
+                    <div class="card-product__media">
+                      {%- if block.settings.image != blank -%}
+                        {% render 'image', image: block.settings.image, sizes: '(min-width: 1024px) 25vw, 50vw', class: 'card-product__image', alt: '', widths: '240, 360, 480, 640' %}
+                      {%- elsif block.settings.design_image != blank -%}
+                        <img src="{{ block.settings.design_image | asset_url }}" alt="" width="456" height="800" class="card-product__image" loading="lazy">
+                      {%- else -%}
+                        <span class="design-placeholder">[{{ block.settings.name | escape }} product photo]</span>
+                      {%- endif -%}
+                      <span class="card-product__badges">
+                        <span></span>
+                        {%- if block.settings.pill != blank -%}<span class="pill pill--surface">{{ block.settings.pill | escape }}</span>{%- endif -%}
+                      </span>
                     </div>
-                    <div class="card-product__buy"><span>[Price]</span></div>
+                    <div class="card-product__info">
+                      <div class="card-product__heading">
+                        <h3 class="card-product__title">
+                          {%- if card_link != blank -%}
+                            <a href="{{ card_link }}" class="card-product__link">{{ block.settings.name | escape }}</a>
+                          {%- else -%}
+                            {{ block.settings.name | escape }}
+                          {%- endif -%}
+                        </h3>
+                        {%- if block.settings.line != blank -%}<p class="card-product__benefit">{{ block.settings.line | escape }}</p>{%- endif -%}
+                      </div>
+                      <ul class="card-product__facts" role="list">
+                        {%- assign rows = block.settings.benefit_1 | append: '||' | append: block.settings.benefit_2 | split: '||' -%}
+                        {%- for row in rows -%}
+                          {%- assign row_icon = row | split: ':' | first | strip -%}
+                          {%- assign row_text = row | remove_first: row_icon | remove_first: ':' | strip -%}
+                          {%- if row_text != blank -%}
+                            <li class="card-product__fact">{% render 'icon', icon: row_icon %}<span>{{ row_text | escape }}</span></li>
+                          {%- endif -%}
+                        {%- endfor -%}
+                      </ul>
+                    </div>
+                    <div class="card-product__buy">
+                      <span>{{ block.settings.price | default: '[Price]' | escape }}</span>
+                      {%- if card_link != blank -%}
+                        <a href="{{ card_link }}" class="chip-button" aria-label="Shop {{ block.settings.name | escape }}">{% render 'icon', icon: 'plus' %}</a>
+                      {%- endif -%}
+                    </div>
                   </div>
                 </li>
               {%- endfor -%}
@@ -99,9 +140,15 @@
       "settings": [
         { "type": "paragraph", "content": "Shows only while the collection is empty, so a new range can be previewed before its products exist." },
         { "type": "text", "id": "name", "label": "Product name", "default": "Product name" },
-        { "type": "text", "id": "pill", "label": "Pill" },
+        { "type": "image_picker", "id": "image", "label": "Packshot", "info": "A cut-out on a transparent background works best." },
+        { "type": "text", "id": "design_image", "label": "Theme asset packshot", "info": "File name in the theme's assets, used until a packshot is picked above." },
+        { "type": "text", "id": "pill", "label": "Tag", "info": "Shows top right." },
         { "type": "text", "id": "line", "label": "Short line" },
-        { "type": "color", "id": "colour", "label": "Card colour" }
+        { "type": "text", "id": "benefit_1", "label": "Benefit 1", "info": "icon: text, for example drop: Hydrates skin. Icons: drop, sparkle, leaf, heart, bolt, shield, check." },
+        { "type": "text", "id": "benefit_2", "label": "Benefit 2" },
+        { "type": "text", "id": "price", "label": "Price", "info": "Shows [Price] until filled in." },
+        { "type": "url", "id": "link", "label": "Link", "info": "Falls back to the section's button link." },
+        { "type": "color", "id": "colour", "label": "Card colour", "info": "Ignored when Theme settings > Product cards uses the sand background." }
       ]
     }
   ],
