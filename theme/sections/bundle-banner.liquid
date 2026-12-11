@@ -43,7 +43,7 @@
 {%- elsif hide_section == false -%}
 <section class="section bundle-banner-section{% if section.settings.flush_top %} section--flush-top{% endif %}">
   <bundle-banner
-    class="bundle-banner bundle-banner--{{ section.settings.width }}{% if timed %} is-timed{% endif %}"
+    class="bundle-banner bundle-banner--{{ section.settings.width }} bundle-banner--text-{{ section.settings.text_colour }}{% if timed %} is-timed{% endif %}"
     {% if timed %}data-end="{{ end_iso }}" data-when-ended="{{ section.settings.when_ended }}"{% endif %}
     style="--bundle-focus: {{ section.settings.mobile_focus }}%;"
   >
@@ -171,6 +171,11 @@
     .bundle-banner--full .bundle-banner__card { max-height: 760px; }
     .bundle-banner--full .bundle-banner__body { padding-inline: var(--band-inset); }
     .bundle-banner--full .bundle-banner__timer { right: var(--band-inset); bottom: var(--space-7); }
+
+    /* White words on the photo, with a white button; the countdown boxes keep their own colours */
+    .bundle-banner--text-light .bundle-banner__content { color: var(--color-text-inverse); }
+    .bundle-banner--text-light .bundle-banner__button { background: var(--color-action-inverse); color: var(--color-surface-inverse); }
+    .bundle-banner--text-light .bundle-banner__button:hover { background: var(--color-surface-cool); }
   }
 {% endstylesheet %}
 
@@ -269,6 +274,11 @@
     {
       "type": "select", "id": "width", "label": "Width", "default": "page",
       "options": [{ "value": "page", "label": "Inset card" }, { "value": "full", "label": "Full width" }]
+    },
+    {
+      "type": "select", "id": "text_colour", "label": "Text colour on the photo", "default": "dark",
+      "options": [{ "value": "dark", "label": "Deep Sea" }, { "value": "light", "label": "White" }],
+      "info": "Applies on wide screens, where the words sit on the photo. Smaller screens put the words below the photo in Deep Sea."
     },
     { "type": "checkbox", "id": "flush_top", "label": "Remove the space above", "default": false, "info": "Sits the banner closer to the section above." }
   ],
