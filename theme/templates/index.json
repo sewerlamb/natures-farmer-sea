@@ -705,7 +705,7 @@
         "award": {
           "type": "item",
           "settings": {
-            "icon": "laurel",
+            "icon": "trophy",
             "label": "People's Choice winner, Naturally Good Awards 2024"
           }
         },
