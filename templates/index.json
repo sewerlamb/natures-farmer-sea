@@ -818,7 +818,7 @@
       "settings": {
         "mode": "showcase",
         "eyebrow": "The skincare bundle",
-        "heading": "Your whole routine, <em>in one bag</em>",
+        "heading": "Your whole routine, <em>from the sea</em>",
         "text": "Cleanser, serum, moisturiser and gel mask, all made with sea moss. Four everyday essentials, morning to night, together in one bundle.",
         "button_label": "Shop the bundle",
         "button_link": "shopify://collections/all",
@@ -829,9 +829,9 @@
         "timezone": "+11:00",
         "when_ended": "showcase",
         "timer_label": "Offer ends in",
-        "design_image": "bundle-skincare-bag.webp",
-        "design_image_alt": "Ocean Embrace moisturiser, Ocean Me Time gel mask, Ocean Fresh cleanser and Ocean Glow serum in a canvas tote on the sand, with sunglasses and a striped towel",
-        "mobile_focus": 80,
+        "design_image": "bundle-skincare-rockpool.webp",
+        "design_image_alt": "Ocean Fresh cleanser, Ocean Glow serum, Ocean Me Time gel mask and Ocean Embrace moisturiser on a wet rock beside a rock pool, with a folded towel",
+        "mobile_focus": 95,
         "width": "full",
         "flush_top": true,
         "text_colour": "light"
