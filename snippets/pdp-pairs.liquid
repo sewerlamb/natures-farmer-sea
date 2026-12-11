@@ -1,0 +1,39 @@
+{%- comment -%}
+  "Pair it with" cards in the product page's buy column. Accepts: block, section, product.
+  Uses the block's picked products, or Shopify's complementary products (Search & Discovery app): those
+  arrive when this section is rendered through the recommendations URL, which the page fetches after load.
+{%- endcomment -%}
+  {%- liquid
+    assign pairs = block.settings.products
+    assign auto_pairs = false
+    if pairs == blank
+      assign auto_pairs = true
+      if recommendations.performed and recommendations.products_count > 0
+        assign pairs = recommendations.products
+      endif
+    endif
+  -%}
+  <div class="pdp__b pdp__pairs" data-pairs="{{ block.id }}"{% if auto_pairs and recommendations.performed != true %} data-pairs-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ block.settings.limit }}&intent=complementary" hidden{% endif %} {{ block.shopify_attributes }}>
+    {%- if pairs != blank and pairs.size > 0 -%}
+      {%- if block.settings.heading != blank -%}<h2 class="pdp__subheading">{{ block.settings.heading | escape }}</h2>{%- endif -%}
+      <ul class="pdp__pairs-list" role="list">
+        {%- for pair in pairs limit: block.settings.limit -%}
+          {%- if pair.id == product.id -%}{%- continue -%}{%- endif -%}
+          <li>
+            <a href="{{ pair.url }}" class="pdp__pair">
+              <span class="pdp__pair-media" {% if pair.metafields.custom.tile_colour.value != blank %}style="--tile: {{ pair.metafields.custom.tile_colour.value }}"{% endif %}>
+                {%- if pair.featured_media -%}
+                  {{ pair.featured_media.preview_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '', width: 100, height: 100 }}
+                {%- endif -%}
+              </span>
+              <span class="pdp__pair-text">
+                <span class="pdp__pair-title">{{ pair.title | escape }}</span>
+                <span class="pdp__pair-price">{% render 'price', product: pair, show_from: true %}</span>
+              </span>
+              <span class="pdp__pair-chip" aria-hidden="true">{% render 'icon', icon: 'arrow-up-right' %}</span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>

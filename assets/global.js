@@ -212,7 +212,11 @@
       this.addEventListener('change', () => this.update());
     }
     update() {
-      const selected = [...this.querySelectorAll('fieldset')].map((fieldset) => fieldset.querySelector('input:checked')?.value);
+      /* Each option is either a dropdown or a set of radio buttons. */
+      const selected = [...this.querySelectorAll('[data-option]')].map((group) => {
+        const select = group.querySelector('select');
+        return select ? select.value : group.querySelector('input:checked')?.value;
+      });
       const variant = this.variants.find((v) => v.options.every((option, index) => option === selected[index]));
       const form = this.closest('form');
       const idInput = form.querySelector('[data-variant-id]');
@@ -248,9 +252,20 @@
         const next = doc.querySelectorAll('[data-price]')[index];
         if (next) el.innerHTML = next.innerHTML;
       });
+      /* Stock lines, image tags and anything else marked data-live="name" are swapped for the new render. */
+      this.querySelectorAll('[data-live]').forEach((el) => {
+        const next = doc.querySelector(`[data-live="${el.dataset.live}"]`);
+        if (next) el.innerHTML = next.innerHTML;
+      });
       if (variant.featured_media) {
-        const slide = this.closest('.shopify-section')?.querySelector(`[data-media-id="${variant.featured_media.id}"]`);
-        slide?.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'nearest', inline: 'start' });
+        const slide = this.querySelector(`[data-media-id="${variant.featured_media.id}"]`);
+        const track = slide?.parentElement;
+        /* Slider (phones, thumbnails layout): scroll the track sideways. Stacked images: move the variant's image to the top. */
+        if (slide && track && track.scrollWidth > track.clientWidth + 1) {
+          track.scrollTo({ left: slide.offsetLeft - track.offsetLeft, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+        } else if (slide && track && track.firstElementChild !== slide) {
+          track.prepend(slide);
+        }
       }
     }
   }
@@ -712,6 +727,80 @@
     }
   }
   customElements.define('sticky-atc', StickyAtc);
+
+  /* Slide rail: a scroll-snapping track ([data-rail-track]) with previous and next buttons and one dot per
+     stop. Stops are worked out from the first slide's width, so they follow the layout at every size. */
+  class SlideRail extends HTMLElement {
+    connectedCallback() {
+      this.track = this.querySelector('[data-rail-track]');
+      if (!this.track) return;
+      this.prev = this.querySelector('[data-rail-prev]');
+      this.next = this.querySelector('[data-rail-next]');
+      this.dotsEl = this.querySelector('[data-rail-dots]');
+      this.prev?.addEventListener('click', () => this.go(this.index - 1));
+      this.next?.addEventListener('click', () => this.go(this.index + 1));
+      let queued = false;
+      this.track.addEventListener('scroll', () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => { queued = false; this.sync(); });
+      }, { passive: true });
+      new ResizeObserver(() => this.build()).observe(this.track);
+      this.build();
+      /* Centred rails start on the first slide in the middle, with the neighbours peeking. */
+      if (this.hasAttribute('data-centred')) this.go(Number(this.dataset.start || 0), true);
+    }
+    get slides() { return [...this.track.children]; }
+    stops() {
+      const slides = this.slides;
+      if (this.hasAttribute('data-centred')) return slides.map((slide) => slide.offsetLeft + slide.offsetWidth / 2 - this.track.clientWidth / 2);
+      const max = this.track.scrollWidth - this.track.clientWidth;
+      const out = [];
+      for (const slide of slides) {
+        const left = Math.min(slide.offsetLeft - slides[0].offsetLeft, max);
+        if (!out.length || left - out[out.length - 1] > 2) out.push(left);
+        if (left >= max) break;
+      }
+      return out;
+    }
+    build() {
+      this.positions = this.stops();
+      if (this.dotsEl) {
+        this.dotsEl.replaceChildren(...this.positions.map((_, i) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'slide-rail__dot';
+          dot.setAttribute('aria-label', `${i + 1} / ${this.positions.length}`);
+          dot.addEventListener('click', () => this.go(i));
+          return dot;
+        }));
+      }
+      const controls = this.querySelector('.slide-rail__controls');
+      if (controls) controls.hidden = this.positions.length < 2;
+      this.sync();
+    }
+    go(i, instant) {
+      const n = this.positions.length;
+      if (!n) return;
+      const index = this.hasAttribute('data-loop') ? (i + n) % n : Math.max(0, Math.min(n - 1, i));
+      this.track.scrollTo({ left: this.positions[index], behavior: instant || reducedMotion.matches ? 'auto' : 'smooth' });
+    }
+    sync() {
+      const left = this.track.scrollLeft;
+      let best = 0;
+      (this.positions || []).forEach((pos, i) => { if (Math.abs(pos - left) < Math.abs(this.positions[best] - left)) best = i; });
+      this.index = best;
+      this.dotsEl?.querySelectorAll('button').forEach((dot, i) => {
+        if (i === best) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current');
+      });
+      if (!this.hasAttribute('data-loop')) {
+        if (this.prev) this.prev.disabled = best === 0;
+        if (this.next) this.next.disabled = best >= (this.positions?.length || 1) - 1;
+      }
+      this.slides.forEach((slide, i) => slide.classList.toggle('is-active', this.hasAttribute('data-centred') && i === best));
+    }
+  }
+  customElements.define('slide-rail', SlideRail);
 
   /* Tabs: the heading is the filter. */
   class TabGroup extends HTMLElement {

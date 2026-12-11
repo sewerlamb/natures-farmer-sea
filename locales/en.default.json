@@ -69,6 +69,10 @@
     "tabs": {
       "label": "Filter products"
     },
+    "slider": {
+      "previous": "Previous slide",
+      "next": "Next slide"
+    },
     "video": {
       "play": "Play video: {{ title }}",
       "shop": "Shop {{ title }}",
@@ -132,6 +136,12 @@
       "taste": "Taste: {{ taste }}",
       "rating_label": "Rated {{ rating }} out of {{ max }} from {{ count }} reviews",
       "low_stock": "Only {{ count }} left",
+      "in_stock": "In stock",
+      "sale": "Sale",
+      "reviews_count": {
+        "one": "{{ count }} review",
+        "other": "{{ count }} reviews"
+      },
       "media_label": "Product images",
       "media_item": "Image {{ index }} of {{ count }}",
       "description": "Description",
