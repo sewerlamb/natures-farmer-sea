@@ -1,0 +1,269 @@
+{%- comment -%}
+  Bundle banner. A photo band that showcases a bundle, with words on the left.
+  Offer type "Timed offer" adds a countdown at the bottom right. When the countdown
+  ends it falls back to the showcase version, or hides the section, per the settings.
+{%- endcomment -%}
+{%- liquid
+  assign timed = false
+  assign ended = false
+  assign end_iso = ''
+  assign seconds_left = 0
+
+  if section.settings.mode == 'timed' and section.settings.end_date != blank
+    assign end_time = section.settings.end_time | default: '23:59' | strip
+    assign end_iso = section.settings.end_date | strip | append: 'T' | append: end_time | append: ':00' | append: section.settings.timezone
+    assign end_epoch = end_iso | date: '%s' | plus: 0
+    assign now_epoch = 'now' | date: '%s' | plus: 0
+    if end_epoch > 0
+      assign timed = true
+      assign seconds_left = end_epoch | minus: now_epoch
+      if seconds_left <= 0
+        assign ended = true
+        assign timed = false
+        assign seconds_left = 0
+      endif
+    endif
+  endif
+
+  assign hide_section = false
+  if ended and section.settings.when_ended == 'hide'
+    assign hide_section = true
+  endif
+
+  # The countdown as rendered on the server; the script corrects it on load, since pages are cached
+  assign days = seconds_left | divided_by: 86400
+  assign hours = seconds_left | modulo: 86400 | divided_by: 3600
+  assign minutes = seconds_left | modulo: 3600 | divided_by: 60
+  assign seconds = seconds_left | modulo: 60
+-%}
+{%- if hide_section and request.design_mode -%}
+  <div class="page-width bundle-banner-note">
+    <p>The bundle banner's countdown has ended, so the section is hidden on the store. Change the end date or the offer type to show it again.</p>
+  </div>
+{%- elsif hide_section == false -%}
+<section class="section bundle-banner-section">
+  <bundle-banner
+    class="bundle-banner bundle-banner--{{ section.settings.width }}{% if timed %} is-timed{% endif %}"
+    {% if timed %}data-end="{{ end_iso }}" data-when-ended="{{ section.settings.when_ended }}"{% endif %}
+    style="--bundle-focus: {{ section.settings.mobile_focus }}%;"
+  >
+    <div class="{% if section.settings.width == 'page' %}page-width{% endif %}">
+    <div class="bundle-banner__card">
+      <div class="bundle-banner__media">
+        {%- if section.settings.image != blank -%}
+          <picture>
+            {%- if section.settings.image_mobile != blank -%}
+              <source media="(max-width: 767px)" srcset="{{ section.settings.image_mobile | image_url: width: 480 }} 480w, {{ section.settings.image_mobile | image_url: width: 828 }} 828w, {{ section.settings.image_mobile | image_url: width: 1200 }} 1200w" sizes="100vw">
+            {%- endif -%}
+            {% render 'image', image: section.settings.image, sizes: '100vw', widths: '768, 1100, 1440, 1920, 2560' %}
+          </picture>
+        {%- elsif section.settings.design_image != blank -%}
+          <img src="{{ section.settings.design_image | asset_url }}" alt="{{ section.settings.design_image_alt | escape }}" width="2000" height="750" loading="lazy">
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+      </div>
+
+      <div class="bundle-banner__body">
+        <div class="bundle-banner__content">
+          {%- if section.settings.timed_eyebrow != blank -%}
+            <p class="bundle-banner__eyebrow bundle-banner__timed-only">{% render 'icon', icon: 'gift' %}<span>{{ section.settings.timed_eyebrow | escape }}</span></p>
+          {%- endif -%}
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="bundle-banner__eyebrow bundle-banner__showcase-only">{% render 'icon', icon: 'sparkle' %}<span>{{ section.settings.eyebrow | escape }}</span></p>
+          {%- endif -%}
+          {%- if section.settings.heading != blank -%}
+            <h2 class="bundle-banner__heading">{{ section.settings.heading }}</h2>
+          {%- endif -%}
+          {%- if section.settings.timed_text != blank -%}
+            <p class="bundle-banner__text bundle-banner__timed-only">{{ section.settings.timed_text | escape }}</p>
+          {%- endif -%}
+          {%- if section.settings.text != blank -%}
+            <p class="bundle-banner__text{% if section.settings.timed_text != blank %} bundle-banner__showcase-only{% endif %}">{{ section.settings.text | escape }}</p>
+          {%- endif -%}
+          {%- if section.settings.button_label != blank -%}
+            <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="button bundle-banner__button">
+              <span>{{ section.settings.button_label | escape }}</span>
+            </a>
+          {%- endif -%}
+        </div>
+
+        {%- if timed -%}
+          <div class="bundle-banner__timer bundle-banner__timed-only" role="timer" aria-label="{{ section.settings.timer_label | escape }}">
+            <p class="visually-hidden">{{ section.settings.timer_label | escape }}</p>
+            <div class="bundle-banner__unit"><span class="bundle-banner__value" data-unit="days">{{ days | prepend: '0' | slice: -2, 2 }}</span><span class="bundle-banner__unit-label">Days</span></div>
+            <div class="bundle-banner__unit"><span class="bundle-banner__value" data-unit="hours">{{ hours | prepend: '0' | slice: -2, 2 }}</span><span class="bundle-banner__unit-label">Hours</span></div>
+            <div class="bundle-banner__unit"><span class="bundle-banner__value" data-unit="minutes">{{ minutes | prepend: '0' | slice: -2, 2 }}</span><span class="bundle-banner__unit-label">Minutes</span></div>
+            <div class="bundle-banner__unit"><span class="bundle-banner__value" data-unit="seconds">{{ seconds | prepend: '0' | slice: -2, 2 }}</span><span class="bundle-banner__unit-label">Seconds</span></div>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+    </div>
+  </bundle-banner>
+</section>
+{%- endif -%}
+
+{% stylesheet %}
+  .bundle-banner { display: block; }
+  .bundle-banner--page .bundle-banner__card { border-radius: var(--radius-card); }
+  .bundle-banner__card { position: relative; overflow: hidden; background: var(--color-surface-warm); color: var(--color-text); }
+
+  /* Showcase words show unless the countdown is running; timed words show only while it runs */
+  .bundle-banner.is-timed .bundle-banner__showcase-only { display: none; }
+  .bundle-banner:not(.is-timed) .bundle-banner__timed-only { display: none; }
+
+  /* Phones and tablets: the photo on top, the words and the countdown underneath */
+  .bundle-banner__media { position: relative; aspect-ratio: 4 / 3; }
+  .bundle-banner__media img, .bundle-banner__media svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--bundle-focus, 80%) 50%; }
+  .bundle-banner__body { display: grid; gap: var(--space-6); padding: var(--space-6) var(--margin) var(--space-6); }
+  .bundle-banner__content { display: grid; justify-items: start; gap: var(--space-3); }
+  .bundle-banner__eyebrow { display: inline-flex; align-items: center; gap: var(--space-2); margin: 0; font-size: 14px; line-height: 1.4; font-weight: 500; }
+  .bundle-banner__eyebrow .icon { width: 18px; height: 18px; }
+  .bundle-banner__heading { max-width: 520px; }
+  .bundle-banner__heading em { font-style: italic; }
+  .bundle-banner__text { max-width: 460px; margin: 0; font-size: 16px; line-height: 1.4; }
+  .bundle-banner__button { margin-top: var(--space-3); }
+
+  .bundle-banner__timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); }
+  .bundle-banner__unit { display: grid; justify-items: center; gap: 2px; padding: 12px 6px 10px; border-radius: var(--radius-thumb); background: var(--color-surface); color: var(--color-text); }
+  .bundle-banner__value { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 28px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .bundle-banner__unit-label { font-size: 12px; line-height: 1.3; color: var(--color-text-secondary); }
+
+  .bundle-banner-note { padding-block: var(--space-4); font-size: 14px; color: var(--color-text-secondary); }
+
+  @media (min-width: 768px) {
+    .bundle-banner__media { aspect-ratio: 8 / 3; }
+    .bundle-banner__media img { object-position: 50% 50%; }
+    .bundle-banner__body { grid-template-columns: 1fr auto; align-items: end; padding: var(--space-7) var(--space-7) var(--space-7); }
+    .bundle-banner__heading { line-height: 1.05; letter-spacing: -0.01em; font-size: 41px; }
+    .bundle-banner__text { font-size: 18px; line-height: 1.3; letter-spacing: -0.2px; }
+    .bundle-banner__timer { grid-template-columns: repeat(4, 76px); }
+    .bundle-banner__unit { padding: 14px 6px 12px; }
+    .bundle-banner__value { font-size: 32px; }
+  }
+
+  /* Wide screens: the whole photo at its own proportions, so the bag never slides under the words.
+     The words sit on the open linen on the left, the countdown at the bottom right. */
+  @media (min-width: 1280px) {
+    .bundle-banner__card { display: flex; align-items: flex-end; }
+    .bundle-banner__card::before { content: ''; display: block; width: 0; padding-bottom: 37.5%; }
+    .bundle-banner__media { position: absolute; inset: 0; aspect-ratio: auto; }
+    .bundle-banner__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(244 236 225 / 80%) 0%, rgb(244 236 225 / 55%) 26%, rgb(244 236 225 / 0%) 40%); }
+    .bundle-banner__media img { object-position: 50% 50%; }
+    .bundle-banner__body { position: relative; z-index: 1; flex: 1; padding: var(--space-6) var(--space-6) var(--space-6) var(--space-7); }
+    .bundle-banner__content { max-width: 380px; }
+    /* Tucked into the corner, under the serum bottle */
+    .bundle-banner__timer { position: absolute; right: var(--space-6); bottom: var(--space-6); grid-template-columns: repeat(4, 64px); }
+    .bundle-banner__unit { padding: 12px 4px 10px; box-shadow: 0 2px 12px rgb(11 55 75 / 10%); }
+    .bundle-banner__value { font-size: 28px; }
+  }
+  @media (min-width: 1440px) {
+    .bundle-banner__content { max-width: 420px; }
+    .bundle-banner__body { padding: var(--space-7); }
+    .bundle-banner__timer { grid-template-columns: repeat(4, 72px); }
+    .bundle-banner__unit { padding: 14px 6px 12px; }
+    .bundle-banner__value { font-size: 32px; }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  class BundleBanner extends HTMLElement {
+    connectedCallback() {
+      if (!this.dataset.end) return;
+      this.end = Date.parse(this.dataset.end);
+      if (Number.isNaN(this.end)) return;
+      this.values = {};
+      this.querySelectorAll('[data-unit]').forEach((el) => { this.values[el.dataset.unit] = el; });
+      this.tick();
+      this.timer = setInterval(() => this.tick(), 1000);
+    }
+
+    disconnectedCallback() {
+      clearInterval(this.timer);
+    }
+
+    tick() {
+      const left = Math.max(0, Math.floor((this.end - Date.now()) / 1000));
+      if (left === 0) return this.finish();
+      const parts = {
+        days: Math.floor(left / 86400),
+        hours: Math.floor((left % 86400) / 3600),
+        minutes: Math.floor((left % 3600) / 60),
+        seconds: left % 60,
+      };
+      Object.entries(parts).forEach(([unit, value]) => {
+        const el = this.values[unit];
+        const text = String(value).padStart(2, '0');
+        if (el && el.textContent !== text) el.textContent = text;
+      });
+    }
+
+    finish() {
+      clearInterval(this.timer);
+      if (this.dataset.whenEnded === 'hide' && !window.Shopify?.designMode) {
+        this.closest('.shopify-section')?.setAttribute('hidden', '');
+        return;
+      }
+      this.classList.remove('is-timed');
+    }
+  }
+  if (!customElements.get('bundle-banner')) customElements.define('bundle-banner', BundleBanner);
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Bundle banner",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "select", "id": "mode", "label": "Offer type", "default": "showcase",
+      "options": [
+        { "value": "showcase", "label": "Bundle showcase (no timer)" },
+        { "value": "timed", "label": "Timed offer with countdown" }
+      ],
+      "info": "Timed offer shows the countdown at the bottom right and uses the timed eyebrow and text below."
+    },
+    { "type": "header", "content": "Words" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The skincare bundle" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Use italics for one or two words.", "default": "Your whole routine, <em>in one bag</em>" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Cleanser, serum, moisturiser and gel mask, all made with sea moss. Four everyday essentials, morning to night, together in one bundle." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop the bundle" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "header", "content": "Timed offer" },
+    { "type": "text", "id": "timed_eyebrow", "label": "Timed eyebrow", "default": "Limited-time offer" },
+    { "type": "textarea", "id": "timed_text", "label": "Timed text", "info": "Replaces the text above while the countdown runs. Leave empty to keep the same text.", "default": "All four sea moss essentials, together for less. Your full routine, morning to night, in one bundle, for a short time only." },
+    { "type": "text", "id": "end_date", "label": "End date", "placeholder": "2026-12-31", "info": "Year-month-day, for example 2026-12-31. Without a date the banner shows as the showcase." },
+    { "type": "text", "id": "end_time", "label": "End time", "default": "23:59", "info": "24-hour time, for example 23:59." },
+    {
+      "type": "select", "id": "timezone", "label": "Time zone", "default": "+11:00",
+      "options": [
+        { "value": "+11:00", "label": "Sydney and Melbourne, summer (AEDT)" },
+        { "value": "+10:00", "label": "Sydney and Melbourne, winter, or Brisbane (AEST)" },
+        { "value": "+10:30", "label": "Adelaide, summer (ACDT)" },
+        { "value": "+09:30", "label": "Adelaide, winter, or Darwin (ACST)" },
+        { "value": "+08:00", "label": "Perth (AWST)" }
+      ]
+    },
+    {
+      "type": "select", "id": "when_ended", "label": "When the countdown ends", "default": "showcase",
+      "options": [
+        { "value": "showcase", "label": "Show the bundle showcase" },
+        { "value": "hide", "label": "Hide the section" }
+      ]
+    },
+    { "type": "text", "id": "timer_label", "label": "Countdown description for screen readers", "default": "Offer ends in" },
+    { "type": "header", "content": "Photo" },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "A wide photo with open space on the left, about 2000 x 750 pixels." },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile image", "info": "Optional. Phones show a 4:3 crop of the main image otherwise." },
+    { "type": "text", "id": "design_image", "label": "Design image file", "info": "Shows until an image is picked above. A file name from the theme's assets." },
+    { "type": "text", "id": "design_image_alt", "label": "Design image description" },
+    { "type": "range", "id": "mobile_focus", "label": "Phone crop position", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 80, "info": "0% keeps the left of the photo, 100% the right." },
+    {
+      "type": "select", "id": "width", "label": "Width", "default": "page",
+      "options": [{ "value": "page", "label": "Inset card" }, { "value": "full", "label": "Full width" }]
+    }
+  ],
+  "presets": [{ "name": "Bundle banner" }]
+}
+{% endschema %}
