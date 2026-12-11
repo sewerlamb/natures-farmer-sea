@@ -148,7 +148,6 @@
   @media (min-width: 1280px) {
     .bundle-banner__card { display: flex; align-items: flex-end; aspect-ratio: 8 / 3; }
     .bundle-banner__media { position: absolute; inset: 0; aspect-ratio: auto; }
-    .bundle-banner__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(244 236 225 / 80%) 0%, rgb(244 236 225 / 55%) 26%, rgb(244 236 225 / 0%) 40%); }
     .bundle-banner__media img { object-position: 50% 50%; }
     .bundle-banner__body { position: relative; z-index: 1; flex: 1; padding: var(--space-6) var(--space-6) var(--space-6) var(--space-7); }
     .bundle-banner__content { max-width: 380px; }
@@ -165,10 +164,10 @@
     .bundle-banner__value { font-size: 32px; }
   }
 
-  /* Full width: the band runs edge to edge; the words and the countdown line up with the page's content,
-     pulled in on very wide screens so the words stay on the linen. Very wide screens crop the photo's top and bottom. */
+  /* Full width: the band runs edge to edge; the words and the countdown line up with the page's content edge
+     (the same edge as .page-width). Very wide screens crop the photo's top and bottom. 100% is the band's width. */
   @media (min-width: 1280px) {
-    .bundle-banner--full { --band-inset: clamp(var(--margin), calc((100vw - var(--page-width)) / 2 + var(--margin)), max(var(--margin), 12vw)); }
+    .bundle-banner--full { --band-inset: max(var(--margin), calc((100% - var(--page-width)) / 2)); }
     .bundle-banner--full .bundle-banner__card { max-height: 760px; }
     .bundle-banner--full .bundle-banner__body { padding-inline: var(--band-inset); }
     .bundle-banner--full .bundle-banner__timer { right: var(--band-inset); bottom: var(--space-7); }
