@@ -776,22 +776,61 @@
   }
   customElements.define('facets-form', FacetsForm);
 
-  /* Video dialog: the embed loads only when opened. */
+  /* Video dialog: opens the story from the start, with sound. The player loads only when opened. */
   document.addEventListener('click', (event) => {
-    const trigger = event.target.closest('[data-video-id]');
+    const trigger = event.target.closest('[data-video-id], [data-video-src]');
     if (!trigger) return;
     const dialog = document.querySelector('[data-video-dialog]');
     if (!dialog) return;
     const frame = dialog.querySelector('[data-video-frame]');
-    const iframe = document.createElement('iframe');
-    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(trigger.dataset.videoId)}?autoplay=1&rel=0&playsinline=1`;
-    iframe.title = trigger.dataset.videoTitle || '';
-    iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
-    iframe.allowFullscreen = true;
-    frame.replaceChildren(iframe);
+    let player;
+    if (trigger.dataset.videoSrc) {
+      player = document.createElement('video');
+      player.src = trigger.dataset.videoSrc;
+      player.controls = true;
+      player.autoplay = true;
+      player.playsInline = true;
+      player.setAttribute('aria-label', trigger.dataset.videoTitle || '');
+    } else {
+      player = document.createElement('iframe');
+      player.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(trigger.dataset.videoId)}?autoplay=1&rel=0&playsinline=1`;
+      player.title = trigger.dataset.videoTitle || '';
+      player.allow = 'autoplay; encrypted-media; picture-in-picture';
+      player.allowFullscreen = true;
+    }
+    frame.replaceChildren(player);
     dialog.showModal();
     dialog.addEventListener('close', () => { frame.replaceChildren(); trigger.focus(); }, { once: true });
   });
+
+  /* Video previews: each story tile plays muted and on a loop once it is near the screen, and pauses when it
+     leaves. YouTube previews load their player only then. Nothing plays with reduced motion or data saver. */
+  const quiet = window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+  const previews = document.querySelectorAll('[data-video-preview], [data-video-preview-file]');
+  if (!quiet && previews.length && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (target.tagName === 'VIDEO') {
+          if (isIntersecting) {
+            target.play().then(() => target.classList.add('is-playing')).catch(() => {});
+          } else {
+            target.pause();
+          }
+          return;
+        }
+        if (!isIntersecting || target.firstChild) return;
+        const id = encodeURIComponent(target.dataset.videoPreview);
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&disablekb=1&fs=0&rel=0&playsinline=1&iv_load_policy=3`;
+        iframe.title = '';
+        iframe.tabIndex = -1;
+        iframe.allow = 'autoplay; encrypted-media';
+        iframe.addEventListener('load', () => setTimeout(() => target.classList.add('is-playing'), 600), { once: true });
+        target.append(iframe);
+      });
+    }, { rootMargin: '200px 0px' });
+    previews.forEach((preview) => observer.observe(preview));
+  }
 })();
 
 /* Button label roll: on hover each letter of a .button's label rolls up and a copy rolls in from below, one

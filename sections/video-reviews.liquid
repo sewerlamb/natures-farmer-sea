@@ -1,5 +1,7 @@
 {%- comment -%}
-  Video reviews. Each story is a YouTube video with a cover image. The player loads only on tap.
+  Video reviews. Each story plays on its own, muted and looping, inside its tile: a video file uploaded to
+  Shopify if one is picked, otherwise the YouTube video (loaded once the tile is near the screen). Tapping a
+  tile opens it in a dialog from the start, with sound. With reduced motion the tiles show their cover only.
   A linked product adds a small buy row under the story.
 {%- endcomment -%}
 <section class="section">
@@ -74,8 +76,17 @@
                 {%- elsif block.settings.video_id != blank -%}
                   <img src="https://i.ytimg.com/vi/{{ block.settings.video_id | url_encode }}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
                 {%- endif -%}
+                {%- assign video_file = block.settings.video -%}
+                {%- assign video_src = blank -%}
+                {%- if video_file != blank -%}
+                  {%- assign mp4 = video_file.sources | where: 'mime_type', 'video/mp4' | first -%}
+                  {%- assign video_src = mp4.url | default: video_file.sources.first.url -%}
+                  <video class="video-story__media" src="{{ video_src }}" muted loop playsinline preload="metadata" data-video-preview-file aria-hidden="true"{% if video_file.preview_image %} poster="{{ video_file.preview_image | image_url: width: 720 }}"{% endif %}></video>
+                {%- elsif block.settings.video_id != blank -%}
+                  <span class="video-story__media" data-video-preview="{{ block.settings.video_id | escape }}" aria-hidden="true"></span>
+                {%- endif -%}
                 <span class="video-story__shade" aria-hidden="true"></span>
-                <button type="button" class="video-story__play" {% if block.settings.video_id != blank %}data-video-id="{{ block.settings.video_id | escape }}" data-video-title="{{ story_title | escape }}"{% else %}disabled{% endif %} aria-label="{{ 'sections.video.play' | t: title: story_title | escape }}">
+                <button type="button" class="video-story__play" {% if video_src != blank %}data-video-src="{{ video_src }}" data-video-title="{{ story_title | escape }}"{% elsif block.settings.video_id != blank %}data-video-id="{{ block.settings.video_id | escape }}" data-video-title="{{ story_title | escape }}"{% else %}disabled{% endif %} aria-label="{{ 'sections.video.play' | t: title: story_title | escape }}">
                   <span class="video-story__icon">{% render 'icon', icon: 'play' %}</span>
                 </button>
                 {%- if block.settings.name != blank -%}
@@ -149,6 +160,10 @@
   .video-story { position: relative; aspect-ratio: 9 / 16; border-radius: var(--radius-card); overflow: hidden; background: var(--color-surface-inverse); color: var(--color-text-inverse); }
   .video-story > img, .video-story__card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .video-story__card { position: relative; aspect-ratio: 9 / 16; border-radius: var(--radius-card); overflow: hidden; }
+  .video-story__media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.4s ease; pointer-events: none; }
+  .video-story__media.is-playing { opacity: 1; }
+  .video-story__media iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; transform: scale(1.18); }
+  .video-dialog__frame video { width: 100%; height: 100%; display: block; object-fit: contain; background: #000; }
   .video-story__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(11 55 75 / 60%) 0, rgb(11 55 75 / 0%) 120px), linear-gradient(0deg, rgb(11 55 75 / 92%) 0, rgb(11 55 75 / 0%) 220px); pointer-events: none; }
   .video-story__play { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: none; cursor: pointer; }
   .video-story__play[disabled] { cursor: default; }
@@ -195,7 +210,8 @@
       "type": "story",
       "name": "Story",
       "settings": [
-        { "type": "text", "id": "video_id", "label": "YouTube video ID", "info": "The part after /shorts/ or v= in the link." },
+        { "type": "video", "id": "video", "label": "Video file", "info": "Upload the clip to Shopify for the smoothest autoplay. Used before the YouTube video." },
+        { "type": "text", "id": "video_id", "label": "YouTube video ID", "info": "The part after /shorts/ or v= in the link. Used when no video file is picked." },
         { "type": "image_picker", "id": "cover", "label": "Cover image" },
         { "type": "text", "id": "design_cover", "label": "Design cover file", "info": "Shows until a cover is picked above. A file name from the theme's assets." },
         { "type": "text", "id": "name", "label": "Customer name" },
