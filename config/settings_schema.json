@@ -11,8 +11,8 @@
     "name": "Colours",
     "settings": [
       { "type": "header", "content": "Surfaces" },
-      { "type": "color", "id": "color_surface", "label": "Salt (main ground)", "default": "#FDF9F6" },
-      { "type": "color", "id": "color_surface_warm", "label": "Sand (warm panels)", "default": "#F5F4F1" },
+      { "type": "color", "id": "color_surface", "label": "Salt (main ground)", "default": "#FFFFFF" },
+      { "type": "color", "id": "color_surface_warm", "label": "Sand (warm panels)", "default": "#F6F5F1" },
       { "type": "color", "id": "color_surface_cool", "label": "Cool (cards and tiles)", "default": "#DDE8EA" },
       { "type": "color", "id": "color_surface_inverse", "label": "Deep Sea (bands and footer)", "default": "#0B374B" },
       { "type": "color", "id": "color_surface_inverse_raised", "label": "Swell (cards on Deep Sea)", "default": "#245973" },
