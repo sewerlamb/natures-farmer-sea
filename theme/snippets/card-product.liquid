@@ -32,6 +32,9 @@
     endfor
 
     assign tile_colour = card_product.metafields.custom.tile_colour.value | default: design_colour
+    if settings.card_background == 'sand'
+      assign tile_colour = 'var(--color-surface-warm)'
+    endif
     assign tile_image = card_product.metafields.custom.tile_image.value
     assign hover_image = card_product.metafields.custom.hover_image.value
     assign taste = card_product.metafields.custom.taste.value
