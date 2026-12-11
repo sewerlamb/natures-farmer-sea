@@ -133,10 +133,10 @@
             </p>
           {%- endif -%}
         {%- if settings.card_show_benefit and benefit_line != blank -%}
-          <p class="card-product__benefit">{{ benefit_line | escape }}</p>
+          <p class="card-product__benefit">{{ benefit_line | remove: '^' | escape }}</p>
         {%- endif -%}
         {%- if settings.card_show_taste and taste != blank -%}
-          <p class="card-product__taste">{{ taste | escape }}</p>
+          <p class="card-product__taste">{{ taste | remove: '^' | escape }}</p>
         {%- endif -%}
       </div>
       <ul class="card-product__facts" role="list">
@@ -144,7 +144,7 @@
             {%- assign row_icon = row | split: ':' | first | strip -%}
             {%- assign row_text = row | remove_first: row_icon | remove_first: ':' | strip -%}
             {%- if row_text != blank -%}
-              <li class="card-product__fact">{% render 'icon', icon: row_icon %}<span>{{ row_text | escape }}</span></li>
+              <li class="card-product__fact">{% render 'icon', icon: row_icon %}<span>{{ row_text | remove: '^' | escape }}</span></li>
             {%- endif -%}
           {%- endfor -%}
           {%- comment -%} The advisory note (such as pregnancy) shows on the product page, not on cards. {%- endcomment -%}

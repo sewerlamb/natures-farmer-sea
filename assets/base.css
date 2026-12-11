@@ -224,7 +224,7 @@ li:has(> .card-product) { container-type: inline-size; }
 .card-product__title { font-size: max(12px, calc(4.2 * var(--u))); line-height: 1.2; font-weight: 500; letter-spacing: 0; }
 /* Ruled list between the name and the price: benefits and advisory note, each with a small icon.
    The rules hug the list: about calc(3.3 * var(--u)) above the first row and below the last, rows on a calc(6 * var(--u)) pitch. */
-.card-product__facts { display: grid; align-content: start; gap: calc(1.1 * var(--u)); margin: 0 0 var(--cp-group); padding: calc(3.3 * var(--u)) 0; list-style: none; border-top: 1px solid rgb(0 0 0 / 10%); border-bottom: 1px solid rgb(0 0 0 / 10%); }
+.card-product .card-product__facts { display: grid; align-content: start; gap: calc(1.1 * var(--u)); margin: 0 0 var(--cp-group); padding: calc(3.3 * var(--u)) 0; list-style: none; border-top: 1px solid rgb(0 0 0 / 10%); border-bottom: 1px solid rgb(0 0 0 / 10%); }
 .card-product__fact { display: flex; align-items: flex-start; gap: calc(1.6 * var(--u)); font-size: var(--cp-body); line-height: 1.5; }
 .card-product__fact .icon { flex: none; width: max(12px, calc(4.4 * var(--u))); height: max(12px, calc(4.4 * var(--u))); margin-top: calc((1.5em - max(12px, calc(4.4 * var(--u)))) / 2); }
 .card-product__rating { display: flex; align-items: center; gap: calc(1.6 * var(--u)); margin: 0; font-size: var(--cp-sub); line-height: 1.5; font-weight: 500; }

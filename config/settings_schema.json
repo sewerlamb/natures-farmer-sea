@@ -57,7 +57,7 @@
     "name": "Product cards",
     "settings": [
       { "type": "select", "id": "card_background", "label": "Card background", "options": [{ "value": "tint", "label": "Each product's own colour" }, { "value": "sand", "label": "Sand, the same for every card" }], "default": "tint" },
-      { "type": "checkbox", "id": "card_show_rating", "label": "Show rating", "default": true },
+      { "type": "checkbox", "id": "card_show_rating", "label": "Show rating", "default": false },
       { "type": "checkbox", "id": "card_show_taste", "label": "Show taste pill", "default": true },
       { "type": "checkbox", "id": "card_show_benefit", "label": "Show benefit line", "default": true },
       { "type": "checkbox", "id": "card_show_quick_add", "label": "Show add button", "default": true },

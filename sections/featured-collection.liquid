@@ -54,7 +54,7 @@
         </ul>
       </div>
       {%- if section.settings.show_footnote and settings.claims_footnote != blank -%}
-        <p class="caption text-secondary featured-collection__note">{{ settings.claims_footnote | escape }}</p>
+        <p class="caption text-secondary featured-collection__note">{{ settings.claims_footnote | remove: '^' | escape }}</p>
       {%- endif -%}
     </div>
   </div>
