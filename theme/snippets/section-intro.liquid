@@ -1,0 +1,18 @@
+{%- comment -%}
+  Centred section opener, as on Highseller's product page: a small eyebrow (icon and label), the heading with
+  an italic phrase (wrap it in <em>), and a short line of text under it.
+  Accepts: eyebrow, eyebrow_icon, heading, text, align ('center' default, or 'left'), heading_tag (default h2).
+{%- endcomment -%}
+{%- assign tag = heading_tag | default: 'h2' -%}
+{%- if eyebrow != blank or heading != blank or text != blank -%}
+  <div class="section-intro section-intro--{{ align | default: 'center' }}">
+    {%- if eyebrow != blank -%}
+      <p class="section-intro__eyebrow">
+        {%- if eyebrow_icon != blank and eyebrow_icon != 'none' -%}{% render 'icon', icon: eyebrow_icon %}{%- endif -%}
+        <span>{{ eyebrow | escape }}</span>
+      </p>
+    {%- endif -%}
+    {%- if heading != blank -%}<{{ tag }} class="section-intro__heading">{{ heading }}</{{ tag }}>{%- endif -%}
+    {%- if text != blank -%}<p class="section-intro__text">{{ text | escape }}</p>{%- endif -%}
+  </div>
+{%- endif -%}

@@ -697,3 +697,26 @@ html.menu-drawer-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .mega-card:hover .mega-card__media img, .mega-goal:hover .mega-goal__media img, .range-tile:hover .range-tile__media > img, .article-card:hover .article-card__image { transform: none; }
 }
+
+/* Centred section opener (snippets/section-intro.liquid), after Highseller's product page sections */
+.section-intro { display: grid; gap: var(--space-3); justify-items: center; max-width: 640px; margin: 0 auto var(--space-6); text-align: center; }
+.section-intro--left { justify-items: start; margin-inline: 0; text-align: left; }
+.section-intro__eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; font-weight: 500; line-height: 1.3; }
+.section-intro__eyebrow .icon { width: 18px; height: 18px; }
+.section-intro__heading { font-size: 30px; line-height: 1.1; letter-spacing: -0.3px; }
+.section-intro__text { margin: 0; max-width: 440px; color: var(--color-text-secondary); line-height: 1.5; }
+@media (min-width: 1024px) { .section-intro { margin-bottom: var(--space-7); } .section-intro__heading { font-size: 40px; letter-spacing: -0.6px; } }
+
+/* Slide rail (global.js): a sideways-scrolling track with round arrow buttons and dots under it */
+slide-rail { display: block; }
+.slide-rail__controls { display: flex; align-items: center; justify-content: center; gap: var(--space-4); margin-top: var(--space-5); }
+.slide-rail__arrow { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: var(--radius-pill); background: var(--color-surface-warm); color: var(--color-text); transition: background-color var(--dur-fast) linear, opacity var(--dur-fast) linear; }
+.slide-rail__arrow:hover { background: var(--color-surface-cool); }
+.slide-rail__arrow[disabled] { opacity: 0.4; cursor: default; }
+.slide-rail__arrow .icon { width: 18px; height: 18px; }
+.slide-rail__arrow--prev .icon { transform: scaleX(-1); }
+.slide-rail__dots { display: flex; align-items: center; gap: 6px; }
+.slide-rail__dot { width: 6px; height: 6px; padding: 0; border: 0; border-radius: var(--radius-pill); background: rgb(11 55 75 / 25%); transition: width var(--dur-mid) var(--ease), background-color var(--dur-mid) linear; }
+.slide-rail__dot[aria-current='true'] { width: 22px; background: var(--color-text); }
+.scheme-deep .slide-rail__dot { background: rgb(253 249 246 / 35%); }
+.scheme-deep .slide-rail__dot[aria-current='true'] { background: var(--color-text-inverse); }

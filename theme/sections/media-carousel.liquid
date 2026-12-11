@@ -1,0 +1,120 @@
+{%- comment -%}
+  Image carousel with words on the pictures, after Highseller's product page. Two looks:
+  - Wide: one big landscape slide centred, its neighbours peeking in at the screen edges.
+  - Cards: portrait cards from the page margin, running off the right edge.
+  Round arrows and dots sit under the track (slide-rail in global.js). Swipe and scroll work without JavaScript.
+  Each slide takes an uploaded image, or a theme asset file until one is picked.
+{%- endcomment -%}
+{%- assign style = section.settings.style -%}
+<section class="section media-carousel media-carousel--{{ style }} scheme-{{ section.settings.scheme }}">
+  <div class="page-width">
+    {% render 'section-intro', eyebrow: section.settings.eyebrow, eyebrow_icon: section.settings.eyebrow_icon, heading: section.settings.heading, text: section.settings.text %}
+  </div>
+  <slide-rail class="media-carousel__rail{% if style == 'cards' %} page-width{% endif %}"{% if style == 'wide' %} data-centred data-loop data-start="{{ section.settings.start | minus: 1 }}"{% endif %}>
+    <ul class="media-carousel__track" role="list" data-rail-track>
+      {%- for block in section.blocks -%}
+        <li class="media-carousel__slide" {{ block.shopify_attributes }}>
+          <div class="media-carousel__media">
+            {%- if block.settings.image != blank -%}
+              {%- if style == 'wide' -%}
+                {% render 'image', image: block.settings.image, sizes: '(min-width: 1024px) 66vw, 86vw', widths: '480, 720, 960, 1280, 1600, 2000' %}
+              {%- else -%}
+                {% render 'image', image: block.settings.image, sizes: '(min-width: 1024px) 30vw, 82vw', widths: '360, 480, 720, 960, 1280' %}
+              {%- endif -%}
+            {%- elsif block.settings.design_image != blank -%}
+              <img src="{{ block.settings.design_image | asset_url }}" alt="{{ block.settings.alt | escape }}" loading="lazy" width="1200" height="900">
+            {%- else -%}
+              <div class="design-placeholder">Add an image</div>
+            {%- endif -%}
+          </div>
+          {%- if block.settings.heading != blank or block.settings.text != blank -%}
+            <div class="media-carousel__text">
+              {%- if block.settings.heading != blank -%}<h3 class="media-carousel__heading">{{ block.settings.heading }}</h3>{%- endif -%}
+              {%- if block.settings.text != blank -%}<p class="media-carousel__body">{{ block.settings.text | escape }}</p>{%- endif -%}
+              {%- if block.settings.link_label != blank and block.settings.link != blank -%}
+                <a href="{{ block.settings.link }}" class="media-carousel__link">{{ block.settings.link_label | escape }} {% render 'icon', icon: 'arrow-up-right' %}</a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+    <div class="slide-rail__controls">
+      <button type="button" class="slide-rail__arrow slide-rail__arrow--prev" data-rail-prev aria-label="{{ 'sections.slider.previous' | t }}">{% render 'icon', icon: 'arrow' %}</button>
+      <div class="slide-rail__dots" data-rail-dots></div>
+      <button type="button" class="slide-rail__arrow" data-rail-next aria-label="{{ 'sections.slider.next' | t }}">{% render 'icon', icon: 'arrow' %}</button>
+    </div>
+  </slide-rail>
+</section>
+
+{% stylesheet %}
+  .media-carousel { overflow: hidden; }
+  .media-carousel__track { display: flex; gap: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .media-carousel__track::-webkit-scrollbar { display: none; }
+  .media-carousel__slide { position: relative; flex: none; scroll-snap-align: start; border-radius: var(--radius-panel); overflow: hidden; background: var(--color-surface-cool); color: #fff; isolation: isolate; }
+  .media-carousel__media, .media-carousel__media img, .media-carousel__media .design-placeholder { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .media-carousel__media .design-placeholder { color: var(--color-text); }
+  .media-carousel__slide:has(.media-carousel__text)::after { content: ''; position: absolute; inset: 45% 0 0; z-index: 1; background: linear-gradient(to bottom, rgb(4 24 34 / 0%), rgb(4 24 34 / 62%)); pointer-events: none; }
+  .media-carousel__text { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: grid; gap: 8px; padding: var(--space-5); max-width: 560px; }
+  .media-carousel__heading { font-size: 22px; line-height: 1.15; letter-spacing: -0.2px; color: inherit; }
+  .media-carousel__body { margin: 0; font-size: 14px; line-height: 1.5; color: rgb(255 255 255 / 88%); }
+  .media-carousel__link { display: inline-flex; align-items: center; gap: 6px; justify-self: start; margin-top: 4px; font-size: 14px; font-weight: 500; color: inherit; text-decoration: none; }
+  .media-carousel__link .icon { width: 16px; height: 16px; }
+  .media-carousel__link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Wide: slides centred with their neighbours peeking */
+  .media-carousel--wide .media-carousel__track { --slide: 86vw; padding-inline: calc((100vw - var(--slide)) / 2); scroll-padding-inline: calc((100vw - var(--slide)) / 2); }
+  .media-carousel--wide .media-carousel__slide { width: var(--slide); aspect-ratio: 4 / 5; scroll-snap-align: center; }
+
+  /* Cards: from the page margin, off the right edge */
+  .media-carousel--cards .media-carousel__rail { container-type: inline-size; }
+  .media-carousel--cards .media-carousel__track { margin-right: calc((100% - 100vw) / 2); padding-right: var(--margin); }
+  .media-carousel--cards .media-carousel__slide { width: 80cqw; aspect-ratio: 3 / 4; }
+
+  @media (min-width: 768px) {
+    .media-carousel--wide .media-carousel__track { --slide: 72vw; }
+    .media-carousel--wide .media-carousel__slide { aspect-ratio: 16 / 10; }
+    .media-carousel--cards .media-carousel__slide { width: calc((100cqw - var(--gutter) * 2) / 2.3); }
+  }
+  @media (min-width: 1024px) {
+    .media-carousel--wide .media-carousel__track { --slide: 66vw; }
+    .media-carousel--wide .media-carousel__slide { aspect-ratio: 16 / 9; }
+    .media-carousel--wide .media-carousel__text { padding: var(--space-5); max-width: 480px; }
+    .media-carousel__heading { font-size: 26px; letter-spacing: -0.3px; }
+    .media-carousel__body { font-size: 15px; }
+    .media-carousel--cards .media-carousel__slide { width: calc((100cqw - var(--gutter) * 3) / 3.3); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Image carousel",
+  "tag": "div",
+  "max_blocks": 10,
+  "settings": [
+    { "type": "select", "id": "style", "label": "Look", "default": "wide", "options": [{ "value": "wide", "label": "Wide slides, centred" }, { "value": "cards", "label": "Portrait cards" }] },
+    { "type": "select", "id": "eyebrow_icon", "label": "Eyebrow icon", "default": "sparkle", "options": [{ "value": "none", "label": "None" }, { "value": "check", "label": "Tick" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "leaf", "label": "Leaf" }, { "value": "drop", "label": "Drop" }, { "value": "wave", "label": "Wave" }, { "value": "jar", "label": "Jar" }, { "value": "shield", "label": "Shield" }, { "value": "verified", "label": "Verified" }, { "value": "heart", "label": "Heart" }, { "value": "bolt", "label": "Bolt" }, { "value": "star", "label": "Star" }, { "value": "pin", "label": "Pin" }, { "value": "australia", "label": "Australia" }, { "value": "truck", "label": "Truck" }, { "value": "gift", "label": "Gift" }, { "value": "return", "label": "Return" }, { "value": "card", "label": "Card" }, { "value": "trophy", "label": "Trophy" }, { "value": "laurel", "label": "Laurel" }, { "value": "medal", "label": "Medal" }, { "value": "focus", "label": "Focus" }, { "value": "moon", "label": "Moon" }] },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Made fresh to order" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Every <em>spoonful</em> counts", "info": "Wrap a phrase in italics to set it in Fraunces italic." },
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "range", "id": "start", "label": "Wide look: slide shown first", "min": 1, "max": 10, "step": 1, "default": 2 },
+    { "type": "select", "id": "scheme", "label": "Colour scheme", "default": "salt", "options": [{ "value": "salt", "label": "Salt" }, { "value": "sand", "label": "Sand" }, { "value": "cool", "label": "Cool" }, { "value": "deep", "label": "Deep Sea" }] }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "design_image", "label": "Design image file", "info": "Shows until an image is picked above. A file name from the theme's assets." },
+        { "type": "text", "id": "alt", "label": "Design image alt text" },
+        { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Slide <em>heading</em>" },
+        { "type": "text", "id": "text", "label": "Text" },
+        { "type": "text", "id": "link_label", "label": "Link label" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Image carousel", "blocks": [{ "type": "slide" }, { "type": "slide" }, { "type": "slide" }] }]
+}
+{% endschema %}

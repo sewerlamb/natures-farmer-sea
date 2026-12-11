@@ -1,0 +1,61 @@
+{%- comment -%}
+  Ticker: a slim band of short proof points with small icons, scrolling slowly sideways (Highseller's green
+  strip, here in Deep Sea). The list is drawn twice so the loop is seamless; the copy is hidden from screen
+  readers. Hover pauses it. With reduced motion the items sit still, centred and wrapping.
+{%- endcomment -%}
+{%- if section.blocks.size > 0 -%}
+  {%- capture items -%}
+    {%- for block in section.blocks -%}
+      <li class="ticker__item" {{ block.shopify_attributes }}>
+        {%- if block.settings.icon != 'none' -%}{% render 'icon', icon: block.settings.icon %}{%- endif -%}
+        <span>{{ block.settings.text | escape }}</span>
+      </li>
+    {%- endfor -%}
+  {%- endcapture -%}
+  <section class="ticker scheme-{{ section.settings.scheme }}" aria-label="{{ section.settings.label | escape }}" style="--ticker-duration: {{ section.settings.duration }}s">
+    <div class="ticker__track">
+      <ul class="ticker__list" role="list">{{ items }}</ul>
+      <ul class="ticker__list" role="list" aria-hidden="true">{{ items }}</ul>
+      <ul class="ticker__list" role="list" aria-hidden="true">{{ items }}</ul>
+    </div>
+  </section>
+{%- endif -%}
+
+{% stylesheet %}
+  .ticker { overflow: hidden; }
+  .ticker__track { display: flex; width: max-content; animation: ticker var(--ticker-duration, 40s) linear infinite; }
+  .ticker:hover .ticker__track { animation-play-state: paused; }
+  .ticker__list { display: flex; align-items: center; flex: none; }
+  .ticker__item { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding-inline: 20px; font-size: 13px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }
+  .ticker__item .icon { width: 16px; height: 16px; flex: none; }
+  @keyframes ticker { to { transform: translateX(calc(-100% / 3)); } }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker__track { animation: none; width: auto; justify-content: center; }
+    .ticker__list { flex-wrap: wrap; justify-content: center; }
+    .ticker__list[aria-hidden] { display: none; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Ticker",
+  "tag": "div",
+  "max_blocks": 10,
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label for screen readers", "default": "Why Nature's Farmer Sea" },
+    { "type": "range", "id": "duration", "label": "Seconds per loop", "min": 10, "max": 90, "step": 5, "default": 40, "info": "Higher is slower." },
+    { "type": "select", "id": "scheme", "label": "Colour scheme", "default": "deep", "options": [{ "value": "deep", "label": "Deep Sea" }, { "value": "cool", "label": "Cool" }, { "value": "sand", "label": "Sand" }, { "value": "salt", "label": "Salt" }] }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "sparkle", "options": [{ "value": "none", "label": "None" }, { "value": "check", "label": "Tick" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "leaf", "label": "Leaf" }, { "value": "drop", "label": "Drop" }, { "value": "wave", "label": "Wave" }, { "value": "jar", "label": "Jar" }, { "value": "shield", "label": "Shield" }, { "value": "verified", "label": "Verified" }, { "value": "heart", "label": "Heart" }, { "value": "bolt", "label": "Bolt" }, { "value": "star", "label": "Star" }, { "value": "pin", "label": "Pin" }, { "value": "australia", "label": "Australia" }, { "value": "truck", "label": "Truck" }, { "value": "gift", "label": "Gift" }, { "value": "return", "label": "Return" }, { "value": "card", "label": "Card" }, { "value": "trophy", "label": "Trophy" }, { "value": "laurel", "label": "Laurel" }, { "value": "medal", "label": "Medal" }, { "value": "focus", "label": "Focus" }, { "value": "moon", "label": "Moon" }] },
+        { "type": "text", "id": "text", "label": "Text", "default": "Made fresh to order" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Ticker", "blocks": [{ "type": "item" }, { "type": "item" }, { "type": "item" }, { "type": "item" }] }]
+}
+{% endschema %}
