@@ -137,7 +137,7 @@ def run():
         for k in order:
             if sections[k]['type'] == 'video-reviews':
                 s = sections[k]['settings']
-                s.update({'card_style': 'creator', 'header_align': 'center', 'eyebrow_icon': 'verified', 'eyebrow': s.get('eyebrow') or 'Loved by our community'})
+                s.update({'card_style': 'plain', 'header_align': 'center', 'eyebrow_icon': 'verified', 'eyebrow': s.get('eyebrow') or 'Loved by our community'})
         if 'pdp_trust' in sections:
             json.dump(data, open(path, 'w'), indent=2, ensure_ascii=False)
             continue
