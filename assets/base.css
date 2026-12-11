@@ -194,7 +194,7 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
 .rating__text { color: var(--color-text-secondary); }
 
 /* Product card (V7): the whole card takes the product's tint. */
-.card-product { display: flex; flex-direction: column; gap: var(--space-4); height: 100%; padding: var(--space-4); border-radius: var(--radius-card); background: var(--tile, var(--color-surface-cool)); }
+.card-product { display: flex; flex-direction: column; gap: var(--space-4); height: 100%; padding: var(--space-4); border-radius: 12px; background: var(--tile, var(--color-surface-cool)); }
 /* Packshots sit small and centred, with plenty of space around them (after Highseller's bestseller grid:
    the product takes about 55% of the height and no more than 42% of the width) */
 .card-product__media { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1; }
@@ -207,12 +207,14 @@ input:disabled + .pill--select { opacity: 0.45; text-decoration: line-through; }
 .card-product__badges .pill { min-height: 26px; padding: 3px 10px; border-radius: 4px; font-size: 13px; }
 .card-product__badges .pill--surface { background: #fff; }
 .card-product__info { display: flex; flex-direction: column; gap: var(--space-4); flex: 1; }
-.card-product__heading { display: flex; flex-direction: column; gap: 4px; min-height: 72px; }
+.card-product__heading { display: flex; flex-direction: column; gap: 4px; min-height: 96px; }
 .card-product__title { font-size: 20px; line-height: 1.2; letter-spacing: -0.12px; }
 /* Ruled list between the name and the price: rating and advisory note, each with a small icon */
 .card-product__facts { display: grid; align-content: start; gap: 8px; flex: 1; margin: 0; padding: var(--space-3) 0 0; list-style: none; border-top: 1px solid rgb(0 0 0 / 10%); }
 .card-product__fact { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; line-height: 1.4; }
-.card-product__fact .icon { flex: none; width: 15px; height: 15px; margin-top: 2px; }
+.card-product__fact .icon { flex: none; width: 16px; height: 16px; margin-top: 2px; }
+.card-product__rating { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 14px; font-weight: 500; }
+.card-product__rating .icon { width: 14px; height: 14px; }
 .card-product__link { text-decoration: none; }
 .card-product__link::after { content: ''; position: absolute; inset: 0; }
 .card-product { position: relative; }
