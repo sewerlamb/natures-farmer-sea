@@ -628,7 +628,7 @@
         "b5": {
           "type": "tile",
           "settings": {
-            "design_image": "v7-jar-green-warrior.webp",
+            "design_image": "v7-gel-lime.png",
             "image_style": "cutout",
             "heading": "<em>Nothing</em> artificial",
             "text": "No fillers and nothing artificial, just the good stuff."
