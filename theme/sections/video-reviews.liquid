@@ -1,8 +1,8 @@
 {%- comment -%}
   Video reviews. Each story plays on its own, muted and looping, inside its tile: a video file uploaded to
   Shopify if one is picked, otherwise the YouTube video (loaded once the tile is near the screen). Tapping a
-  tile opens it in a dialog from the start, with sound. With reduced motion the tiles show their cover only.
-  A linked product adds a small buy row under the story.
+  tile (or its fullscreen button, bottom right) opens it in a dialog from the start, with sound. With reduced
+  motion the tiles show their cover only. Tiles show only the video: no name, title or shop link.
 {%- endcomment -%}
 <section class="section">
   <div class="page-width">
@@ -31,7 +31,7 @@
             <div class="video-story__card">
               <img src="https://i.ytimg.com/vi/{{ video_id | strip | url_encode }}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
               <button type="button" class="video-story__play" data-video-id="{{ video_id | strip | escape }}" data-video-title="{{ story_title | escape }}" aria-label="{{ 'sections.video.play' | t: title: story_title | escape }}">
-                <span class="video-story__icon">{% render 'icon', icon: 'play' %}</span>
+                <span class="video-story__icon">{% render 'icon', icon: 'fullscreen' %}</span>
               </button>
             </div>
           </li>
@@ -85,19 +85,9 @@
                 {%- elsif block.settings.video_id != blank -%}
                   <span class="video-story__media" data-video-preview="{{ block.settings.video_id | escape }}" aria-hidden="true"></span>
                 {%- endif -%}
-                <span class="video-story__shade" aria-hidden="true"></span>
                 <button type="button" class="video-story__play" {% if video_src != blank %}data-video-src="{{ video_src }}" data-video-title="{{ story_title | escape }}"{% elsif block.settings.video_id != blank %}data-video-id="{{ block.settings.video_id | escape }}" data-video-title="{{ story_title | escape }}"{% else %}disabled{% endif %} aria-label="{{ 'sections.video.play' | t: title: story_title | escape }}">
-                  <span class="video-story__icon">{% render 'icon', icon: 'play' %}</span>
+                  <span class="video-story__icon">{% render 'icon', icon: 'fullscreen' %}</span>
                 </button>
-                {%- if block.settings.name != blank -%}
-                  <span class="video-story__person"><span class="video-story__avatar" aria-hidden="true"></span>{{ block.settings.name | escape }}</span>
-                {%- endif -%}
-                <span class="video-story__footer">
-                  <span class="video-story__title">{{ story_title | escape }}</span>
-                  {%- if story_product != blank -%}
-                    <a href="{{ story_product.url }}" class="video-story__shop">{{ 'sections.video.shop' | t: title: short_name | escape }}</a>
-                  {%- endif -%}
-                </span>
               </div>
             {%- when 'quote' -%}
               {%- liquid
@@ -164,16 +154,12 @@
   .video-story__media.is-playing { opacity: 1; }
   .video-story__media iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; transform: scale(1.18); }
   .video-dialog__frame video { width: 100%; height: 100%; display: block; object-fit: contain; background: #000; }
-  .video-story__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(11 55 75 / 60%) 0, rgb(11 55 75 / 0%) 120px), linear-gradient(0deg, rgb(11 55 75 / 92%) 0, rgb(11 55 75 / 0%) 220px); pointer-events: none; }
   .video-story__play { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: none; cursor: pointer; }
   .video-story__play[disabled] { cursor: default; }
-  .video-story__icon { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-text); display: flex; align-items: center; justify-content: center; }
-  .video-story__person { position: absolute; top: 16px; left: 16px; right: 68px; display: flex; align-items: center; gap: 8px; font-weight: 500; pointer-events: none; }
-  .video-story__avatar { width: 36px; height: 36px; border-radius: var(--radius-pill); background: var(--color-surface-cool); flex: none; }
-  .video-story__footer { position: absolute; inset: auto 16px 4px; display: grid; pointer-events: none; }
-  .video-story__title { font-family: var(--font-heading); font-size: 20px; line-height: 1.2; }
-  .video-story__shop { pointer-events: auto; display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 500; text-underline-offset: 3px; justify-self: start; }
-  .review-quote { margin: 0; display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-5); border-radius: var(--radius-card); background: var(--color-surface-cool); }
+  /* Fullscreen button: 48px, bottom right, icon only */
+  .video-story__icon { position: absolute; right: 12px; bottom: 12px; width: 48px; height: 48px; border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-text); display: flex; align-items: center; justify-content: center; }
+  .video-story__icon .icon { width: 22px; height: 22px; }
+  .review-quote { margin: 0; display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-5); border-radius: var(--radius-card); background: var(--color-surface-warm); }
   .review-quote__who { display: flex; align-items: center; gap: 12px; }
   .review-quote__thumb { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: var(--radius-pill); background: var(--color-surface); flex: none; overflow: hidden; }
   .review-quote__thumb img { width: auto; height: 34px; object-fit: contain; }
@@ -187,7 +173,8 @@
     .video-reviews__column--flip { flex-direction: column-reverse; }
   }
   .video-dialog { width: min(100% - 32px, 420px); padding: 0; border: 0; border-radius: var(--radius-card); background: #000; overflow: hidden; }
-  .video-dialog::backdrop { background: rgb(11 55 75 / 70%); }
+  /* Same scrim as the open nav menu */
+  .video-dialog::backdrop { background: rgb(16 36 50 / 55%); }
   .video-dialog__frame { aspect-ratio: 9 / 16; }
   .video-dialog__frame iframe { width: 100%; height: 100%; border: 0; display: block; }
   .video-dialog__close { position: absolute; top: 8px; right: 8px; z-index: 1; background: var(--color-surface); color: var(--color-text); }
