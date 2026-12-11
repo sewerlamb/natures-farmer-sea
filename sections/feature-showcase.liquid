@@ -1,0 +1,103 @@
+{%- comment -%}
+  Feature showcase (Highseller's "Designed down to the detail"): a centred product image with short
+  features either side, each a large icon, a title and a line of text. Phones: the image, then the
+  features two to a row. On a product page the image can be that product's own jar cutout, read from
+  the Product card designs list in Theme settings.
+{%- endcomment -%}
+{%- liquid
+  assign jar_asset = blank
+  if section.settings.use_product_jar and product
+    assign design_lines = settings.card_design | newline_to_br | split: '<br />'
+    for line in design_lines
+      assign parts = line | split: '|'
+      assign line_handle = parts[0] | strip
+      if line_handle == product.handle
+        assign jar_asset = parts[1] | strip
+      endif
+    endfor
+  endif
+  assign count = section.blocks.size
+  assign left_count = count | plus: 1 | divided_by: 2
+-%}
+<section class="section feature-showcase scheme-{{ section.settings.scheme }}">
+  <div class="page-width">
+    {% render 'section-intro', eyebrow: section.settings.eyebrow, eyebrow_icon: section.settings.eyebrow_icon, heading: section.settings.heading, text: section.settings.text %}
+    <div class="feature-showcase__grid" style="--rows: {{ left_count | at_least: 1 }}">
+      <div class="feature-showcase__media">
+        {%- if jar_asset != blank -%}
+          <img src="{{ jar_asset | asset_url }}" alt="{{ product.title | escape }}" loading="lazy" width="456" height="800" class="feature-showcase__jar">
+        {%- elsif section.settings.image != blank -%}
+          {% render 'image', image: section.settings.image, sizes: '(min-width: 1024px) 36vw, 90vw', widths: '360, 480, 720, 960, 1280' %}
+        {%- elsif section.settings.design_image != blank -%}
+          <img src="{{ section.settings.design_image | asset_url }}" alt="" loading="lazy" width="800" height="800">
+        {%- endif -%}
+      </div>
+      {%- for block in section.blocks -%}
+        {%- if forloop.index <= left_count -%}{%- assign side = 'left' -%}{%- else -%}{%- assign side = 'right' -%}{%- endif -%}
+        <div class="feature-showcase__item feature-showcase__item--{{ side }}" {{ block.shopify_attributes }}>
+          <span class="feature-showcase__icon">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', width: 48, height: 48 }}
+            {%- elsif block.settings.icon != 'none' -%}
+              {% render 'icon', icon: block.settings.icon %}
+            {%- endif -%}
+          </span>
+          {%- if block.settings.title != blank -%}<h3 class="feature-showcase__title">{{ block.settings.title }}</h3>{%- endif -%}
+          {%- if block.settings.text != blank -%}<p class="feature-showcase__text">{{ block.settings.text | escape }}</p>{%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .feature-showcase__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-4); align-items: start; }
+  .feature-showcase__media { grid-column: 1 / -1; display: flex; justify-content: center; align-items: center; }
+  .feature-showcase__media img { width: auto; max-width: 100%; max-height: 360px; object-fit: contain; }
+  .feature-showcase__media .feature-showcase__jar { max-height: 340px; filter: drop-shadow(0 24px 32px rgb(11 55 75 / 18%)); }
+  .feature-showcase__item { display: grid; gap: 8px; justify-items: center; text-align: center; }
+  .feature-showcase__icon { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin-bottom: 8px; color: var(--color-text); }
+  .feature-showcase__icon .icon { width: 44px; height: 44px; stroke-width: 1.25; }
+  .feature-showcase__icon img { width: 48px; height: 48px; object-fit: contain; }
+  .feature-showcase__title { font-size: 20px; line-height: 1.2; letter-spacing: -0.1px; }
+  .feature-showcase__text { margin: 0; max-width: 300px; font-size: 14px; line-height: 1.5; color: var(--color-text-secondary); }
+  @media (min-width: 1024px) {
+    .feature-showcase__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); grid-auto-flow: dense; gap: var(--space-8) var(--space-6); align-items: center; }
+    .feature-showcase__media { grid-column: 2; grid-row: 1 / span var(--rows); }
+    .feature-showcase__media img { max-height: 480px; }
+    .feature-showcase__media .feature-showcase__jar { max-height: 440px; }
+    .feature-showcase__item--left { grid-column: 1; }
+    .feature-showcase__item--right { grid-column: 3; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Feature showcase",
+  "tag": "div",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "select", "id": "eyebrow_icon", "label": "Eyebrow icon", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "check", "label": "Tick" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "leaf", "label": "Leaf" }, { "value": "drop", "label": "Drop" }, { "value": "wave", "label": "Wave" }, { "value": "jar", "label": "Jar" }, { "value": "shield", "label": "Shield" }, { "value": "verified", "label": "Verified" }, { "value": "heart", "label": "Heart" }, { "value": "bolt", "label": "Bolt" }, { "value": "star", "label": "Star" }, { "value": "pin", "label": "Pin" }, { "value": "australia", "label": "Australia" }, { "value": "truck", "label": "Truck" }, { "value": "gift", "label": "Gift" }, { "value": "return", "label": "Return" }, { "value": "card", "label": "Card" }, { "value": "trophy", "label": "Trophy" }, { "value": "laurel", "label": "Laurel" }, { "value": "medal", "label": "Medal" }, { "value": "focus", "label": "Focus" }, { "value": "moon", "label": "Moon" }] },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "<em>Made</em> down to the detail" },
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "checkbox", "id": "use_product_jar", "label": "On product pages, show the product's jar", "default": true, "info": "Reads the product's packshot from Product card designs in Theme settings." },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "design_image", "label": "Design image file", "info": "Shows until an image is picked above. A file name from the theme's assets." },
+    { "type": "select", "id": "scheme", "label": "Colour scheme", "default": "sand", "options": [{ "value": "salt", "label": "Salt" }, { "value": "sand", "label": "Sand" }, { "value": "cool", "label": "Cool" }, { "value": "deep", "label": "Deep Sea" }] }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "leaf", "options": [{ "value": "none", "label": "None" }, { "value": "check", "label": "Tick" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "leaf", "label": "Leaf" }, { "value": "drop", "label": "Drop" }, { "value": "wave", "label": "Wave" }, { "value": "jar", "label": "Jar" }, { "value": "shield", "label": "Shield" }, { "value": "verified", "label": "Verified" }, { "value": "heart", "label": "Heart" }, { "value": "bolt", "label": "Bolt" }, { "value": "star", "label": "Star" }, { "value": "pin", "label": "Pin" }, { "value": "australia", "label": "Australia" }, { "value": "truck", "label": "Truck" }, { "value": "gift", "label": "Gift" }, { "value": "return", "label": "Return" }, { "value": "card", "label": "Card" }, { "value": "trophy", "label": "Trophy" }, { "value": "laurel", "label": "Laurel" }, { "value": "medal", "label": "Medal" }, { "value": "focus", "label": "Focus" }, { "value": "moon", "label": "Moon" }] },
+        { "type": "image_picker", "id": "image", "label": "Custom icon", "info": "Used instead of the icon above. Square, about 96px." },
+        { "type": "inline_richtext", "id": "title", "label": "Title", "default": "Feature" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Feature showcase", "blocks": [{ "type": "feature" }, { "type": "feature" }, { "type": "feature" }, { "type": "feature" }] }]
+}
+{% endschema %}

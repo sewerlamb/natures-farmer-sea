@@ -1,3 +1,26 @@
+{%- if section.settings.style == 'cards' -%}
+<section class="section multicolumn-cards scheme-{{ section.settings.scheme }}">
+  <div class="page-width">
+    {% render 'section-intro', heading: section.settings.heading, text: section.settings.text %}
+    <ul class="multicolumn-cards__list" role="list">
+      {%- for block in section.blocks -%}
+        <li class="multicolumn-cards__item" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            <span class="multicolumn-cards__icon multicolumn-cards__icon--image">{{ block.settings.image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', width: 48, height: 48 }}</span>
+          {%- elsif block.settings.icon != 'none' -%}
+            <span class="multicolumn-cards__icon">{% render 'icon', icon: block.settings.icon %}</span>
+          {%- endif -%}
+          {%- if block.settings.title != blank -%}<h3 class="multicolumn-cards__title">{{ block.settings.title }}</h3>{%- endif -%}
+          {%- if block.settings.text != blank -%}<div class="multicolumn-cards__text rte">{{ block.settings.text }}</div>{%- endif -%}
+          {%- if block.settings.link_label != blank -%}
+            <a href="{{ block.settings.link }}" class="multicolumn-cards__link">{{ block.settings.link_label | escape }} {% render 'icon', icon: 'arrow-up-right' %}</a>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{%- else -%}
 <section class="section">
   <div class="multicolumn scheme-{{ section.settings.scheme }}{% if section.settings.scheme != 'salt' %} section--band multicolumn--band{% endif %}">
     <div class="page-width">
@@ -17,7 +40,7 @@
                 {% render 'image', image: block.settings.image, sizes: '(min-width: 768px) 33vw, 78vw', widths: '240, 360, 480, 720, 960' %}
               </div>
             {%- endif -%}
-            {%- if block.settings.title != blank -%}<h3 class="h4">{{ block.settings.title | escape }}</h3>{%- endif -%}
+            {%- if block.settings.title != blank -%}<h3 class="h4">{{ block.settings.title }}</h3>{%- endif -%}
             {%- if block.settings.text != blank -%}<div class="rte text-secondary">{{ block.settings.text }}</div>{%- endif -%}
             {%- if block.settings.link_label != blank -%}
               <a href="{{ block.settings.link }}" class="text-link">{{ block.settings.link_label | escape }} {% render 'icon', icon: 'arrow' %}</a>
@@ -28,6 +51,7 @@
     </div>
   </div>
 </section>
+{%- endif -%}
 
 {% stylesheet %}
   .multicolumn--band { padding-block: var(--space-7); }
@@ -42,6 +66,20 @@
   @media (min-width: 768px) {
     .multicolumn__list, .multicolumn__list--swipe { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); overflow: visible; margin-inline: 0; padding-inline: 0; }
   }
+  /* Cards (Highseller's closing reassurance row): white cards on a soft band, a large icon, a heading with an
+     italic phrase, a line of text and a Learn more link */
+  .multicolumn-cards__list { display: grid; gap: var(--gutter); }
+  .multicolumn-cards__item { display: grid; gap: var(--space-3); align-content: start; justify-items: start; padding: var(--space-6) var(--space-5); border-radius: var(--radius-panel); background: var(--color-surface); }
+  .multicolumn-cards.scheme-salt .multicolumn-cards__item { background: var(--color-surface-warm); }
+  .multicolumn-cards__icon { display: inline-flex; margin-bottom: var(--space-3); }
+  .multicolumn-cards__icon .icon { width: 44px; height: 44px; stroke-width: 1.25; }
+  .multicolumn-cards__icon img { width: 48px; height: 48px; object-fit: contain; }
+  .multicolumn-cards__title { font-size: 22px; line-height: 1.2; letter-spacing: -0.2px; }
+  .multicolumn-cards__text { max-width: 340px; font-size: 14px; line-height: 1.5; color: var(--color-text-secondary); }
+  .multicolumn-cards__link { display: inline-flex; align-items: center; gap: 6px; margin-top: var(--space-2); font-size: 14px; font-weight: 600; text-decoration: none; }
+  .multicolumn-cards__link .icon { width: 16px; height: 16px; transition: transform var(--dur-mid) var(--ease); }
+  .multicolumn-cards__link:hover .icon { transform: translate(2px, -2px); }
+  @media (min-width: 768px) { .multicolumn-cards__list { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } .multicolumn-cards__item { padding: var(--space-6); } }
 {% endstylesheet %}
 
 {% schema %}
@@ -52,6 +90,7 @@
   "settings": [
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Columns" },
     { "type": "text", "id": "text", "label": "Text" },
+    { "type": "select", "id": "style", "label": "Layout", "default": "columns", "options": [{ "value": "columns", "label": "Columns" }, { "value": "cards", "label": "Cards with icons, centred heading" }] },
     { "type": "select", "id": "image_style", "label": "Image style", "default": "photo", "options": [{ "value": "photo", "label": "Photo" }, { "value": "icon", "label": "Small icon" }] },
     { "type": "checkbox", "id": "swipe_on_mobile", "label": "Swipe on mobile", "default": false },
     { "type": "select", "id": "scheme", "label": "Colour scheme", "default": "salt", "options": [{ "value": "salt", "label": "Salt" }, { "value": "sand", "label": "Sand" }, { "value": "cool", "label": "Cool" }, { "value": "deep", "label": "Deep Sea" }] }
@@ -62,7 +101,8 @@
       "name": "Column",
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Image" },
-        { "type": "text", "id": "title", "label": "Title", "default": "Column" },
+        { "type": "select", "id": "icon", "label": "Icon", "default": "none", "info": "Used by the Cards layout when no image is picked.", "options": [{ "value": "none", "label": "None" }, { "value": "check", "label": "Tick" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "leaf", "label": "Leaf" }, { "value": "drop", "label": "Drop" }, { "value": "wave", "label": "Wave" }, { "value": "jar", "label": "Jar" }, { "value": "shield", "label": "Shield" }, { "value": "verified", "label": "Verified" }, { "value": "heart", "label": "Heart" }, { "value": "bolt", "label": "Bolt" }, { "value": "star", "label": "Star" }, { "value": "pin", "label": "Pin" }, { "value": "australia", "label": "Australia" }, { "value": "truck", "label": "Truck" }, { "value": "gift", "label": "Gift" }, { "value": "return", "label": "Return" }, { "value": "card", "label": "Card" }, { "value": "trophy", "label": "Trophy" }, { "value": "laurel", "label": "Laurel" }, { "value": "medal", "label": "Medal" }, { "value": "focus", "label": "Focus" }, { "value": "moon", "label": "Moon" }] },
+        { "type": "inline_richtext", "id": "title", "label": "Title", "default": "Column" },
         { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Pair text with an image.</p>" },
         { "type": "text", "id": "link_label", "label": "Link label" },
         { "type": "url", "id": "link", "label": "Link" }

@@ -1,5 +1,5 @@
 {%- comment -%} FAQ accordion. Native details elements, so it works without JavaScript. {%- endcomment -%}
-<section class="section">
+<section class="section faq-section faq-section--{{ section.settings.layout }} scheme-{{ section.settings.scheme }}">
   <div class="page-width faq">
     <div class="faq__intro">
       {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}
@@ -58,7 +58,20 @@
   .faq .accordion[open] .faq__toggle { transform: rotate(45deg); }
   .faq .accordion[open] summary .icon { transform: none; }
   .faq .accordion__content { padding-bottom: 20px; }
-  @media (min-width: 1024px) { .faq { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; } }
+  @media (min-width: 1024px) { .faq-section--split .faq { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; } }
+  /* Centred cards (Highseller): heading centred over a narrow column of white cards on a soft band */
+  .faq-section--cards .faq { max-width: calc(720px + var(--margin) * 2); gap: var(--space-6); }
+  .faq-section--cards .faq__intro { justify-items: center; text-align: center; }
+  .faq-section--cards .faq__intro h2 { font-size: 30px; }
+  .faq-section--cards .faq__list { display: grid; gap: var(--space-3); }
+  .faq-section--cards .accordion { border: 0; border-radius: var(--radius-panel); background: var(--color-surface); }
+  .faq-section--cards.scheme-salt .accordion { background: var(--color-surface-warm); }
+  .faq-section--cards .accordion summary { min-height: 60px; padding: 12px var(--space-5); }
+  .faq-section--cards summary h3 { font-family: var(--font-body); font-size: 16px; font-weight: 500; letter-spacing: 0; }
+  .faq-section--cards .faq__toggle { width: 24px; height: 24px; background: none; }
+  .faq-section--cards .faq__toggle .icon { width: 20px; height: 20px; }
+  .faq-section--cards .accordion__content { padding: 0 var(--space-5) var(--space-5); margin-top: -4px; font-size: 15px; }
+  @media (min-width: 1024px) { .faq-section--cards .faq__intro h2 { font-size: 40px; } }
 {% endstylesheet %}
 
 {% schema %}
@@ -67,6 +80,8 @@
   "tag": "div",
   "max_blocks": 30,
   "settings": [
+    { "type": "select", "id": "layout", "label": "Layout", "default": "split", "options": [{ "value": "split", "label": "Heading beside the questions" }, { "value": "cards", "label": "Centred cards" }] },
+    { "type": "select", "id": "scheme", "label": "Colour scheme", "default": "salt", "options": [{ "value": "salt", "label": "Salt" }, { "value": "sand", "label": "Sand" }, { "value": "cool", "label": "Cool" }] },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "New to sea moss? <em>Fair enough.</em>" },
     { "type": "richtext", "id": "text", "label": "Text" },
     { "type": "checkbox", "id": "open_first", "label": "Open the first question", "default": false },

@@ -2,10 +2,14 @@
   Video reviews. Each story plays on its own, muted and looping, inside its tile: a video file uploaded to
   Shopify if one is picked, otherwise the YouTube video (loaded once the tile is near the screen). Tapping a
   tile (or its fullscreen button, bottom right) opens it in a dialog from the start, with sound. With reduced
-  motion the tiles show their cover only. Tiles show only the video: no name, title or shop link.
+  motion the tiles show their cover only. By default tiles show only the video; the Creator cards style adds
+  the name, role and photo along the bottom with a play button in the middle, as on Highseller.
 {%- endcomment -%}
-<section class="section">
+<section class="section video-reviews-section video-reviews-section--{{ section.settings.card_style }}">
   <div class="page-width">
+    {%- if section.settings.header_align == 'center' -%}
+      {% render 'section-intro', eyebrow: section.settings.eyebrow, eyebrow_icon: section.settings.eyebrow_icon, heading: section.settings.heading, text: section.settings.text %}
+    {%- else -%}
     <div class="section__header">
       <div>
         {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}
@@ -17,6 +21,7 @@
         </a>
       {%- endif -%}
     </div>
+    {%- endif -%}
     {%- liquid
       assign product_videos = blank
       if section.settings.use_product_videos and product
@@ -32,6 +37,7 @@
               <img src="https://i.ytimg.com/vi/{{ video_id | strip | url_encode }}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
               <button type="button" class="video-story__play" data-video-id="{{ video_id | strip | escape }}" data-video-title="{{ story_title | escape }}" aria-label="{{ 'sections.video.play' | t: title: story_title | escape }}">
                 <span class="video-story__icon">{% render 'icon', icon: 'fullscreen' %}</span>
+                <span class="video-story__play-icon" aria-hidden="true">{% render 'icon', icon: 'play' %}</span>
               </button>
             </div>
           </li>
@@ -87,7 +93,19 @@
                 {%- endif -%}
                 <button type="button" class="video-story__play" {% if video_src != blank %}data-video-src="{{ video_src }}" data-video-title="{{ story_title | escape }}"{% elsif block.settings.video_id != blank %}data-video-id="{{ block.settings.video_id | escape }}" data-video-title="{{ story_title | escape }}"{% else %}disabled{% endif %} aria-label="{{ 'sections.video.play' | t: title: story_title | escape }}">
                   <span class="video-story__icon">{% render 'icon', icon: 'fullscreen' %}</span>
+                  <span class="video-story__play-icon" aria-hidden="true">{% render 'icon', icon: 'play' %}</span>
                 </button>
+                {%- if section.settings.card_style == 'creator' and block.settings.name != blank -%}
+                  <div class="video-story__creator" aria-hidden="true">
+                    {%- if block.settings.avatar != blank -%}
+                      <span class="video-story__avatar">{{ block.settings.avatar | image_url: width: 96 | image_tag: loading: 'lazy', alt: '', width: 40, height: 40 }}</span>
+                    {%- endif -%}
+                    <span class="video-story__who">
+                      <span class="video-story__name">{{ block.settings.name | escape }}{% if block.settings.verified %}{% render 'icon', icon: 'verified' %}{% endif %}</span>
+                      {%- if block.settings.role != blank -%}<span class="video-story__role">{{ block.settings.role | escape }}</span>{%- endif -%}
+                    </span>
+                  </div>
+                {%- endif -%}
               </div>
             {%- when 'quote' -%}
               {%- liquid
@@ -172,6 +190,22 @@
     .video-reviews--wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; margin: 0; padding: 0; align-items: start; }
     .video-reviews__column--flip { flex-direction: column-reverse; }
   }
+  .video-story__play-icon { display: none; }
+  /* Creator cards (Highseller): 3:4 tiles, a frosted play button in the middle, the creator along the bottom */
+  .video-reviews-section--creator .video-story, .video-reviews-section--creator .video-story__card { aspect-ratio: 3 / 4; border-radius: var(--radius-panel); }
+  .video-reviews-section--creator .video-story__icon { display: none; }
+  .video-reviews-section--creator .video-story__play-icon { position: absolute; left: 50%; top: 50%; display: flex; align-items: center; justify-content: center; width: 40px; height: 34px; border-radius: 8px; background: rgb(255 255 255 / 28%); color: #fff; transform: translate(-50%, -50%); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background-color var(--dur-fast) linear; }
+  .video-reviews-section--creator .video-story__play-icon .icon { width: 16px; height: 16px; fill: currentColor; }
+  .video-reviews-section--creator .video-story__play:hover .video-story__play-icon { background: rgb(255 255 255 / 45%); }
+  .video-reviews-section--creator .video-story::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(to bottom, rgb(0 0 0 / 0%), rgb(0 0 0 / 55%)); pointer-events: none; }
+  .video-story__creator { position: absolute; left: var(--space-4); right: var(--space-4); bottom: var(--space-4); z-index: 1; display: flex; align-items: center; gap: 10px; color: #fff; pointer-events: none; }
+  .video-story__avatar { flex: none; width: 40px; height: 40px; border-radius: var(--radius-pill); overflow: hidden; background: rgb(255 255 255 / 25%); }
+  .video-story__avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .video-story__who { display: grid; gap: 2px; min-width: 0; }
+  .video-story__name { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 500; line-height: 1.2; }
+  .video-story__name .icon { width: 16px; height: 16px; color: var(--color-accent); }
+  .video-story__name .icon path[stroke-width] { stroke: var(--color-surface-inverse); }
+  .video-story__role { font-size: 13px; line-height: 1.2; color: rgb(255 255 255 / 75%); }
   .video-dialog { width: min(100% - 32px, 420px); padding: 0; border: 0; border-radius: var(--radius-card); background: #000; overflow: hidden; }
   .video-dialog::backdrop { background: var(--scrim, rgb(16 36 50 / 55%)); }
   .video-dialog__frame { aspect-ratio: 9 / 16; }
@@ -185,6 +219,10 @@
   "tag": "div",
   "max_blocks": 12,
   "settings": [
+    { "type": "select", "id": "card_style", "label": "Tile style", "default": "plain", "options": [{ "value": "plain", "label": "Video only" }, { "value": "creator", "label": "Creator cards, with name and role" }] },
+    { "type": "select", "id": "header_align", "label": "Heading position", "default": "left", "options": [{ "value": "left", "label": "Left, with the button beside it" }, { "value": "center", "label": "Centred, with an eyebrow" }] },
+    { "type": "select", "id": "eyebrow_icon", "label": "Eyebrow icon", "default": "verified", "options": [{ "value": "none", "label": "None" }, { "value": "check", "label": "Tick" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "leaf", "label": "Leaf" }, { "value": "drop", "label": "Drop" }, { "value": "wave", "label": "Wave" }, { "value": "jar", "label": "Jar" }, { "value": "shield", "label": "Shield" }, { "value": "verified", "label": "Verified" }, { "value": "heart", "label": "Heart" }, { "value": "bolt", "label": "Bolt" }, { "value": "star", "label": "Star" }, { "value": "pin", "label": "Pin" }, { "value": "australia", "label": "Australia" }, { "value": "truck", "label": "Truck" }, { "value": "gift", "label": "Gift" }, { "value": "return", "label": "Return" }, { "value": "card", "label": "Card" }, { "value": "trophy", "label": "Trophy" }, { "value": "laurel", "label": "Laurel" }, { "value": "medal", "label": "Medal" }, { "value": "focus", "label": "Focus" }, { "value": "moon", "label": "Moon" }] },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "info": "Shows when the heading is centred." },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Hear it from people who <em>actually</em> eat it" },
     { "type": "text", "id": "text", "label": "Text" },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "See all reviews" },
@@ -200,7 +238,10 @@
         { "type": "text", "id": "video_id", "label": "YouTube video ID", "info": "The part after /shorts/ or v= in the link. Used when no video file is picked." },
         { "type": "image_picker", "id": "cover", "label": "Cover image" },
         { "type": "text", "id": "design_cover", "label": "Design cover file", "info": "Shows until a cover is picked above. A file name from the theme's assets." },
-        { "type": "text", "id": "name", "label": "Customer name" },
+        { "type": "text", "id": "name", "label": "Customer name", "info": "Shown on creator cards." },
+        { "type": "text", "id": "role", "label": "Role", "info": "Shown under the name on creator cards, for example Nutritionist." },
+        { "type": "image_picker", "id": "avatar", "label": "Profile photo" },
+        { "type": "checkbox", "id": "verified", "label": "Show a verified tick", "default": false },
         { "type": "text", "id": "title", "label": "Title", "info": "Falls back to the product name." },
         { "type": "product", "id": "product", "label": "Product" }
       ]

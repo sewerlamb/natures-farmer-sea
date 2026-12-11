@@ -1,0 +1,106 @@
+{%- comment -%}
+  Bento grid (Highseller's "Most innovative formulas"): an award badge, a heading, then a grid of white tiles,
+  one tall tile on the left and the rest two by two. Each tile has a heading with an italic phrase and a line
+  of text at the bottom left, with a cutout or photo beside it.
+{%- endcomment -%}
+<section class="section bento scheme-{{ section.settings.scheme }}">
+  <div class="page-width">
+    <div class="bento__intro">
+      {%- if section.settings.badge_strong != blank or section.settings.badge_text != blank -%}
+        <p class="bento__badge">
+          {%- if section.settings.badge_icon != 'none' -%}{% render 'icon', icon: section.settings.badge_icon %}{%- endif -%}
+          {%- if section.settings.badge_strong != blank -%}<strong>{{ section.settings.badge_strong | escape }}</strong>{%- endif -%}
+          {%- if section.settings.badge_text != blank -%}<span>{{ section.settings.badge_text | escape }}</span>{%- endif -%}
+        </p>
+      {%- endif -%}
+      {% render 'section-intro', heading: section.settings.heading, text: section.settings.text %}
+    </div>
+    <ul class="bento__grid" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign tag = 'div' -%}
+        {%- if block.settings.link != blank -%}{%- assign tag = 'a' -%}{%- endif -%}
+        <li class="bento__cell{% if forloop.first %} bento__cell--tall{% endif %}" {{ block.shopify_attributes }}>
+          <{{ tag }} class="bento__tile bento__tile--{{ block.settings.image_style }}"{% if tag == 'a' %} href="{{ block.settings.link }}"{% endif %}>
+            <span class="bento__media">
+              {%- if block.settings.image != blank -%}
+                {% render 'image', image: block.settings.image, sizes: '(min-width: 1024px) 30vw, 90vw', widths: '360, 480, 720, 960' %}
+              {%- elsif block.settings.design_image != blank -%}
+                <img src="{{ block.settings.design_image | asset_url }}" alt="" loading="lazy" width="600" height="800">
+              {%- endif -%}
+            </span>
+            <span class="bento__text">
+              {%- if block.settings.heading != blank -%}<span class="bento__heading">{{ block.settings.heading }}</span>{%- endif -%}
+              {%- if block.settings.text != blank -%}<span class="bento__body">{{ block.settings.text | escape }}</span>{%- endif -%}
+            </span>
+          </{{ tag }}>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% stylesheet %}
+  .bento__intro { display: grid; justify-items: center; gap: var(--space-4); }
+  .bento__intro .section-intro { margin-top: 0; }
+  .bento__badge { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 8px 14px; border: 1px solid var(--color-border); border-radius: var(--radius-thumb); background: var(--color-surface); font-size: 13px; line-height: 1.2; }
+  .bento__badge .icon { width: 18px; height: 18px; }
+  .bento__badge strong { font-weight: 600; }
+  .bento__badge span { position: relative; padding-left: 9px; }
+  .bento__badge strong + span::before { content: ''; position: absolute; left: 0; top: 50%; width: 1px; height: 12px; transform: translateY(-50%); background: var(--color-border); }
+  .bento__grid { display: grid; gap: var(--gutter); }
+  .bento__cell { min-width: 0; }
+  .bento__tile { position: relative; display: flex; align-items: flex-end; height: 100%; min-height: 220px; padding: var(--space-5); border-radius: var(--radius-panel); background: var(--color-surface); color: var(--color-text); text-decoration: none; overflow: hidden; }
+  .bento__media { position: absolute; top: 0; right: 0; bottom: 0; width: 48%; display: flex; align-items: center; justify-content: center; }
+  .bento__media img { width: 100%; height: 100%; object-fit: contain; padding: var(--space-4) var(--space-4) var(--space-4) 0; }
+  .bento__tile--photo .bento__media img { object-fit: cover; padding: 0; }
+  .bento__text { position: relative; display: grid; gap: 6px; max-width: calc(52% - var(--space-4)); }
+  .bento__heading { font-family: var(--font-heading); font-size: 22px; line-height: 1.15; letter-spacing: -0.2px; }
+  .bento__body { font-size: 14px; line-height: 1.5; color: var(--color-text-secondary); }
+  a.bento__tile:hover .bento__heading { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  /* The tall tile: image above, words below */
+  .bento__cell--tall .bento__tile { flex-direction: column; align-items: stretch; justify-content: flex-end; min-height: 420px; }
+  .bento__cell--tall .bento__media { position: relative; width: 100%; flex: 1; margin-bottom: var(--space-5); }
+  .bento__cell--tall .bento__media img { position: absolute; inset: 0; padding: 0; }
+  .bento__cell--tall .bento__text { max-width: 80%; }
+  .bento__cell--tall .bento__tile--photo .bento__media { margin: calc(var(--space-5) * -1) calc(var(--space-5) * -1) var(--space-5); width: auto; }
+  @media (min-width: 768px) {
+    .bento__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bento__cell--tall { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1024px) {
+    .bento__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(240px, auto); }
+    .bento__cell--tall { grid-column: 1; grid-row: span 2; }
+    .bento__cell--tall .bento__tile { min-height: 0; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Bento grid",
+  "tag": "div",
+  "max_blocks": 7,
+  "settings": [
+    { "type": "select", "id": "badge_icon", "label": "Badge icon", "default": "laurel", "options": [{ "value": "none", "label": "None" }, { "value": "check", "label": "Tick" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "leaf", "label": "Leaf" }, { "value": "drop", "label": "Drop" }, { "value": "wave", "label": "Wave" }, { "value": "jar", "label": "Jar" }, { "value": "shield", "label": "Shield" }, { "value": "verified", "label": "Verified" }, { "value": "heart", "label": "Heart" }, { "value": "bolt", "label": "Bolt" }, { "value": "star", "label": "Star" }, { "value": "pin", "label": "Pin" }, { "value": "australia", "label": "Australia" }, { "value": "truck", "label": "Truck" }, { "value": "gift", "label": "Gift" }, { "value": "return", "label": "Return" }, { "value": "card", "label": "Card" }, { "value": "trophy", "label": "Trophy" }, { "value": "laurel", "label": "Laurel" }, { "value": "medal", "label": "Medal" }, { "value": "focus", "label": "Focus" }, { "value": "moon", "label": "Moon" }] },
+    { "type": "text", "id": "badge_strong", "label": "Badge highlight", "default": "5x" },
+    { "type": "text", "id": "badge_text", "label": "Badge text", "default": "Award winning" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "<em>Small jars,</em> high standards" },
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "select", "id": "scheme", "label": "Colour scheme", "default": "sand", "options": [{ "value": "salt", "label": "Salt" }, { "value": "sand", "label": "Sand" }, { "value": "cool", "label": "Cool" }, { "value": "deep", "label": "Deep Sea" }] }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "design_image", "label": "Design image file", "info": "Shows until an image is picked above. A file name from the theme's assets." },
+        { "type": "select", "id": "image_style", "label": "Image style", "default": "cutout", "options": [{ "value": "cutout", "label": "Cutout, whole image shown" }, { "value": "photo", "label": "Photo, fills its side" }] },
+        { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Tile <em>heading</em>" },
+        { "type": "text", "id": "text", "label": "Text" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Bento grid", "blocks": [{ "type": "tile" }, { "type": "tile" }, { "type": "tile" }, { "type": "tile" }, { "type": "tile" }] }]
+}
+{% endschema %}
