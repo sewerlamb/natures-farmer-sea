@@ -144,6 +144,7 @@
     },
     "headline": {
       "type": "image-headline",
+      "disabled": true,
       "blocks": {
         "w1": {
           "type": "words",
