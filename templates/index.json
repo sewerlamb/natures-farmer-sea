@@ -504,6 +504,7 @@
     },
     "steps": {
       "type": "steps",
+      "disabled": true,
       "blocks": {
         "s1": {
           "type": "step",
@@ -736,6 +737,73 @@
         "label": "Why Nature's Farmer Sea",
         "scheme": "sand"
       }
+    },
+    "routine": {
+      "type": "media-carousel",
+      "blocks": {
+        "c1": {
+          "type": "slide",
+          "settings": {
+            "design_image": "v7-way-off-the-spoon.webp",
+            "alt": "Sea moss gel on a spoon",
+            "heading": "Straight off the <em>spoon</em>",
+            "text": "The quickest way: two tablespoons, any time of day."
+          }
+        },
+        "c2": {
+          "type": "slide",
+          "settings": {
+            "design_image": "v7-way-smoothie.webp",
+            "alt": "Sea moss gel in a smoothie",
+            "heading": "Blended into <em>smoothies</em>",
+            "text": "Stir a spoonful through your morning blend."
+          }
+        },
+        "c3": {
+          "type": "slide",
+          "settings": {
+            "design_image": "v7-way-water.webp",
+            "alt": "Sea moss gel in a glass of water",
+            "heading": "Stirred into <em>water</em>",
+            "text": "Mix it through a glass of water or juice."
+          }
+        },
+        "c4": {
+          "type": "slide",
+          "settings": {
+            "design_image": "v7-recipe-crumble.webp",
+            "alt": "Apple crumble made with sea moss gel",
+            "heading": "Baked into <em>breakfast</em>",
+            "text": "Try it in our apple crumble breakfast.",
+            "link_label": "Recipes",
+            "link": "shopify://blogs/recipes"
+          }
+        },
+        "c5": {
+          "type": "slide",
+          "settings": {
+            "design_image": "v7-recipe-roll-ups.webp",
+            "alt": "Fruit roll-ups made with sea moss gel",
+            "heading": "Made into <em>snacks</em>",
+            "text": "Dips, ice blocks, roll-ups: get creative and tag @naturesfarmersea."
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "settings": {
+        "style": "cards",
+        "eyebrow_icon": "heart",
+        "eyebrow": "Made for every day",
+        "heading": "<em>Built for</em> your routine",
+        "text": "We recommend two tablespoons a day. Here's how people enjoy theirs.",
+        "scheme": "salt"
+      }
     }
   },
   "order": [
@@ -750,6 +818,7 @@
     "hydrate_moments",
     "hydrate_details",
     "videos",
+    "routine",
     "steps",
     "ingredients",
     "recipes",
