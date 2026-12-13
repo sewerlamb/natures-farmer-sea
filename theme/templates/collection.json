@@ -42,7 +42,7 @@
         "design_image": "v7-hero-jars-rock.webp",
         "design_image_alt": "Sea moss gel jars on a sandstone rock by the ocean",
         "mobile_focus": 80,
-        "width": "page",
+        "width": "full",
         "text_colour": "dark",
         "flush_top": true
       }
