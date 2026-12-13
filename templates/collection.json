@@ -1,7 +1,52 @@
 {
   "sections": {
-    "banner": { "type": "main-collection-banner", "settings": { "show_description": true, "show_image": false } },
-    "grid": { "type": "main-collection-product-grid", "settings": { "products_per_page": 24, "columns_desktop": "4" } }
+    "banner": {
+      "type": "main-collection-banner",
+      "settings": {
+        "show_image": true,
+        "height": "medium",
+        "show_description": false,
+        "collections": [
+          "sea-moss-gels",
+          "bundles",
+          "hydration",
+          "skin-care-range",
+          "sea-moss-capsules",
+          "raw-sea-moss",
+          "kids-sea-moss-gels"
+        ],
+        "show_all_card": true,
+        "all_label": "Shop all",
+        "show_counts": true
+      }
+    },
+    "grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 24,
+        "columns_desktop": "4",
+        "enable_filtering": true,
+        "enable_sorting": true,
+        "show_count": true
+      }
+    },
+    "bundle": {
+      "type": "bundle-banner",
+      "settings": {
+        "mode": "showcase",
+        "eyebrow": "Bundle and save",
+        "heading": "Buy 3, get 1 <em>free</em>",
+        "text": "Buy 3 sea moss gels and get 1 free, or buy 5 and get 2 free. The discount comes off in your cart.",
+        "button_label": "Shop sea moss gels",
+        "button_link": "shopify://collections/sea-moss-gels",
+        "design_image": "v7-hero-jars-rock.webp",
+        "design_image_alt": "Sea moss gel jars on a sandstone rock by the ocean",
+        "mobile_focus": 80,
+        "width": "page",
+        "text_colour": "dark",
+        "flush_top": true
+      }
+    }
   },
-  "order": ["banner", "grid"]
+  "order": ["banner", "grid", "bundle"]
 }

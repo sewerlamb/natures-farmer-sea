@@ -85,7 +85,7 @@
       "filter_and_sort": "Filter and sort",
       "filter": "Filter",
       "sort_by": "Sort by",
-      "apply": "Show results",
+      "apply": "Apply",
       "clear_all": "Clear all",
       "remove_filter": "Remove filter: {{ label }}",
       "from": "From",
@@ -95,7 +95,16 @@
         "other": "{{ count }} products"
       },
       "empty": "No products match those filters.",
-      "results": "Products"
+      "results": "Products",
+      "reset": "Reset",
+      "reset_group": "Reset {{ label }}",
+      "active": "active",
+      "item_count": {
+        "one": "{{ count }} item",
+        "other": "{{ count }} items"
+      },
+      "filtered_count": "{{ count }} of {{ total }} items",
+      "more_collections": "More collections"
     },
     "faq": {
       "label": "Questions"
