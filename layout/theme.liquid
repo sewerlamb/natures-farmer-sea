@@ -80,10 +80,12 @@
     {%- endif -%}
 
     <quick-view-dialog>
-      <dialog class="quick-view" aria-label="{{ 'products.product.choose_options' | t }}">
-        <button type="button" class="icon-button quick-view__close" data-close aria-label="{{ 'accessibility.close' | t }}">
-          {% render 'icon', icon: 'close' %}
-        </button>
+      <dialog class="drawer quick-view" data-animated-close aria-labelledby="QuickViewTitle" aria-label="{{ 'products.product.quick_view' | t }}">
+        <div class="quick-view__header">
+          <button type="button" class="icon-button quick-view__close" data-close aria-label="{{ 'accessibility.close' | t }}">
+            {% render 'icon', icon: 'close' %}
+          </button>
+        </div>
         <div class="quick-view__content" data-content></div>
       </dialog>
     </quick-view-dialog>

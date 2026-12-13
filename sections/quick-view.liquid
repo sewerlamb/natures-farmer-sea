@@ -1,20 +1,139 @@
 {%- comment -%}
-  Rendered on demand at /products/handle?section_id=quick-view and placed in the quick view dialog.
+  Rendered on demand at /products/handle?section_id=quick-view and placed in the quick view drawer (layout/theme.liquid).
+  Laid out after Highseller's quick view: an image carousel on the product's tile colour with the sale tag, then
+  rating, name, price, short description, stock, a link to the full page, and the add to cart form.
+  The first slide is the same packshot the product card shows; the product's photos follow.
 {%- endcomment -%}
-<div class="quick-view__grid">
-  <div class="quick-view__media"{% if product.metafields.custom.tile_colour.value != blank %} style="--tile: {{ product.metafields.custom.tile_colour.value }}"{% endif %}>
-    {%- if product.featured_media -%}
-      {% render 'image', image: product.featured_media.preview_image, sizes: '(min-width: 768px) 320px, 60vw', widths: '240, 360, 480, 640' %}
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+
+  assign design_image = blank
+  assign design_colour = blank
+  assign design_lines = settings.card_design | newline_to_br | split: '<br />'
+  for line in design_lines
+    assign parts = line | split: '|'
+    assign line_handle = parts[0] | strip
+    if line_handle == product.handle
+      assign design_image = parts[1] | strip
+      assign design_colour = parts[2] | strip
+      break
+    endif
+  endfor
+  assign tile_colour = product.metafields.custom.tile_colour.value | default: design_colour
+  if settings.card_background == 'sand'
+    assign tile_colour = 'var(--color-surface-warm)'
+  endif
+  assign tile_image = product.metafields.custom.tile_image.value
+  assign hover_image = product.metafields.custom.hover_image.value
+
+  assign has_packshot = false
+  if tile_image != blank or design_image != blank
+    assign has_packshot = true
+  endif
+  assign media_offset = 0
+  if has_packshot
+    assign media_offset = 1
+  endif
+
+  assign slide_count = 0
+  if has_packshot
+    assign slide_count = 1
+  endif
+  if hover_image != blank
+    assign slide_count = slide_count | plus: 1
+  endif
+  for media in product.media offset: media_offset
+    if media.preview_image != blank
+      assign slide_count = slide_count | plus: 1
+    endif
+  endfor
+
+  comment
+    The same short name the card shows ("Sea Moss Gel - The OG" reads "The OG"), so the drawer matches the card that opened it.
+  endcomment
+  assign title = product.title
+  assign strips = settings.card_title_strip | split: ','
+  for strip_text in strips
+    assign prefix = strip_text | strip
+    if prefix != blank
+      assign start = title | slice: 0, prefix.size
+      if start == prefix
+        assign title = title | remove_first: prefix | strip
+        break
+      endif
+    endif
+  endfor
+
+  assign short_description = product.metafields.custom.selling_proposition.value | remove: '^'
+  if short_description == blank and product.description != blank
+    assign short_description = product.description | strip_html | truncatewords: 40
+  endif
+  assign gallery_sizes = '(min-width: 480px) 392px, 92vw'
+-%}
+<div class="quick-view__body">
+  <card-slider class="quick-view__gallery"{% if tile_colour != blank %} style="--tile: {{ tile_colour }}"{% endif %}>
+    <div class="quick-view__window">
+      <div class="quick-view__track card-product__track" data-card-track>
+        {%- if tile_image != blank -%}
+          <div class="quick-view__slide">{% render 'image', image: tile_image, sizes: gallery_sizes, class: 'quick-view__packshot', alt: product.title, widths: '360, 480, 640, 800' %}</div>
+        {%- elsif design_image != blank -%}
+          <div class="quick-view__slide"><img src="{{ design_image | asset_url }}" alt="{{ product.title | escape }}" width="456" height="800" class="quick-view__packshot"></div>
+        {%- endif -%}
+        {%- if hover_image != blank -%}
+          <div class="quick-view__slide">{% render 'image', image: hover_image, sizes: gallery_sizes, class: 'quick-view__photo', alt: '', widths: '360, 480, 640, 800' %}</div>
+        {%- endif -%}
+        {%- for media in product.media offset: media_offset -%}
+          {%- if media.preview_image != blank -%}
+            {%- assign media_alt = media.alt | default: product.title -%}
+            <div class="quick-view__slide" data-media-id="{{ media.id }}">{% render 'image', image: media.preview_image, sizes: gallery_sizes, class: 'quick-view__photo', alt: media_alt, widths: '360, 480, 640, 800' %}</div>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if slide_count == 0 -%}
+          <div class="quick-view__slide"><span class="design-placeholder">{{ product.title | escape }}</span></div>
+        {%- endif -%}
+      </div>
+    </div>
+    <div class="quick-view__badges">
+      {%- if product.available == false -%}
+        <span class="pill pill--inverse">{{ settings.card_sold_out_label | escape }}</span>
+      {%- elsif product.compare_at_price > product.price -%}
+        <span class="pill pill--inverse">{{ settings.card_sale_label | escape }}</span>
+      {%- endif -%}
+    </div>
+    {%- if slide_count > 1 -%}
+      <div class="card-product__arrows quick-view__arrows">
+        <button type="button" class="card-product__arrow card-product__arrow--prev" data-card-prev aria-label="{{ 'products.product.previous_image' | t }}">
+          <span class="card-product__arrow-icon">{% render 'icon', icon: 'arrow' %}</span>
+        </button>
+        <button type="button" class="card-product__arrow card-product__arrow--next" data-card-next aria-label="{{ 'products.product.next_image' | t }}">
+          <span class="card-product__arrow-icon">{% render 'icon', icon: 'arrow' %}</span>
+        </button>
+      </div>
     {%- endif -%}
-  </div>
+  </card-slider>
+
   <div class="quick-view__info">
-    <h2 class="h4"><a href="{{ product.url }}">{{ product.title | escape }}</a></h2>
     {% render 'rating', product: product %}
-    <product-info data-section="{{ section.id }}" data-url="{{ product.url }}">
-      <div data-price>{% render 'price', product: product, variant: product.selected_or_first_available_variant %}</div>
-      {% render 'product-form', product: product, form_id: 'QuickViewForm', show_dynamic_checkout: false, context: 'quick-view' %}
+    <h2 class="quick-view__title" id="QuickViewTitle">{{ title | escape }}</h2>
+    <product-info data-section="{{ section.id }}" data-url="{{ product.url }}" class="quick-view__product">
+      <div class="quick-view__price" data-price>{% render 'price', product: product, variant: current_variant %}</div>
+      {%- if short_description != blank -%}
+        <p class="quick-view__description">{{ short_description | escape }}</p>
+      {%- endif -%}
+      <div class="quick-view__stock" data-live="quick-view-stock">
+        {%- if current_variant.available == false -%}
+          <p class="quick-view__stock-line quick-view__stock-line--out">{% render 'icon', icon: 'close' %}{{ 'products.product.sold_out' | t }}</p>
+        {%- elsif current_variant.inventory_management == 'shopify' and current_variant.inventory_policy == 'deny' and current_variant.inventory_quantity > 0 and current_variant.inventory_quantity <= settings.low_stock_threshold -%}
+          <p class="quick-view__stock-line quick-view__stock-line--low"><span class="quick-view__stock-dot" aria-hidden="true"></span>{{ 'products.product.low_stock' | t: count: current_variant.inventory_quantity }}</p>
+        {%- else -%}
+          <p class="quick-view__stock-line">{% render 'icon', icon: 'check' %}{{ 'products.product.in_stock' | t }}</p>
+        {%- endif -%}
+      </div>
+      <a href="{{ product.url }}" class="text-link quick-view__details">{{ 'products.product.view_details' | t }} {% render 'icon', icon: 'arrow' %}</a>
+      {% render 'advisory', product: product %}
+      <div class="quick-view__form">
+        {% render 'product-form', product: product, form_id: 'QuickViewForm', show_dynamic_checkout: false, context: 'quick-view', picker_style: 'buttons' %}
+      </div>
     </product-info>
-    {% render 'advisory', product: product %}
-    <a href="{{ product.url }}" class="text-link">{{ 'products.product.view_details' | t }} {% render 'icon', icon: 'arrow' %}</a>
   </div>
 </div>
