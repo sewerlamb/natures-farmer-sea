@@ -33,7 +33,7 @@
       },
       "18423266570658624584": {
         "type": "shopify://apps/beast-currency-converter/blocks/doubly/267afa86-a419-4d5b-a61b-556038e7294d",
-        "disabled": false,
+        "disabled": true,
         "settings": {}
       },
       "5890205134905443601": {
