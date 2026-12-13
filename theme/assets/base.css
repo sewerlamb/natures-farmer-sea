@@ -98,17 +98,19 @@ h5, .h5 { font-size: 18px; line-height: 1.3; }
   background: var(--color-action); color: var(--color-action-inverse); font-size: 14px; font-weight: 500; letter-spacing: -0.04px;
   text-decoration: none; transition: background-color var(--dur-mid) var(--ease), color var(--dur-fast) linear;
 }
-.button:hover { background: var(--color-action-hover); }
-.button[disabled] { opacity: 0.5; cursor: not-allowed; }
+.button:not(:disabled):hover { background: var(--color-action-hover); }
+/* A disabled button (sold out) doesn't react to the pointer: no colour change, no label roll, no arrow nudge. Only the
+   cursor says it can't be pressed. */
+.button:disabled { opacity: 0.5; cursor: not-allowed; }
 .button--full { width: 100%; }
 /* Sizes follow Highseller: 40px high, text 24px in from each edge (23px padding plus the 1px border), 14px text.
    Small buttons now match the rest. */
 .button--inverse, .scheme-deep .button { background: var(--color-action-inverse); color: var(--color-surface-inverse); }
-.button--inverse:hover, .scheme-deep .button:hover { background: var(--color-surface-cool); }
+.button--inverse:not(:disabled):hover, .scheme-deep .button:not(:disabled):hover { background: var(--color-surface-cool); }
 .button--outline { background: transparent; color: var(--color-text); border-color: currentColor; }
 .scheme-deep .button--outline { background: transparent; color: var(--color-text-inverse); }
-.scheme-deep .button--outline:hover { background: rgb(253 249 246 / 12%); color: var(--color-text-inverse); }
-.button--outline:hover { background: var(--color-surface-cool); color: var(--color-text); }
+.scheme-deep .button--outline:not(:disabled):hover { background: rgb(253 249 246 / 12%); color: var(--color-text-inverse); }
+.button--outline:not(:disabled):hover { background: var(--color-surface-cool); color: var(--color-text); }
 /* The chip takes the colour opposite its button. */
 .button__chip, .chip-button {
   display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px;
@@ -117,7 +119,7 @@ h5, .h5 { font-size: 18px; line-height: 1.3; }
 .button--inverse .button__chip, .scheme-deep .button .button__chip, .button--outline .button__chip { background: var(--color-action); color: var(--color-action-inverse); }
 .button--small .button__chip { width: 32px; height: 32px; }
 .button__chip .icon, .chip-button .icon { width: 18px; height: 18px; transition: transform var(--dur-mid) var(--ease); }
-.button:hover .icon-arrow { transform: translateX(4px); }
+.button:not(:disabled):hover .icon-arrow { transform: translateX(4px); }
 /* Label roll (letters split in global.js): each letter sits in its own clipped cell with a copy drawn one line
    below it; on hover the letters rise one after another, so the copy rolls into place. */
 /* DM Sans sits high in its line box (ascent 16, descent 5 at 16px), so the capitals' centre lands 1.7px above
@@ -127,7 +129,7 @@ h5, .h5 { font-size: 18px; line-height: 1.3; }
 .roll__char { display: inline-block; height: var(--roll); overflow: hidden; line-height: var(--roll); vertical-align: top; }
 .roll__glyph { display: inline-block; text-shadow: 0 var(--roll) 0 currentColor; transition: transform 0.18s cubic-bezier(0.455, 0.03, 0.515, 0.955); transition-delay: calc(var(--i) * 18ms); }
 @media (hover: hover) {
-  .button:hover .roll__glyph { transform: translateY(calc(var(--roll) * -1)); }
+  .button:not(:disabled):hover .roll__glyph { transform: translateY(calc(var(--roll) * -1)); }
 }
 .button:focus-visible .roll__glyph { transform: translateY(calc(var(--roll) * -1)); }
 @media (prefers-reduced-motion: reduce) {
