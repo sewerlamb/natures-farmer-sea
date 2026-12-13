@@ -49,7 +49,7 @@
   {
     "name": "Layout",
     "settings": [
-      { "type": "range", "id": "page_width", "min": 1200, "max": 1600, "step": 40, "unit": "px", "label": "Maximum page width", "default": 1440 },
+      { "type": "range", "id": "page_width", "min": 1200, "max": 1600, "step": 40, "unit": "px", "label": "Maximum page width", "default": 1520 },
       { "type": "checkbox", "id": "show_breadcrumbs", "label": "Show breadcrumbs", "default": true }
     ]
   },
