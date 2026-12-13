@@ -150,7 +150,7 @@
         "show_heading": true,
         "shop_all_label": "Shop all",
         "shop_all_link": "shopify://collections/all",
-        "limit": 4,
+        "limit": 12,
         "view_all_label": "",
         "badge_label": "Best seller",
         "show_footnote": false

@@ -805,7 +805,8 @@
   customElements.define('sticky-atc', StickyAtc);
 
   /* Slide rail: a scroll-snapping track ([data-rail-track]) with previous and next buttons and one dot per
-     stop. Stops are worked out from the first slide's width, so they follow the layout at every size. */
+     stop. Stops are worked out from the first slide's width, so they follow the layout at every size.
+     data-drag also lets a mouse drag the track, as Swiper does. */
   class SlideRail extends HTMLElement {
     connectedCallback() {
       this.track = this.querySelector('[data-rail-track]');
@@ -813,14 +814,18 @@
       this.prev = this.querySelector('[data-rail-prev]');
       this.next = this.querySelector('[data-rail-next]');
       this.dotsEl = this.querySelector('[data-rail-dots]');
-      this.prev?.addEventListener('click', () => this.go(this.index - 1));
-      this.next?.addEventListener('click', () => this.go(this.index + 1));
+      this.prev?.addEventListener('click', () => this.go((this.goal ?? this.index) - 1));
+      this.next?.addEventListener('click', () => this.go((this.goal ?? this.index) + 1));
       let queued = false;
       this.track.addEventListener('scroll', () => {
         if (queued) return;
         queued = true;
         requestAnimationFrame(() => { queued = false; this.sync(); });
       }, { passive: true });
+      /* goal is the stop a click is heading for, so quick clicks add up. Dropped on arrival or when the visitor takes over. */
+      this.track.addEventListener('scrollend', () => { this.arrive(); this.sync(); });
+      ['wheel', 'touchstart', 'pointerdown'].forEach((type) => this.track.addEventListener(type, () => this.arrive(), { passive: true }));
+      if (this.hasAttribute('data-drag')) this.drag();
       new ResizeObserver(() => this.build()).observe(this.track);
       this.build();
       /* Centred rails start on the first slide in the middle, with the neighbours peeking. */
@@ -839,8 +844,50 @@
       }
       return out;
     }
+    arrive() {
+      this.goal = null;
+      if (!this.classList.contains('is-dragging')) this.track.style.scrollSnapType = '';
+    }
+    /* Mouse only: touch and trackpads already scroll the track. Past 6px it is a drag, not a click, and letting go
+       slides to the next stop in that direction. */
+    drag() {
+      this.track.addEventListener('dragstart', (event) => event.preventDefault());
+      this.track.addEventListener('pointerdown', (event) => {
+        if (event.pointerType !== 'mouse' || event.button !== 0 || this.positions.length < 2) return;
+        const startX = event.clientX;
+        const startLeft = this.track.scrollLeft;
+        const startIndex = this.index;
+        let moved = 0;
+        const move = (e) => {
+          moved = e.clientX - startX;
+          if (!this.classList.contains('is-dragging')) {
+            if (Math.abs(moved) < 6) return;
+            this.classList.add('is-dragging');
+            this.track.style.scrollSnapType = 'none';
+          }
+          this.track.scrollLeft = startLeft - moved;
+        };
+        const end = () => {
+          window.removeEventListener('pointermove', move);
+          window.removeEventListener('pointerup', end);
+          window.removeEventListener('pointercancel', end);
+          if (!this.classList.contains('is-dragging')) return;
+          /* The click that follows a drag must not open the product. */
+          const stopClick = (e) => { e.preventDefault(); e.stopPropagation(); };
+          window.addEventListener('click', stopClick, { capture: true, once: true });
+          setTimeout(() => window.removeEventListener('click', stopClick, { capture: true }), 0);
+          this.classList.remove('is-dragging');
+          this.sync();
+          this.go(this.index === startIndex && Math.abs(moved) > 40 ? startIndex - Math.sign(moved) : this.index);
+        };
+        window.addEventListener('pointermove', move);
+        window.addEventListener('pointerup', end);
+        window.addEventListener('pointercancel', end);
+      });
+    }
     build() {
       this.positions = this.stops();
+      this.arrive();
       if (this.dotsEl) {
         this.dotsEl.replaceChildren(...this.positions.map((_, i) => {
           const dot = document.createElement('button');
@@ -859,12 +906,18 @@
       const n = this.positions.length;
       if (!n) return;
       const index = this.hasAttribute('data-loop') ? (i + n) % n : Math.max(0, Math.min(n - 1, i));
+      this.goal = index;
       this.track.scrollTo({ left: this.positions[index], behavior: instant || reducedMotion.matches ? 'auto' : 'smooth' });
+      this.sync();
     }
     sync() {
       const left = this.track.scrollLeft;
       let best = 0;
       (this.positions || []).forEach((pos, i) => { if (Math.abs(pos - left) < Math.abs(this.positions[best] - left)) best = i; });
+      if (this.goal != null) {
+        if (Math.abs(this.positions[this.goal] - left) < 2) this.arrive();
+        else best = this.goal;
+      }
       this.index = best;
       this.dotsEl?.querySelectorAll('button').forEach((dot, i) => {
         if (i === best) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current');
