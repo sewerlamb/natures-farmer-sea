@@ -49,7 +49,8 @@
 
 {% stylesheet %}
   .media-carousel { overflow: hidden; }
-  .media-carousel__track { display: flex; gap: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  /* overflow-y has to be set: with only overflow-x, browsers make it auto and the track can scroll up and down. */
+  .media-carousel__track { display: flex; gap: var(--gutter); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
   .media-carousel__track::-webkit-scrollbar { display: none; }
   .media-carousel__slide { position: relative; flex: none; scroll-snap-align: start; border-radius: var(--radius-panel); overflow: hidden; background: var(--color-surface-cool); color: #fff; isolation: isolate; }
   .media-carousel__media, .media-carousel__media img, .media-carousel__media .design-placeholder { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
