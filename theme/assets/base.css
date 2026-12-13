@@ -262,7 +262,8 @@ li:has(> .card-product) { container-type: inline-size; }
   background: rgb(102 102 102 / 50%); color: #fff; font-weight: 600; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   will-change: transform; backface-visibility: hidden; transition: transform 450ms cubic-bezier(0.33, 0, 0.2, 1), background-color 300ms ease;
 }
-.card-product__quick-view-button:hover { background: rgb(102 102 102 / 40%); }
+/* :not(:disabled) keeps this ahead of the generic .button:not(:disabled):hover navy. */
+.card-product__quick-view-button:not(:disabled):hover { background: rgb(102 102 102 / 40%); }
 .card-product__quick-view-button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 .card-product__quick-view-button .icon { flex: none; width: 20px; height: 20px; }
 .card-product__quick-view-button[aria-busy="true"] { cursor: progress; }
