@@ -166,6 +166,7 @@
 
   /* Full width: the band runs edge to edge; the words and the countdown line up with the page's content edge
      (the same edge as .page-width). Very wide screens crop the photo's top and bottom. 100% is the band's width. */
+  @media (min-width: 768px) { .bundle-banner--full .bundle-banner__body { padding-inline: var(--margin); } }
   @media (min-width: 1280px) {
     .bundle-banner--full { --band-inset: max(var(--margin), calc((100% - var(--page-width)) / 2)); }
     .bundle-banner--full .bundle-banner__card { max-height: 760px; }
@@ -272,8 +273,8 @@
     { "type": "text", "id": "design_image_alt", "label": "Design image description" },
     { "type": "range", "id": "mobile_focus", "label": "Phone crop position", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 80, "info": "0% keeps the left of the photo, 100% the right." },
     {
-      "type": "select", "id": "width", "label": "Width", "default": "page",
-      "options": [{ "value": "page", "label": "Inset card" }, { "value": "full", "label": "Full width" }]
+      "type": "select", "id": "width", "label": "Width", "default": "full",
+      "options": [{ "value": "full", "label": "Full width" }, { "value": "page", "label": "Inset card" }]
     },
     {
       "type": "select", "id": "text_colour", "label": "Text colour on the photo", "default": "dark",
