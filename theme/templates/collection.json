@@ -2,43 +2,10 @@
   "sections": {
     "banner": {
       "type": "main-collection-banner",
-      "blocks": {
-        "gels": {
-          "type": "range_photo",
-          "settings": {
-            "design_photo": "range-gels.jpg",
-            "alt": "Spooning pink sea moss gel from a Glow State jar",
-            "focus": 35
-          }
-        },
-        "skin": {
-          "type": "range_photo",
-          "settings": {
-            "design_photo": "range-skincare.jpg",
-            "alt": "Sea moss cleanser, moisturiser and serum on a stone ledge",
-            "focus": 30
-          }
-        },
-        "hydrate": {
-          "type": "range_photo",
-          "settings": {
-            "collection": "hydration",
-            "alt": "A red tub of Hydrate & Glow on the beach",
-            "focus": 50
-          }
-        },
-        "supps": {
-          "type": "range_photo",
-          "settings": {
-            "design_photo": "range-supplements.jpg",
-            "alt": "Tipping sea moss capsules from the bottle into a hand",
-            "focus": 35
-          }
-        }
-      },
-      "block_order": ["gels", "skin", "hydrate", "supps"],
       "settings": {
         "show_image": true,
+        "all_design_photo": "shop-all-full-range.webp",
+        "all_design_alt": "Sea moss gels, Hydrate & Glow, capsules and skincare on a rock beside the water",
         "height": "medium",
         "show_description": false,
         "collections": [
