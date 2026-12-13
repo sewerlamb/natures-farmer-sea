@@ -79,9 +79,6 @@
                     </div>
                     <div class="card-product__buy">
                       <span>{{ block.settings.price | default: '[Price]' | escape }}</span>
-                      {%- if card_link != blank -%}
-                        <a href="{{ card_link }}" class="chip-button" aria-label="Shop {{ block.settings.name | escape }}">{% render 'icon', icon: 'plus' %}</a>
-                      {%- endif -%}
                     </div>
                   </div>
                 </li>
