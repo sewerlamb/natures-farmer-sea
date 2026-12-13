@@ -65,7 +65,8 @@
           "settings": {
             "menu_item": "Shop",
             "label": "Shop by collection",
-            "design_images": "All Products | v7-jar-purple-butterfly.webp, v7-tub-hydrate-glow.webp, v7-jar-green-warrior.webp | #DDE8EA\nSea Moss Gels | v7-jar-og.webp, v7-jar-glow-state.webp, v7-jar-blue-tongue-wizard.webp | #E8EBD4\nHydrate & Glow | v7-tub-hydrate-glow.webp | #FCD9DA\nKids Sea Moss | | #D5ECF3\nCapsules | | #F7E9C9"
+            "design_images": "All Products | v7-jar-purple-butterfly.webp, v7-tub-hydrate-glow.webp, v7-jar-green-warrior.webp | #DDE8EA\nSea Moss Gels | v7-jar-og.webp, v7-jar-glow-state.webp, v7-jar-blue-tongue-wizard.webp | #E8EBD4\nHydrate & Glow | v7-tub-hydrate-glow.webp | #FCD9DA\nCapsules | | #F7E9C9",
+            "hidden_links": "Kids Sea Moss"
           }
         },
         "shop_goals": {
