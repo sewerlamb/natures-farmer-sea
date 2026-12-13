@@ -453,7 +453,7 @@ a.announcement-bar__link:focus-visible .announcement-bar__text { background-size
      of the one sliding away. */
   .mega { display: block; position: absolute; top: 100%; left: 0; right: 0; z-index: 1; visibility: hidden; clip-path: inset(0 -100px -100px -100px); transition: visibility 0s linear var(--mega-speed); }
   .header__item:has([aria-expanded='true']) > .mega { z-index: 2; visibility: visible; transition: visibility 0s; }
-  .mega__sheet { padding: var(--space-6) var(--content-end) var(--space-7) var(--content-start); background: #fff; color: var(--color-text); border-top: 1px solid rgb(0 0 0 / 8%); border-radius: 0 0 var(--sheet-radius) var(--sheet-radius); box-shadow: var(--shadow-overlay); transform: translateY(-100%); transition: transform var(--mega-speed) var(--mega-ease); }
+  .mega__sheet { padding: var(--space-6) var(--content-end) var(--space-7) var(--content-start); background: #fff; color: var(--color-text); border-top: 1px solid rgb(0 0 0 / 8%); border-radius: 0 0 var(--sheet-radius) var(--sheet-radius); transform: translateY(-100%); transition: transform var(--mega-speed) var(--mega-ease); }
   .header__item:has([aria-expanded='true']) .mega__sheet { transform: translateY(0); }
   .mega__grid > * { opacity: 0; transition: opacity var(--mega-speed) var(--mega-fade); }
   .header__item:has([aria-expanded='true']) .mega__grid > * { opacity: 1; transition-delay: 0.1s; }
