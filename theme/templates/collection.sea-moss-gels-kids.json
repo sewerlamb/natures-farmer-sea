@@ -4,7 +4,19 @@
       "type": "main-collection-banner",
       "settings": {
         "show_description": true,
-        "show_image": false
+        "show_image": false,
+        "collections": [
+          "sea-moss-gels",
+          "bundles",
+          "hydration",
+          "skin-care-range",
+          "sea-moss-capsules",
+          "raw-sea-moss",
+          "kids-sea-moss-gels"
+        ],
+        "show_all_card": true,
+        "all_label": "Shop all",
+        "show_counts": true
       }
     },
     "product_grid": {

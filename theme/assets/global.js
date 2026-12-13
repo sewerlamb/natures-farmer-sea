@@ -969,11 +969,18 @@
   }
   customElements.define('tab-group', TabGroup);
 
-  /* Collection filters and sorting without a full page load. */
+  /* Collection filters and sorting without a full page load. The grid, chips and count are swapped for the new
+     page's; the filter drawer stays open, and only its badges, Reset links and box states are brought up to date,
+     so focus and the open group are kept. */
   class FacetsForm extends HTMLElement {
     connectedCallback() {
       this.form = this.querySelector('form');
-      this.form.addEventListener('change', () => this.submit());
+      this.form.addEventListener('change', (event) => {
+        /* Price boxes wait for the shopper to leave the field. */
+        if (event.target.type === 'number') return this.debounce();
+        this.submit();
+      });
+      this.form.addEventListener('input', (event) => { if (event.target.type === 'number') this.debounce(); });
       this.form.addEventListener('submit', (event) => {
         event.preventDefault();
         this.submit();
@@ -986,27 +993,115 @@
       });
       window.addEventListener('popstate', () => this.load(window.location.href, false));
     }
+    debounce() {
+      clearTimeout(this.timer);
+      this.timer = setTimeout(() => this.submit(), 600);
+    }
     submit() {
+      clearTimeout(this.timer);
       const params = new URLSearchParams(new FormData(this.form));
       [...params.entries()].forEach(([key, value]) => { if (value === '') params.delete(key); });
       this.load(`${window.location.pathname}?${params}`);
     }
     async load(url, push = true) {
       const container = document.querySelector('[data-collection-results]');
-      container.setAttribute('aria-busy', 'true');
-      const response = await fetch(url);
-      const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+      container?.setAttribute('aria-busy', 'true');
+      const request = (this.request = fetch(url).then((response) => response.text()));
+      const html = await request;
+      if (request !== this.request) return;
+      const doc = new DOMParser().parseFromString(html, 'text/html');
       ['[data-collection-results]', '[data-active-facets]', '[data-facet-count]'].forEach((selector) => {
         const current = document.querySelector(selector);
         const next = doc.querySelector(selector);
         if (current && next) current.innerHTML = next.innerHTML;
       });
-      container.removeAttribute('aria-busy');
+      doc.querySelectorAll('[data-facet-sync]').forEach((next) => {
+        const current = document.querySelector(`[data-facet-sync="${CSS.escape(next.dataset.facetSync)}"]`);
+        if (current) current.innerHTML = next.innerHTML;
+      });
+      this.form.querySelectorAll('input[id]').forEach((input) => {
+        const next = doc.getElementById(input.id);
+        if (!next) return;
+        input.disabled = next.disabled;
+        if (input.type === 'checkbox') input.checked = next.checked;
+        else if (input !== document.activeElement) input.value = next.value;
+      });
+      this.querySelector('sort-dropdown')?.sync();
+      container?.removeAttribute('aria-busy');
       if (push) window.history.pushState({}, '', url);
-      announce(document.querySelector('[data-facet-count]')?.textContent || '');
+      announce(document.querySelector('[data-facet-count]')?.textContent.trim() || '');
     }
   }
   customElements.define('facets-form', FacetsForm);
+
+  /* Sort menu: an outline pill that opens a listbox. Choosing an option sets the form's hidden sort_by and the
+     facets form reloads the grid. Arrow keys move through the options, Enter or Space picks, Escape closes. */
+  class SortDropdown extends HTMLElement {
+    connectedCallback() {
+      this.input = this.querySelector('input[name="sort_by"]');
+      this.button = this.querySelector('[data-sort-toggle]');
+      this.label = this.querySelector('[data-sort-label]');
+      this.list = this.querySelector('[role="listbox"]');
+      this.options = [...this.list.querySelectorAll('[role="option"]')];
+      this.button.addEventListener('click', () => this.toggle(!this.hasAttribute('open')));
+      this.button.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+        event.preventDefault();
+        this.toggle(true);
+      });
+      this.options.forEach((option) => option.addEventListener('click', () => this.choose(option)));
+      this.list.addEventListener('keydown', (event) => {
+        const index = this.options.indexOf(document.activeElement);
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+          event.preventDefault();
+          const step = event.key === 'ArrowDown' ? 1 : -1;
+          this.options[Math.max(0, Math.min(this.options.length - 1, index + step))].focus();
+        } else if (event.key === 'Home' || event.key === 'End') {
+          event.preventDefault();
+          this.options[event.key === 'Home' ? 0 : this.options.length - 1].focus();
+        } else if ((event.key === 'Enter' || event.key === ' ') && index > -1) {
+          event.preventDefault();
+          this.choose(this.options[index]);
+        } else if (event.key === 'Tab') {
+          this.toggle(false);
+        }
+      });
+      this.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !this.hasAttribute('open')) return;
+        event.stopPropagation();
+        this.toggle(false);
+        this.button.focus();
+      });
+      document.addEventListener('click', (event) => { if (this.hasAttribute('open') && !this.contains(event.target)) this.toggle(false); });
+    }
+    toggle(open) {
+      this.toggleAttribute('open', open);
+      this.button.setAttribute('aria-expanded', String(open));
+      if (open) (this.options.find((option) => option.getAttribute('aria-selected') === 'true') || this.options[0])?.focus();
+    }
+    choose(option) {
+      const changed = this.input.value !== option.dataset.value;
+      this.input.value = option.dataset.value;
+      this.sync();
+      this.toggle(false);
+      this.button.focus();
+      if (changed) this.input.form?.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    sync() {
+      let name = '';
+      this.options.forEach((option) => {
+        const selected = option.dataset.value === this.input.value;
+        option.setAttribute('aria-selected', String(selected));
+        if (selected) name = option.textContent.trim();
+      });
+      if (!name || this.label.dataset.name === name) return;
+      this.label.dataset.name = name;
+      this.label.textContent = name;
+      this.button.setAttribute('aria-label', `${this.button.getAttribute('aria-label').split(':')[0]}: ${name}`);
+      window.rollButtonLabel?.(this.label);
+    }
+  }
+  customElements.define('sort-dropdown', SortDropdown);
 
   /* Video dialog: opens the story from the start, with sound. The player loads only when opened. */
   document.addEventListener('click', (event) => {

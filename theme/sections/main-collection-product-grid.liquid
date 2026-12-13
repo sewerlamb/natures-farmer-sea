@@ -22,73 +22,119 @@
         <form id="FacetsForm-{{ section.id }}" class="facets__form">
           <div class="facets__bar">
             {%- if section.settings.enable_filtering and collection.filters.size > 0 -%}
-              <button type="button" class="button button--outline button--small facets__open" data-open-dialog="FacetsDrawer-{{ section.id }}">
-                {% render 'icon', icon: 'filter' %}
+              <button type="button" class="button button--outline facets__open" data-open-dialog="FacetsDrawer-{{ section.id }}" aria-haspopup="dialog">
                 <span>{{ 'sections.collection.filter' | t }}</span>
+                <span class="facets__badge-slot" data-facet-sync="badge-{{ section.id }}">{%- if active_count > 0 -%}<span class="facets__badge"><span class="visually-hidden">, </span>{{ active_count }}<span class="visually-hidden"> {{ 'sections.collection.active' | t }}</span></span>{%- endif -%}</span>
+                {% render 'icon', icon: 'filter' %}
               </button>
             {%- endif -%}
             {%- if section.settings.show_count -%}
-              <p class="text-secondary facets__count" data-facet-count role="status">{{ 'sections.collection.product_count' | t: count: collection.products_count }}</p>
+              <p class="text-secondary facets__count" data-facet-count role="status">
+                {%- if active_count > 0 -%}
+                  {{- 'sections.collection.filtered_count' | t: count: collection.products_count, total: collection.all_products_count -}}
+                {%- else -%}
+                  {{- 'sections.collection.item_count' | t: count: collection.products_count -}}
+                {%- endif -%}
+              </p>
             {%- endif -%}
             {%- if section.settings.enable_sorting -%}
-              <div class="facets__sort">
-                <label class="visually-hidden" for="SortBy-{{ section.id }}">{{ 'sections.collection.sort_by' | t }}</label>
-                <select name="sort_by" id="SortBy-{{ section.id }}" class="facets__select">
+              {%- liquid
+                assign sort_label = ''
+                for option in collection.sort_options
+                  if option.value == sort_by
+                    assign sort_label = option.name
+                  endif
+                endfor
+              -%}
+              <sort-dropdown class="facets__sort">
+                <input type="hidden" name="sort_by" value="{{ sort_by | escape }}" id="SortBy-{{ section.id }}">
+                <button type="button" class="button button--outline facets__sort-button" aria-haspopup="listbox" aria-expanded="false" aria-controls="SortList-{{ section.id }}" aria-label="{{ 'sections.collection.sort_by' | t }}: {{ sort_label | escape }}" data-sort-toggle>
+                  <span data-sort-label>{{ sort_label | escape }}</span>
+                  {% render 'icon', icon: 'chevron' %}
+                </button>
+                <ul class="facets__sort-list" id="SortList-{{ section.id }}" role="listbox" aria-label="{{ 'sections.collection.sort_by' | t }}" tabindex="-1">
                   {%- for option in collection.sort_options -%}
-                    <option value="{{ option.value | escape }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name | escape }}</option>
+                    <li class="facets__sort-option" role="option" tabindex="-1" data-value="{{ option.value | escape }}" aria-selected="{% if option.value == sort_by %}true{% else %}false{% endif %}">
+                      <span>{{ option.name | escape }}</span>{% render 'icon', icon: 'check' %}
+                    </li>
                   {%- endfor -%}
-                </select>
-              </div>
+                </ul>
+              </sort-dropdown>
             {%- endif -%}
           </div>
 
           {%- if section.settings.enable_filtering and collection.filters.size > 0 -%}
             <dialog class="drawer drawer--left facets__drawer" id="FacetsDrawer-{{ section.id }}" aria-labelledby="FacetsTitle-{{ section.id }}">
-              <div class="drawer__header">
-                <h2 class="h4" id="FacetsTitle-{{ section.id }}">{{ 'sections.collection.filter' | t }}</h2>
-                <button type="button" class="icon-button" data-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', icon: 'close' %}</button>
+              <div class="drawer__header facets__header">
+                <h2 class="facets__title" id="FacetsTitle-{{ section.id }}">
+                  {{ 'sections.collection.filter' | t }}
+                  <span class="facets__badge-slot" data-facet-sync="drawer-badge-{{ section.id }}">{%- if active_count > 0 -%}<span class="facets__badge">{{ active_count }}</span>{%- endif -%}</span>
+                </h2>
+                <button type="button" class="icon-button facets__close" data-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', icon: 'close' %}</button>
               </div>
               <div class="facets__filters">
                 {%- for filter in collection.filters -%}
-                  <details class="accordion" {% if forloop.first or filter.active_values.size > 0 %}open{% endif %}>
-                    <summary><span class="h5">{{ filter.label | escape }}</span>{% render 'icon', icon: 'plus' %}</summary>
-                    <div class="accordion__content">
-                      {%- case filter.type -%}
-                        {%- when 'list' -%}
-                          <ul class="facets__list" role="list">
-                            {%- for value in filter.values -%}
-                              <li>
-                                <label class="facets__option">
-                                  <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}" {% if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %}>
-                                  <span>{{ value.label | escape }} <span class="text-secondary">({{ value.count }})</span></span>
-                                </label>
-                              </li>
-                            {%- endfor -%}
-                          </ul>
-                        {%- when 'boolean' -%}
-                          <label class="facets__option">
-                            <input type="checkbox" name="{{ filter.param_name }}" value="{{ filter.true_value.value | escape }}" {% if filter.true_value.active %}checked{% endif %} {% if filter.true_value.count == 0 and filter.true_value.active == false %}disabled{% endif %}>
-                            <span>{{ filter.label | escape }} <span class="text-secondary">({{ filter.true_value.count }})</span></span>
-                          </label>
-                        {%- when 'price_range' -%}
-                          <div class="facets__price">
-                            <div class="field">
-                              <label for="Filter-{{ section.id }}-min">{{ 'sections.collection.from' | t }} ({{ cart.currency.symbol }})</label>
-                              <input class="field__input" type="number" inputmode="decimal" min="0" id="Filter-{{ section.id }}-min" name="{{ filter.min_value.param_name }}" {% if filter.min_value.value %}value="{{ filter.min_value.value | money_without_currency | remove: ',' }}"{% endif %} placeholder="0">
+                  {%- liquid
+                    assign group_count = filter.active_values.size
+                    if filter.type == 'price_range'
+                      if filter.min_value.value != blank or filter.max_value.value != blank
+                        assign group_count = 1
+                      endif
+                    endif
+                  -%}
+                  <div class="facets__group">
+                    <details class="facets__details" name="Facets-{{ section.id }}" {% if group_count > 0 %}open{% endif %}>
+                      <summary class="facets__summary">
+                        <span class="facets__group-title">
+                          {{- filter.label | escape -}}
+                          <span class="facets__badge-slot" data-facet-sync="group-{{ section.id }}-{{ forloop.index }}">{%- if group_count > 0 -%}<span class="facets__badge"><span class="visually-hidden">, </span>{{ group_count }}<span class="visually-hidden"> {{ 'sections.collection.active' | t }}</span></span>{%- endif -%}</span>
+                        </span>
+                        {% render 'icon', icon: 'plus' %}
+                      </summary>
+                      <div class="facets__content">
+                        {%- case filter.type -%}
+                          {%- when 'list' -%}
+                            <ul class="facets__list" role="list">
+                              {%- for value in filter.values -%}
+                                <li>
+                                  <label class="facets__option">
+                                    <input type="checkbox" id="Filter-{{ section.id }}-{{ filter.param_name | handleize }}-{{ forloop.index }}" name="{{ value.param_name }}" value="{{ value.value | escape }}" {% if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %}>
+                                    <span>{{ value.label | escape }}</span>
+                                  </label>
+                                </li>
+                              {%- endfor -%}
+                            </ul>
+                          {%- when 'boolean' -%}
+                            <label class="facets__option">
+                              <input type="checkbox" id="Filter-{{ section.id }}-{{ filter.param_name | handleize }}" name="{{ filter.param_name }}" value="{{ filter.true_value.value | escape }}" {% if filter.true_value.active %}checked{% endif %} {% if filter.true_value.count == 0 and filter.true_value.active == false %}disabled{% endif %}>
+                              <span>{{ filter.label | escape }}</span>
+                            </label>
+                          {%- when 'price_range' -%}
+                            <div class="facets__price">
+                              <div class="field">
+                                <label for="Filter-{{ section.id }}-min">{{ 'sections.collection.from' | t }} ({{ cart.currency.symbol }})</label>
+                                <input class="field__input" type="number" inputmode="decimal" min="0" id="Filter-{{ section.id }}-min" name="{{ filter.min_value.param_name }}" {% if filter.min_value.value %}value="{{ filter.min_value.value | money_without_currency | remove: ',' }}"{% endif %} placeholder="0">
+                              </div>
+                              <div class="field">
+                                <label for="Filter-{{ section.id }}-max">{{ 'sections.collection.to' | t }} ({{ cart.currency.symbol }})</label>
+                                <input class="field__input" type="number" inputmode="decimal" min="0" id="Filter-{{ section.id }}-max" name="{{ filter.max_value.param_name }}" {% if filter.max_value.value %}value="{{ filter.max_value.value | money_without_currency | remove: ',' }}"{% endif %} placeholder="{{ filter.range_max | money_without_currency | remove: ',' }}">
+                              </div>
                             </div>
-                            <div class="field">
-                              <label for="Filter-{{ section.id }}-max">{{ 'sections.collection.to' | t }} ({{ cart.currency.symbol }})</label>
-                              <input class="field__input" type="number" inputmode="decimal" min="0" id="Filter-{{ section.id }}-max" name="{{ filter.max_value.param_name }}" {% if filter.max_value.value %}value="{{ filter.max_value.value | money_without_currency | remove: ',' }}"{% endif %} placeholder="{{ filter.range_max | money_without_currency | remove: ',' }}">
-                            </div>
-                          </div>
-                      {%- endcase -%}
-                    </div>
-                  </details>
+                        {%- endcase -%}
+                      </div>
+                    </details>
+                    {%- comment -%} Outside the summary so a click resets the group rather than opening or closing it. {%- endcomment -%}
+                    <span class="facets__reset-slot" data-facet-sync="reset-{{ section.id }}-{{ forloop.index }}">
+                      {%- if group_count > 0 -%}
+                        <a href="{{ filter.url_to_remove }}" class="facets__reset" data-facet-link aria-label="{{ 'sections.collection.reset_group' | t: label: filter.label | escape }}">{{ 'sections.collection.reset' | t }}</a>
+                      {%- endif -%}
+                    </span>
+                  </div>
                 {%- endfor -%}
               </div>
               <div class="facets__footer">
-                <a href="{{ collection.url }}?sort_by={{ sort_by }}" class="text-link" data-facet-link>{{ 'sections.collection.clear_all' | t }}</a>
                 <button type="button" class="button" data-close><span>{{ 'sections.collection.apply' | t }}</span></button>
+                <a href="{{ collection.url }}?sort_by={{ sort_by }}" class="button button--outline" data-facet-link><span>{{ 'sections.collection.clear_all' | t }}</span></a>
               </div>
             </dialog>
           {%- endif -%}
@@ -99,17 +145,17 @@
         {%- if active_count > 0 -%}
           {%- for filter in collection.filters -%}
             {%- for value in filter.active_values -%}
-              <a href="{{ value.url_to_remove }}" class="pill pill--outline facets__pill" data-facet-link aria-label="{{ 'sections.collection.remove_filter' | t: label: value.label | escape }}">{{ value.label | escape }} {% render 'icon', icon: 'close' %}</a>
+              <a href="{{ value.url_to_remove }}" class="facets__pill" data-facet-link aria-label="{{ 'sections.collection.remove_filter' | t: label: value.label | escape }}">{{ filter.label | escape }}: {{ value.label | escape }} {% render 'icon', icon: 'close' %}</a>
             {%- endfor -%}
             {%- if filter.type == 'price_range' -%}
               {%- if filter.min_value.value != blank or filter.max_value.value != blank -%}
-                <a href="{{ filter.url_to_remove }}" class="pill pill--outline facets__pill" data-facet-link aria-label="{{ 'sections.collection.remove_filter' | t: label: filter.label | escape }}">
+                <a href="{{ filter.url_to_remove }}" class="facets__pill" data-facet-link aria-label="{{ 'sections.collection.remove_filter' | t: label: filter.label | escape }}">
                   {{- filter.min_value.value | default: 0 | money }} – {{ filter.max_value.value | default: filter.range_max | money }} {% render 'icon', icon: 'close' -%}
                 </a>
               {%- endif -%}
             {%- endif -%}
           {%- endfor -%}
-          <a href="{{ collection.url }}?sort_by={{ sort_by }}" class="text-link" data-facet-link>{{ 'sections.collection.clear_all' | t }}</a>
+          <a href="{{ collection.url }}?sort_by={{ sort_by }}" class="facets__clear" data-facet-link>{{ 'sections.collection.clear_all' | t }}</a>
         {%- endif -%}
       </div>
 
@@ -126,19 +172,35 @@
               {%- if paginate.current_page == 1 -%}
                 {%- for block in section.blocks -%}
                   {%- if block.settings.position == forloop.parentloop.index -%}
-                    <li class="promo-tile scheme-{{ block.settings.scheme }}{% if block.settings.wide %} promo-tile--wide{% endif %}" {{ block.shopify_attributes }}>
+                    {%- liquid
+                      assign promo_link = block.settings.button_link
+                      assign promo_has_text = false
+                      if block.settings.eyebrow != blank or block.settings.heading != blank or block.settings.text != blank
+                        assign promo_has_text = true
+                      endif
+                    -%}
+                    <li class="promo-tile scheme-{{ block.settings.scheme }}{% if block.settings.wide %} promo-tile--wide{% endif %}{% if promo_has_text %} promo-tile--text{% endif %}" {{ block.shopify_attributes }}>
                       {%- if block.settings.video != blank -%}
                         <div class="promo-tile__media">{{ block.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: true, preload: 'metadata', image_size: '720x' }}</div>
                       {%- elsif block.settings.image != blank -%}
-                        <div class="promo-tile__media">{% render 'image', image: block.settings.image, sizes: '(min-width: 1024px) 33vw, 50vw', widths: '360, 480, 720, 960' %}</div>
+                        <div class="promo-tile__media">{% render 'image', image: block.settings.image, sizes: '(min-width: 1024px) 25vw, 50vw', widths: '360, 480, 720, 960' %}</div>
                       {%- endif -%}
-                      <div class="promo-tile__body">
-                        {%- if block.settings.heading != blank -%}<h3 class="h4">{{ block.settings.heading }}</h3>{%- endif -%}
-                        {%- if block.settings.text != blank -%}<p>{{ block.settings.text | escape }}</p>{%- endif -%}
+                      {%- if promo_has_text -%}
+                        <div class="promo-tile__body">
+                          {%- if block.settings.eyebrow != blank -%}<p class="promo-tile__eyebrow">{% render 'icon', icon: 'sparkle' %}{{ block.settings.eyebrow | escape }}</p>{%- endif -%}
+                          {%- if block.settings.heading != blank -%}<h3 class="h4 promo-tile__heading">{{ block.settings.heading }}</h3>{%- endif -%}
+                          {%- if block.settings.text != blank -%}<p class="promo-tile__text">{{ block.settings.text | escape }}</p>{%- endif -%}
+                        </div>
+                      {%- endif -%}
+                      {%- if promo_link != blank -%}
                         {%- if block.settings.button_label != blank -%}
-                          <a href="{{ block.settings.button_link }}" class="button button--small"><span>{{ block.settings.button_label | escape }}</span></a>
+                          <a href="{{ promo_link }}" class="button button--inverse promo-tile__button"><span>{{ block.settings.button_label | escape }}</span></a>
+                        {%- else -%}
+                          <a href="{{ promo_link }}" class="promo-tile__link" aria-label="{{ block.settings.heading | strip_html | default: block.settings.eyebrow | escape }}">
+                            <span class="button__chip promo-tile__chip">{% render 'icon', icon: 'arrow-up-right' %}</span>
+                          </a>
                         {%- endif -%}
-                      </div>
+                      {%- endif -%}
                     </li>
                   {%- endif -%}
                 {%- endfor -%}
@@ -163,31 +225,98 @@
 </section>
 
 {% stylesheet %}
-  .facets__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding-block: var(--space-3); border-block: 1px solid var(--color-border); }
-  .facets__open { padding: 0 18px; gap: 8px; }
-  .facets__open .icon { width: 18px; height: 18px; }
-  .facets__count { margin: 0; font-size: 14px; }
-  .facets__sort { margin-left: auto; }
-  .facets__select { min-height: 44px; padding: 8px 36px 8px 16px; border: 1px solid var(--color-text); border-radius: var(--radius-pill); background-color: transparent; color: inherit; font: inherit; font-size: 14px; }
-  .facets__filters { flex: 1; overflow-y: auto; padding: 0 var(--space-5); }
+  /* Toolbar, after Highseller: Filter on the left, the count and Sort on the right, chips for active filters
+     underneath. Both controls are our outline pill buttons. */
+  .facets__bar { display: flex; align-items: center; gap: var(--space-3); padding-top: var(--space-7); }
+  .facets__open { justify-content: space-between; gap: 10px; min-height: 44px; padding: 0 18px 0 22px; }
+  .facets__open > .icon { width: 18px; height: 18px; }
+  .facets__badge-slot { display: contents; }
+  .facets__badge { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--radius-pill); background: var(--color-action); color: var(--color-action-inverse); font-size: 11px; font-weight: 600; line-height: 1; letter-spacing: 0; }
+  .facets__open .facets__badge { margin-right: auto; }
+  .facets__count { margin: 0 0 0 auto; font-size: 13px; white-space: nowrap; }
+  .facets__bar > .facets__sort:first-child, .facets__bar > .facets__open + .facets__sort { margin-left: auto; }
+  @media (min-width: 768px) {
+    .facets__open { min-width: 160px; }
+    .facets__count { font-size: 14px; }
+  }
+
+  /* Sort: an outline pill that opens a list under it; the chosen option is ticked. */
+  sort-dropdown { position: relative; display: block; }
+  .facets__sort-button { gap: 12px; min-height: 44px; padding: 0 16px 0 22px; }
+  .facets__sort-button > .icon { width: 16px; height: 16px; transition: transform var(--dur-mid) var(--ease); }
+  sort-dropdown[open] .facets__sort-button > .icon { transform: rotate(180deg); }
+  .facets__sort-list { position: absolute; top: calc(100% + 8px); right: 0; z-index: 5; display: grid; gap: 2px; width: max-content; min-width: max(100%, 220px); max-height: min(360px, 60vh); margin: 0; padding: 8px; overflow-y: auto; list-style: none; border-radius: var(--radius-panel); background: var(--color-surface); box-shadow: var(--shadow-overlay); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity var(--dur-mid) ease, transform var(--dur-mid) var(--ease), visibility 0s linear var(--dur-mid); }
+  sort-dropdown[open] .facets__sort-list { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .facets__sort-option { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 44px; padding: 8px 14px; border-radius: var(--radius-thumb); font-size: 14px; cursor: pointer; transition: background-color var(--dur-fast) linear; }
+  .facets__sort-option .icon { width: 16px; height: 16px; visibility: hidden; }
+  .facets__sort-option[aria-selected='true'] { background: var(--color-surface-warm); font-weight: 500; }
+  .facets__sort-option[aria-selected='true'] .icon { visibility: visible; }
+  .facets__sort-option:focus-visible { outline-offset: -2px; box-shadow: none; }
+  @media (hover: hover) { .facets__sort-option:hover { background: var(--color-surface-warm); } }
+
+  /* Filter drawer: a panel floating one gutter in from the edges, groups that open one at a time, and
+     Apply / Clear all at the foot. Results behind it update as boxes are ticked. */
+  .facets__drawer { inset: var(--gutter) auto var(--gutter) var(--gutter); width: min(calc(100% - var(--gutter) * 2), 420px); height: auto; max-height: calc(100dvh - var(--gutter) * 2); border-radius: var(--radius-panel); overflow: hidden; }
+  .facets__drawer[open] { animation-name: facets-in; }
+  @keyframes facets-in { from { transform: translateX(calc(-100% - var(--gutter))); } }
+  .facets__header { padding: var(--space-4) var(--space-4) var(--space-4) var(--space-5); }
+  .facets__title { display: flex; align-items: center; gap: 8px; font-family: var(--font-body); font-size: 16px; font-weight: 500; letter-spacing: 0; }
+  .facets__close { width: 36px; height: 36px; border: 1px solid var(--color-border); }
+  .facets__close .icon { width: 16px; height: 16px; }
+  .facets__filters { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-3) var(--space-5); }
+  .facets__group { position: relative; border-bottom: 1px solid var(--color-border); transition: border-color var(--dur-mid) linear; }
+  .facets__group:has(> [open]) { border-bottom-color: var(--color-text); }
+  .facets__summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 56px; padding-block: var(--space-3); font-weight: 500; }
+  .facets__group-title { display: inline-flex; align-items: center; gap: 8px; }
+  .facets__summary > .icon { flex: none; width: 18px; height: 18px; transition: transform var(--dur-mid) var(--ease); }
+  .facets__details[open] .facets__summary > .icon { transform: rotate(45deg); }
+  .facets__reset-slot { position: absolute; top: 0; right: 34px; display: flex; align-items: center; height: 56px; }
+  .facets__reset { font-size: 13px; color: var(--color-text-secondary); text-decoration: underline; text-underline-offset: 3px; }
+  .facets__reset:hover { color: var(--color-text); }
+  .facets__content { padding-bottom: var(--space-4); }
   .facets__list { display: grid; }
-  .facets__option { display: flex; align-items: center; gap: var(--space-3); min-height: 44px; cursor: pointer; }
-  .facets__option input { width: 20px; height: 20px; accent-color: var(--color-action); flex: none; }
+  .facets__option { display: flex; align-items: center; gap: var(--space-3); min-height: 40px; font-size: 15px; cursor: pointer; }
+  .facets__option input { appearance: none; flex: none; display: grid; place-items: center; width: 20px; height: 20px; margin: 0; border: 1.5px solid var(--color-text-secondary); border-radius: 5px; background: var(--color-surface); cursor: pointer; transition: background-color var(--dur-fast) linear, border-color var(--dur-fast) linear; }
+  .facets__option input::after { content: ''; width: 10px; height: 6px; margin-top: -2px; border: solid var(--color-action-inverse); border-width: 0 0 2px 2px; transform: rotate(-45deg) scale(0); transition: transform var(--dur-fast) var(--ease); }
+  .facets__option input:checked { border-color: var(--color-action); background: var(--color-action); }
+  .facets__option input:checked::after { transform: rotate(-45deg) scale(1); }
+  .facets__option:has(input:disabled) { opacity: 0.4; cursor: not-allowed; }
+  .facets__option input:disabled { cursor: not-allowed; }
+  @media (hover: hover) { .facets__option:hover input:not(:disabled):not(:checked) { border-color: var(--color-text); } }
   .facets__price { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
-  .facets__footer { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--space-5); border-top: 1px solid var(--color-border); }
-  .facets__active { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding-block: var(--space-3); }
-  .facets__active:empty { padding: 0 0 var(--space-4); }
-  .facets__pill { min-height: 36px; gap: 6px; text-decoration: none; }
-  .facets__pill .icon { width: 14px; height: 14px; }
+  .facets__footer { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); padding: var(--space-4) var(--space-5) var(--space-5); }
+  .facets__footer .button { min-height: 44px; }
+
+  .facets__active { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding-block: var(--space-4) var(--space-5); }
+  .facets__active:empty { padding: 0 0 var(--space-5); }
+  .facets__pill { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border-radius: var(--radius-pill); background: var(--color-surface-warm); font-size: 13px; font-weight: 500; text-decoration: none; transition: background-color var(--dur-fast) linear; }
+  .facets__pill:hover { background: var(--color-surface-cool); }
+  .facets__pill .icon { width: 12px; height: 12px; }
+  .facets__clear { margin-left: var(--space-2); font-size: 13px; color: var(--color-text-secondary); text-decoration: underline; text-underline-offset: 3px; }
+  .facets__clear:hover { color: var(--color-text); }
+
   .collection__grid { row-gap: var(--space-6); }
   [data-collection-results][aria-busy='true'] { opacity: 0.5; transition: opacity var(--dur-fast) linear; }
   .collection__empty { display: grid; gap: var(--space-4); justify-items: start; padding-block: var(--space-7); }
   .collection__note { margin-top: var(--space-5); }
-  .promo-tile { position: relative; display: flex; flex-direction: column; justify-content: flex-end; border-radius: var(--radius-card); overflow: hidden; min-height: 280px; }
+
+  /* Promo tile: a photo or video the height of a product card, with the words centred and a round arrow at the
+     foot, as on Highseller. The whole tile links when it has a link and no button label. */
+  .promo-tile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4); min-height: 280px; padding: var(--space-5); overflow: hidden; isolation: isolate; border-radius: 12px; text-align: center; }
   .promo-tile--wide { grid-column: span 2; }
-  .promo-tile__media, .promo-tile__media img, .promo-tile__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .promo-tile__body { position: relative; z-index: 1; display: grid; gap: var(--space-3); justify-items: start; padding: var(--space-5); }
-  .promo-tile__body p { margin: 0; }
+  .promo-tile__media { position: absolute; inset: 0; z-index: -1; }
+  .promo-tile__media img, .promo-tile__media video { width: 100%; height: 100%; object-fit: cover; }
+  .promo-tile--text .promo-tile__media::after { content: ''; position: absolute; inset: 0; background: rgb(0 38 51 / 30%); pointer-events: none; }
+  .promo-tile__body { display: grid; gap: var(--space-2); justify-items: center; }
+  .promo-tile__eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; font-weight: 500; }
+  .promo-tile__eyebrow .icon { width: 16px; height: 16px; }
+  .promo-tile__heading { max-width: 14ch; }
+  .promo-tile__text { margin: 0; max-width: 28ch; }
+  .promo-tile__link { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: var(--space-5); }
+  .promo-tile__chip { width: 40px; height: 40px; background: rgb(253 249 246 / 22%); color: var(--color-text-inverse); backdrop-filter: blur(8px); transition: background-color var(--dur-mid) var(--ease); }
+  .scheme-salt .promo-tile__chip, .scheme-sand .promo-tile__chip, .scheme-cool .promo-tile__chip { background: var(--color-action); color: var(--color-action-inverse); }
+  .promo-tile__link:hover .promo-tile__chip { background: rgb(253 249 246 / 34%); }
+  .promo-tile__chip .icon { width: 16px; height: 16px; }
   @media (min-width: 1024px) {
     .collection__grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .collection__grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -216,9 +345,10 @@
         { "type": "checkbox", "id": "wide", "label": "Two columns wide", "default": false },
         { "type": "image_picker", "id": "image", "label": "Image" },
         { "type": "video", "id": "video", "label": "Video", "info": "Plays muted on a loop, with controls so shoppers can pause it." },
+        { "type": "text", "id": "eyebrow", "label": "Small label", "info": "Sits above the heading with a sparkle, such as Limited time." },
         { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Promo tile" },
         { "type": "text", "id": "text", "label": "Text" },
-        { "type": "text", "id": "button_label", "label": "Button label" },
+        { "type": "text", "id": "button_label", "label": "Button label", "info": "Leave empty to make the whole tile the link, with a round arrow at the foot." },
         { "type": "url", "id": "button_link", "label": "Button link" },
         { "type": "select", "id": "scheme", "label": "Colour scheme", "default": "deep", "options": [{ "value": "salt", "label": "Salt" }, { "value": "sand", "label": "Sand" }, { "value": "cool", "label": "Cool" }, { "value": "deep", "label": "Deep Sea" }] }
       ]
