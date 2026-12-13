@@ -3,7 +3,8 @@
   full-screen sheet the menu drawer opens for the item on phones and touch tablets.
   - Tabs: the header's "Menu tab" blocks set to this menu item, in block order, as a tablist. On desktop
     they're a stacked column of pills in the left rail; in the drawer, a segmented control across the top.
-  - Panes: collections shows a card for each link under the menu item in the menu, less the block's "Hide links"; goals shows the header's
+  - Panes: collections shows a card for each link under the menu item in the menu, less the block's "Hide links" (a .jpg
+    in the block's card images makes a full photo card, the same as a goal card); goals shows the header's
     "Menu goal card" blocks (up to 6); help shows a list of links and up to two promos.
   - Quiz card: the header's "Menu quiz card" block set to this menu item.
   - Shop all: a text link to the header's "Shop all" setting.
@@ -126,7 +127,8 @@
           {%- when 'mega_tab_collections' -%}
             {%- assign design_lines = block.settings.design_images | newline_to_br | split: '<br />' -%}
             {%- assign hidden_lines = block.settings.hidden_links | newline_to_br | split: '<br />' -%}
-            <ul class="mega-cards" role="list">
+            {%- assign scene_count = 0 -%}
+            {%- capture range_cards -%}
               {%- for child in link.links -%}
                 {%- liquid
                   assign child_key = child.title | downcase | strip
@@ -156,7 +158,27 @@
                   elsif child.type == 'collection_link'
                     assign photo = child.object.featured_image
                   endif
+                  assign design_ext = design | split: '.' | last | downcase
+                  assign is_scene = false
+                  if design_ext == 'jpg' or design_ext == 'jpeg'
+                    assign is_scene = true
+                    assign scene_count = scene_count | plus: 1
+                  endif
                 -%}
+                {%- if is_scene -%}
+                  <li>
+                    <a href="{{ child.url }}" class="mega-goal"{% if tile != blank %} style="--tile: {{ tile | escape }};"{% endif %}>
+                      <span class="mega-goal__media">
+                        <img src="{{ design | asset_url }}" alt="" width="1000" height="1000" loading="lazy">
+                      </span>
+                      <span class="mega-goal__text">
+                        <span class="mega-goal__title">{{ child.title | escape }}</span>
+                      </span>
+                      <span class="mega-goal__chip" aria-hidden="true">{% render 'arrow-roll' %}</span>
+                    </a>
+                  </li>
+                  {%- continue -%}
+                {%- endif -%}
                 <li>
                   <a href="{{ child.url }}" class="mega-card mega-card--range"{% if tile != blank %} style="--tile: {{ tile | escape }};"{% endif %}>
                     <span class="mega-card__media{% if design == blank %} mega-card__media--photo{% else %} mega-card__media--cutouts{% endif %}">
@@ -176,6 +198,9 @@
                   </a>
                 </li>
               {%- endfor -%}
+            {%- endcapture -%}
+            <ul class="{% if scene_count > 0 %}mega-goals{% else %}mega-cards{% endif %}" role="list"{% if scene_count > 0 %} style="--goal-columns: {{ scene_count | at_most: 5 }};"{% endif %}>
+              {{ range_cards }}
             </ul>
 
           {%- when 'mega_tab_goals' -%}
