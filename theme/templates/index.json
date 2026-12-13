@@ -172,16 +172,6 @@
         "show_footnote": false
       }
     },
-    "offer": {
-      "type": "offer-band",
-      "settings": {
-        "heading": "Buy 3, get 1 <em>free</em>",
-        "text": "Mix any jars, and the cheapest one's on us. Or buy 5 and get 2 free.",
-        "button_label": "Shop gels",
-        "button_link": "shopify://collections/sea-moss-gels",
-        "design_images": "v7-jar-og.webp, v7-jar-glow-state.webp, v7-jar-blue-tongue-wizard.webp, v7-jar-beauty-biome.webp"
-      }
-    },
     "headline": {
       "type": "image-headline",
       "disabled": true,
@@ -883,7 +873,6 @@
     "trust",
     "ranges",
     "tabs",
-    "offer",
     "headline",
     "skincare",
     "skincare_bundle",
