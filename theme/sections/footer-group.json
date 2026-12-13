@@ -8,7 +8,8 @@
         "newsletter": {
           "type": "newsletter",
           "settings": {
-            "small_print": "<p>Unsubscribe anytime. See our <a href=\"/policies/privacy-policy\">privacy policy</a>.</p>"
+            "small_print": "<p>Unsubscribe anytime. See our <a href=\"/policies/privacy-policy\">privacy policy</a>.</p>",
+            "heading": ""
           }
         },
         "shop": {
