@@ -5,8 +5,8 @@
   leaves out the collection being viewed, so it always points somewhere else. Empty collections are left out
   too, unless they are listed under "Coming soon": those show as a card with no link until they have products.
   More cards than fit scroll sideways, with arrows at the sides on desktop.
-  The all-products page is titled "Shop All" whatever the collection is called in Shopify, and when photo
-  blocks are added its band shows those side by side, one per range, in place of the collection's image.
+  The all-products page is titled "Shop All" whatever the collection is called in Shopify, and has
+  its own photo setting: a 3:1 shot of the full range, in a band of the same shape so nothing is cropped.
 {%- endcomment -%}
 {%- liquid
   assign hero_image = nil
@@ -14,15 +14,17 @@
     assign hero_image = collection.image | default: section.settings.image
   endif
   assign hero_title = collection.title
-  assign show_panels = false
+  assign show_range_photo = false
   if collection.handle == 'all'
     assign hero_title = 'sections.collection.all_title' | t
-    if section.settings.show_image and section.blocks.size > 0
-      assign show_panels = true
+    if section.settings.show_image
+      if section.settings.all_image != blank or section.settings.all_design_photo != blank
+        assign show_range_photo = true
+      endif
     endif
   endif
   assign has_photo = false
-  if hero_image or show_panels
+  if hero_image or show_range_photo
     assign has_photo = true
   endif
   assign soon_handles = section.settings.coming_soon | map: 'handle'
@@ -47,24 +49,14 @@
 -%}
 <section class="collection-head{% if section.settings.show_hero == false %} collection-head--cards-only{% elsif has_photo %} collection-head--photo{% endif %}">
   {%- if section.settings.show_hero -%}
-  <div class="collection-hero collection-hero--{{ section.settings.height }}{% if has_photo %} collection-hero--image scheme-deep{% else %} section--band scheme-sand{% endif %}">
-    {%- if show_panels -%}
-      <div class="collection-hero__media collection-hero__panels">
-        {%- for block in section.blocks -%}
-          {%- liquid
-            assign panel_image = block.settings.image
-            if panel_image == blank and block.settings.design_photo == blank
-              assign panel_image = block.settings.collection.image
-            endif
-          -%}
-          <div class="collection-hero__panel" style="--focus: {{ block.settings.focus }}%" {{ block.shopify_attributes }}>
-            {%- if panel_image != blank -%}
-              {% render 'image', image: panel_image, alt: block.settings.alt, sizes: '(min-width: 1024px) 34vw, 50vw', priority: true, widths: '360, 480, 720, 960, 1280' %}
-            {%- elsif block.settings.design_photo != blank -%}
-              <img src="{{ block.settings.design_photo | strip | asset_url }}" alt="{{ block.settings.alt | escape }}" width="1448" height="1086" loading="eager" fetchpriority="high">
-            {%- endif -%}
-          </div>
-        {%- endfor -%}
+  <div class="collection-hero collection-hero--{{ section.settings.height }}{% if has_photo %} collection-hero--image scheme-deep{% if show_range_photo %} collection-hero--range{% endif %}{% else %} section--band scheme-sand{% endif %}">
+    {%- if show_range_photo -%}
+      <div class="collection-hero__media">
+        {%- if section.settings.all_image != blank -%}
+          {% render 'image', image: section.settings.all_image, sizes: '(min-width: 768px) 100vw, 200vw', priority: true, widths: '828, 1200, 1600, 2000, 2400' %}
+        {%- else -%}
+          <img src="{{ section.settings.all_design_photo | strip | asset_url }}" alt="{{ section.settings.all_design_alt | escape }}" width="2170" height="725" loading="eager" fetchpriority="high">
+        {%- endif -%}
       </div>
     {%- elsif hero_image -%}
       <div class="collection-hero__media">
@@ -119,19 +111,6 @@
   .collection-hero__media { position: absolute; inset: 0; z-index: -1; }
   .collection-hero__media img { width: 100%; height: 100%; object-fit: cover; }
   .collection-hero--image .collection-hero__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 38 51 / 55%), rgb(0 38 51 / 15%) 60%, rgb(0 38 51 / 5%)); }
-  /* One photo per range, edge to edge with no gaps, so the band still reads as a single picture. */
-  .collection-hero__panels { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
-  .collection-hero__panel { min-width: 0; min-height: 0; overflow: hidden; }
-  @media (max-width: 767px) {
-    /* Four photos go two by two on phones, where four across would be slivers. The last two swap so the
-       title sits on the calmer one. */
-    .collection-hero__panels:has(> :nth-child(4)) { grid-auto-flow: row; grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); }
-    .collection-hero__panels > :nth-child(3) { order: 1; }
-    .collection-hero:has(.collection-hero__panels > :nth-child(4)) { min-height: 400px; }
-  }
-  .collection-hero__panel img { object-position: var(--focus, 50%) 50%; }
-  /* These photos are busier behind the words than a single wide shot, so shade the top (breadcrumbs) and foot (title) more. */
-  .collection-hero--image .collection-hero__panels::after { background: linear-gradient(to top, rgb(0 38 51 / 65%), rgb(0 38 51 / 12%) 55%, rgb(0 38 51 / 12%) 65%, rgb(0 38 51 / 45%)); }
   .collection-hero__inner { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-5); padding-block: var(--space-5); }
   .collection-hero__text { display: grid; gap: var(--space-3); margin-top: auto; }
   .collection-hero__title { max-width: 18ch; }
@@ -147,6 +126,22 @@
   @media (min-width: 1024px) {
     .collection-hero__title { font-size: 56px; letter-spacing: -1.12px; }
     .collection-hero__inner { padding-block: var(--space-6) var(--space-7); }
+  }
+
+  /* Shop All's full-range photo: products on the right, open water on the left for the title. */
+  @media (min-width: 768px) {
+    /* The band is the photo's own 3:1 shape, so nothing is cropped. */
+    .collection-hero--range { min-height: 0; aspect-ratio: 3 / 1; }
+    /* Shade only the water behind the words; the products keep their full colour. */
+    .collection-hero--range .collection-hero__media::after { background: linear-gradient(to right, rgb(0 38 51 / 45%), rgb(0 38 51 / 0%) 42%); }
+  }
+  @media (max-width: 767px) {
+    /* On phones the products fill the frame, so the photo sits on top and fades into Deep Sea, with the words below it. */
+    .collection-hero--range { min-height: 360px; }
+    .collection-hero--range .collection-hero__media img { height: 260px; object-position: 78% 50%; }
+    .collection-hero--range .collection-hero__media::after { height: 261px; background: linear-gradient(to top, rgb(0 38 51), rgb(0 38 51 / 0%) 32%); }
+    .collection-hero--range .collection-hero__inner { justify-content: flex-end; gap: var(--space-2); }
+    .collection-hero--range .collection-hero__text { margin-top: 0; }
   }
 
   /* Collection cards: 4 across on desktop, a swipe row on smaller screens. */
@@ -190,6 +185,9 @@
     { "type": "checkbox", "id": "show_hero", "label": "Show banner", "default": true, "info": "Turn off on templates with their own heading, to show only the collection cards." },
     { "type": "checkbox", "id": "show_image", "label": "Show a photo behind the title", "default": true, "info": "Uses the collection's own image. Without one, the fallback below shows; with neither, the title sits on a sand band." },
     { "type": "image_picker", "id": "image", "label": "Fallback photo" },
+    { "type": "image_picker", "id": "all_image", "label": "Shop All photo", "info": "Shows on the Shop All page only, in place of the collection's own image. Best at 3:1 with the products on the right." },
+    { "type": "text", "id": "all_design_photo", "label": "Shop All design photo file", "info": "Shows until a photo is picked above. A file name from the theme's assets." },
+    { "type": "text", "id": "all_design_alt", "label": "Shop All design photo description" },
     { "type": "select", "id": "height", "label": "Height", "default": "medium", "options": [{ "value": "small", "label": "Small" }, { "value": "medium", "label": "Medium" }, { "value": "large", "label": "Large" }] },
     { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": false },
     { "type": "header", "content": "Collection cards" },
@@ -198,21 +196,6 @@
     { "type": "checkbox", "id": "show_all_card", "label": "Start with a card for all products", "default": true, "info": "Shows on every collection but the all-products one." },
     { "type": "text", "id": "all_label", "label": "All products card label", "default": "Shop all" },
     { "type": "checkbox", "id": "show_counts", "label": "Show product counts", "default": true }
-  ],
-  "max_blocks": 4,
-  "blocks": [
-    {
-      "type": "range_photo",
-      "name": "Shop All photo",
-      "settings": [
-        { "type": "paragraph", "content": "Photos sit side by side behind the title on the Shop All page only. Remove them all to use the collection's own image." },
-        { "type": "image_picker", "id": "image", "label": "Photo" },
-        { "type": "collection", "id": "collection", "label": "Collection", "info": "Its image shows when no photo is picked." },
-        { "type": "text", "id": "design_photo", "label": "Design photo file", "info": "Shows until a photo is picked above. A file name from the theme's assets." },
-        { "type": "text", "id": "alt", "label": "Photo description" },
-        { "type": "range", "id": "focus", "min": 0, "max": 100, "step": 5, "unit": "%", "label": "Keep in view, left to right", "default": 50 }
-      ]
-    }
   ]
 }
 {% endschema %}
