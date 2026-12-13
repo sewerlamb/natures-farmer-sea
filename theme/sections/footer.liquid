@@ -138,11 +138,16 @@
   .footer__heading { font-size: 28px; line-height: 1.2; margin: 4px 0 0; }
   .footer__heading em { font-style: italic; }
   .footer__text { margin: 0; }
-  .footer .newsletter-form__row { position: relative; border: 0; display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 20px; border-radius: 999px; background: rgb(253 249 246 / 12%); }
+  .footer .newsletter-form__row { position: relative; border: 0; display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 20px; border-radius: 999px; background: rgb(253 249 246 / 12%); box-shadow: inset 0 0 0 1px transparent; transition: box-shadow var(--dur-mid) var(--ease), background-color var(--dur-mid) var(--ease); }
   .footer .newsletter-form__input { flex: 1; min-width: 0; min-height: 44px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; }
   .footer .newsletter-form__input::placeholder { color: rgb(253 249 246 / 70%); }
-  .footer .newsletter-form__input:focus-visible { outline: none; }
-  .footer .newsletter-form__row:has(:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+  /* Focus: a hairline on the pill and a slightly lighter fill, in place of the site's ring. The clear outline shows
+     up in high contrast mode, where shadows are dropped. */
+  .footer .newsletter-form__input:focus-visible { outline: none; box-shadow: none; }
+  .footer .newsletter-form__row:has(.newsletter-form__input:focus-visible) { background: rgb(253 249 246 / 15%); box-shadow: inset 0 0 0 1px rgb(253 249 246 / 55%); outline: 2px solid transparent; }
+  .footer .newsletter-form__button:focus-visible { outline-width: 1px; box-shadow: none; }
+  /* Keeps the browser's autofill from painting its own box inside the pill */
+  .footer .newsletter-form__input:is(:-webkit-autofill, :autofill) { -webkit-text-fill-color: var(--color-text-inverse); caret-color: var(--color-text-inverse); transition: background-color 99999s; }
   .newsletter-form__button { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 999px; background: var(--color-background, #FDF9F6); color: #002633; cursor: pointer; transition: background-color var(--dur-fast) linear; }
   .newsletter-form__button:hover { background: var(--color-surface-cool); }
   .newsletter-form__button svg { width: 18px; height: 18px; }
