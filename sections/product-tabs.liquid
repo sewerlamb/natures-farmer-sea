@@ -127,7 +127,7 @@
     { "type": "checkbox", "id": "show_heading", "label": "Show heading", "default": true },
     { "type": "text", "id": "shop_all_label", "label": "Shop all label", "default": "Shop all" },
     { "type": "url", "id": "shop_all_link", "label": "Shop all link" },
-    { "type": "range", "id": "limit", "min": 2, "max": 12, "step": 1, "label": "Products per tab", "default": 12, "info": "With more than fit across the page, arrows and dots appear under the cards." },
+    { "type": "range", "id": "limit", "min": 1, "max": 8, "step": 1, "label": "Products per tab", "default": 8, "info": "With more than fit across the page, arrows and dots appear under the cards." },
     { "type": "text", "id": "badge_label", "label": "Badge label", "default": "Best seller" },
     { "type": "text", "id": "view_all_label", "label": "View all label", "default": "View all" },
     { "type": "checkbox", "id": "show_footnote", "label": "Show the ^ claims footnote", "default": false }
@@ -139,7 +139,7 @@
       "settings": [
         { "type": "text", "id": "label", "label": "Label", "info": "Falls back to the collection title." },
         { "type": "collection", "id": "collection", "label": "Collection" },
-        { "type": "product_list", "id": "products", "label": "Products", "limit": 12, "info": "Shown when the collection is missing or empty." },
+        { "type": "product_list", "id": "products", "label": "Products", "limit": 8, "info": "Shown when the collection is missing or empty." },
         { "type": "image_picker", "id": "image", "label": "Lifestyle photo", "info": "Optional. Shows as the first tile." },
         { "type": "checkbox", "id": "show_badge", "label": "Show badge on cards", "default": false }
       ]
