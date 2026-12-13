@@ -1065,7 +1065,7 @@
   }
 })();
 
-/* Button label roll: on hover each letter of a .button's label rolls up and a copy rolls in from below, one
+/* Button label roll: on hover each letter of a .button's label (and a product card's name) rolls up and a copy rolls in from below, one
    letter after another. The label is split into letters here; a hidden plain copy keeps it readable to screen
    readers. Labels with anything but text in them are left alone. */
 (() => {
@@ -1113,10 +1113,11 @@
     const label = [...button.children].find((el) => el.tagName === 'SPAN' && !el.classList.contains('button__chip') && !el.classList.contains('visually-hidden') && textOnly(el) && el.textContent.trim());
     if (label) split(label);
   };
+  const ROLLS = '.button, .card-product__link';
   const scan = (root) => {
     if (root.nodeType !== Node.ELEMENT_NODE) return;
-    if (root.matches('.button')) setUp(root);
-    root.querySelectorAll('.button').forEach(setUp);
+    if (root.matches(ROLLS)) setUp(root);
+    root.querySelectorAll(ROLLS).forEach(setUp);
   };
   window.rollButtonLabel = (label) => { delete label.dataset.roll; split(label); };
   const start = () => {
