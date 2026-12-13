@@ -70,7 +70,7 @@
         {%- for block in section.blocks -%}
           {%- case block.type -%}
             {%- when 'link_list' -%}
-              <nav class="footer__column" aria-label="{{ block.settings.heading | default: block.settings.menu.title | escape }}" {{ block.shopify_attributes }}>
+              <nav class="footer__column footer__column--menu" aria-label="{{ block.settings.heading | default: block.settings.menu.title | escape }}" {{ block.shopify_attributes }}>
                 <h2 class="footer__column-title">{{ block.settings.heading | default: block.settings.menu.title | escape }}</h2>
                 <ul role="list">
                   {%- for link in block.settings.menu.links -%}
@@ -150,6 +150,18 @@
   .footer__column-title { font-family: var(--font-body-family, inherit); font-size: 14px; font-weight: 500; line-height: 1.5; margin: 0 0 8px; color: var(--color-text-inverse-secondary); }
   .footer__column ul { display: grid; margin: 0; padding: 0; }
   .footer__column a { display: inline-flex; align-items: center; min-height: 40px; }
+  /* Menu links: the label rolls like a button's on hover (letters split in global.js) and the rest of the column fades back. */
+  .footer__column--menu a { transition: opacity var(--dur-slow) cubic-bezier(0.215, 0.61, 0.355, 1); }
+  .footer__column--menu a:hover { text-decoration: none; }
+  .footer__column--menu .roll { top: 0; --roll: 1.2em; }
+  @media (hover: hover) {
+    .footer__column--menu a:hover .roll__glyph { transform: translateY(calc(var(--roll) * -1)); }
+    .footer__column--menu ul:has(a:hover) a:not(:hover) { opacity: 0.4; }
+  }
+  .footer__column--menu a:focus-visible .roll__glyph { transform: translateY(calc(var(--roll) * -1)); }
+  @media (prefers-reduced-motion: reduce) {
+    .footer__column--menu a:hover .roll__glyph, .footer__column--menu a:focus-visible .roll__glyph { transform: none; }
+  }
   .footer__column--social .social-icons { display: flex; gap: 4px; margin-left: -10px; }
   .footer__disclaimer { margin-top: 56px; max-width: 1040px; font-size: 12px; }
   .footer__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 24px; padding-top: 24px; border-top: 1px solid rgb(253 249 246 / 20%); font-size: 14px; }
