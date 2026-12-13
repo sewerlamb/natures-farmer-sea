@@ -1,15 +1,41 @@
 {%- comment -%}
   Announcement bar, after Highseller's top bar: the messages scroll sideways as a ticker whose ends fade out
-  through a gradient mask, and the country / currency and language picker sits at the far right.
+  through a gradient mask, and the currency and language picker sits at the far right.
+  The picker lists each currency once, not each country: most markets are charged in the store's own currency.
+  Shopify switches currency by country, so each row submits one country that uses it.
   A message with a link is a link as a whole; hovering it draws an underline in from the left.
   The list is drawn several times so the loop is seamless at any screen width; only the first copy is read
   out or reachable by keyboard. Hover or keyboard focus pauses it. With reduced motion it sits still.
 {%- endcomment -%}
 {%- liquid
+  comment
+    Every currency the store charges in, once each, with the store's own currency first.
+  endcomment
+  assign currency_codes = shop.currency
+  assign current_code = localization.country.currency.iso_code
+  for country in localization.available_countries
+    unless currency_codes contains country.currency.iso_code
+      assign currency_codes = currency_codes | append: ',' | append: country.currency.iso_code
+    endunless
+  endfor
+  assign currency_codes = currency_codes | split: ','
+
   assign show_country = false
-  if section.settings.show_country and localization.available_countries.size > 1
+  if section.settings.show_country and currency_codes.size > 1
     assign show_country = true
   endif
+
+  comment
+    A currency's flag is the country its code starts with (AUD: AU, NZD: NZ), or else the first country using it.
+  endcomment
+  assign current_flag = localization.country
+  assign home_iso = current_code | slice: 0, 2
+  for country in localization.available_countries
+    if country.iso_code == home_iso and country.currency.iso_code == current_code
+      assign current_flag = country
+      break
+    endif
+  endfor
   assign show_language = false
   if section.settings.show_language and localization.available_languages.size > 1
     assign show_language = true
@@ -56,12 +82,12 @@
       <region-dropdown class="region-dropdown">
         <button type="button" class="region-dropdown__button" aria-expanded="false" aria-controls="RegionPanel-{{ section.id }}" data-region-toggle>
           {%- if show_country -%}
-            {{ localization.country | image_url: width: 48 | image_tag: class: 'region-dropdown__flag', alt: '', width: 16, height: 16, loading: 'lazy' }}
+            {{ current_flag | image_url: width: 48 | image_tag: class: 'region-dropdown__flag', alt: '', width: 16, height: 16, loading: 'lazy' }}
           {%- endif -%}
           <span class="visually-hidden">{{ 'sections.announcement.region_label' | t }}:</span>
           <span class="region-dropdown__current">
             {%- if show_country -%}
-              {{ localization.country.name }} / {{ localization.country.currency.iso_code }} {{ localization.country.currency.symbol }}
+              {{ current_code }} {{ localization.country.currency.symbol }}
             {%- else -%}
               {{ localization.language.endonym_name | capitalize }}
             {%- endif -%}
@@ -91,13 +117,40 @@
 
             {%- if show_country -%}
               <ul class="region-dropdown__list" id="RegionListCountry-{{ section.id }}" {% if show_language %}role="tabpanel" aria-labelledby="RegionTabCountry-{{ section.id }}"{% else %}role="list"{% endif %}>
-                {%- for country in localization.available_countries -%}
-                  {%- assign current = false -%}
-                  {%- if country.iso_code == localization.country.iso_code -%}{%- assign current = true -%}{%- endif -%}
+                {%- for code in currency_codes -%}
+                  {%- liquid
+                    assign home_iso = code | slice: 0, 2
+                    assign option = nil
+                    for country in localization.available_countries
+                      if country.currency.iso_code != code
+                        continue
+                      endif
+                      if option == nil
+                        assign option = country
+                      endif
+                      if country.iso_code == home_iso
+                        assign option = country
+                        break
+                      endif
+                    endfor
+                    if option == nil
+                      continue
+                    endif
+
+                    comment
+                      Re-picking the current currency keeps the shopper's own country.
+                    endcomment
+                    assign current = false
+                    assign option_iso = option.iso_code
+                    if code == current_code
+                      assign current = true
+                      assign option_iso = localization.country.iso_code
+                    endif
+                  -%}
                   <li>
-                    <button type="submit" name="country_code" value="{{ country.iso_code }}" class="region-dropdown__option" {% if current %}aria-current="true"{% endif %}>
-                      {{ country | image_url: width: 48 | image_tag: class: 'region-dropdown__flag', alt: '', width: 20, height: 20, loading: 'lazy' }}
-                      <span>{{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})</span>
+                    <button type="submit" name="country_code" value="{{ option_iso }}" class="region-dropdown__option" {% if current %}aria-current="true"{% endif %}>
+                      {{ option | image_url: width: 48 | image_tag: class: 'region-dropdown__flag', alt: '', width: 20, height: 20, loading: 'lazy' }}
+                      <span>{{ option.currency.name }} ({{ code }} {{ option.currency.symbol }})</span>
                       {%- if current -%}{% render 'icon', icon: 'check' %}{%- endif -%}
                     </button>
                   </li>
@@ -133,7 +186,7 @@
   "settings": [
     { "type": "range", "id": "seconds_per_message", "min": 3, "max": 15, "step": 1, "unit": "s", "label": "Scroll speed (seconds per message)", "default": 7, "info": "Higher is slower." },
     { "type": "header", "content": "Currency and language" },
-    { "type": "checkbox", "id": "show_country", "label": "Show country / currency picker", "default": true, "info": "Shows when more than one market is set up in Settings > Markets." },
+    { "type": "checkbox", "id": "show_country", "label": "Show currency picker", "default": true, "info": "Lists each currency once. Shows when your markets use more than one currency." },
     { "type": "checkbox", "id": "show_language", "label": "Show language picker", "default": true, "info": "Shows when more than one language is published." }
   ],
   "blocks": [
