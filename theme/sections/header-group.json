@@ -124,13 +124,13 @@
             "links_heading": "Learn",
             "links": "What is sea moss? | /pages/about-sea-moss\nThe science | /pages/lab-reports\nResults | /pages/our-results\nRecipes | /blogs/recipes",
             "heading_1": "Not sure which gel is right for you?",
-            "button_1": "Try the taster pack",
-            "link_1": "shopify://products/mini-taster-pack",
+            "button_1": "Learn more",
+            "link_1": "/blogs/news/how-to-choose-the-perfect-sea-moss-gel-for-you",
             "design_image_2": "help-bestsellers.jpg",
             "heading_2": "Can't decide? Try our bestsellers",
             "button_2": "Bestsellers",
             "link_2": "shopify://collections/most-popular",
-            "design_image_1": "help-taster-pack.jpg"
+            "design_image_1": "help-choose-gel.jpg"
           }
         }
       },
