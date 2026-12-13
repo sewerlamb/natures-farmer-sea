@@ -35,6 +35,16 @@
                   endif
                 endif
               endfor
+              # With the tabbed dropdown, the item's own link is the "Shop all link" setting, not the menu's link
+              assign link_url = link.url
+              assign link_current = link.current
+              if has_tabs and section.settings.mega_all_link != blank
+                assign link_url = section.settings.mega_all_link
+                assign link_current = false
+                if request.path == link_url
+                  assign link_current = true
+                endif
+              endif
             -%}
             {%- if link.links.size > 0 or has_tabs -%}
               {%- liquid
@@ -65,7 +75,7 @@
               -%}
               <li class="header__item" data-menu-item>
                 <span class="header__trigger">
-                  <a href="{{ link.url }}" class="header__link"{% if link.current %} aria-current="page"{% endif %}>{{ link_title }}</a>
+                  <a href="{{ link_url }}" class="header__link"{% if link_current %} aria-current="page"{% endif %}>{{ link_title }}</a>
                   <button type="button" class="header__disclosure" aria-expanded="false" aria-controls="{{ panel_id }}" data-mega-toggle>
                     <span class="visually-hidden">{{ 'sections.header.show_submenu' | t: title: link_title }}</span>
                     {% render 'icon', icon: 'chevron' %}
@@ -189,7 +199,7 @@
             {%- else -%}
               <li class="header__item">
                 <span class="header__trigger">
-                  <a href="{{ link.url }}" class="header__link"{% if link.current %} aria-current="page"{% endif %}>{{ link_title }}</a>
+                  <a href="{{ link_url }}" class="header__link"{% if link_current %} aria-current="page"{% endif %}>{{ link_title }}</a>
                 </span>
               </li>
             {%- endif -%}
@@ -250,6 +260,16 @@
                   endif
                 endif
               endfor
+              # With the tabbed dropdown, the item's own link is the "Shop all link" setting, not the menu's link
+              assign link_url = link.url
+              assign link_current = link.current
+              if has_tabs and section.settings.mega_all_link != blank
+                assign link_url = section.settings.mega_all_link
+                assign link_current = false
+                if request.path == link_url
+                  assign link_current = true
+                endif
+              endif
             -%}
             <li class="menu-drawer__item" style="--i: {{ forloop.index }};">
               {%- if link.links.size > 0 or has_tabs -%}
@@ -259,7 +279,7 @@
                 <div class="menu-drawer__submenu{% if has_tabs %} menu-drawer__submenu--sheet{% endif %}" id="DrawerSubmenu-{{ forloop.index }}" data-submenu{% if has_tabs %} data-sheet{% endif %} inert>
                   <div class="menu-drawer__subheader">
                     <button type="button" class="icon-button" data-submenu-back aria-label="{{ 'sections.header.back' | t }}">{% render 'icon', icon: 'chevron-left' %}</button>
-                    <a href="{{ link.url }}" class="menu-drawer__title">{{ link_title }}</a>
+                    <a href="{{ link_url }}" class="menu-drawer__title">{{ link_title }}</a>
                     <button type="button" class="icon-button" data-drawer-close aria-label="{{ 'sections.header.close_menu' | t }}">{% render 'icon', icon: 'close' %}</button>
                   </div>
                   {%- if has_tabs -%}
@@ -327,7 +347,7 @@
     { "type": "header", "content": "Tabbed dropdown" },
     { "type": "paragraph", "content": "A menu item with Menu tab blocks (Shop) gets the tabbed dropdown. Its goal cards and quiz card are blocks too." },
     { "type": "text", "id": "mega_all_label", "label": "Shop all label", "default": "Shop all", "info": "Sits at the foot of the dropdown's left column. Leave empty to hide it." },
-    { "type": "url", "id": "mega_all_link", "label": "Shop all link", "default": "/collections/all", "info": "Goal cards and the quiz card without a link of their own go here too." }
+    { "type": "url", "id": "mega_all_link", "label": "Shop all link", "default": "/collections/all", "info": "The menu item itself (Shop), and goal cards and the quiz card without a link of their own, go here too." }
   ],
   "blocks": [
     {
