@@ -833,14 +833,16 @@ html.menu-drawer-open { overflow: hidden; }
 .recipient__fields .field { margin: 0; }
 
 /* Card hover, after Huel's goal tiles: the picture grows to 110% and lifts by 5% of its height, over 0.3s on
-   Material's standard curve. On a cover photo that keeps the bottom edge in place. The arrow roll runs alongside. */
+   Material's standard curve. On a cover photo that keeps the bottom edge in place. Recipe and article
+   cards grow from the centre instead, with no lift. The arrow roll runs alongside. */
 .mega-card__media img, .mega-goal__media img, .range-tile__media > img, .article-card__image {
   transform-origin: 50% 50%; transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 @media (hover: hover) {
-  .mega-card:hover .mega-card__media img, .mega-goal:hover .mega-goal__media img, .range-tile:hover .range-tile__media > img, .article-card:hover .article-card__image {
+  .mega-card:hover .mega-card__media img, .mega-goal:hover .mega-goal__media img, .range-tile:hover .range-tile__media > img {
     transform: translateY(-5%) scale(1.1);
   }
+  .article-card:hover .article-card__image { transform: scale(1.1); }
 }
 @media (prefers-reduced-motion: reduce) {
   .mega-card:hover .mega-card__media img, .mega-goal:hover .mega-goal__media img, .range-tile:hover .range-tile__media > img, .article-card:hover .article-card__image { transform: none; }
