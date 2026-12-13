@@ -89,28 +89,52 @@
           "type": "tab",
           "settings": {
             "label": "Gut health",
-            "collection": "gut-health"
+            "collection": "gut-health",
+            "products": [
+              "sea-moss-gel-the-og-nz",
+              "sea-moss-gel-beauty-biome",
+              "sea-moss-gel-green-warrior-nz",
+              "sea-moss-gel-ginger-ninja-1"
+            ]
           }
         },
         "skin": {
           "type": "tab",
           "settings": {
             "label": "Skin health",
-            "collection": "skin-health"
+            "collection": "skin-health",
+            "products": [
+              "sea-moss-gel-glow-state-nz",
+              "sea-moss-gel-beauty-biome",
+              "hydration-hydrate-glow",
+              "sea-moss-gel-the-og-nz"
+            ]
           }
         },
         "energy": {
           "type": "tab",
           "settings": {
             "label": "More energy",
-            "collection": "more-energy"
+            "collection": "more-energy",
+            "products": [
+              "sea-moss-gel-blue-tongue-wizard-nz",
+              "sea-moss-gel-green-warrior-nz",
+              "sea-moss-gel-ginger-ninja-1",
+              "sea-moss-gel-purple-butterfly-nz"
+            ]
           }
         },
         "wellness": {
           "type": "tab",
           "settings": {
             "label": "Daily wellness",
-            "collection": "daily-wellness"
+            "collection": "daily-wellness",
+            "products": [
+              "sea-moss-gel-the-og-nz",
+              "sea-moss-gel-blue-tongue-wizard-nz",
+              "sea-moss-gel-purple-butterfly-nz",
+              "hydration-hydrate-glow"
+            ]
           }
         }
       },

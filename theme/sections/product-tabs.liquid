@@ -1,4 +1,17 @@
-{%- comment -%} Tabbed product rail. The heading is the filter. Each tab is a collection. {%- endcomment -%}
+{%- comment -%}
+  Tabbed product rail. The heading is the filter. Each tab shows its collection, or its hand-picked products
+  while that collection is missing or empty. A tab with neither is left out, except in the theme editor, where it
+  shows placeholder cards.
+{%- endcomment -%}
+{%- liquid
+  assign shown_tabs = ''
+  for block in section.blocks
+    if block.settings.collection.products.size > 0 or block.settings.products.count > 0 or request.design_mode
+      assign shown_tabs = shown_tabs | append: block.id | append: ','
+    endif
+  endfor
+  assign shown_tabs = shown_tabs | split: ','
+-%}
 <section class="section">
   <div class="page-width">
     <tab-group class="product-tabs">
@@ -13,14 +26,15 @@
         {%- endif -%}
         <div class="product-tabs__tabs" role="tablist" aria-label="{{ section.settings.heading | default: 'Products' | escape }}">
           {%- for block in section.blocks -%}
+            {%- unless shown_tabs contains block.id -%}{%- continue -%}{%- endunless -%}
             <button
               type="button"
               class="product-tabs__tab"
               role="tab"
               id="Tab-{{ block.id }}"
               aria-controls="Panel-{{ block.id }}"
-              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
-              {% unless forloop.first %}tabindex="-1"{% endunless %}
+              aria-selected="{% if block.id == shown_tabs.first %}true{% else %}false{% endif %}"
+              {% unless block.id == shown_tabs.first %}tabindex="-1"{% endunless %}
               {{ block.shopify_attributes }}
             >
               {{- block.settings.label | default: block.settings.collection.title | escape -}}
@@ -29,14 +43,23 @@
         </div>
       </div>
       {%- for block in section.blocks -%}
-        <div class="product-tabs__panel" role="tabpanel" id="Panel-{{ block.id }}" aria-labelledby="Tab-{{ block.id }}" {% unless forloop.first %}hidden{% endunless %}>
+        {%- liquid
+          unless shown_tabs contains block.id
+            continue
+          endunless
+          assign tab_products = block.settings.products
+          if block.settings.collection.products.size > 0
+            assign tab_products = block.settings.collection.products
+          endif
+        -%}
+        <div class="product-tabs__panel" role="tabpanel" id="Panel-{{ block.id }}" aria-labelledby="Tab-{{ block.id }}" {% unless block.id == shown_tabs.first %}hidden{% endunless %}>
           <ul class="rail product-tabs__rail" role="list">
             {%- if block.settings.image != blank -%}
               <li class="product-tabs__photo">
                 {% render 'image', image: block.settings.image, sizes: '(min-width: 1024px) 25vw, 78vw', widths: '360, 480, 720, 960' %}
               </li>
             {%- endif -%}
-            {%- for product in block.settings.collection.products limit: section.settings.limit -%}
+            {%- for product in tab_products limit: section.settings.limit -%}
               <li>
                 {% render 'card-product', card_product: product, show_badge: block.settings.show_badge, badge_label: section.settings.badge_label %}
               </li>
@@ -96,6 +119,7 @@
       "settings": [
         { "type": "text", "id": "label", "label": "Label", "info": "Falls back to the collection title." },
         { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "product_list", "id": "products", "label": "Products", "limit": 12, "info": "Shown when the collection is missing or empty." },
         { "type": "image_picker", "id": "image", "label": "Lifestyle photo", "info": "Optional. Shows as the first tile." },
         { "type": "checkbox", "id": "show_badge", "label": "Show badge on cards", "default": false }
       ]
