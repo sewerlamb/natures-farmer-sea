@@ -295,7 +295,17 @@ li:has(> .card-product) { container-type: inline-size; }
 .card-product__link { text-decoration: none; }
 .card-product__link::after { content: ''; position: absolute; inset: 0; }
 .card-product__buy { position: relative; z-index: 1; }
-.card-product__link:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* The name rolls like a button label on hover (letters split in global.js) instead of underlining. Fraunces needs
+   no nudge, so the roll sits on the baseline; the cell matches the title's line height. */
+.card-product__link .roll { top: 0; --roll: 1.2em; }
+@media (hover: hover) {
+  .card-product__link:hover .roll__glyph { transform: translateY(calc(var(--roll) * -1)); }
+}
+.card-product__link:focus-visible .roll__glyph { transform: translateY(calc(var(--roll) * -1)); }
+@media (prefers-reduced-motion: reduce) {
+  .card-product__link:hover .roll__glyph, .card-product__link:focus-visible .roll__glyph { transform: none; }
+  .card-product__link:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
 .card-product .rating { font-weight: 500; }
 .card-product .rating__text { color: inherit; }
 .card-product__benefit, .card-product__taste { font-size: var(--cp-sub); line-height: 1.5; margin: 0; color: var(--color-text-secondary); }
