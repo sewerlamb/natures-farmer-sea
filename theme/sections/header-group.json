@@ -8,6 +8,7 @@
         "new": {
           "type": "message",
           "settings": {
+            "icon": "sparkle",
             "text": "NEW! Hydrate & Glow is here.",
             "link_label": "Shop now",
             "link": "shopify://products/hydration-hydrate-glow"
@@ -16,18 +17,21 @@
         "loved": {
           "type": "message",
           "settings": {
+            "icon": "heart",
             "text": "Loved by 250,000+ Australians"
           }
         },
         "subscribe": {
           "type": "message",
           "settings": {
+            "icon": "return",
             "text": "Save up to 20% off subscription"
           }
         },
         "offer": {
           "type": "message",
           "settings": {
+            "icon": "gift",
             "text": "Sea Moss Gel Offer! - Buy 3 Get 1 Free - Buy 5 Get 2 Free"
           }
         }

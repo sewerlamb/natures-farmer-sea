@@ -314,12 +314,55 @@ li:has(> .card-product) { container-type: inline-size; }
 .design-placeholder { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; min-height: 160px; padding: 12px; border: 1.5px dashed rgb(11 55 75 / 50%); border-radius: var(--radius-panel); font-size: 14px; font-weight: 500; text-align: center; color: var(--color-text); }
 
 /* Announcement bar */
-.announcement-bar { display: block; background: var(--color-surface-inverse); color: var(--color-text-inverse); font-size: 14px; font-weight: 500; }
-.announcement-bar__inner { position: relative; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 6px 48px; text-align: center; }
-.announcement-bar__message { margin: 0; }
-.announcement-bar__link { font-weight: 600; margin-left: 6px; text-underline-offset: 3px; }
-.announcement-bar__pause { position: absolute; right: 4px; top: 0; width: 44px; height: 44px; border: 0; background: none; display: inline-flex; align-items: center; justify-content: center; }
-.announcement-bar__pause .icon { width: 16px; height: 16px; }
+/* Announcement bar: a ticker whose ends fade out through a mask, with the country and language picker at the right */
+.announcement-bar { display: flex; align-items: center; min-height: 40px; background: var(--color-surface-inverse); color: var(--color-text-inverse); font-size: 12px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; line-height: 1; }
+.announcement-bar__ticker { --fade: min(100px, 25%); flex: 1 1 auto; min-width: 0; align-self: stretch; display: flex; overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%); }
+.announcement-bar__track { display: flex; flex: none; width: max-content; animation: announcement-ticker var(--ticker-duration, 28s) linear infinite; }
+.announcement-bar__ticker:is(:hover, :focus-within) .announcement-bar__track { animation-play-state: paused; }
+.announcement-bar .announcement-bar__list { display: flex; align-items: center; flex: none; gap: 40px; padding-right: 40px; }
+.announcement-bar__item { display: flex; align-items: center; white-space: nowrap; }
+.announcement-bar__link { display: inline-flex; align-items: center; gap: 8px; padding-block: 12px; color: inherit; text-decoration: none; }
+.announcement-bar__link .icon { flex: none; width: 16px; height: 16px; }
+.announcement-bar__text { padding-block: 3px; background: linear-gradient(currentColor, currentColor) no-repeat right 100% / 0 1px; transition: background-size var(--dur-slow) var(--ease); }
+@media (hover: hover) {
+  a.announcement-bar__link:hover .announcement-bar__text { background-position: left 100%; background-size: 100% 1px; }
+}
+a.announcement-bar__link:focus-visible .announcement-bar__text { background-size: 100% 1px; }
+@keyframes announcement-ticker { to { transform: translateX(calc(-100% / var(--ticker-copies, 4))); } }
+@media (prefers-reduced-motion: reduce) {
+  .announcement-bar__track { animation: none; width: 100%; }
+  .announcement-bar .announcement-bar__list { flex: 1 1 auto; justify-content: center; padding-inline: var(--fade); overflow: hidden; }
+  .announcement-bar__list[aria-hidden] { display: none; }
+}
+
+.region-dropdown { flex: none; align-self: stretch; display: flex; }
+.region-dropdown__button { display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; border: 0; background: none; color: inherit; font-size: 13px; letter-spacing: normal; text-transform: none; white-space: nowrap; }
+.region-dropdown__button > .icon { width: 14px; height: 14px; transition: transform var(--dur-mid) var(--ease); }
+.region-dropdown[open] .region-dropdown__button > .icon { transform: rotate(180deg); }
+.region-dropdown__flag { flex: none; width: 16px; height: 16px; border-radius: 50%; object-fit: cover; }
+.region-dropdown__current { display: none; }
+.region-dropdown__overlay { position: fixed; inset: 0; z-index: 1; background: var(--scrim); opacity: 0; visibility: hidden; transition: opacity var(--dur-mid) ease, visibility 0s linear var(--dur-mid); }
+.region-dropdown__panel { position: absolute; top: calc(100% + 12px); right: 12px; left: 12px; z-index: 2; display: flex; flex-direction: column; max-height: min(560px, calc(100dvh - 72px)); overflow: hidden; border-radius: var(--radius-panel); background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-overlay); letter-spacing: normal; text-transform: none; line-height: 1.5; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity var(--dur-mid) ease, transform var(--dur-mid) var(--ease), visibility 0s linear var(--dur-mid); }
+.region-dropdown[open] :is(.region-dropdown__overlay, .region-dropdown__panel) { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.region-dropdown__heading { padding: 16px 24px 15px; border-bottom: 1px solid var(--color-border); font-size: 14px; font-weight: 500; }
+.region-dropdown__body { display: flex; flex-direction: column; gap: 16px; min-height: 0; padding: 24px; }
+.region-dropdown__tabs { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: var(--radius-thumb); background: var(--color-surface-cool); }
+.region-dropdown__tab { padding: 8px 16px; border: 0; border-radius: 6px; background: none; color: var(--color-text-secondary); font-size: 13px; font-weight: 500; transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease; }
+.region-dropdown__tab[aria-selected='true'] { background: var(--color-surface); color: var(--color-text); box-shadow: 0 1px 2px rgb(0 0 0 / 6%); }
+.region-dropdown .region-dropdown__list { margin: 0 -8px; padding: 0 8px; list-style: none; overflow-y: auto; overscroll-behavior: contain; }
+.region-dropdown__option { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 8px 16px; border: 0; border-radius: var(--radius-thumb); background: none; font-size: 15px; text-align: left; transition: background-color var(--dur-fast) ease; }
+.region-dropdown__option > span { flex: 1 1 auto; }
+.region-dropdown__option .region-dropdown__flag { width: 20px; height: 20px; }
+.region-dropdown__option .icon { flex: none; width: 16px; height: 16px; }
+.region-dropdown__option[aria-current='true'] { background: var(--color-surface-cool); font-weight: 500; }
+@media (hover: hover) { .region-dropdown__option:hover { background: var(--color-surface-cool); } }
+.shopify-section-group-header-group:has(.region-dropdown[open]) { z-index: 31; }
+.announcement-bar { position: relative; }
+@media (min-width: 750px) {
+  .region-dropdown__button { padding-inline: 24px; }
+  .region-dropdown__current { display: inline; }
+  .region-dropdown__panel { left: auto; right: 16px; width: 400px; }
+}
 
 /* Header. Behaves like the Deck the Halls header: see HeaderMenu in global.js. */
 .shopify-section-group-header-group { position: relative; z-index: 30; }

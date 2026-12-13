@@ -1,39 +1,150 @@
-{%- if section.blocks.size > 0 -%}
-  <announcement-bar class="announcement-bar" data-interval="{{ section.settings.interval }}" role="region" aria-label="{{ 'sections.announcement.label' | t }}">
-    <div class="announcement-bar__inner">
-      {%- for block in section.blocks -%}
-        <p class="announcement-bar__message" data-message {% unless forloop.first %}hidden{% endunless %} {{ block.shopify_attributes }}>
-          {{ block.settings.text | escape }}
-          {%- if block.settings.link != blank and block.settings.link_label != blank -%}
-            <a href="{{ block.settings.link }}" class="announcement-bar__link">{{ block.settings.link_label | escape }}</a>
+{%- comment -%}
+  Announcement bar, after Highseller's top bar: the messages scroll sideways as a ticker whose ends fade out
+  through a gradient mask, and the country / currency and language picker sits at the far right.
+  A message with a link is a link as a whole; hovering it draws an underline in from the left.
+  The list is drawn several times so the loop is seamless at any screen width; only the first copy is read
+  out or reachable by keyboard. Hover or keyboard focus pauses it. With reduced motion it sits still.
+{%- endcomment -%}
+{%- liquid
+  assign show_country = false
+  if section.settings.show_country and localization.available_countries.size > 1
+    assign show_country = true
+  endif
+  assign show_language = false
+  if section.settings.show_language and localization.available_languages.size > 1
+    assign show_language = true
+  endif
+
+  comment
+    Enough copies that, with one copy scrolled off, the rest still fill a wide screen.
+  endcomment
+  assign copies = 4
+  if section.blocks.size > 0
+    assign copies = 16 | divided_by: section.blocks.size | at_least: 4
+  endif
+  assign duration = section.settings.seconds_per_message | times: section.blocks.size
+-%}
+{%- if section.blocks.size > 0 or show_country or show_language -%}
+  <div class="announcement-bar" role="region" aria-label="{{ 'sections.announcement.label' | t }}">
+    {%- if section.blocks.size > 0 -%}
+      <div class="announcement-bar__ticker" style="--ticker-duration: {{ duration }}s; --ticker-copies: {{ copies }};">
+        <div class="announcement-bar__track">
+          {%- for copy in (1..copies) -%}
+            <ul class="announcement-bar__list" role="list" {% unless forloop.first %}aria-hidden="true"{% endunless %}>
+              {%- for block in section.blocks -%}
+                <li class="announcement-bar__item" {% if forloop.parentloop.first %}{{ block.shopify_attributes }}{% endif %}>
+                  {%- if block.settings.link != blank -%}
+                    <a href="{{ block.settings.link }}" class="announcement-bar__link" {% unless forloop.parentloop.first %}tabindex="-1"{% endunless %}>
+                  {%- else -%}
+                    <span class="announcement-bar__link">
+                  {%- endif -%}
+                  {%- if block.settings.icon != 'none' -%}{% render 'icon', icon: block.settings.icon %}{%- endif -%}
+                  <span class="announcement-bar__text">
+                    {{- block.settings.text | escape -}}
+                    {%- if block.settings.link_label != blank %} {{ block.settings.link_label | escape }}{% endif -%}
+                  </span>
+                  {%- if block.settings.link != blank -%}</a>{%- else -%}</span>{%- endif -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if show_country or show_language -%}
+      <region-dropdown class="region-dropdown">
+        <button type="button" class="region-dropdown__button" aria-expanded="false" aria-controls="RegionPanel-{{ section.id }}" data-region-toggle>
+          {%- if show_country -%}
+            {{ localization.country | image_url: width: 48 | image_tag: class: 'region-dropdown__flag', alt: '', width: 16, height: 16, loading: 'lazy' }}
           {%- endif -%}
-        </p>
-      {%- endfor -%}
-      {%- if section.blocks.size > 1 -%}
-        <button type="button" class="announcement-bar__pause" data-pause aria-pressed="false" aria-label="{{ 'sections.announcement.pause' | t }}">
-          <span data-icon-pause>{% render 'icon', icon: 'pause' %}</span>
-          <span data-icon-play hidden>{% render 'icon', icon: 'play' %}</span>
+          <span class="visually-hidden">{{ 'sections.announcement.region_label' | t }}:</span>
+          <span class="region-dropdown__current">
+            {%- if show_country -%}
+              {{ localization.country.name }} / {{ localization.country.currency.iso_code }} {{ localization.country.currency.symbol }}
+            {%- else -%}
+              {{ localization.language.endonym_name | capitalize }}
+            {%- endif -%}
+          </span>
+          {% render 'icon', icon: 'chevron' %}
         </button>
-      {%- endif -%}
-    </div>
-  </announcement-bar>
+
+        <div class="region-dropdown__overlay" data-region-close></div>
+        <div class="region-dropdown__panel" id="RegionPanel-{{ section.id }}" role="dialog" aria-modal="false" aria-labelledby="RegionHeading-{{ section.id }}">
+          <div class="region-dropdown__heading" id="RegionHeading-{{ section.id }}">
+            {%- if show_country and show_language -%}
+              {{ 'sections.announcement.currency_and_language' | t }}
+            {%- elsif show_country -%}
+              {{ 'sections.announcement.currency' | t }}
+            {%- else -%}
+              {{ 'sections.announcement.language' | t }}
+            {%- endif -%}
+          </div>
+
+          {%- form 'localization', class: 'region-dropdown__body' -%}
+            {%- if show_country and show_language -%}
+              <div class="region-dropdown__tabs" role="tablist">
+                <button type="button" class="region-dropdown__tab" role="tab" id="RegionTabCountry-{{ section.id }}" aria-controls="RegionListCountry-{{ section.id }}" aria-selected="true" data-region-tab>{{ 'sections.announcement.currency' | t }}</button>
+                <button type="button" class="region-dropdown__tab" role="tab" id="RegionTabLanguage-{{ section.id }}" aria-controls="RegionListLanguage-{{ section.id }}" aria-selected="false" tabindex="-1" data-region-tab>{{ 'sections.announcement.language' | t }}</button>
+              </div>
+            {%- endif -%}
+
+            {%- if show_country -%}
+              <ul class="region-dropdown__list" id="RegionListCountry-{{ section.id }}" {% if show_language %}role="tabpanel" aria-labelledby="RegionTabCountry-{{ section.id }}"{% else %}role="list"{% endif %}>
+                {%- for country in localization.available_countries -%}
+                  {%- assign current = false -%}
+                  {%- if country.iso_code == localization.country.iso_code -%}{%- assign current = true -%}{%- endif -%}
+                  <li>
+                    <button type="submit" name="country_code" value="{{ country.iso_code }}" class="region-dropdown__option" {% if current %}aria-current="true"{% endif %}>
+                      {{ country | image_url: width: 48 | image_tag: class: 'region-dropdown__flag', alt: '', width: 20, height: 20, loading: 'lazy' }}
+                      <span>{{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})</span>
+                      {%- if current -%}{% render 'icon', icon: 'check' %}{%- endif -%}
+                    </button>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+
+            {%- if show_language -%}
+              <ul class="region-dropdown__list" id="RegionListLanguage-{{ section.id }}" {% if show_country %}role="tabpanel" aria-labelledby="RegionTabLanguage-{{ section.id }}" hidden{% else %}role="list"{% endif %}>
+                {%- for language in localization.available_languages -%}
+                  {%- assign current = false -%}
+                  {%- if language.iso_code == localization.language.iso_code -%}{%- assign current = true -%}{%- endif -%}
+                  <li>
+                    <button type="submit" name="language_code" value="{{ language.iso_code }}" class="region-dropdown__option" lang="{{ language.iso_code }}" {% if current %}aria-current="true"{% endif %}>
+                      <span>{{ language.endonym_name | capitalize }}</span>
+                      {%- if current -%}{% render 'icon', icon: 'check' %}{%- endif -%}
+                    </button>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          {%- endform -%}
+        </div>
+      </region-dropdown>
+    {%- endif -%}
+  </div>
 {%- endif -%}
 
 {% schema %}
 {
   "name": "Announcement bar",
-  "max_blocks": 5,
+  "max_blocks": 8,
   "settings": [
-    { "type": "range", "id": "interval", "min": 3, "max": 10, "step": 1, "unit": "s", "label": "Change message every", "default": 5 }
+    { "type": "range", "id": "seconds_per_message", "min": 3, "max": 15, "step": 1, "unit": "s", "label": "Scroll speed (seconds per message)", "default": 7, "info": "Higher is slower." },
+    { "type": "header", "content": "Currency and language" },
+    { "type": "checkbox", "id": "show_country", "label": "Show country / currency picker", "default": true, "info": "Shows when more than one market is set up in Settings > Markets." },
+    { "type": "checkbox", "id": "show_language", "label": "Show language picker", "default": true, "info": "Shows when more than one language is published." }
   ],
   "blocks": [
     {
       "type": "message",
       "name": "Message",
       "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "heart", "label": "Heart" }, { "value": "gift", "label": "Gift" }, { "value": "truck", "label": "Truck" }, { "value": "return", "label": "Return" }, { "value": "star", "label": "Star" }, { "value": "check", "label": "Tick" }, { "value": "leaf", "label": "Leaf" }, { "value": "drop", "label": "Drop" }, { "value": "wave", "label": "Wave" }, { "value": "jar", "label": "Jar" }, { "value": "shield", "label": "Shield" }, { "value": "verified", "label": "Verified" }, { "value": "australia", "label": "Australia" }, { "value": "card", "label": "Card" }, { "value": "trophy", "label": "Trophy" }, { "value": "medal", "label": "Medal" }] },
         { "type": "text", "id": "text", "label": "Text", "default": "Share an offer or announcement" },
         { "type": "text", "id": "link_label", "label": "Link label" },
-        { "type": "url", "id": "link", "label": "Link" }
+        { "type": "url", "id": "link", "label": "Link", "info": "The whole message becomes the link." }
       ]
     }
   ],
