@@ -1,11 +1,18 @@
 {%- comment -%}
   One card in the collection banner's row: thumbnail, name with its product count raised, and an arrow that
-  slides in on hover. Accepts: nav_collection (required), label (overrides the title), show_count.
+  slides in on hover. Accepts: nav_collection (required), label (overrides the title), show_count,
+  coming_soon (a range not on sale yet: says so under the name and does not link).
   The thumbnail is the collection's image, or its first product's image when it has none.
 {%- endcomment -%}
-{%- assign nav_image = nav_collection.featured_image -%}
+{%- liquid
+  assign nav_image = nav_collection.featured_image
+  assign card_tag = 'a'
+  if coming_soon
+    assign card_tag = 'div'
+  endif
+-%}
 <li>
-  <a href="{{ nav_collection.url }}" class="collection-nav__card">
+  <{{ card_tag }}{% unless coming_soon %} href="{{ nav_collection.url }}"{% endunless %} class="collection-nav__card">
     <span class="collection-nav__media">
       {%- if nav_image != blank -%}
         {% render 'image', image: nav_image, sizes: '64px', widths: '64, 128, 192', alt: '' %}
@@ -13,8 +20,12 @@
     </span>
     <span class="collection-nav__title">
       {{- label | default: nav_collection.title | escape -}}
-      {%- if show_count -%}<sup class="collection-nav__count" aria-hidden="true">{{ nav_collection.products_count }}</sup><span class="visually-hidden"> ({{ 'sections.collection.product_count' | t: count: nav_collection.products_count }})</span>{%- endif -%}
+      {%- if coming_soon -%}
+        <span class="collection-nav__soon">{{ 'sections.collection.coming_soon' | t }}</span>
+      {%- elsif show_count -%}
+        <sup class="collection-nav__count" aria-hidden="true">{{ nav_collection.products_count }}</sup><span class="visually-hidden"> ({{ 'sections.collection.product_count' | t: count: nav_collection.products_count }})</span>
+      {%- endif -%}
     </span>
-    <span class="collection-nav__arrow" aria-hidden="true">{% render 'icon', icon: 'arrow' %}</span>
-  </a>
+    {%- unless coming_soon -%}<span class="collection-nav__arrow" aria-hidden="true">{% render 'icon', icon: 'arrow' %}</span>{%- endunless -%}
+  </{{ card_tag }}>
 </li>
