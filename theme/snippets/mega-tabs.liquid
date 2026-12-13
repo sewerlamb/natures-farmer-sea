@@ -3,7 +3,7 @@
   full-screen sheet the menu drawer opens for the item on phones and touch tablets.
   - Tabs: the header's "Menu tab" blocks set to this menu item, in block order, as a tablist. On desktop
     they're a stacked column of pills in the left rail; in the drawer, a segmented control across the top.
-  - Panes: collections shows a card for each link under the menu item in the menu; goals shows the header's
+  - Panes: collections shows a card for each link under the menu item in the menu, less the block's "Hide links"; goals shows the header's
     "Menu goal card" blocks (up to 6); help shows a list of links and up to two promos.
   - Quiz card: the header's "Menu quiz card" block set to this menu item.
   - Shop all: a text link to the header's "Shop all" setting.
@@ -125,10 +125,21 @@
         {%- case block.type -%}
           {%- when 'mega_tab_collections' -%}
             {%- assign design_lines = block.settings.design_images | newline_to_br | split: '<br />' -%}
+            {%- assign hidden_lines = block.settings.hidden_links | newline_to_br | split: '<br />' -%}
             <ul class="mega-cards" role="list">
               {%- for child in link.links -%}
                 {%- liquid
                   assign child_key = child.title | downcase | strip
+                  assign is_hidden = false
+                  for line in hidden_lines
+                    assign line_key = line | downcase | strip
+                    if line_key != blank and line_key == child_key
+                      assign is_hidden = true
+                    endif
+                  endfor
+                  if is_hidden
+                    continue
+                  endif
                   assign design = ''
                   assign tile = ''
                   for line in design_lines
