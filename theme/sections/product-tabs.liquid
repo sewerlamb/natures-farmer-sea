@@ -2,7 +2,8 @@
   Tabbed product rail. The heading is the filter. Each tab shows its collection, or its hand-picked products
   while that collection is missing or empty. A tab with neither is left out, except in the theme editor, where it
   shows placeholder cards.
-  Each tab's products sit in their own carousel, after Highseller's: four cards at a time on desktop, round arrows and
+  Each tab's products sit in their own carousel, after Highseller's: four cards at a time on desktop, starting in line
+  with the heading, with the rest running off both edges of the screen. Round arrows and
   dots underneath that move one card at a time (slide-rail in global.js). The controls hide when every card fits.
 {%- endcomment -%}
 {%- liquid
@@ -14,7 +15,7 @@
   endfor
   assign shown_tabs = shown_tabs | split: ','
 -%}
-<section class="section">
+<section class="section product-tabs-section">
   <div class="page-width">
     <tab-group class="product-tabs">
       <div class="product-tabs__head">
@@ -107,8 +108,11 @@
   .product-tabs .product-tabs__rail { margin-inline: calc(var(--margin) * -1); padding-inline: var(--margin); }
   .product-tabs__controls .slide-rail__arrow:not([disabled]):hover { background: var(--color-action); color: var(--color-action-inverse); }
   @media (min-width: 1024px) {
-    /* Four whole cards, cut off at the page width so the next one doesn't peek */
-    .product-tabs .product-tabs__rail { margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; }
+    /* Four whole cards within the page width. The track itself is as wide as the screen, so the cards either side
+       run off its edges. The section clips the sliver 100vw adds where the browser shows a scrollbar. */
+    .product-tabs-section { overflow-x: clip; }
+    .product-tabs slide-rail { container-type: inline-size; }
+    .product-tabs .product-tabs__rail { --bleed: calc((100vw - 100cqw) / 2); margin-inline: calc(var(--bleed) * -1); padding-inline: var(--bleed); scroll-padding-inline: var(--bleed); overflow-y: hidden; }
     .product-tabs__controls { margin-top: 48px; }
   }
 {% endstylesheet %}
