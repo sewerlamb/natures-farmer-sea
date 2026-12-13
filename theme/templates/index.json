@@ -317,16 +317,16 @@
       "type": "featured-product",
       "settings": {
         "product": "irish-sea-moss-capsules",
+        "image_position": "right",
         "eyebrow": "Supplements",
+        "eyebrow_icon": "leaf",
         "heading": "Sea moss, <em>in a capsule</em>",
-        "text": "<p>[One line on what the capsules are and who they’re for]</p>",
-        "detail_label": "What’s in each capsule:",
-        "detail": "[Ingredients list]",
-        "note": "[Pregnancy and breastfeeding note, if it applies]",
+        "text": "<p>An easy way to take Irish sea moss every day, at home or away, with nothing to prepare.</p>",
+        "ticks": "Nothing but 100% Irish moss\nNo fillers, preservatives or additives\nSustainably harvested in Ireland\nGluten free, dairy free and soy free\nNo ocean flavour",
         "layout": "compact",
         "buy_title": "Sea moss capsules",
-        "buy_subtitle": "[Capsule count]",
-        "scheme": "cool"
+        "buy_subtitle": "60 capsules",
+        "scheme": "deep"
       }
     },
     "hydrate_moments": {
