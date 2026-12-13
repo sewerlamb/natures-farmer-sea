@@ -104,7 +104,9 @@
         "other": "{{ count }} items"
       },
       "filtered_count": "{{ count }} of {{ total }} items",
-      "more_collections": "More collections"
+      "more_collections": "More collections",
+      "all_title": "Shop All",
+      "coming_soon": "Coming soon"
     },
     "faq": {
       "label": "Questions"

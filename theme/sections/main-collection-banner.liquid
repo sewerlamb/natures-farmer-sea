@@ -2,15 +2,30 @@
   Collection header, after Highseller's collection page: a photo band with the title over it, then a row of
   collection cards (thumbnail, name, product count, an arrow on hover). The photo is the collection's own
   image, or the fallback picked here. On any collection but "all", the row starts with a "Shop all" card and
-  leaves out the collection being viewed, so it always points somewhere else. Empty collections (such as a
-  range not yet on sale) are left out too. More cards than fit scroll
-  sideways, with arrows at the sides on desktop.
+  leaves out the collection being viewed, so it always points somewhere else. Empty collections are left out
+  too, unless they are listed under "Coming soon": those show as a card with no link until they have products.
+  More cards than fit scroll sideways, with arrows at the sides on desktop.
+  The all-products page is titled "Shop All" whatever the collection is called in Shopify, and when photo
+  blocks are added its band shows those side by side, one per range, in place of the collection's image.
 {%- endcomment -%}
 {%- liquid
   assign hero_image = nil
   if section.settings.show_image
     assign hero_image = collection.image | default: section.settings.image
   endif
+  assign hero_title = collection.title
+  assign show_panels = false
+  if collection.handle == 'all'
+    assign hero_title = 'sections.collection.all_title' | t
+    if section.settings.show_image and section.blocks.size > 0
+      assign show_panels = true
+    endif
+  endif
+  assign has_photo = false
+  if hero_image or show_panels
+    assign has_photo = true
+  endif
+  assign soon_handles = section.settings.coming_soon | map: 'handle'
   assign all_collection = collections['all']
   assign show_all_card = false
   if section.settings.show_all_card and collection.handle != 'all' and all_collection != blank
@@ -21,15 +36,37 @@
     assign nav_count = 1
   endif
   for item in section.settings.collections
-    if item.handle != collection.handle and item.products_count > 0
+    assign is_soon = false
+    if item.products_count == 0 and soon_handles contains item.handle
+      assign is_soon = true
+    endif
+    if item.handle != collection.handle and item.products_count > 0 or is_soon
       assign nav_count = nav_count | plus: 1
     endif
   endfor
 -%}
-<section class="collection-head{% if section.settings.show_hero == false %} collection-head--cards-only{% elsif hero_image %} collection-head--photo{% endif %}">
+<section class="collection-head{% if section.settings.show_hero == false %} collection-head--cards-only{% elsif has_photo %} collection-head--photo{% endif %}">
   {%- if section.settings.show_hero -%}
-  <div class="collection-hero collection-hero--{{ section.settings.height }}{% if hero_image %} collection-hero--image scheme-deep{% else %} section--band scheme-sand{% endif %}">
-    {%- if hero_image -%}
+  <div class="collection-hero collection-hero--{{ section.settings.height }}{% if has_photo %} collection-hero--image scheme-deep{% else %} section--band scheme-sand{% endif %}">
+    {%- if show_panels -%}
+      <div class="collection-hero__media collection-hero__panels">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign panel_image = block.settings.image
+            if panel_image == blank and block.settings.design_photo == blank
+              assign panel_image = block.settings.collection.image
+            endif
+          -%}
+          <div class="collection-hero__panel" style="--focus: {{ block.settings.focus }}%" {{ block.shopify_attributes }}>
+            {%- if panel_image != blank -%}
+              {% render 'image', image: panel_image, alt: block.settings.alt, sizes: '(min-width: 1024px) 34vw, 50vw', priority: true, widths: '360, 480, 720, 960, 1280' %}
+            {%- elsif block.settings.design_photo != blank -%}
+              <img src="{{ block.settings.design_photo | strip | asset_url }}" alt="{{ block.settings.alt | escape }}" width="1448" height="1086" loading="eager" fetchpriority="high">
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- elsif hero_image -%}
       <div class="collection-hero__media">
         {% render 'image', image: hero_image, sizes: '100vw', priority: true, widths: '480, 828, 1200, 1600, 2400' %}
       </div>
@@ -37,7 +74,7 @@
     <div class="page-width collection-hero__inner">
       {% render 'breadcrumbs' %}
       <div class="collection-hero__text">
-        <h1 class="collection-hero__title">{{ collection.title | escape }}</h1>
+        <h1 class="collection-hero__title">{{ hero_title | escape }}</h1>
         {%- if section.settings.show_description and collection.description != blank -%}
           <div class="rte collection-hero__description">{{ collection.description }}</div>
         {%- endif -%}
@@ -56,6 +93,8 @@
           {%- for item in section.settings.collections -%}
             {%- if item.handle != collection.handle and item.products_count > 0 -%}
               {% render 'collection-nav-card', nav_collection: item, show_count: section.settings.show_counts %}
+            {%- elsif item.handle != collection.handle and soon_handles contains item.handle -%}
+              {% render 'collection-nav-card', nav_collection: item, coming_soon: true %}
             {%- endif -%}
           {%- endfor -%}
         </ul>
@@ -80,6 +119,19 @@
   .collection-hero__media { position: absolute; inset: 0; z-index: -1; }
   .collection-hero__media img { width: 100%; height: 100%; object-fit: cover; }
   .collection-hero--image .collection-hero__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 38 51 / 55%), rgb(0 38 51 / 15%) 60%, rgb(0 38 51 / 5%)); }
+  /* One photo per range, edge to edge with no gaps, so the band still reads as a single picture. */
+  .collection-hero__panels { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .collection-hero__panel { min-width: 0; min-height: 0; overflow: hidden; }
+  @media (max-width: 767px) {
+    /* Four photos go two by two on phones, where four across would be slivers. The last two swap so the
+       title sits on the calmer one. */
+    .collection-hero__panels:has(> :nth-child(4)) { grid-auto-flow: row; grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); }
+    .collection-hero__panels > :nth-child(3) { order: 1; }
+    .collection-hero:has(.collection-hero__panels > :nth-child(4)) { min-height: 400px; }
+  }
+  .collection-hero__panel img { object-position: var(--focus, 50%) 50%; }
+  /* These photos are busier behind the words than a single wide shot, so shade the top (breadcrumbs) and foot (title) more. */
+  .collection-hero--image .collection-hero__panels::after { background: linear-gradient(to top, rgb(0 38 51 / 65%), rgb(0 38 51 / 12%) 55%, rgb(0 38 51 / 12%) 65%, rgb(0 38 51 / 45%)); }
   .collection-hero__inner { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-5); padding-block: var(--space-5); }
   .collection-hero__text { display: grid; gap: var(--space-3); margin-top: auto; }
   .collection-hero__title { max-width: 18ch; }
@@ -100,7 +152,8 @@
   /* Collection cards: 4 across on desktop, a swipe row on smaller screens. */
   .collection-nav { margin-top: var(--space-6); }
   .collection-nav__rail { position: relative; }
-  .collection-nav__list { display: grid; grid-auto-flow: column; grid-auto-columns: 72%; gap: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  /* Positioned so the cards' hidden text stays inside the scroller; otherwise it widens the page on phones. */
+  .collection-nav__list { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 72%; gap: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
   .collection-nav__list::-webkit-scrollbar { display: none; }
   .collection-nav__list > li { scroll-snap-align: start; min-width: 0; }
   .collection-nav__controls { display: none; }
@@ -117,10 +170,11 @@
   .collection-nav__media img { width: 100%; height: 100%; object-fit: cover; }
   .collection-nav__title { flex: 1; min-width: 0; font-size: 15px; font-weight: 500; line-height: 1.3; }
   .collection-nav__count { margin-left: 2px; font-size: 10px; font-weight: 500; vertical-align: super; line-height: 0; }
+  .collection-nav__soon { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--color-text-secondary); }
   .collection-nav__arrow { flex: none; display: inline-flex; opacity: 0; transform: translateX(-8px); transition: opacity var(--dur-mid) var(--ease), transform var(--dur-mid) var(--ease); }
   .collection-nav__arrow .icon { width: 20px; height: 20px; }
   @media (hover: hover) {
-    .collection-nav__card:hover { background: var(--color-surface-cool); }
+    a.collection-nav__card:hover { background: var(--color-surface-cool); }
     .collection-nav__card:hover .collection-nav__arrow { opacity: 1; transform: none; }
   }
   .collection-nav__card:focus-visible .collection-nav__arrow { opacity: 1; transform: none; }
@@ -140,9 +194,25 @@
     { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": false },
     { "type": "header", "content": "Collection cards" },
     { "type": "collection_list", "id": "collections", "label": "Collections", "limit": 12, "info": "Shown under the banner. The collection being viewed, and any with no products on sale, are left out." },
+    { "type": "collection_list", "id": "coming_soon", "label": "Coming soon", "limit": 6, "info": "Pick from the collections above. While one has no products on sale its card says Coming soon and has no link. It turns into a normal card by itself once products are on sale." },
     { "type": "checkbox", "id": "show_all_card", "label": "Start with a card for all products", "default": true, "info": "Shows on every collection but the all-products one." },
     { "type": "text", "id": "all_label", "label": "All products card label", "default": "Shop all" },
     { "type": "checkbox", "id": "show_counts", "label": "Show product counts", "default": true }
+  ],
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "range_photo",
+      "name": "Shop All photo",
+      "settings": [
+        { "type": "paragraph", "content": "Photos sit side by side behind the title on the Shop All page only. Remove them all to use the collection's own image." },
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "collection", "id": "collection", "label": "Collection", "info": "Its image shows when no photo is picked." },
+        { "type": "text", "id": "design_photo", "label": "Design photo file", "info": "Shows until a photo is picked above. A file name from the theme's assets." },
+        { "type": "text", "id": "alt", "label": "Photo description" },
+        { "type": "range", "id": "focus", "min": 0, "max": 100, "step": 5, "unit": "%", "label": "Keep in view, left to right", "default": 50 }
+      ]
+    }
   ]
 }
 {% endschema %}
