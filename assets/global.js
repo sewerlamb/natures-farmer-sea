@@ -657,42 +657,54 @@
   customElements.define('header-menu', HeaderMenu);
 
 
-  class AnnouncementBar extends HTMLElement {
+  /* Country / currency and language picker in the announcement bar: a dropdown panel over a scrim.
+     Choosing an option submits Shopify's localization form; tabs switch between the two lists. */
+  class RegionDropdown extends HTMLElement {
     connectedCallback() {
-      this.messages = [...this.querySelectorAll('[data-message]')];
-      this.pauseButton = this.querySelector('[data-pause]');
-      if (this.messages.length < 2) return;
-      this.index = 0;
-      this.paused = reducedMotion.matches;
-      this.pauseButton?.addEventListener('click', () => this.setPaused(!this.paused));
-      this.addEventListener('focusin', () => this.stop());
-      this.addEventListener('focusout', () => this.start());
-      this.addEventListener('mouseenter', () => this.stop());
-      this.addEventListener('mouseleave', () => this.start());
-      this.setPaused(this.paused);
+      this.button = this.querySelector('[data-region-toggle]');
+      this.panel = this.querySelector('.region-dropdown__panel');
+      this.tabs = [...this.querySelectorAll('[data-region-tab]')];
+      this.button.addEventListener('click', () => this.toggle(!this.hasAttribute('open')));
+      this.querySelectorAll('[data-region-close]').forEach((el) => el.addEventListener('click', () => this.toggle(false)));
+      this.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && this.hasAttribute('open')) {
+          event.stopPropagation();
+          this.toggle(false);
+          this.button.focus();
+        }
+      });
+      this.addEventListener('focusout', (event) => {
+        if (this.hasAttribute('open') && event.relatedTarget && !this.contains(event.relatedTarget)) this.toggle(false);
+      });
+      this.tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => this.select(tab));
+        tab.addEventListener('keydown', (event) => {
+          if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+          const next = this.tabs[(index + (event.key === 'ArrowRight' ? 1 : -1) + this.tabs.length) % this.tabs.length];
+          this.select(next);
+          next.focus();
+        });
+      });
     }
-    setPaused(paused) {
-      this.paused = paused;
-      this.pauseButton?.setAttribute('aria-pressed', String(paused));
-      this.querySelector('[data-icon-pause]').hidden = paused;
-      this.querySelector('[data-icon-play]').hidden = !paused;
-      paused ? this.stop() : this.start();
+    toggle(open) {
+      this.toggleAttribute('open', open);
+      this.button.setAttribute('aria-expanded', String(open));
+      if (!open) return;
+      const visibleList = [...this.panel.querySelectorAll('.region-dropdown__list')].find((list) => !list.hidden);
+      const current = visibleList?.querySelector('[aria-current="true"]');
+      if (current && visibleList) visibleList.scrollTop = current.offsetTop - visibleList.offsetTop - visibleList.clientHeight / 2 + current.offsetHeight / 2;
     }
-    start() {
-      if (this.paused || this.timer) return;
-      this.timer = window.setInterval(() => this.next(), Number(this.dataset.interval || 5) * 1000);
-    }
-    stop() {
-      window.clearInterval(this.timer);
-      this.timer = null;
-    }
-    next() {
-      this.messages[this.index].hidden = true;
-      this.index = (this.index + 1) % this.messages.length;
-      this.messages[this.index].hidden = false;
+    select(tab) {
+      this.tabs.forEach((other) => {
+        const selected = other === tab;
+        other.setAttribute('aria-selected', String(selected));
+        other.tabIndex = selected ? 0 : -1;
+        const list = document.getElementById(other.getAttribute('aria-controls'));
+        if (list) list.hidden = !selected;
+      });
     }
   }
-  customElements.define('announcement-bar', AnnouncementBar);
+  customElements.define('region-dropdown', RegionDropdown);
 
   /* Sticky add to cart: shows once the main button has scrolled out of view. */
   class StickyAtc extends HTMLElement {

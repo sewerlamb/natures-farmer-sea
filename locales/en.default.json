@@ -47,7 +47,10 @@
   "sections": {
     "announcement": {
       "label": "Announcements",
-      "pause": "Pause rotating announcements"
+      "region_label": "Currency and language",
+      "currency_and_language": "Currency & Language",
+      "currency": "Currency",
+      "language": "Language"
     },
     "header": {
       "main_menu": "Main",
