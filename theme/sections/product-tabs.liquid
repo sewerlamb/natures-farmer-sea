@@ -2,6 +2,8 @@
   Tabbed product rail. The heading is the filter. Each tab shows its collection, or its hand-picked products
   while that collection is missing or empty. A tab with neither is left out, except in the theme editor, where it
   shows placeholder cards.
+  Each tab's products sit in their own carousel, after Highseller's: four cards at a time on desktop, round arrows and
+  dots underneath that move one card at a time (slide-rail in global.js). The controls hide when every card fits.
 {%- endcomment -%}
 {%- liquid
   assign shown_tabs = ''
@@ -53,7 +55,8 @@
           endif
         -%}
         <div class="product-tabs__panel" role="tabpanel" id="Panel-{{ block.id }}" aria-labelledby="Tab-{{ block.id }}" {% unless block.id == shown_tabs.first %}hidden{% endunless %}>
-          <ul class="rail product-tabs__rail" role="list">
+          <slide-rail data-drag>
+          <ul class="rail product-tabs__rail" role="list" data-rail-track>
             {%- if block.settings.image != blank -%}
               <li class="product-tabs__photo">
                 {% render 'image', image: block.settings.image, sizes: '(min-width: 1024px) 25vw, 78vw', widths: '360, 480, 720, 960' %}
@@ -69,6 +72,12 @@
               {%- endfor -%}
             {%- endfor -%}
           </ul>
+          <div class="slide-rail__controls product-tabs__controls">
+            <button type="button" class="slide-rail__arrow slide-rail__arrow--prev" data-rail-prev aria-label="{{ 'sections.slider.previous' | t }}">{% render 'icon', icon: 'arrow' %}</button>
+            <div class="slide-rail__dots" data-rail-dots></div>
+            <button type="button" class="slide-rail__arrow" data-rail-next aria-label="{{ 'sections.slider.next' | t }}">{% render 'icon', icon: 'arrow' %}</button>
+          </div>
+          </slide-rail>
           {%- if block.settings.collection != blank and section.settings.view_all_label != blank -%}
             <a href="{{ block.settings.collection.url }}" class="text-link product-tabs__all">{{ section.settings.view_all_label | escape }} {% render 'icon', icon: 'arrow' %}</a>
           {%- endif -%}
@@ -94,7 +103,14 @@
   .product-tabs__photo img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-card); }
   .product-tabs__all { margin-top: var(--space-4); }
   .product-tabs__note { margin-top: var(--space-4); }
-  @media (min-width: 1024px) { .product-tabs__rail { overflow: visible; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  /* Runs to the screen edges on phones and tablets. Two classes, to beat the list reset in base.css. */
+  .product-tabs .product-tabs__rail { margin-inline: calc(var(--margin) * -1); padding-inline: var(--margin); }
+  .product-tabs__controls .slide-rail__arrow:not([disabled]):hover { background: var(--color-action); color: var(--color-action-inverse); }
+  @media (min-width: 1024px) {
+    /* Four whole cards, cut off at the page width so the next one doesn't peek */
+    .product-tabs .product-tabs__rail { margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; }
+    .product-tabs__controls { margin-top: 48px; }
+  }
 {% endstylesheet %}
 
 {% schema %}
@@ -107,7 +123,7 @@
     { "type": "checkbox", "id": "show_heading", "label": "Show heading", "default": true },
     { "type": "text", "id": "shop_all_label", "label": "Shop all label", "default": "Shop all" },
     { "type": "url", "id": "shop_all_link", "label": "Shop all link" },
-    { "type": "range", "id": "limit", "min": 2, "max": 12, "step": 1, "label": "Products per tab", "default": 8 },
+    { "type": "range", "id": "limit", "min": 2, "max": 12, "step": 1, "label": "Products per tab", "default": 12, "info": "With more than fit across the page, arrows and dots appear under the cards." },
     { "type": "text", "id": "badge_label", "label": "Badge label", "default": "Best seller" },
     { "type": "text", "id": "view_all_label", "label": "View all label", "default": "View all" },
     { "type": "checkbox", "id": "show_footnote", "label": "Show the ^ claims footnote", "default": false }
