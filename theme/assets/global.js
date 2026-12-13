@@ -32,9 +32,9 @@
   /* Dialogs: any [data-close] closes its dialog, and a click on the backdrop closes too. */
   document.addEventListener('click', (event) => {
     const closer = event.target.closest('[data-close]');
-    if (closer) closer.closest('dialog')?.close();
-    /* The menu drawer animates shut, so header-menu handles its backdrop clicks itself. */
-    if (event.target instanceof HTMLDialogElement && event.target.open && !event.target.matches('[data-menu-drawer]')) {
+    if (closer && !closer.closest('[data-animated-close]')) closer.closest('dialog')?.close();
+    /* The menu drawer and quick view animate shut, so they handle their own close buttons and backdrop clicks. */
+    if (event.target instanceof HTMLDialogElement && event.target.open && !event.target.matches('[data-menu-drawer], [data-animated-close]')) {
       const rect = event.target.getBoundingClientRect();
       const inside = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
       if (!inside) event.target.close();
@@ -184,7 +184,7 @@
         });
         const data = await response.json();
         if (!response.ok) throw new Error(data.description || data.message || strings.addError);
-        this.closest('dialog.quick-view')?.close();
+        this.closest('quick-view-dialog')?.close({ instant: true });
         if (window.theme.cartType === 'page' && !document.querySelector('cart-items')) {
           window.location.href = routes.cart;
           return;
@@ -271,26 +271,90 @@
   }
   customElements.define('product-info', ProductInfo);
 
+  /*
+    Quick view drawer, after Highseller: any [data-quick-view="/products/handle"] (the card's Quick view button,
+    upsell chips) loads the product's quick-view section into a drawer that slides in from the right, and slides
+    back out when closed. The section is fetched as soon as the pointer reaches the button, so it usually opens
+    at once; otherwise the button shows it is loading.
+  */
   class QuickViewDialog extends HTMLElement {
     connectedCallback() {
       this.dialog = this.querySelector('dialog');
       this.content = this.querySelector('[data-content]');
+      this.cache = new Map();
       document.addEventListener('click', (event) => {
         const trigger = event.target.closest('[data-quick-view]');
         if (!trigger) return;
         event.preventDefault();
         this.open(trigger);
       });
+      document.addEventListener('pointerover', (event) => {
+        const trigger = event.target.closest?.('[data-quick-view]');
+        if (trigger) this.load(trigger.dataset.quickView).catch(() => {});
+      });
+      /* The global dialog handlers skip this drawer (data-animated-close); it closes itself so it can slide out. */
+      this.dialog.addEventListener('click', (event) => {
+        if (event.target.closest('[data-close]')) return this.close();
+        if (event.target !== this.dialog) return;
+        const rect = this.dialog.getBoundingClientRect();
+        const inside = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
+        if (!inside) this.close();
+      });
+      this.dialog.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        this.close();
+      });
+    }
+    load(href) {
+      const url = href.split('?')[0];
+      if (!this.cache.has(url)) {
+        const request = fetch(`${url}?section_id=quick-view`).then((response) => {
+          if (!response.ok) throw new Error(response.statusText);
+          return response.text();
+        });
+        request.catch(() => this.cache.delete(url));
+        this.cache.set(url, request);
+      }
+      return this.cache.get(url);
     }
     async open(trigger) {
-      const url = trigger.dataset.quickView.split('?')[0];
-      const response = await fetch(`${url}?section_id=quick-view`);
-      const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+      trigger.setAttribute('aria-busy', 'true');
+      let html;
+      try {
+        html = await this.load(trigger.dataset.quickView);
+      } catch (error) {
+        window.location.href = trigger.dataset.quickView;
+        return;
+      } finally {
+        trigger.removeAttribute('aria-busy');
+      }
+      const doc = new DOMParser().parseFromString(html, 'text/html');
       this.content.innerHTML = doc.querySelector('.shopify-section')?.innerHTML || '';
+      this.content.scrollTop = 0;
       const parentDialog = trigger.closest('dialog');
-      if (parentDialog?.open) parentDialog.close();
-      this.dialog.showModal();
-      this.dialog.addEventListener('close', () => trigger.focus?.(), { once: true });
+      if (parentDialog?.open && parentDialog !== this.dialog) parentDialog.close();
+      this.dialog.classList.remove('is-closing');
+      if (!this.dialog.open) {
+        this.trigger = trigger;
+        this.dialog.showModal();
+      }
+    }
+    /* Slides the drawer out, then closes it. instant skips the slide, for when the cart drawer opens next. */
+    close({ instant = false } = {}) {
+      if (!this.dialog.open || this.dialog.classList.contains('is-closing')) return;
+      const finish = () => {
+        this.dialog.classList.remove('is-closing');
+        this.dialog.close();
+        if (this.trigger?.isConnected) this.trigger.focus({ preventScroll: true });
+      };
+      if (instant || reducedMotion.matches) return finish();
+      this.dialog.classList.add('is-closing');
+      const onEnd = (event) => {
+        if (event.target !== this.dialog || event.pseudoElement) return;
+        this.dialog.removeEventListener('animationend', onEnd);
+        finish();
+      };
+      this.dialog.addEventListener('animationend', onEnd);
     }
   }
   customElements.define('quick-view-dialog', QuickViewDialog);
@@ -840,6 +904,8 @@
       const warm = () => this.loadAround();
       this.closest('.card-product')?.addEventListener('pointerenter', warm);
       this.addEventListener('focusin', warm);
+      /* In the quick view drawer the gallery is in view as soon as it opens. */
+      if (this.closest('.quick-view')) warm();
     }
     place(animate) {
       this.track.classList.toggle('is-sliding', animate && !reducedMotion.matches);

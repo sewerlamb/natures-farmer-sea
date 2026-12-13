@@ -1,7 +1,7 @@
 {%- comment -%}
   Product card used by every range. Laid out after Highseller's bestseller cards, in NFS colours: the
   whole card is tinted; a sale or sold-out tag top left and the benefit tag top right; the product small
-  and centred; name and claim; a ruled list of benefits; then price and add.
+  and centred; name and claim; a ruled list of benefits; then the price. Hovering the image brings up Quick view.
   Accepts: card_product (required), sizes, priority, heading_tag (default h3), show_badge, badge_label.
   Data: custom.tile_colour, custom.tile_image, custom.hover_image, custom.taste,
         custom.selling_proposition, custom.primary_benefit, custom.advisory_note.
@@ -55,10 +55,6 @@
       endif
     endfor
 
-    assign single_variant = false
-    if card_product.has_only_default_variant or card_product.variants.size == 1
-      assign single_variant = true
-    endif
   endif
 -%}
 {%- if card_product == blank -%}
@@ -135,6 +131,23 @@
         </button>
       </div>
     {%- endif -%}
+    {%- comment -%}
+      Quick view, after Highseller: a frosted pill that rises from the bottom edge of the image when the card is
+      hovered, and a round eye button that always shows on phones. It opens the product in the quick view drawer.
+    {%- endcomment -%}
+    {%- if settings.card_show_quick_add -%}
+      <div class="card-product__quick-view">
+        <button
+          type="button"
+          class="button card-product__quick-view-button"
+          data-quick-view="{{ card_product.url }}"
+          aria-haspopup="dialog"
+          aria-label="{{ 'products.product.quick_view_named' | t: title: card_product.title | escape }}"
+        >
+          {% render 'icon', icon: 'eye' %}<span class="card-product__quick-view-label">{{ 'products.product.quick_view' | t }}</span>
+        </button>
+      </div>
+    {%- endif -%}
     </card-slider>
 
     {%- liquid
@@ -191,28 +204,6 @@
 
     <div class="card-product__buy">
       {% render 'price', product: card_product, show_from: true %}
-      {%- if settings.card_show_quick_add and card_product.available -%}
-        {%- if single_variant -%}
-          <product-form class="card-product__form">
-            {%- form 'product', card_product, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
-              <input type="hidden" name="id" value="{{ card_product.selected_or_first_available_variant.id }}">
-              <button type="submit" class="chip-button" aria-label="{{ 'products.product.add_named' | t: title: card_product.title | escape }}">
-                {% render 'icon', icon: 'plus' %}
-              </button>
-            {%- endform -%}
-          </product-form>
-        {%- else -%}
-          <button
-            type="button"
-            class="chip-button"
-            data-quick-view="{{ card_product.url }}"
-            aria-haspopup="dialog"
-            aria-label="{{ 'products.product.choose_options_named' | t: title: card_product.title | escape }}"
-          >
-            {% render 'icon', icon: 'plus' %}
-          </button>
-        {%- endif -%}
-      {%- endif -%}
     </div>
   </div>
 {%- endif -%}

@@ -133,6 +133,8 @@
       "choose_options": "Choose options",
       "choose_options_named": "Choose options for {{ title }}",
       "view_details": "View full details",
+      "quick_view": "Quick view",
+      "quick_view_named": "Quick view {{ title }}",
       "quantity": "Quantity",
       "decrease": "Decrease quantity",
       "increase": "Increase quantity",
