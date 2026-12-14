@@ -87,9 +87,9 @@
         "text": "Buy 3 sea moss gels and get 1 free, or buy 5 and get 2 free. The discount comes off in your cart.",
         "button_label": "Shop sea moss gels",
         "button_link": "shopify://collections/sea-moss-gels",
-        "design_image": "bundle-gels-window.webp",
-        "design_image_alt": "Four sea moss gel jars on a wooden table in front of an open delivery box",
-        "mobile_focus": 80,
+        "design_image": "bundle-gels-beach-tote.webp",
+        "design_image_alt": "An open jar of Glow State sea moss gel with a spoon on top, beside a canvas tote holding three more gels on the beach",
+        "mobile_focus": 85,
         "width": "full",
         "text_colour": "light",
         "flush_top": true
