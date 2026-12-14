@@ -886,6 +886,11 @@
       });
     }
     build() {
+      /* In a hidden tab there is nothing to measure: keep the last stops, and build again when it shows. */
+      if (!this.track.clientWidth) {
+        this.positions ??= [];
+        return;
+      }
       this.positions = this.stops();
       this.arrive();
       if (this.dotsEl) {
