@@ -55,6 +55,32 @@
       endif
     endfor
 
+    # A named product, such as "Ocean Glow Sea Moss Facial Serum – 60 mL", shows its name as the title and the
+    # rest of the Shopify title on the line below
+    assign title_rest = blank
+    assign names = settings.card_title_names | split: ','
+    for name_text in names
+      assign name = name_text | strip
+      if name != blank and title.size > name.size
+        assign name_start = name | append: ' '
+        assign start = title | slice: 0, name_start.size
+        if start == name_start
+          assign title_rest = title | remove_first: name_start | strip
+          assign title = name
+          break
+        endif
+      endif
+    endfor
+
+    # Photos to skip after the packshot: the first one, unless it is the product's only photo and the card
+    # shows a separate packshot
+    assign media_offset = 1
+    if card_product.media.size == 1
+      if tile_image != blank or design_image != blank
+        assign media_offset = 0
+      endif
+    endif
+
   endif
 -%}
 {%- if card_product == blank -%}
@@ -68,7 +94,7 @@
   <div class="card-product" data-product-card{% if tile_colour != blank %} style="--tile: {{ tile_colour }}"{% endif %}>
     {%- liquid
       assign extra_slides = 0
-      for media in card_product.media offset: 1
+      for media in card_product.media offset: media_offset
         if media.preview_image != blank
           assign extra_slides = extra_slides | plus: 1
         endif
@@ -94,12 +120,12 @@
           </span>
           {%- comment -%}
             The rest of the product's photos follow as slides, the hover image first. The first product image is
-            the packshot the card already shows, so it is skipped.
+            the packshot the card already shows, so it is skipped (see media_offset above).
           {%- endcomment -%}
           {%- if hover_image != blank -%}
             <span class="card-product__slide">{% render 'image', image: hover_image, sizes: card_sizes, class: 'card-product__image card-product__image--photo', alt: '', widths: '240, 360, 480, 640, 800' %}</span>
           {%- endif -%}
-          {%- for media in card_product.media offset: 1 -%}
+          {%- for media in card_product.media offset: media_offset -%}
             {%- if media.preview_image != blank -%}
               <span class="card-product__slide">{% render 'image', image: media.preview_image, sizes: card_sizes, class: 'card-product__image card-product__image--photo', alt: '', widths: '240, 360, 480, 640, 800' %}</span>
             {%- endif -%}
@@ -177,13 +203,18 @@
         <{{ tag }} class="card-product__title">
           <a href="{{ card_product.url }}" class="card-product__link">{{ title | escape }}</a>
         </{{ tag }}>
+        {%- if title_rest != blank -%}
+          {%- comment -%} Keeps a size such as "60 mL" on one line. {%- endcomment -%}
+          {%- assign rest_parts = title_rest | escape | split: ' – ' -%}
+          <p class="card-product__benefit">{{ rest_parts[0] }}{% if rest_parts[1] != blank %} – {{ rest_parts[1] | replace: ' ', '&nbsp;' }}{% endif %}</p>
+        {%- endif -%}
         {%- if show_rating_row -%}
             {%- assign rating_value = rating.rating | round: 1 -%}
             <p class="card-product__rating" role="img" aria-label="{{ 'products.product.rating_label' | t: rating: rating_value, max: rating.scale_max, count: rating_count }}">
               {% render 'icon', icon: 'star' %}<span aria-hidden="true">{{ rating_value }} ({{ rating_count }})</span>
             </p>
           {%- endif -%}
-        {%- if settings.card_show_benefit and benefit_line != blank -%}
+        {%- if settings.card_show_benefit and benefit_line != blank and title_rest == blank -%}
           <p class="card-product__benefit">{{ benefit_line | remove: '^' | escape }}</p>
         {%- endif -%}
         {%- if settings.card_show_taste and taste != blank -%}

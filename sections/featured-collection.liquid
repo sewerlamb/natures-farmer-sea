@@ -5,6 +5,8 @@
   if section.settings.image != blank
     assign has_panel = true
   endif
+  assign left_out = section.settings.exclude | map: 'handle'
+  assign shown = 0
 -%}
 <section class="section">
   <div class="featured-collection scheme-{{ section.settings.scheme }}{% if section.settings.scheme != 'salt' %} section--band featured-collection--band{% endif %}">
@@ -28,7 +30,10 @@
           </div>
         {%- endif -%}
         <ul class="{% if section.settings.layout == 'rail' %}rail{% else %}grid{% if has_panel %} featured-collection__grid{% endif %}{% endif %}" role="list">
-          {%- for product in collection.products limit: section.settings.limit -%}
+          {%- for product in collection.products -%}
+            {%- if left_out contains product.handle -%}{%- continue -%}{%- endif -%}
+            {%- if shown >= section.settings.limit -%}{%- break -%}{%- endif -%}
+            {%- assign shown = shown | plus: 1 -%}
             <li>{% render 'card-product', card_product: product %}</li>
           {%- else -%}
             {%- if section.blocks.size > 0 -%}
@@ -119,6 +124,7 @@
   "tag": "div",
   "settings": [
     { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "product_list", "id": "exclude", "label": "Products to leave out", "limit": 8, "info": "For example a bundle that has its own banner." },
     { "type": "text", "id": "eyebrow", "label": "Small label" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Featured collection" },
     { "type": "text", "id": "text", "label": "Text" },
