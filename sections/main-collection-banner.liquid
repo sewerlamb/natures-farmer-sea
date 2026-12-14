@@ -20,6 +20,7 @@
   assign wide_design_photo = nil
   assign wide_design_alt = nil
   assign wide_shade = true
+  assign wide_text = 'white'
   if collection.handle == 'all'
     assign hero_title = 'sections.collection.all_title' | t
     assign wide_image = section.settings.all_image
@@ -32,6 +33,7 @@
         assign wide_design_photo = block.settings.design_photo | strip
         assign wide_design_alt = block.settings.design_alt
         assign wide_shade = block.settings.shade
+        assign wide_text = block.settings.text_color
         break
       endif
     endfor
@@ -68,7 +70,7 @@
 -%}
 <section class="collection-head{% if section.settings.show_hero == false %} collection-head--cards-only{% elsif has_photo %} collection-head--photo{% endif %}">
   {%- if section.settings.show_hero -%}
-  <div class="collection-hero collection-hero--{{ section.settings.height }}{% if has_photo %} collection-hero--image scheme-deep{% if show_range_photo %} collection-hero--range{% unless wide_shade %} collection-hero--clear{% endunless %}{% endif %}{% else %} section--band scheme-sand{% endif %}">
+  <div class="collection-hero collection-hero--{{ section.settings.height }}{% if has_photo %} collection-hero--image scheme-deep{% if show_range_photo %} collection-hero--range{% unless wide_shade %} collection-hero--clear{% endunless %}{% if wide_text == 'navy' %} collection-hero--navy-text{% endif %}{% endif %}{% else %} section--band scheme-sand{% endif %}">
     {%- if show_range_photo -%}
       <div class="collection-hero__media">
         {%- if wide_image != blank -%}
@@ -153,7 +155,8 @@
     .collection-hero--range { min-height: 0; aspect-ratio: 3 / 1; }
     /* Shade only the space behind the words; the products keep their full colour. */
     .collection-hero--range .collection-hero__media::after { background: linear-gradient(to right, rgb(0 38 51 / 45%), rgb(0 38 51 / 0%) 42%); }
-    .collection-hero--clear .collection-hero__media::after { content: none; }
+    /* Navy words for pale photos. Phones keep white, as the words sit on Deep Sea there. */
+    .collection-hero--navy-text .collection-hero__inner, .collection-hero--navy-text .collection-hero__description { color: var(--color-text); }
     /* The products start about 37% across, so a long title wraps before it reaches them. */
     .collection-hero--range .collection-hero__title { max-width: calc(35vw - max(var(--margin), (100vw - var(--page-width)) / 2)); }
   }
@@ -162,9 +165,14 @@
     .collection-hero--range { min-height: 360px; }
     .collection-hero--range .collection-hero__media img { height: 260px; object-position: 78% 50%; }
     .collection-hero--range .collection-hero__media::after { height: 261px; background: linear-gradient(to top, rgb(0 38 51), rgb(0 38 51 / 0%) 32%); }
+    /* No fade: the photo ends on a clean edge, a little higher, so the breadcrumb has room under it. */
+    .collection-hero--clear .collection-hero__media img { height: 244px; }
     .collection-hero--range .collection-hero__inner { justify-content: flex-end; gap: var(--space-2); }
     .collection-hero--range .collection-hero__text { margin-top: 0; }
   }
+
+  /* Shading switched off: the photo shows as it is at every size. */
+  .collection-hero--clear .collection-hero__media::after { content: none; }
 
   /* Collection cards: 4 across on desktop, a swipe row on smaller screens. */
   .collection-nav { margin-top: var(--space-6); }
@@ -229,7 +237,8 @@
         { "type": "image_picker", "id": "image", "label": "Photo", "info": "Best at 3:1 with the products on the right." },
         { "type": "text", "id": "design_photo", "label": "Design photo file", "info": "Shows until a photo is picked above. A file name from the theme's assets." },
         { "type": "text", "id": "design_alt", "label": "Design photo description" },
-        { "type": "checkbox", "id": "shade", "label": "Shade the left side behind the title", "default": false, "info": "Desktop only. Turn on if the title is hard to read over the photo." }
+        { "type": "checkbox", "id": "shade", "label": "Shade the photo", "default": false, "info": "Darkens the left side behind the title on desktop, and fades the bottom of the photo on phones." },
+        { "type": "select", "id": "text_color", "label": "Text colour on desktop", "default": "white", "options": [{ "value": "white", "label": "White" }, { "value": "navy", "label": "Navy" }], "info": "Navy suits pale photos. Phones always use white, on the navy panel under the photo." }
       ]
     }
   ]
