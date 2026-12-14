@@ -214,6 +214,8 @@ li:has(> .card-product) { container-type: inline-size; }
 .card-product__media { position: relative; display: flex; align-items: center; justify-content: center; height: calc(calc(100 * var(--u)) - var(--cp-pad)); }
 .card-product__image { width: auto; max-width: 42%; height: 56%; object-fit: contain; transition: opacity var(--dur-mid) var(--ease); }
 .card-product__image--photo { width: 100%; max-width: 100%; height: 100%; object-fit: cover; }
+/* A group shot, such as a bundle, is larger so each product in it sits near the size of a single packshot. */
+.card-product__image--large { max-width: 76%; height: 74%; }
 /* Image slider, after Highseller's cards. The product's photos sit in a looping row; the window runs to the card's
    top and side edges so a slide travels the full card width and photos fill the top of the card (500ms, like Swiper's default ease). The arrows wait just past the
    card's edges and slide in over 450ms when the pointer is on the card; on touch screens they always show.
