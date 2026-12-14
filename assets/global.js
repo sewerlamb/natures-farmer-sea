@@ -406,6 +406,9 @@
         item.addEventListener('focusout', (event) => {
           if (item !== this.activeItem) return;
           if (event.relatedTarget instanceof Node && item.contains(event.relatedTarget)) return;
+          // Focus went nowhere while the mouse is still in the dropdown, as when a click lands on empty space or on a
+          // switched-off carousel arrow: the visitor hasn't left
+          if (!event.relatedTarget && item.matches(':hover')) return;
           this.deactivate(item);
         });
       });
@@ -928,8 +931,19 @@
         if (i === best) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current');
       });
       if (!this.hasAttribute('data-loop')) {
-        if (this.prev) this.prev.disabled = best === 0;
-        if (this.next) this.next.disabled = best >= (this.positions?.length || 1) - 1;
+        const atStart = best === 0;
+        const atEnd = best >= (this.positions?.length || 1) - 1;
+        /* Switching off the arrow in use would drop its focus, so the focus moves to the other arrow first. */
+        const active = document.activeElement;
+        if (atEnd && !atStart && this.prev && active === this.next) {
+          this.prev.disabled = false;
+          this.prev.focus({ preventScroll: true });
+        } else if (atStart && !atEnd && this.next && active === this.prev) {
+          this.next.disabled = false;
+          this.next.focus({ preventScroll: true });
+        }
+        if (this.prev) this.prev.disabled = atStart;
+        if (this.next) this.next.disabled = atEnd;
       }
       this.slides.forEach((slide, i) => slide.classList.toggle('is-active', this.hasAttribute('data-centred') && i === best));
     }
