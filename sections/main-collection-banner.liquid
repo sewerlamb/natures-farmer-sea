@@ -19,6 +19,7 @@
   assign wide_image = nil
   assign wide_design_photo = nil
   assign wide_design_alt = nil
+  assign wide_shade = true
   if collection.handle == 'all'
     assign hero_title = 'sections.collection.all_title' | t
     assign wide_image = section.settings.all_image
@@ -30,6 +31,7 @@
         assign wide_image = block.settings.image
         assign wide_design_photo = block.settings.design_photo | strip
         assign wide_design_alt = block.settings.design_alt
+        assign wide_shade = block.settings.shade
         break
       endif
     endfor
@@ -66,7 +68,7 @@
 -%}
 <section class="collection-head{% if section.settings.show_hero == false %} collection-head--cards-only{% elsif has_photo %} collection-head--photo{% endif %}">
   {%- if section.settings.show_hero -%}
-  <div class="collection-hero collection-hero--{{ section.settings.height }}{% if has_photo %} collection-hero--image scheme-deep{% if show_range_photo %} collection-hero--range{% endif %}{% else %} section--band scheme-sand{% endif %}">
+  <div class="collection-hero collection-hero--{{ section.settings.height }}{% if has_photo %} collection-hero--image scheme-deep{% if show_range_photo %} collection-hero--range{% unless wide_shade %} collection-hero--clear{% endunless %}{% endif %}{% else %} section--band scheme-sand{% endif %}">
     {%- if show_range_photo -%}
       <div class="collection-hero__media">
         {%- if wide_image != blank -%}
@@ -151,6 +153,7 @@
     .collection-hero--range { min-height: 0; aspect-ratio: 3 / 1; }
     /* Shade only the space behind the words; the products keep their full colour. */
     .collection-hero--range .collection-hero__media::after { background: linear-gradient(to right, rgb(0 38 51 / 45%), rgb(0 38 51 / 0%) 42%); }
+    .collection-hero--clear .collection-hero__media::after { content: none; }
     /* The products start about 37% across, so a long title wraps before it reaches them. */
     .collection-hero--range .collection-hero__title { max-width: calc(35vw - max(var(--margin), (100vw - var(--page-width)) / 2)); }
   }
@@ -225,7 +228,8 @@
         { "type": "collection", "id": "collection", "label": "Collection" },
         { "type": "image_picker", "id": "image", "label": "Photo", "info": "Best at 3:1 with the products on the right." },
         { "type": "text", "id": "design_photo", "label": "Design photo file", "info": "Shows until a photo is picked above. A file name from the theme's assets." },
-        { "type": "text", "id": "design_alt", "label": "Design photo description" }
+        { "type": "text", "id": "design_alt", "label": "Design photo description" },
+        { "type": "checkbox", "id": "shade", "label": "Shade the left side behind the title", "default": false, "info": "Desktop only. Turn on if the title is hard to read over the photo." }
       ]
     }
   ]
