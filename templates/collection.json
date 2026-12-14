@@ -2,6 +2,17 @@
   "sections": {
     "banner": {
       "type": "main-collection-banner",
+      "blocks": {
+        "skincare": {
+          "type": "wide_photo",
+          "settings": {
+            "collection": "skin-care-range",
+            "design_photo": "skincare-banner-sunlit.webp",
+            "design_alt": "The four sea moss skincare products on a stone basin, with a woman smoothing cream onto her cheek"
+          }
+        }
+      },
+      "block_order": ["skincare"],
       "settings": {
         "show_image": true,
         "all_design_photo": "shop-all-full-range.webp",

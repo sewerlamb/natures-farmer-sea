@@ -7,6 +7,8 @@
   More cards than fit scroll sideways, with arrows at the sides on desktop.
   The all-products page is titled "Shop All" whatever the collection is called in Shopify, and has
   its own photo setting: a 3:1 shot of the full range, in a band of the same shape so nothing is cropped.
+  Any other collection can have the same kind of band through a "Wide photo" block, used in place of the
+  collection's own image.
 {%- endcomment -%}
 {%- liquid
   assign hero_image = nil
@@ -14,13 +16,28 @@
     assign hero_image = collection.image | default: section.settings.image
   endif
   assign hero_title = collection.title
-  assign show_range_photo = false
+  assign wide_image = nil
+  assign wide_design_photo = nil
+  assign wide_design_alt = nil
   if collection.handle == 'all'
     assign hero_title = 'sections.collection.all_title' | t
-    if section.settings.show_image
-      if section.settings.all_image != blank or section.settings.all_design_photo != blank
-        assign show_range_photo = true
+    assign wide_image = section.settings.all_image
+    assign wide_design_photo = section.settings.all_design_photo | strip
+    assign wide_design_alt = section.settings.all_design_alt
+  else
+    for block in section.blocks
+      if block.settings.collection != blank and block.settings.collection.handle == collection.handle
+        assign wide_image = block.settings.image
+        assign wide_design_photo = block.settings.design_photo | strip
+        assign wide_design_alt = block.settings.design_alt
+        break
       endif
+    endfor
+  endif
+  assign show_range_photo = false
+  if section.settings.show_image
+    if wide_image != blank or wide_design_photo != blank
+      assign show_range_photo = true
     endif
   endif
   assign has_photo = false
@@ -52,10 +69,10 @@
   <div class="collection-hero collection-hero--{{ section.settings.height }}{% if has_photo %} collection-hero--image scheme-deep{% if show_range_photo %} collection-hero--range{% endif %}{% else %} section--band scheme-sand{% endif %}">
     {%- if show_range_photo -%}
       <div class="collection-hero__media">
-        {%- if section.settings.all_image != blank -%}
-          {% render 'image', image: section.settings.all_image, sizes: '(min-width: 768px) 100vw, 200vw', priority: true, widths: '828, 1200, 1600, 2000, 2400' %}
+        {%- if wide_image != blank -%}
+          {% render 'image', image: wide_image, sizes: '(min-width: 768px) 100vw, 200vw', priority: true, widths: '828, 1200, 1600, 2000, 2400' %}
         {%- else -%}
-          <img src="{{ section.settings.all_design_photo | strip | asset_url }}" alt="{{ section.settings.all_design_alt | escape }}" width="2170" height="725" loading="eager" fetchpriority="high">
+          <img src="{{ wide_design_photo | asset_url }}" alt="{{ wide_design_alt | escape }}" width="2170" height="725" loading="eager" fetchpriority="high">
         {%- endif -%}
       </div>
     {%- elsif hero_image -%}
@@ -128,12 +145,14 @@
     .collection-hero__inner { padding-block: var(--space-6) var(--space-7); }
   }
 
-  /* Shop All's full-range photo: products on the right, open water on the left for the title. */
+  /* The wide photos (Shop All and the "Wide photo" blocks): products on the right, open space on the left for the title. */
   @media (min-width: 768px) {
     /* The band is the photo's own 3:1 shape, so nothing is cropped. */
     .collection-hero--range { min-height: 0; aspect-ratio: 3 / 1; }
-    /* Shade only the water behind the words; the products keep their full colour. */
+    /* Shade only the space behind the words; the products keep their full colour. */
     .collection-hero--range .collection-hero__media::after { background: linear-gradient(to right, rgb(0 38 51 / 45%), rgb(0 38 51 / 0%) 42%); }
+    /* The products start about 37% across, so a long title wraps before it reaches them. */
+    .collection-hero--range .collection-hero__title { max-width: calc(35vw - max(var(--margin), (100vw - var(--page-width)) / 2)); }
   }
   @media (max-width: 767px) {
     /* On phones the products fill the frame, so the photo sits on top and fades into Deep Sea, with the words below it. */
@@ -196,6 +215,19 @@
     { "type": "checkbox", "id": "show_all_card", "label": "Start with a card for all products", "default": true, "info": "Shows on every collection but the all-products one." },
     { "type": "text", "id": "all_label", "label": "All products card label", "default": "Shop all" },
     { "type": "checkbox", "id": "show_counts", "label": "Show product counts", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "wide_photo",
+      "name": "Wide photo",
+      "settings": [
+        { "type": "paragraph", "content": "Shows on one collection, in place of the collection's own image. The whole photo shows on desktop." },
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "image", "label": "Photo", "info": "Best at 3:1 with the products on the right." },
+        { "type": "text", "id": "design_photo", "label": "Design photo file", "info": "Shows until a photo is picked above. A file name from the theme's assets." },
+        { "type": "text", "id": "design_alt", "label": "Design photo description" }
+      ]
+    }
   ]
 }
 {% endschema %}
