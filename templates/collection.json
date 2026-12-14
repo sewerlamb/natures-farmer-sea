@@ -18,9 +18,17 @@
             "design_photo": "hydrate-glow-banner-seaside.webp",
             "design_alt": "A tub of Hydrate & Glow on a towel at the beach, beside someone drinking it from a glass bottle"
           }
+        },
+        "capsules": {
+          "type": "wide_photo",
+          "settings": {
+            "collection": "sea-moss-capsules",
+            "design_photo": "sea-moss-capsules-banner-porch.webp",
+            "design_alt": "Someone sitting on porch steps, holding a bottle of Irish Sea Moss Capsules and two capsules in their palm"
+          }
         }
       },
-      "block_order": ["skincare", "hydrate_glow"],
+      "block_order": ["skincare", "hydrate_glow", "capsules"],
       "settings": {
         "show_image": true,
         "all_design_photo": "shop-all-full-range.webp",
