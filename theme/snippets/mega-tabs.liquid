@@ -4,7 +4,8 @@
   - Tabs: the header's "Menu tab" blocks set to this menu item, in block order, as a tablist. On desktop
     they're a stacked column of pills in the left rail; in the drawer, a segmented control across the top.
   - Panes: collections shows a card for each link under the menu item in the menu, less the block's "Hide links" (a .jpg
-    in the block's card images makes a full photo card, the same as a goal card); goals shows the header's
+    in the block's card images makes a full photo card, the same as a goal card). In the dropdown they're a carousel,
+    four cards at a time, whose arrows and dots hide when every card fits (slide-rail in global.js); goals shows the header's
     "Menu goal card" blocks (up to 6); help shows a list of links and up to two promos.
   - Quiz card: the header's "Menu quiz card" block set to this menu item.
   - Shop all: a text link to the header's "Shop all" setting.
@@ -199,9 +200,22 @@
                 </li>
               {%- endfor -%}
             {%- endcapture -%}
-            <ul class="{% if scene_count > 0 %}mega-goals{% else %}mega-cards{% endif %}" role="list"{% if scene_count > 0 %} style="--goal-columns: {{ scene_count | at_most: 5 }};"{% endif %}>
-              {{ range_cards }}
-            </ul>
+            {%- if context == 'drawer' -%}
+              <ul class="{% if scene_count > 0 %}mega-goals{% else %}mega-cards{% endif %}" role="list">
+                {{ range_cards }}
+              </ul>
+            {%- else -%}
+              <slide-rail class="mega-rail" data-drag>
+                <ul class="mega-rail__track" role="list" data-rail-track>
+                  {{ range_cards }}
+                </ul>
+                <div class="slide-rail__controls mega-rail__controls">
+                  <button type="button" class="slide-rail__arrow slide-rail__arrow--prev" data-rail-prev aria-label="{{ 'sections.slider.previous' | t }}">{% render 'icon', icon: 'arrow' %}</button>
+                  <div class="slide-rail__dots" data-rail-dots></div>
+                  <button type="button" class="slide-rail__arrow" data-rail-next aria-label="{{ 'sections.slider.next' | t }}">{% render 'icon', icon: 'arrow' %}</button>
+                </div>
+              </slide-rail>
+            {%- endif -%}
 
           {%- when 'mega_tab_goals' -%}
             {%- assign goal_columns = goal_cards.size | at_most: 5 -%}

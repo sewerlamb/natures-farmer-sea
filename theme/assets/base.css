@@ -508,6 +508,7 @@ a.announcement-bar__link:focus-visible .announcement-bar__text { background-size
      halfway into the gap before the cards. The column is a grid item behind the rail's parts; it runs off
      to the left and the sheet clips it at its edge. */
   .mega__sheet:has(.mega-tabs) { overflow: clip; }
+  .mega:has(.mega-tabs) { container-type: inline-size; }
   .mega-tabs { isolation: isolate; }
   .mega-tabs::before { content: ''; grid-column: 1 / span 3; grid-row: 1 / -1; z-index: -1; margin: calc(var(--space-6) * -1) calc(var(--space-5) / -2) calc(var(--space-6) * -1) -100vw; background: var(--color-surface-warm); border-right: 1px solid rgb(0 0 0 / 8%); }
   /* While switching tabs (see prepareTabTransition in global.js) the panes clip to their gliding height */
@@ -568,6 +569,20 @@ a.announcement-bar__link:focus-visible .announcement-bar__text { background-size
   .mega-tabs__list, .mega-tabs .mega-quiz, .mega-tabs__all, .mega-tabs::before { grid-column: 1 / span 4; }
   .mega-tabs__panes { grid-column: 5 / -1; }
   .mega-goals { gap: var(--space-3); }
+}
+
+/* Shop by collection on desktop: a carousel, four cards across the pane. The track reaches left to the rail's thin
+   line and right to the sheet's edge, so the cards slide under the one and off the other. Its block padding is room
+   for the cards' focus ring. --sheet-end is --content-end, measured against the dropdown (the container) instead of
+   the track's own parent. */
+.mega-rail { display: block; --rail-gap: var(--space-5); }
+.mega-tabs .mega-rail__track { --lead: calc(var(--space-5) / 2); --sheet-end: calc(var(--card-edge) + var(--pad-end) - (var(--header-full, 100vw) - 100cqw) / 2); display: flex; gap: var(--rail-gap); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; margin: -6px calc(var(--sheet-end) * -1) -6px calc(var(--lead) * -1); padding: 6px var(--sheet-end) 6px var(--lead); scroll-padding-inline: var(--lead) var(--sheet-end); }
+.mega-rail__track::-webkit-scrollbar { display: none; }
+.mega-rail__track > li { flex: 0 0 calc((100% - var(--rail-gap) * 3) / 4); scroll-snap-align: start; }
+.mega-rail__controls { margin-top: var(--space-5); }
+.mega-rail__controls .slide-rail__arrow:not([disabled]):hover { background: var(--color-action); color: var(--color-action-inverse); }
+@media (min-width: 1024px) and (max-width: 1279px) and (hover: hover) {
+  .mega-rail { --rail-gap: var(--space-3); }
 }
 
 /* Range cards (Shop by collection): tinted tiles of cut-outs or a store photo, title and arrow chip at the foot */
