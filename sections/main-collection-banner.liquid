@@ -174,32 +174,32 @@
   /* Shading switched off: the photo shows as it is at every size. */
   .collection-hero--clear .collection-hero__media::after { content: none; }
 
-  /* Collection cards: 4 across on desktop, a swipe row on smaller screens. */
+  /* Collection cards: each as wide as its photo and name, in one row that scrolls sideways when they don't all fit. */
   .collection-nav { margin-top: var(--space-6); }
   .collection-nav__rail { position: relative; }
   /* Positioned so the cards' hidden text stays inside the scroller; otherwise it widens the page on phones. */
-  .collection-nav__list { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 72%; gap: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .collection-nav__list { position: relative; display: flex; gap: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
   .collection-nav__list::-webkit-scrollbar { display: none; }
-  .collection-nav__list > li { scroll-snap-align: start; min-width: 0; }
+  .collection-nav__list > li { flex: none; max-width: 100%; scroll-snap-align: start; }
   .collection-nav__controls { display: none; }
-  @media (min-width: 768px) { .collection-nav__list { grid-auto-columns: calc((100% - var(--gutter) * 2) / 2.6); } }
   @media (min-width: 1024px) {
-    .collection-nav__list { grid-auto-columns: calc((100% - var(--gutter) * 3) / 4); }
     /* Arrows sit just outside the row, in the page margin, and only show when the row scrolls. */
     .collection-nav__controls:not([hidden]) { position: absolute; inset: 0 calc(var(--margin) * -1 + 8px); display: flex; justify-content: space-between; align-items: center; margin: 0; pointer-events: none; }
     .collection-nav__controls .slide-rail__arrow { pointer-events: auto; width: 32px; height: 32px; background: var(--color-surface); box-shadow: 0 0 0 1px var(--color-border); }
     .collection-nav__controls .slide-rail__arrow[disabled] { opacity: 0; pointer-events: none; }
   }
   /* The photo's corners are concentric with the card's: the card's radius less the gap between them. */
-  .collection-nav__card { --card-radius: 8px; --card-inset: 4px; display: flex; align-items: center; gap: var(--space-4); height: 100%; padding: var(--card-inset) 20px var(--card-inset) var(--card-inset); border-radius: var(--card-radius); background: var(--color-surface-warm); color: var(--color-text); text-decoration: none; }
+  .collection-nav__card { --card-radius: 8px; --card-inset: 4px; position: relative; display: flex; align-items: center; gap: var(--space-4); height: 100%; padding: var(--card-inset) 20px var(--card-inset) var(--card-inset); border-radius: var(--card-radius); background: var(--color-surface-warm); color: var(--color-text); text-decoration: none; }
   .collection-nav__media { flex: none; width: 64px; height: 64px; overflow: hidden; border-radius: calc(var(--card-radius) - var(--card-inset)); background: var(--color-surface); }
   .collection-nav__media img { width: 100%; height: 100%; object-fit: cover; }
   .collection-nav__title { flex: 1; min-width: 0; font-size: 15px; font-weight: 500; line-height: 1.3; }
   .collection-nav__count { margin-left: 2px; font-size: 10px; font-weight: 500; vertical-align: super; line-height: 0; }
   .collection-nav__soon { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--color-text-secondary); }
-  .collection-nav__arrow { flex: none; display: inline-flex; opacity: 0; transform: translateX(-8px); transition: opacity var(--dur-mid) var(--ease), transform var(--dur-mid) var(--ease); }
-  .collection-nav__arrow .icon { width: 20px; height: 20px; }
+  /* The arrow sits in the card's right padding, so it takes no room of its own while hidden. */
+  .collection-nav__arrow { position: absolute; top: calc(50% - 8px); right: 10px; display: inline-flex; opacity: 0; transform: translateX(-8px); transition: opacity var(--dur-mid) var(--ease), transform var(--dur-mid) var(--ease); }
+  .collection-nav__arrow .icon { width: 16px; height: 16px; }
   @media (hover: hover) {
+    .collection-nav__card { padding-right: 32px; }
     .collection-nav__card:hover .collection-nav__arrow { opacity: 1; transform: none; }
   }
   .collection-nav__card:focus-visible .collection-nav__arrow { opacity: 1; transform: none; }
