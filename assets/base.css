@@ -704,45 +704,97 @@ html.menu-drawer-open { overflow: hidden; }
 .nav-card__title { font-weight: 500; line-height: 1.3; }
 .nav-card:hover .nav-card__title { text-decoration: underline; text-underline-offset: 4px; }
 
-/* Quick view drawer, after Highseller: slides in from the right like the cart drawer and back out when it closes.
-   An image carousel on the product's tile colour, then rating, name, price, short description, stock, the full
-   details link and the add to cart form. The arrows are the card's, in the deep colour and always showing. */
-.quick-view { width: min(100%, 440px); }
-.quick-view.is-closing { animation: drawer-out var(--dur-slow) var(--ease) forwards; }
-.quick-view::backdrop { animation: quick-view-scrim var(--dur-slow) var(--ease); }
-.quick-view.is-closing::backdrop { animation: quick-view-scrim var(--dur-slow) var(--ease) reverse forwards; }
-@keyframes drawer-out { to { transform: translateX(100%); } }
+/* Product page and quick view share these: the star row with its score and review count, and the labelled option dropdown. */
+.pdp__rating { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 24px; font-size: 14px; text-decoration: none; }
+.pdp__stars { position: relative; display: inline-flex; }
+.pdp__stars-row { display: inline-flex; gap: 1px; }
+.pdp__stars-row .icon { width: 16px; height: 16px; }
+.pdp__stars > .pdp__stars-row:first-child { opacity: 0.22; }
+.pdp__stars-fill { position: absolute; inset: 0; width: var(--rating); overflow: hidden; }
+.pdp__stars-fill .icon { flex: none; }
+.pdp__rating-score { font-weight: 500; }
+.pdp__rating-count { position: relative; padding-left: 9px; }
+.pdp__rating-count::before { content: ''; position: absolute; left: 0; top: 50%; width: 1px; height: 12px; transform: translateY(-50%); background: var(--color-border); }
+.pdp__label { display: block; margin: 0 0 8px; padding: 0; font-size: 14px; font-weight: 500; }
+.pdp-select { position: relative; }
+.pdp-select__input { width: 100%; min-height: 48px; padding: 12px 44px 12px 16px; border: 1px solid rgb(11 55 75 / 22%); border-radius: var(--radius-thumb); background: var(--color-surface); color: var(--color-text); font: inherit; font-size: 15px; appearance: none; -webkit-appearance: none; cursor: pointer; transition: border-color var(--dur-fast) linear; }
+.pdp-select__input:hover { border-color: var(--color-text); }
+.pdp-select > .icon { position: absolute; right: 16px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); pointer-events: none; }
+
+/* Quick view drawer, after Highseller: a rounded white panel floating 16px inside the right edge (full screen on
+   phones), with a ringed close button over a hairline. It glides in from the right and back out when it closes.
+   Below: an image carousel on the product's tile colour, then rating, name, price, short description, stock, option
+   dropdowns, the full details link, and quantity beside add to cart. The carousel arrows are the card's, in the
+   deep colour and always showing. */
+.quick-view { --qv-inset: 0px; --qv-line: rgb(11 55 75 / 22%); --qv-ease: cubic-bezier(0.165, 0.84, 0.44, 1); width: 100%; overflow: hidden; }
+@media (min-width: 576px) {
+  .quick-view { --qv-inset: 16px; inset: var(--qv-inset) var(--qv-inset) var(--qv-inset) auto; width: 400px; height: calc(100dvh - 2 * var(--qv-inset)); border-radius: 12px; }
+}
+.quick-view[open] { animation: quick-view-in 500ms var(--qv-ease); }
+.quick-view.is-closing { animation: quick-view-out 400ms var(--qv-ease) forwards; }
+.quick-view::backdrop { animation: quick-view-scrim var(--dur-slow) ease-in-out; }
+.quick-view.is-closing::backdrop { animation: quick-view-scrim-out 400ms ease-in-out forwards; }
+@keyframes quick-view-in { from { transform: translateX(calc(100% + var(--qv-inset))); } }
+@keyframes quick-view-out { to { transform: translateX(calc(100% + var(--qv-inset))); } }
 @keyframes quick-view-scrim { from { opacity: 0; } }
-.quick-view__header { display: flex; justify-content: flex-end; padding: var(--space-2) var(--space-2) 0; }
-.quick-view__content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
-.quick-view__body { display: grid; gap: var(--space-5); padding: var(--space-2) var(--space-5) var(--space-6); }
+@keyframes quick-view-scrim-out { to { opacity: 0; } }
+.quick-view__header { flex: none; display: flex; justify-content: flex-end; padding: 16px 24px; border-bottom: 1px solid var(--qv-line); }
+/* The ring draws itself around the button on hover */
+.quick-view__close { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--qv-line); border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.quick-view__close::after { content: ''; position: absolute; inset: -7px; border-radius: 50%; }
+.quick-view__close .icon { width: 16px; height: 16px; stroke-width: 2.5; }
+.quick-view__close-ring { position: absolute; inset: -1px; width: 32px; height: 32px; transform: rotate(-90deg); pointer-events: none; }
+.quick-view__close-ring circle { stroke: currentColor; stroke-width: 1; stroke-dasharray: 100 110; stroke-dashoffset: 104; transition: stroke-dashoffset 500ms cubic-bezier(0.65, 0, 0.35, 1); }
+@media (hover: hover) { .quick-view__close:hover .quick-view__close-ring circle { stroke-dashoffset: 0; } }
+.quick-view__content { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+.quick-view__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 24px 24px max(24px, env(safe-area-inset-bottom)); }
 .quick-view__gallery { position: relative; display: block; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--tile, var(--color-surface-cool)); }
 .quick-view__window { position: absolute; inset: 0; overflow: hidden; }
 .quick-view__slide { flex: 0 0 100%; display: flex; align-items: center; justify-content: center; min-width: 0; height: 100%; }
-.quick-view__packshot { width: auto; max-width: 46%; height: 62%; object-fit: contain; }
+.quick-view__packshot { width: auto; max-width: 46%; height: 58%; object-fit: contain; }
 .quick-view__photo { width: 100%; height: 100%; object-fit: cover; }
-.quick-view__badges { position: absolute; z-index: 1; top: var(--space-4); left: var(--space-4); display: flex; gap: var(--space-2); pointer-events: none; }
+.quick-view__badges { position: absolute; z-index: 1; top: 16px; left: 16px; display: flex; gap: 8px; pointer-events: none; }
 .quick-view__badges:empty { display: none; }
 .quick-view__badges .pill { border-radius: 4px; }
-.quick-view .quick-view__arrows { --arrow: 32px; left: var(--space-4); right: var(--space-4); }
+.quick-view .quick-view__arrows { left: 16px; right: 16px; }
 .quick-view .card-product__arrow { transform: none; background: var(--color-surface-inverse); color: var(--color-text-inverse); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.quick-view .card-product__arrow::after { inset: -10px; }
 .quick-view .card-product__arrow:hover { background: var(--color-action-hover); }
-.quick-view .card-product__arrow-icon, .quick-view .card-product__arrow-icon .icon { width: 14px; height: 14px; }
-.quick-view__info { display: grid; gap: var(--space-3); align-content: start; }
-.quick-view__title { margin: 0; font-size: 24px; line-height: 1.2; }
-.quick-view__product { display: grid; gap: var(--space-4); }
-.quick-view__price { font-size: 18px; font-weight: 500; }
-.quick-view__description { margin: 0; color: var(--color-text-secondary); font-size: 15px; line-height: 1.6; }
-.quick-view__stock-line { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; font-weight: 500; }
-.quick-view__stock-line .icon { width: 18px; height: 18px; }
-.quick-view__stock-line--out { color: var(--color-error); }
+.quick-view__info { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+.quick-view__rating { justify-self: start; min-height: 16px; margin-bottom: 20px; line-height: 16px; }
+.quick-view__title { margin: 0 0 16px; font-size: 22px; line-height: 1.2; letter-spacing: -0.2px; }
+.quick-view__product { display: grid; grid-template-columns: minmax(0, 1fr); }
+.quick-view__price { font-size: 15px; font-weight: 500; line-height: 1.3; }
+.quick-view__price .price__compare { font-size: 1em; }
+.quick-view__description { margin: 16px 0 0; color: var(--color-text-secondary); font-size: 14px; line-height: 1.5; }
+.quick-view__stock { margin-top: 24px; }
+.quick-view__stock-line { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--color-success); font-size: 14px; font-weight: 500; line-height: 22px; }
+.quick-view__stock-line .icon { flex: none; width: 22px; height: 22px; margin-left: -2px; }
+.quick-view__stock-line--out, .quick-view__stock-line--low { color: var(--color-error); }
 .quick-view__stock-dot { width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--color-error); box-shadow: 0 0 0 4px rgb(185 71 57 / 15%); margin-inline: 5px; }
-.quick-view__details { justify-self: start; min-height: 0; }
-.quick-view__details .icon { width: 16px; height: 16px; }
-.quick-view__form { padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
-.quick-view .product-form__buy .quantity { min-height: 48px; }
+.quick-view__form { margin-top: 32px; }
+.quick-view .product-form__form { gap: 32px; }
+.quick-view .form__error { margin-top: -20px; }
+.quick-view .pdp-select__input { border-color: var(--qv-line); border-radius: 12px; font-size: 14px; font-weight: 500; }
+.quick-view .pdp-select__input:hover { border-color: var(--color-text); }
+/* The name rolls and the arrow turns from up-right to straight ahead on hover */
+.quick-view__details { position: relative; justify-self: start; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; line-height: 1.3; text-decoration: none; }
+.quick-view__details::after { content: ''; position: absolute; inset: -13px 0; }
+.quick-view__details .icon { width: 16px; height: 16px; transform: rotate(-45deg); transition: transform 300ms var(--qv-ease); }
+@media (hover: hover) {
+  .quick-view__details:hover .icon { transform: none; }
+  .quick-view__details:hover .roll__glyph { transform: translateY(calc(var(--roll) * -1)); }
+}
+.quick-view .product-form__buy { flex-wrap: nowrap; gap: 16px; }
+.quick-view .product-form__buy .quantity { flex: none; justify-content: space-between; width: 130px; min-height: 48px; border-color: var(--qv-line); }
+.quick-view .product-form__buy .quantity__button { height: 46px; }
 .quick-view .product-form__buy .button { min-height: 48px; }
-@media (prefers-reduced-motion: reduce) { .quick-view.is-closing, .quick-view::backdrop, .quick-view.is-closing::backdrop { animation: none; } }
+.quick-view .advisory, .quick-view__note { margin: 16px 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .quick-view[open], .quick-view.is-closing, .quick-view::backdrop, .quick-view.is-closing::backdrop { animation: none; }
+  .quick-view__close-ring circle, .quick-view__details .icon { transition: none; }
+  .quick-view__details:hover .roll__glyph { transform: none; }
+}
 
 /* Cart */
 .cart { display: flex; flex-direction: column; min-height: 0; flex: 1; }

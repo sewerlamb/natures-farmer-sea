@@ -26,7 +26,8 @@
       { "type": "color", "id": "color_action_hover", "label": "Button hover (Tide)", "default": "#0D4A6B" },
       { "type": "color", "id": "color_accent", "label": "Accent (Shallows)", "default": "#BDF4F6" },
       { "type": "color", "id": "color_border", "label": "Hairline", "default": "#E8D5C6" },
-      { "type": "color", "id": "color_error", "label": "Error and sale text", "default": "#B94739" }
+      { "type": "color", "id": "color_error", "label": "Error and sale text", "default": "#B94739" },
+      { "type": "color", "id": "color_success", "label": "In stock text (quick view)", "default": "#01884A" }
     ]
   },
   {

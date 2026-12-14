@@ -1,7 +1,8 @@
 {%- comment -%}
   Rendered on demand at /products/handle?section_id=quick-view and placed in the quick view drawer (layout/theme.liquid).
   Laid out after Highseller's quick view: an image carousel on the product's tile colour with the sale tag, then
-  rating, name, price, short description, stock, a link to the full page, and the add to cart form.
+  rating, name, price, short description, stock, the option dropdowns, a link to the full page, and quantity beside
+  add to cart. The link sits inside the form (extra_fields) so it lands between the dropdowns and the buttons.
   The first slide is the same packshot the product card shows; the product's photos follow.
 {%- endcomment -%}
 {%- liquid
@@ -64,11 +65,39 @@
     endif
   endfor
 
-  assign short_description = product.metafields.custom.selling_proposition.value | remove: '^'
-  if short_description == blank and product.description != blank
-    assign short_description = product.description | strip_html | truncatewords: 40
+  comment
+    The opening of the product's own description, in whole sentences up to about five lines. Products without one
+    fall back to the card's line.
+  endcomment
+  assign short_description = ''
+  assign paragraphs = product.description | split: '</p>'
+  for paragraph in paragraphs
+    assign paragraph_text = paragraph | strip_html | replace: '&nbsp;', ' ' | remove: '^' | strip_newlines | strip
+    if paragraph_text != blank
+      assign sentences = paragraph_text | split: '. '
+      for sentence in sentences
+        assign next_length = short_description.size | plus: sentence.size
+        if short_description != '' and next_length > 240
+          break
+        endif
+        if short_description != ''
+          assign short_description = short_description | append: ' '
+        endif
+        assign short_description = short_description | append: sentence
+        unless forloop.last
+          assign short_description = short_description | append: '.'
+        endunless
+      endfor
+      break
+    endif
+  endfor
+  if short_description == ''
+    assign short_description = product.metafields.custom.selling_proposition.value | remove: '^'
   endif
-  assign gallery_sizes = '(min-width: 480px) 392px, 92vw'
+  assign gallery_sizes = '(min-width: 576px) 352px, calc(100vw - 48px)'
+
+  assign rating = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value | default: 0
 -%}
 <div class="quick-view__body">
   <card-slider class="quick-view__gallery"{% if tile_colour != blank %} style="--tile: {{ tile_colour }}"{% endif %}>
@@ -113,12 +142,23 @@
   </card-slider>
 
   <div class="quick-view__info">
-    {% render 'rating', product: product %}
+    {%- if rating != blank and rating_count > 0 -%}
+      {%- assign rating_value = rating.rating | round: 1 -%}
+      {%- assign rating_percent = rating.rating | divided_by: rating.scale_max | times: 100 | round -%}
+      <div class="pdp__rating quick-view__rating" role="img" aria-label="{{ 'products.product.rating_label' | t: rating: rating_value, max: rating.scale_max, count: rating_count }}">
+        <span class="pdp__stars" style="--rating: {{ rating_percent }}%" aria-hidden="true">
+          <span class="pdp__stars-row">{% for i in (1..5) %}{% render 'icon', icon: 'star' %}{% endfor %}</span>
+          <span class="pdp__stars-row pdp__stars-fill">{% for i in (1..5) %}{% render 'icon', icon: 'star' %}{% endfor %}</span>
+        </span>
+        <span class="pdp__rating-score" aria-hidden="true">{{ rating_value }}</span>
+        <span class="pdp__rating-count" aria-hidden="true">{{ 'products.product.reviews_count' | t: count: rating_count }}</span>
+      </div>
+    {%- endif -%}
     <h2 class="quick-view__title" id="QuickViewTitle">{{ title | escape }}</h2>
     <product-info data-section="{{ section.id }}" data-url="{{ product.url }}" class="quick-view__product">
       <div class="quick-view__price" data-price>{% render 'price', product: product, variant: current_variant %}</div>
       {%- if short_description != blank -%}
-        <p class="quick-view__description">{{ short_description | escape }}</p>
+        <p class="quick-view__description">{{ short_description | escape_once }}</p>
       {%- endif -%}
       <div class="quick-view__stock" data-live="quick-view-stock">
         {%- if current_variant.available == false -%}
@@ -129,11 +169,17 @@
           <p class="quick-view__stock-line">{% render 'icon', icon: 'check' %}{{ 'products.product.in_stock' | t }}</p>
         {%- endif -%}
       </div>
-      <a href="{{ product.url }}" class="text-link quick-view__details">{{ 'products.product.view_details' | t }} {% render 'icon', icon: 'arrow' %}</a>
-      {% render 'advisory', product: product %}
+      {%- capture details_link -%}
+        <a href="{{ product.url }}" class="quick-view__details">{{ 'products.product.view_details' | t }} {% render 'icon', icon: 'arrow', weight: 'bold' %}</a>
+      {%- endcapture -%}
       <div class="quick-view__form">
-        {% render 'product-form', product: product, form_id: 'QuickViewForm', show_dynamic_checkout: false, context: 'quick-view', picker_style: 'buttons' %}
+        {% render 'product-form', product: product, form_id: 'QuickViewForm', show_dynamic_checkout: false, context: 'quick-view', picker_style: 'dropdown', extra_fields: details_link %}
       </div>
+      {% render 'advisory', product: product %}
+      {%- comment -%} The description's claims carry the ^ footnote, so it shows here too, in the theme's usual wording. {%- endcomment -%}
+      {%- if product.description contains '^' and settings.claims_footnote != blank -%}
+        <p class="caption text-secondary quick-view__note">{{ settings.claims_footnote | remove: '^' | escape }}</p>
+      {%- endif -%}
     </product-info>
   </div>
 </div>
