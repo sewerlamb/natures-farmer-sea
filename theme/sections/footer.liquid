@@ -130,6 +130,9 @@
   .footer { --footer-pad: var(--margin); position: relative; overflow: hidden; padding: 56px var(--footer-pad) calc(24px + var(--chat-offset, 72px)); margin-top: var(--section-space); }
   /* When the page ends in a full-width coloured section, the footer sits flush against it, with no white bar between. */
   #MainContent:has(> .shopify-section:last-child > :is(.scheme-sand, .scheme-cool, .scheme-deep)) ~ .shopify-section > .footer { margin-top: 0; }
+  /* The same when it ends in a full-width bundle banner, which also drops its own space below. */
+  #MainContent:has(> .shopify-section:last-child .bundle-banner--full) ~ .shopify-section > .footer { margin-top: 0; }
+  #MainContent > .shopify-section:last-child > .bundle-banner-section:has(> .bundle-banner--full) { padding-bottom: 0; }
   .footer__inner { position: relative; z-index: 1; }
   .footer__watermark { position: absolute; z-index: 0; pointer-events: none; width: 407px; height: auto; right: -80px; bottom: -60px; opacity: 0.05; }
   .footer__top { display: grid; gap: 48px; }
