@@ -1,4 +1,18 @@
 {%- comment -%} Image beside text. Also carries a short details list, used for Hydrate & Glow. {%- endcomment -%}
+{%- liquid
+  assign show_section = true
+  if product
+    if section.settings.product_tag != blank
+      unless product.tags contains section.settings.product_tag
+        assign show_section = false
+      endunless
+    endif
+    if section.settings.product_tag_hide != blank and product.tags contains section.settings.product_tag_hide
+      assign show_section = false
+    endif
+  endif
+-%}
+{%- if show_section -%}
 <section class="section">
   <div class="image-with-text scheme-{{ section.settings.scheme }}{% if section.settings.scheme != 'salt' %} section--band image-with-text--band{% endif %}">
     <div class="page-width image-with-text__inner{% if section.settings.image_position == 'right' %} image-with-text__inner--reverse{% endif %}{% if section.settings.image == blank %}{% unless request.design_mode %} image-with-text__inner--text{% endunless %}{% endif %}">
@@ -42,6 +56,7 @@
     </div>
   </div>
 </section>
+{%- endif -%}
 
 {% stylesheet %}
   .image-with-text--band { padding-block: var(--space-5); }
@@ -66,6 +81,8 @@
   "name": "Image with text",
   "tag": "div",
   "settings": [
+    { "type": "text", "id": "product_tag", "label": "Only on products tagged", "info": "On product pages, hides this section unless the product has this tag, for example Skincare. Leave empty to always show it." },
+    { "type": "text", "id": "product_tag_hide", "label": "Not on products tagged", "info": "On product pages, hides this section when the product has this tag." },
     { "type": "image_picker", "id": "image", "label": "Image" },
     { "type": "select", "id": "image_position", "label": "Image position on desktop", "default": "left", "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }] },
     { "type": "select", "id": "scheme", "label": "Colour scheme", "default": "salt", "options": [{ "value": "salt", "label": "Salt" }, { "value": "sand", "label": "Sand" }, { "value": "cool", "label": "Cool" }, { "value": "deep", "label": "Deep Sea" }] }
