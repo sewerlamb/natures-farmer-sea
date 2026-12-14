@@ -1,6 +1,5 @@
 {%- comment -%}
-  One card in the collection banner's row: thumbnail, name with its product count raised, and an arrow that
-  slides in on hover. Accepts: nav_collection (required), label (overrides the title), show_count,
+  One card in the collection banner's row: thumbnail and name with its product count raised. Accepts: nav_collection (required), label (overrides the title), show_count,
   coming_soon (a range not on sale yet: says so under the name and does not link).
   The thumbnail is the collection's image, or its first product's image when it has none.
 {%- endcomment -%}
@@ -26,6 +25,5 @@
         <sup class="collection-nav__count" aria-hidden="true">{{ nav_collection.products_count }}</sup><span class="visually-hidden"> ({{ 'sections.collection.product_count' | t: count: nav_collection.products_count }})</span>
       {%- endif -%}
     </span>
-    {%- unless coming_soon -%}<span class="collection-nav__arrow" aria-hidden="true">{% render 'icon', icon: 'arrow' %}</span>{%- endunless -%}
   </{{ card_tag }}>
 </li>

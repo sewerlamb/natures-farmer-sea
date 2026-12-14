@@ -1,6 +1,6 @@
 {%- comment -%}
   Collection header, after Highseller's collection page: a photo band with the title over it, then a row of
-  collection cards (thumbnail, name, product count, an arrow on hover). The photo is the collection's own
+  collection cards (thumbnail, name, product count). The photo is the collection's own
   image, or the fallback picked here. On any collection but "all", the row starts with a "Shop all" card and
   leaves out the collection being viewed, so it always points somewhere else. Empty collections are left out
   too, unless they are listed under "Coming soon": those show as a card with no link until they have products.
@@ -189,20 +189,16 @@
     .collection-nav__controls .slide-rail__arrow[disabled] { opacity: 0; pointer-events: none; }
   }
   /* The photo's corners are concentric with the card's: the card's radius less the gap between them. */
-  .collection-nav__card { --card-radius: 8px; --card-inset: 4px; position: relative; display: flex; align-items: center; gap: var(--space-4); height: 100%; padding: var(--card-inset) 48px var(--card-inset) var(--card-inset); border-radius: var(--card-radius); background: var(--color-surface-warm); color: var(--color-text); text-decoration: none; }
+  .collection-nav__card { --card-radius: 8px; --card-inset: 4px; display: flex; align-items: center; gap: var(--space-4); height: 100%; padding: var(--card-inset) var(--space-4) var(--card-inset) var(--card-inset); border-radius: var(--card-radius); background: var(--color-surface-warm); color: var(--color-text); text-decoration: none; transition: background-color var(--dur-fast) linear; }
   .collection-nav__media { flex: none; width: 64px; height: 64px; overflow: hidden; border-radius: calc(var(--card-radius) - var(--card-inset)); background: var(--color-surface); }
   .collection-nav__media img { width: 100%; height: 100%; object-fit: cover; }
   .collection-nav__title { flex: 1; min-width: 0; font-size: 15px; font-weight: 500; line-height: 1.3; }
   .collection-nav__count { margin-left: 2px; font-size: 10px; font-weight: 500; vertical-align: super; line-height: 0; }
   .collection-nav__soon { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--color-text-secondary); }
-  /* The arrow sits in the middle of the card's right padding, so it takes no room of its own while hidden. */
-  .collection-nav__arrow { position: absolute; top: calc(50% - 8px); right: 16px; display: inline-flex; opacity: 0; transform: translateX(-8px); transition: opacity var(--dur-mid) var(--ease), transform var(--dur-mid) var(--ease); }
-  .collection-nav__arrow .icon { width: 16px; height: 16px; }
+  /* Hover: the same sand, a touch darker. Coming soon cards are not links, so they stay as they are. */
   @media (hover: hover) {
-    .collection-nav__card:hover .collection-nav__arrow { opacity: 1; transform: none; }
+    a.collection-nav__card:hover { background: color-mix(in srgb, var(--color-surface-warm) 95%, black); }
   }
-  .collection-nav__card:focus-visible .collection-nav__arrow { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .collection-nav__arrow { transition: opacity var(--dur-fast) linear; transform: none; } }
 {% endstylesheet %}
 
 {% schema %}
