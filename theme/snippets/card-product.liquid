@@ -17,6 +17,7 @@
     assign design_pill = blank
     assign design_claim = blank
     assign design_note = blank
+    assign design_size = blank
     assign design_lines = settings.card_design | newline_to_br | split: '<br />'
     for line in design_lines
       assign parts = line | split: '|'
@@ -27,6 +28,7 @@
         assign design_pill = parts[3] | strip
         assign design_claim = parts[4] | strip
         assign design_note = parts[5] | strip
+        assign design_size = parts[6] | strip
         break
       endif
     endfor
@@ -111,7 +113,7 @@
       {%- if tile_image != blank -%}
         {% render 'image', image: tile_image, sizes: card_sizes, class: 'card-product__image', alt: '', priority: priority, widths: '240, 360, 480, 640' %}
       {%- elsif design_image != blank -%}
-        <img src="{{ design_image | asset_url }}" alt="" width="456" height="800" class="card-product__image" loading="{% if priority %}eager{% else %}lazy{% endif %}">
+        <img src="{{ design_image | asset_url }}" alt="" width="456" height="800" class="card-product__image{% if design_size == 'large' %} card-product__image--large{% endif %}" loading="{% if priority %}eager{% else %}lazy{% endif %}">
       {%- elsif card_product.featured_media != blank -%}
         {% render 'image', image: card_product.featured_media.preview_image, sizes: card_sizes, class: 'card-product__image card-product__image--photo', alt: '', priority: priority, widths: '240, 360, 480, 640, 800' %}
       {%- else -%}
