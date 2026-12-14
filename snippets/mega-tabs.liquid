@@ -3,7 +3,8 @@
   full-screen sheet the menu drawer opens for the item on phones and touch tablets.
   - Tabs: the header's "Menu tab" blocks set to this menu item, in block order, as a tablist. On desktop
     they're a stacked column of pills in the left rail; in the drawer, a segmented control across the top.
-  - Panes: collections shows a card for each link under the menu item in the menu, less the block's "Hide links" (a .jpg
+  - Panes: collections shows a card for each link under the menu item in the menu, in the order of the block's
+    card lines, less the block's "Hide links" (a .jpg
     in the block's card images makes a full photo card, the same as a goal card). In the dropdown they're a carousel,
     four cards at a time, whose arrows and dots hide when every card fits (slide-rail in global.js); goals shows the header's
     "Menu goal card" blocks (up to 6); help shows a list of links and up to two promos.
@@ -128,10 +129,36 @@
           {%- when 'mega_tab_collections' -%}
             {%- assign design_lines = block.settings.design_images | newline_to_br | split: '<br />' -%}
             {%- assign hidden_lines = block.settings.hidden_links | newline_to_br | split: '<br />' -%}
-            {%- assign scene_count = 0 -%}
+            {%- liquid
+              assign scene_count = 0
+              # Cards follow the order of the block's card lines, then the menu's order for links without a line
+              assign card_order = ''
+              for line in design_lines
+                assign line_key = line | split: '|' | first | downcase | strip
+                for child in link.links
+                  assign child_key = child.title | downcase | strip
+                  assign child_mark = ',' | append: forloop.index0 | append: ','
+                  if line_key != blank and line_key == child_key
+                    unless card_order contains child_mark
+                      assign card_order = card_order | append: child_mark
+                    endunless
+                  endif
+                endfor
+              endfor
+              for child in link.links
+                assign child_mark = ',' | append: forloop.index0 | append: ','
+                unless card_order contains child_mark
+                  assign card_order = card_order | append: child_mark
+                endunless
+              endfor
+              assign card_order = card_order | replace: ',,', ',' | split: ','
+            -%}
             {%- capture range_cards -%}
-              {%- for child in link.links -%}
+              {%- for position in card_order -%}
+                {%- if position == blank -%}{%- continue -%}{%- endif -%}
                 {%- liquid
+                  assign child_index = position | plus: 0
+                  assign child = link.links[child_index]
                   assign child_key = child.title | downcase | strip
                   assign is_hidden = false
                   for line in hidden_lines
