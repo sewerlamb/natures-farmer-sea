@@ -1,34 +1,53 @@
-{%- comment -%} Article. The "On this page" list is built from the article's own H2 headings. {%- endcomment -%}
+{%- comment -%}
+  Article, after Highseller's blog post: centred header, a 1008px photo, a 580px reading column, then a bar
+  with the date and share links. Photos, tables and videos inside the post go out to the 1008px width.
+  The featured photo keeps its own shape when it is wide; square and tall ones are cropped to 4:3.
+  The "On this page" list is built from the article's own H2 headings and starts closed.
+{%- endcomment -%}
+{%- capture article_meta -%}
+  {%- if section.settings.show_author -%}<span>{{ 'blogs.article.by' | t: author: article.author }}</span>{%- endif -%}
+  {%- if section.settings.show_date -%}<span>{{ article.published_at | time_tag: format: 'date' }}</span>{%- endif -%}
+{%- endcapture -%}
+{%- assign article_meta = article_meta | strip -%}
 <article class="section article" id="Article-{{ section.id }}">
-  <div class="page-width article__inner">
+  <div class="page-width">
     <header class="article__header">
       {% render 'breadcrumbs' %}
-      <h1>{{ article.title | escape }}</h1>
-      <p class="text-secondary article__meta">
-        {%- if section.settings.show_date -%}<time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | time_tag: format: 'date' }}</time>{%- endif -%}
-        {%- if section.settings.show_author -%}<span>{{ 'blogs.article.by' | t: author: article.author }}</span>{%- endif -%}
-      </p>
-    </header>
-    {%- if section.settings.show_image and article.image -%}
-      <div class="article__image">{% render 'image', image: article.image, sizes: '(min-width: 1320px) 1256px, 100vw', priority: true, widths: '480, 828, 1200, 1600, 2400' %}</div>
-    {%- endif -%}
-    <div class="article__body">
-      {%- if section.settings.show_contents -%}
-        <nav class="article__toc" aria-labelledby="Toc-{{ section.id }}" data-toc hidden>
-          <h2 class="label" id="Toc-{{ section.id }}">{{ 'blogs.article.contents' | t }}</h2>
-          <ol data-toc-list></ol>
-        </nav>
-      {%- endif -%}
-      <div class="rte article__content" data-article-content>{{ article.content }}</div>
-    </div>
-    <footer class="article__footer">
       {%- if article.tags.size > 0 and section.settings.show_tags -%}
-        <ul class="blog__tags" role="list">
+        <ul class="article__tags" role="list">
           {%- for tag in article.tags -%}
-            <li><a href="{{ blog.url }}/tagged/{{ tag | handleize }}" class="pill pill--outline">{{ tag | escape }}</a></li>
+            <li><a href="{{ blog.url }}/tagged/{{ tag | handleize }}" class="pill article__tag">{{ tag | escape }}</a></li>
           {%- endfor -%}
         </ul>
       {%- endif -%}
+      {%- if article_meta != blank -%}<p class="article__meta">{{ article_meta }}</p>{%- endif -%}
+      <h1>{{ article.title | escape }}</h1>
+      {%- if article.excerpt != blank -%}<p class="article__excerpt{% if article.excerpt.size > 180 %} article__excerpt--long{% endif %}">{{ article.excerpt | strip_html }}</p>{%- endif -%}
+    </header>
+    {%- if section.settings.show_image and article.image -%}
+      {%- assign image_ratio = article.image.aspect_ratio | at_least: 1.3333 -%}
+      <div class="article__image" style="aspect-ratio: {{ image_ratio }}">{% render 'image', image: article.image, sizes: '(min-width: 1120px) 1008px, 100vw', priority: true, widths: '480, 828, 1008, 1200, 1600, 2000' %}</div>
+    {%- endif -%}
+    {%- if section.settings.show_contents -%}
+      <details class="article__toc" data-toc hidden>
+        <summary><span>{{ 'blogs.article.contents' | t }}</span>{% render 'icon', icon: 'plus' %}</summary>
+        <nav aria-label="{{ 'blogs.article.contents' | t }}"><ol data-toc-list></ol></nav>
+      </details>
+    {%- endif -%}
+    <div class="rte article__content" data-article-content>{{ article.content }}</div>
+    <footer class="article__footer">
+      <div class="article__bar">
+        {%- if article_meta != blank -%}<p class="article__meta">{{ article_meta }}</p>{%- endif -%}
+        {%- if section.settings.show_share -%}
+          {%- assign share_url = shop.url | append: article.url -%}
+          <ul class="article__share" role="list">
+            <li><a class="icon-button" href="https://www.facebook.com/sharer.php?u={{ share_url | url_encode }}" target="_blank" rel="noopener" aria-label="{{ 'blogs.article.share_on' | t: network: 'Facebook' }}">{% render 'icon', icon: 'facebook' %}</a></li>
+            <li><a class="icon-button" href="https://x.com/intent/post?text={{ article.title | url_encode }}&amp;url={{ share_url | url_encode }}" target="_blank" rel="noopener" aria-label="{{ 'blogs.article.share_on' | t: network: 'X' }}">{% render 'icon', icon: 'x' %}</a></li>
+            <li><button type="button" class="icon-button article__copy" data-copy-link="{{ share_url | escape }}" aria-label="{{ 'blogs.article.copy_link' | t }}"><span class="article__copy-idle">{% render 'icon', icon: 'link' %}</span><span class="article__copy-done">{% render 'icon', icon: 'check' %}</span></button></li>
+          </ul>
+          <span class="visually-hidden" role="status" data-copy-status data-message="{{ 'blogs.article.link_copied' | t | escape }}"></span>
+        {%- endif -%}
+      </div>
       <a href="{{ blog.url }}" class="text-link">{% render 'icon', icon: 'chevron-left' %} {{ 'blogs.article.back' | t: blog: blog.title }}</a>
     </footer>
 
@@ -67,46 +86,126 @@
 <script>
   (function () {
     var root = document.getElementById('Article-{{ section.id }}');
-    var toc = root && root.querySelector('[data-toc]');
-    if (!toc) return;
-    var headings = root.querySelectorAll('[data-article-content] h2');
-    if (headings.length < 2) return;
-    var list = toc.querySelector('[data-toc-list]');
-    headings.forEach(function (heading, index) {
-      if (!heading.id) heading.id = 'section-' + (index + 1);
-      var item = document.createElement('li');
-      var link = document.createElement('a');
-      link.href = '#' + heading.id;
-      link.textContent = heading.textContent;
-      item.appendChild(link);
-      list.appendChild(item);
+    var content = root && root.querySelector('[data-article-content]');
+    if (!content) return;
+
+    /* A block that holds photos and no words goes out to the wide width. */
+    Array.prototype.forEach.call(content.children, function (block) {
+      if (block.querySelector('img, iframe, video') && !block.textContent.trim()) block.classList.add('article__wide');
     });
-    toc.hidden = false;
+
+    var toc = root.querySelector('[data-toc]');
+    var headings = Array.prototype.filter.call(content.querySelectorAll('h2'), function (heading) { return heading.textContent.trim(); });
+    if (toc && headings.length > 1) {
+      var list = toc.querySelector('[data-toc-list]');
+      headings.forEach(function (heading, index) {
+        if (!heading.id) heading.id = 'section-' + (index + 1);
+        var item = document.createElement('li');
+        var link = document.createElement('a');
+        link.href = '#' + heading.id;
+        link.textContent = heading.textContent;
+        item.appendChild(link);
+        list.appendChild(item);
+      });
+      toc.hidden = false;
+    }
+
+    var copy = root.querySelector('[data-copy-link]');
+    if (copy && navigator.clipboard) {
+      var status = root.querySelector('[data-copy-status]');
+      var timer;
+      copy.addEventListener('click', function () {
+        navigator.clipboard.writeText(copy.dataset.copyLink).then(function () {
+          copy.classList.add('is-copied');
+          status.textContent = status.dataset.message;
+          clearTimeout(timer);
+          timer = setTimeout(function () { copy.classList.remove('is-copied'); status.textContent = ''; }, 2000);
+        }, function () {});
+      });
+    } else if (copy) {
+      copy.parentElement.hidden = true;
+    }
   })();
 </script>
 
 {% stylesheet %}
-  .article__inner { display: grid; gap: var(--space-6); }
-  .article__header { display: grid; gap: var(--space-3); max-width: 880px; }
-  .article__meta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0; font-size: 14px; }
-  .article__image { border-radius: var(--radius-card); overflow: hidden; aspect-ratio: 16 / 9; }
+  .article { --article-gap: 32px; --article-wide: 1008px; --article-text: 580px; }
+  .article > .page-width { container-type: inline-size; }
+  .article__header { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); max-width: 752px; margin-inline: auto; text-align: center; }
+  .article__header h1 { max-width: 100%; }
+  .article__header .breadcrumbs { padding-block: 0; }
+  /* The title sits right below, so the trail stops at the blog. */
+  .article__header .breadcrumbs__list [aria-current] { display: none; }
+  .article__tags { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
+  .article__tag { background: var(--color-surface-warm); text-decoration: none; }
+  .article__tag:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .article__meta { display: flex; flex-wrap: wrap; margin: 0; font-size: 14px; color: var(--color-text-secondary); }
+  .article__meta > * + *::before { content: '·'; margin-inline: 6px; }
+  .article__excerpt { max-width: 420px; margin: 0; font-size: 16px; color: var(--color-text-secondary); text-wrap: pretty; }
+  .article__excerpt--long { max-width: var(--article-text); }
+  .article__image { max-width: var(--article-wide); margin: var(--article-gap) auto 0; border-radius: var(--radius-card); overflow: hidden; }
   .article__image img { width: 100%; height: 100%; object-fit: cover; }
-  .article__body { display: grid; gap: var(--space-6); }
-  .article__content { max-width: 760px; min-width: 0; }
-  .article__content h2 { scroll-margin-top: calc(var(--header-height) + var(--space-6)); }
-  .article__toc { padding: var(--space-5); border-radius: var(--radius-panel); background: var(--color-surface-warm); align-self: start; }
-  .article__toc ol { margin: var(--space-3) 0 0; padding-left: 1.2em; display: grid; gap: var(--space-2); }
-  .article__toc a { text-underline-offset: 4px; }
-  .article__footer { display: grid; gap: var(--space-4); justify-items: start; }
-  .article__footer .pill { text-decoration: none; }
-  .article__comments { display: grid; gap: var(--space-5); max-width: 760px; padding-top: var(--space-6); border-top: 1px solid var(--color-border); }
+
+  .article__toc { max-width: var(--article-text); margin: var(--article-gap) auto 0; border-radius: var(--radius-panel); background: var(--color-surface-warm); }
+  .article__toc summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 56px; padding: var(--space-3) var(--space-5); font-weight: 500; }
+  .article__toc summary .icon { flex: none; width: 20px; height: 20px; transition: transform var(--dur-mid) var(--ease); }
+  .article__toc[open] summary .icon { transform: rotate(45deg); }
+  .article__toc ol { margin: 0; padding: 0 var(--space-5) var(--space-5) calc(var(--space-5) + 1.2em); display: grid; gap: var(--space-2); }
+  .article__toc a { text-decoration: none; }
+  .article__toc a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* The column sets the width, not its children: some older posts have loose text outside any paragraph. */
+  .article__content { --wide: min(var(--article-wide), 100cqw); max-width: var(--article-text); margin: var(--article-gap) auto 0; line-height: 1.6; color: var(--color-text-secondary); overflow-wrap: break-word; }
+  .article__content > :first-child { margin-top: 0; }
+  .article__content > :is(figure, table, iframe, video, .article__wide), .article__content > div:has(> table) { width: var(--wide); max-width: none; margin: var(--article-gap) calc((100% - var(--wide)) / 2); }
+  .article__content :is(h1, h2, h3, h4, h5, h6, strong, b, th) { color: var(--color-text); }
+  .article__content :is(h1, h2, h3, h4, h5, h6) { max-width: none; margin-bottom: var(--space-4); scroll-margin-top: calc(var(--header-height) + var(--space-6)); text-wrap: pretty; }
+  .article__content :is(h1, h2) { margin-top: var(--article-gap); font-size: 28px; line-height: 1.2; letter-spacing: -0.28px; }
+  .article__content h3 { margin-top: var(--space-6); font-size: 22px; line-height: 1.25; letter-spacing: -0.11px; }
+  .article__content :is(h4, h5, h6) { margin-top: var(--space-5); font-size: 18px; line-height: 1.3; letter-spacing: 0; }
+  .article__content a { color: var(--color-text); }
+  .article__content :is(ul, ol) { padding-left: 1.35em; }
+  .article__content li + li { margin-top: 4px; }
+  .article__content hr { margin-block: var(--article-gap); border: 0; border-top: 1px solid var(--color-border); }
+  /* Older posts were pasted from Google Docs with their own font, size, colour and photo margins. */
+  .article__content :is(p, span, li, ul, ol, div, strong, em, a, h1, h2, h3, h4)[style] { font-family: inherit !important; line-height: inherit !important; background-color: transparent !important; }
+  .article__content > :is(p, ul, ol)[style] { margin-block: 1em !important; }
+  .article__content > :is(h1, h2)[style] { margin-block: var(--article-gap) var(--space-4) !important; }
+  .article__content > :is(h3, h4)[style] { margin-block: var(--space-6) var(--space-4) !important; }
+  .article__content > :first-child[style] { margin-top: 0 !important; }
+  .article__content :is(span, li, strong, em)[style] { font-size: inherit !important; color: inherit !important; }
+  .article__content :is(h1, h2, h3, h4)[style] { font-family: var(--font-heading) !important; line-height: 1.2 !important; }
+  .article__content img { float: none !important; width: auto; max-width: 100%; max-height: 756px; margin: 0 auto !important; border-radius: var(--radius-card); }
+  .article__content img:not(:first-child) { margin-top: var(--space-4) !important; }
+  .article__content figcaption { margin-top: var(--space-3); font-size: 12px; text-align: center; }
+  .article__content :is(iframe, video) { display: block; max-width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius-card); }
+  .article__content > * :is(table, iframe, video) { width: 100%; }
+  .article__content table { border-collapse: collapse; font-size: 14px; line-height: 1.45; }
+  .article__content > div:has(> table) { overflow-x: auto; }
+  .article__content > table { display: block; overflow-x: auto; }
+  .article__content :is(td, th) { min-width: 130px; padding: var(--space-3) var(--space-4) var(--space-3) 0; border-bottom: 1px solid var(--color-border); text-align: left; vertical-align: top; }
+  .article__content :is(td, th) p { margin: 0; }
+  .article__content blockquote { margin-block: var(--article-gap); font-family: var(--font-heading); font-size: 26px; font-style: italic; line-height: 1.25; color: var(--color-text); text-align: center; text-wrap: balance; }
+  .article__content blockquote::before { content: '\201D'; display: block; height: 0.6em; font-size: 48px; font-style: normal; line-height: 1; color: var(--color-action-hover); }
+  .article__content blockquote cite { display: block; margin-top: var(--space-4); font-family: var(--font-body); font-size: 12px; font-style: normal; color: var(--color-text-secondary); }
+
+  .article__footer { display: grid; gap: var(--space-5); justify-items: center; max-width: var(--article-wide); margin: var(--article-gap) auto 0; }
+  .article__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-5); width: 100%; min-height: 76px; padding: var(--space-4) var(--space-4) var(--space-4) var(--space-5); border-radius: var(--radius-panel); background: var(--color-surface-warm); }
+  .article__share { display: flex; gap: var(--space-1); margin-left: auto; }
+  .article__copy > span { display: flex; }
+  .article__copy-done, .article__copy.is-copied .article__copy-idle { display: none !important; }
+  .article__copy.is-copied .article__copy-done { display: flex !important; }
+
+  .article__comments { display: grid; gap: var(--space-5); max-width: var(--article-text); margin: var(--article-gap) auto 0; padding-top: var(--space-6); border-top: 1px solid var(--color-border); }
   .article__comment { padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-border); }
   .article__comment-form { display: grid; justify-items: start; }
   .article__comment-form .field { width: 100%; }
-  @media (min-width: 1024px) {
-    .article__body { grid-template-columns: 280px minmax(0, 1fr); gap: var(--space-8); }
-    .article__body:not(:has(.article__toc:not([hidden]))) { grid-template-columns: minmax(0, 1fr); }
-    .article__toc { position: sticky; top: calc(var(--header-height) + var(--space-6)); }
+  @media (min-width: 768px) {
+    .article { --article-gap: 48px; }
+    .article__content :is(h1, h2) { font-size: 34px; letter-spacing: -0.4px; }
+    .article__content h3 { font-size: 24px; }
+    .article__content :is(h4, h5, h6) { font-size: 20px; }
+    .article__content blockquote { font-size: 34px; }
   }
 {% endstylesheet %}
 
@@ -119,7 +218,8 @@
     { "type": "checkbox", "id": "show_date", "label": "Show date", "default": true },
     { "type": "checkbox", "id": "show_author", "label": "Show author", "default": false },
     { "type": "checkbox", "id": "show_contents", "label": "Show the \"On this page\" list", "default": true },
-    { "type": "checkbox", "id": "show_tags", "label": "Show tags", "default": true }
+    { "type": "checkbox", "id": "show_tags", "label": "Show tags", "default": true },
+    { "type": "checkbox", "id": "show_share", "label": "Show share links", "default": true }
   ]
 }
 {% endschema %}

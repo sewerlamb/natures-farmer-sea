@@ -10,19 +10,22 @@
         "a": {
           "type": "tile",
           "settings": {
-            "collection": "hydration"
+            "collection": "hydration",
+            "design_photo": "menu-hydrate-glow.jpg"
           }
         },
         "b": {
           "type": "tile",
           "settings": {
-            "collection": "sea-moss-gels"
+            "collection": "sea-moss-gels",
+            "design_photo": "range-gels.jpg"
           }
         },
         "c": {
           "type": "tile",
           "settings": {
-            "collection": "sea-moss-capsules"
+            "collection": "sea-moss-capsules",
+            "design_photo": "range-supplements.jpg"
           }
         }
       },
@@ -33,7 +36,8 @@
       ],
       "settings": {
         "heading": "Shop by range",
-        "source": "ranges"
+        "source": "ranges",
+        "card_style": "photo"
       }
     }
   },

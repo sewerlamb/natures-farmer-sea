@@ -14,21 +14,24 @@
           "type": "tile",
           "settings": {
             "collection": "sea-moss-gels",
-            "button_label": "Shop now"
+            "button_label": "Shop now",
+            "design_photo": "range-gels.jpg"
           }
         },
         "featured_collection_PqT7Ly": {
           "type": "tile",
           "settings": {
             "collection": "raw-sea-moss",
-            "button_label": "Shop now"
+            "button_label": "Shop now",
+            "design_photo": "v7-raw-sea-moss-sand.webp"
           }
         },
         "featured_collection_fe7pie": {
           "type": "tile",
           "settings": {
             "collection": "sea-moss-capsules",
-            "button_label": "Shop now"
+            "button_label": "Shop now",
+            "design_photo": "range-supplements.jpg"
           }
         }
       },
@@ -39,7 +42,8 @@
       ],
       "settings": {
         "heading": "Shop by range",
-        "source": "blocks"
+        "source": "blocks",
+        "card_style": "photo"
       }
     }
   },

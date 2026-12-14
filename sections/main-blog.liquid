@@ -1,9 +1,9 @@
-<section class="section">
+<section class="section blog{% unless section.settings.main_heading %} section--flush-top blog--follows{% endunless %}">
   <div class="page-width">
     {% render 'breadcrumbs' %}
     <div class="section__header">
       <div>
-        {%- if section.settings.main_heading -%}<h1>{{ blog.title | escape }}</h1>{%- else -%}<h2 class="h1">{{ blog.title | escape }}</h2>{%- endif -%}
+        {%- if section.settings.main_heading -%}<h1>{{ blog.title | escape }}</h1>{%- else -%}<h2 class="visually-hidden">{{ blog.title | escape }}</h2>{%- endif -%}
         {%- if current_tags -%}<p class="text-secondary">{{ 'general.meta.tags' | t: tags: current_tags.first }}</p>{%- endif -%}
       </div>
     </div>
@@ -30,7 +30,9 @@
   </div>
 </section>
 {% stylesheet %}
-  .blog__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-5); }
+  /* A section above already shows the title, so the repeated one is only for screen readers. */
+  .blog--follows .section__header { margin-bottom: 0; }
+  .blog .blog__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-6); }
   .blog__tags .pill { text-decoration: none; }
   .blog__grid { display: grid; gap: var(--space-5) var(--gutter); }
   @media (min-width: 768px) { .blog__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
