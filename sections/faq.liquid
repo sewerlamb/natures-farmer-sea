@@ -1,4 +1,13 @@
 {%- comment -%} FAQ accordion. Native details elements, so it works without JavaScript. {%- endcomment -%}
+{%- liquid
+  assign show_section = true
+  if section.settings.product_tag != blank and product
+    unless product.tags contains section.settings.product_tag
+      assign show_section = false
+    endunless
+  endif
+-%}
+{%- if show_section -%}
 <section class="section faq-section faq-section--{{ section.settings.layout }} scheme-{{ section.settings.scheme }}">
   <div class="page-width faq">
     <div class="faq__intro">
@@ -46,6 +55,7 @@
     }
   </script>
 {%- endif -%}
+{%- endif -%}
 
 {% stylesheet %}
   .faq { display: grid; gap: var(--space-6); }
@@ -80,6 +90,7 @@
   "tag": "div",
   "max_blocks": 30,
   "settings": [
+    { "type": "text", "id": "product_tag", "label": "Only on products tagged", "info": "On product pages, hides this section unless the product has this tag, for example Skincare. Leave empty to always show it." },
     { "type": "select", "id": "layout", "label": "Layout", "default": "split", "options": [{ "value": "split", "label": "Heading beside the questions" }, { "value": "cards", "label": "Centred cards" }] },
     { "type": "select", "id": "scheme", "label": "Colour scheme", "default": "salt", "options": [{ "value": "salt", "label": "Salt" }, { "value": "sand", "label": "Sand" }, { "value": "cool", "label": "Cool" }] },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "New to sea moss? <em>Fair enough.</em>" },

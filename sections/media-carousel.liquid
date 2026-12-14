@@ -6,6 +6,15 @@
   Each slide takes an uploaded image, or a theme asset file until one is picked.
 {%- endcomment -%}
 {%- assign style = section.settings.style -%}
+{%- liquid
+  assign show_section = true
+  if section.settings.product_tag != blank and product
+    unless product.tags contains section.settings.product_tag
+      assign show_section = false
+    endunless
+  endif
+-%}
+{%- if show_section -%}
 <section class="section media-carousel media-carousel--{{ style }} scheme-{{ section.settings.scheme }}">
   <div class="page-width">
     {% render 'section-intro', eyebrow: section.settings.eyebrow, eyebrow_icon: section.settings.eyebrow_icon, heading: section.settings.heading, text: section.settings.text %}
@@ -46,6 +55,7 @@
     </div>
   </slide-rail>
 </section>
+{%- endif -%}
 
 {% stylesheet %}
   .media-carousel { overflow: hidden; }
@@ -93,6 +103,7 @@
   "tag": "div",
   "max_blocks": 10,
   "settings": [
+    { "type": "text", "id": "product_tag", "label": "Only on products tagged", "info": "On product pages, hides this section unless the product has this tag, for example Skincare. Leave empty to always show it." },
     { "type": "select", "id": "style", "label": "Look", "default": "wide", "options": [{ "value": "wide", "label": "Wide slides, centred" }, { "value": "cards", "label": "Portrait cards" }] },
     { "type": "select", "id": "eyebrow_icon", "label": "Eyebrow icon", "default": "sparkle", "options": [{ "value": "none", "label": "None" }, { "value": "check", "label": "Tick" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "leaf", "label": "Leaf" }, { "value": "drop", "label": "Drop" }, { "value": "wave", "label": "Wave" }, { "value": "jar", "label": "Jar" }, { "value": "shield", "label": "Shield" }, { "value": "verified", "label": "Verified" }, { "value": "heart", "label": "Heart" }, { "value": "bolt", "label": "Bolt" }, { "value": "star", "label": "Star" }, { "value": "pin", "label": "Pin" }, { "value": "australia", "label": "Australia" }, { "value": "truck", "label": "Truck" }, { "value": "gift", "label": "Gift" }, { "value": "return", "label": "Return" }, { "value": "card", "label": "Card" }, { "value": "trophy", "label": "Trophy" }, { "value": "laurel", "label": "Laurel" }, { "value": "medal", "label": "Medal" }, { "value": "focus", "label": "Focus" }, { "value": "moon", "label": "Moon" }] },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Made fresh to order" },

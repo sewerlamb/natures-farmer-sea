@@ -7,7 +7,8 @@
           "type": "badge",
           "settings": {
             "text": "Save up to 20% • subscription only",
-            "placement": "media"
+            "placement": "media",
+            "subscription_only": true
           }
         },
         "title": {
@@ -35,8 +36,8 @@
         "sibling": {
           "type": "sibling_picker",
           "settings": {
-            "label": "Choose your gel",
-            "save_property": true,
+            "label": "Explore the skincare range",
+            "save_property": false,
             "style": "dropdown"
           }
         },
@@ -49,30 +50,6 @@
         "advisory": {
           "type": "advisory",
           "settings": {}
-        },
-        "i1": {
-          "type": "icon_text",
-          "settings": {
-            "icon": "jar",
-            "text": "<p>Your gel is made fresh to order.</p>",
-            "style": "panel"
-          }
-        },
-        "i2": {
-          "type": "icon_text",
-          "settings": {
-            "icon": "australia",
-            "text": "<p>Hand-crafted daily in Burleigh Heads.</p>",
-            "style": "panel"
-          }
-        },
-        "i3": {
-          "type": "icon_text",
-          "settings": {
-            "icon": "pin",
-            "text": "<p>Pickup available at Natures Farmer Sea Warehouse. Usually ready in 24 hours.</p>",
-            "style": "panel"
-          }
         },
         "desc": {
           "type": "description",
@@ -97,7 +74,7 @@
         "a3": {
           "type": "accordion",
           "settings": {
-            "heading": "How to Enjoy",
+            "heading": "How to use",
             "content": "<p>{{ product.metafields.custom.how_to_enjoy | metafield_tag }}</p>"
           }
         },
@@ -111,7 +88,7 @@
           "type": "shipping",
           "settings": {
             "icon": "truck",
-            "title": "Made fresh, shipped Monday to Thursday",
+            "title": "Shipping and delivery",
             "link_label": "Delivery information",
             "link": "/policies/shipping-policy"
           }
@@ -128,6 +105,14 @@
             "heading": "Pair it with",
             "limit": 1
           }
+        },
+        "origin": {
+          "type": "icon_text",
+          "settings": {
+            "icon": "australia",
+            "text": "<p>Australian owned.</p>",
+            "style": "panel"
+          }
         }
       },
       "block_order": [
@@ -141,9 +126,7 @@
         "sibling",
         "buy",
         "advisory",
-        "i1",
-        "i2",
-        "i3",
+        "origin",
         "delivery",
         "details_heading",
         "desc",
@@ -154,81 +137,6 @@
       ],
       "settings": {
         "gallery_layout": "stack"
-      }
-    },
-    "taste": {
-      "type": "multicolumn",
-      "blocks": {
-        "c1": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/Difference-Icons-01.webp",
-            "title": "",
-            "text": ""
-          }
-        },
-        "c2": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/Difference-Icons-02.webp",
-            "title": "",
-            "text": ""
-          }
-        },
-        "c3": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/Difference-Icons-04.webp",
-            "title": "",
-            "text": ""
-          }
-        }
-      },
-      "block_order": [
-        "c1",
-        "c2",
-        "c3"
-      ],
-      "settings": {
-        "heading": "",
-        "text": "All of our gels have zero ocean flavour. From citrus to a unique floral blend, there are subtle hints of the all-natural superfood ingredients within our gels.",
-        "image_style": "photo",
-        "scheme": "salt"
-      }
-    },
-    "videos": {
-      "type": "video-reviews",
-      "blocks": {
-        "v1": {
-          "type": "story",
-          "settings": {
-            "video_id": "Ae6-CdwocmI"
-          }
-        },
-        "v2": {
-          "type": "story",
-          "settings": {
-            "video_id": "-d_mtQCthgU"
-          }
-        },
-        "v3": {
-          "type": "story",
-          "settings": {
-            "video_id": "t_OZUEG7IkE"
-          }
-        }
-      },
-      "block_order": [
-        "v1",
-        "v2",
-        "v3"
-      ],
-      "settings": {
-        "use_product_videos": true,
-        "card_style": "plain",
-        "header_align": "center",
-        "eyebrow_icon": "verified",
-        "eyebrow": "Loved by our community"
       }
     },
     "about": {
@@ -280,29 +188,36 @@
         "q1": {
           "type": "question",
           "settings": {
-            "question": "How do I use it?",
-            "answer": "<p>We recommend 2 tablespoons per day for best results. You can have your Sea Moss gel straight off the spoon, mix it in smoothies, dips, salads, ice blocks! Anything; get creative and tag us on social media @naturesfarmersea! We will reshare your stories! 🙌🏼</p>"
+            "question": "What order do I use the range in?",
+            "answer": "<p>Morning and evening, cleanse with Ocean Fresh, hydrate with Ocean Glow and finish with Ocean Embrace. Once or twice a week, use Ocean Me Time after cleansing, then follow with serum and moisturiser.</p>"
           }
         },
         "q2": {
           "type": "question",
           "settings": {
-            "question": "What if I forget a day?",
-            "answer": "<p>This happens to the best of us! Simply resume your regular daily intake the next day. Consistency over time is key to experiencing the full benefits.</p>"
+            "question": "Should I patch test first?",
+            "answer": "<p>Yes. Patch test on your inner forearm before first use. The range is for external use only, so avoid contact with your eyes, and stop using it if irritation occurs.</p>"
           }
         },
         "q3": {
           "type": "question",
           "settings": {
-            "question": "Does it taste like Sea Moss?",
-            "answer": "<p>All of our gels have zero ocean flavour. From citrus to a unique floral blend, there are subtle hints of the all-natural botanicals within our gels. We can't wait to hear how you enjoy your chosen flavour!</p>"
+            "question": "How should I store it?",
+            "answer": "<p>Store it below 30°C and keep it out of reach of children.</p>"
           }
         },
         "q4": {
           "type": "question",
           "settings": {
-            "question": "When will my order be shipped?",
-            "answer": "<p>Our Sea Moss Gels are made fresh to order and shipped Monday-Thursday, which means your order could be with our kitchen team and in production within minutes! You will receive shipping confirmation via email along with your tracking details once it is on its way. Orders placed from Thursday morning won't be shipped until the following Monday to avoid them sitting idle in transit over the weekend.</p>"
+            "question": "What's in the skincare bundle?",
+            "answer": "<p>All four full-size products: Ocean Fresh cleanser (160 mL), Ocean Glow serum (60 mL), Ocean Embrace moisturiser (60 g) and Ocean Me Time gel mask (120 g). <a href=\"/products/skin-care-bundle\">See the bundle</a>.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "How do I track my order?",
+            "answer": "<p>You will receive shipping confirmation by email, along with your tracking details, once your order is on its way.</p>"
           }
         }
       },
@@ -310,7 +225,8 @@
         "q1",
         "q2",
         "q3",
-        "q4"
+        "q4",
+        "q5"
       ],
       "settings": {
         "heading": "Frequently asked <em>questions</em>",
@@ -319,7 +235,8 @@
         "use_product_faqs": true,
         "layout": "cards",
         "scheme": "sand",
-        "open_first": true
+        "open_first": true,
+        "product_tag": "Skincare"
       }
     },
     "reviews": {
@@ -345,8 +262,8 @@
           "type": "column",
           "settings": {
             "icon": "truck",
-            "title": "Shipped <em>Monday to Thursday</em>",
-            "text": "<p>Made fresh to order and sent early in the week, so it never sits idle over the weekend.</p>",
+            "title": "<em>Tracked</em> delivery",
+            "text": "<p>We'll email your tracking details once your order is on its way.</p>",
             "link_label": "Delivery information",
             "link": "/policies/shipping-policy"
           }
@@ -364,11 +281,11 @@
         "r3": {
           "type": "column",
           "settings": {
-            "icon": "return",
-            "title": "Subscribe and <em>save</em>",
-            "text": "<p>Save 10% from your first order, 15% after your second and 20% after your fifth.</p>",
-            "link_label": "How it works",
-            "link": "shopify://pages/subscription"
+            "icon": "leaf",
+            "title": "<em>Compostable</em> mailers",
+            "text": "<p>Australian-made recyclable boxes and home-compostable mailers.</p>",
+            "link_label": "Sustainability",
+            "link": "shopify://pages/sustainability"
           }
         }
       },
@@ -391,43 +308,29 @@
         "t1": {
           "type": "item",
           "settings": {
-            "icon": "sparkle",
-            "text": "Made fresh to order"
+            "icon": "wave",
+            "text": "Made with sea moss"
           }
         },
         "t2": {
           "type": "item",
           "settings": {
-            "icon": "pin",
-            "text": "Hand-crafted in Burleigh Heads"
+            "icon": "australia",
+            "text": "Australian owned"
           }
         },
         "t3": {
-          "type": "item",
-          "settings": {
-            "icon": "wave",
-            "text": "Zero ocean taste"
-          }
-        },
-        "t4": {
-          "type": "item",
-          "settings": {
-            "icon": "shield",
-            "text": "Lab tested"
-          }
-        },
-        "t5": {
           "type": "item",
           "settings": {
             "icon": "laurel",
             "text": "5x award winning"
           }
         },
-        "t6": {
+        "t4": {
           "type": "item",
           "settings": {
-            "icon": "jar",
-            "text": "Recyclable glass jars"
+            "icon": "heart",
+            "text": "Loved by 250,000+ Australians"
           }
         }
       },
@@ -435,119 +338,11 @@
         "t1",
         "t2",
         "t3",
-        "t4",
-        "t5",
-        "t6"
+        "t4"
       ],
       "settings": {
         "scheme": "deep",
         "duration": 40
-      }
-    },
-    "pdp_wide": {
-      "type": "media-carousel",
-      "blocks": {
-        "w1": {
-          "type": "slide",
-          "settings": {
-            "design_image": "range-gels.jpg",
-            "alt": "A spoonful of sea moss gel",
-            "heading": "Made <em>fresh</em> to order",
-            "text": "Your gel is made fresh to order and hand-crafted daily in Burleigh Heads."
-          }
-        },
-        "w2": {
-          "type": "slide",
-          "settings": {
-            "design_image": "v7-hero-jars-rock.webp",
-            "alt": "Sea moss gel jars on a rock by the beach",
-            "heading": "<em>Zero</em> ocean taste",
-            "text": "From citrus to a unique floral blend, every gel carries subtle hints of all-natural botanicals and no ocean flavour."
-          }
-        },
-        "w3": {
-          "type": "slide",
-          "settings": {
-            "design_image": "v7-raw-sea-moss-sand.webp",
-            "alt": "Raw sea moss on the sand",
-            "heading": "<em>Ocean-harvested</em> sea moss",
-            "text": "From the pristine waters of St Lucia in the Caribbean, carefully washed and sun-dried before it becomes gel."
-          }
-        },
-        "w4": {
-          "type": "slide",
-          "settings": {
-            "design_image": "help-taster-pack.jpg",
-            "alt": "Three sea moss gel jars",
-            "heading": "Shipped <em>Monday to Thursday</em>",
-            "text": "So your jar never sits idle in transit over the weekend."
-          }
-        }
-      },
-      "block_order": [
-        "w1",
-        "w2",
-        "w3",
-        "w4"
-      ],
-      "settings": {
-        "style": "wide",
-        "eyebrow_icon": "sparkle",
-        "eyebrow": "Thoughtfully made",
-        "heading": "Every <em>spoonful</em> counts",
-        "text": "Real ingredients, made fresh to order and sent out the same week.",
-        "start": 2,
-        "scheme": "salt"
-      }
-    },
-    "pdp_showcase": {
-      "type": "feature-showcase",
-      "blocks": {
-        "f1": {
-          "type": "feature",
-          "settings": {
-            "icon": "leaf",
-            "title": "Ocean-harvested",
-            "text": "Sea moss from the pristine waters of St Lucia in the Caribbean."
-          }
-        },
-        "f2": {
-          "type": "feature",
-          "settings": {
-            "icon": "drop",
-            "title": "Alkaline filtered water",
-            "text": "Blended with alkaline filtered water for a smooth, gel-like texture."
-          }
-        },
-        "f3": {
-          "type": "feature",
-          "settings": {
-            "icon": "wave",
-            "title": "Zero ocean taste",
-            "text": "Subtle hints of all-natural botanicals, never a taste of the sea."
-          }
-        },
-        "f4": {
-          "type": "feature",
-          "settings": {
-            "icon": "shield",
-            "title": "Lab tested",
-            "text": "Tested for bacteria and heavy metals, with the reports online."
-          }
-        }
-      },
-      "block_order": [
-        "f1",
-        "f2",
-        "f3",
-        "f4"
-      ],
-      "settings": {
-        "heading": "<em>Made</em> down to the detail",
-        "text": "What goes into every jar, and what stays out of it.",
-        "use_product_jar": true,
-        "design_image": "v7-jar-og.webp",
-        "scheme": "sand"
       }
     },
     "pdp_cards": {
@@ -556,48 +351,41 @@
         "c1": {
           "type": "slide",
           "settings": {
-            "design_image": "v7-way-off-the-spoon.webp",
-            "alt": "Sea moss gel on a spoon",
-            "heading": "Straight off the <em>spoon</em>",
-            "text": "The quickest way: two tablespoons, any time of day."
+            "image": "shopify://shop_images/Facial_Cleanser_2.webp",
+            "heading": "<em>Cleanse</em> with Ocean Fresh",
+            "text": "Massage onto wet skin, then rinse and pat dry.",
+            "link_label": "Facial cleanser",
+            "link": "shopify://products/sea-moss-hydrating-cleanser"
           }
         },
         "c2": {
           "type": "slide",
           "settings": {
-            "design_image": "v7-way-smoothie.webp",
-            "alt": "Sea moss gel in a smoothie",
-            "heading": "Blended into <em>smoothies</em>",
-            "text": "Stir a spoonful through your morning blend."
+            "image": "shopify://shop_images/Facial_Serum_3.webp",
+            "heading": "<em>Hydrate</em> with Ocean Glow",
+            "text": "Pat 3–4 drops into your face and neck.",
+            "link_label": "Facial serum",
+            "link": "shopify://products/sea-moss-facial-serum"
           }
         },
         "c3": {
           "type": "slide",
           "settings": {
-            "design_image": "v7-way-water.webp",
-            "alt": "Sea moss gel in a glass of water",
-            "heading": "Stirred into <em>water</em>",
-            "text": "Mix it through a glass of water or juice."
+            "image": "shopify://shop_images/Daily_Moisturiser_2.webp",
+            "heading": "<em>Finish</em> with Ocean Embrace",
+            "text": "Smooth on a pea-sized amount after serum.",
+            "link_label": "Daily moisturiser",
+            "link": "shopify://products/sea-moss-face-gel-moisturizer"
           }
         },
         "c4": {
           "type": "slide",
           "settings": {
-            "design_image": "v7-recipe-crumble.webp",
-            "alt": "Apple crumble made with sea moss gel",
-            "heading": "Baked into <em>breakfast</em>",
-            "text": "Try it in our apple crumble breakfast.",
-            "link_label": "Recipes",
-            "link": "shopify://blogs/recipes"
-          }
-        },
-        "c5": {
-          "type": "slide",
-          "settings": {
-            "design_image": "v7-recipe-roll-ups.webp",
-            "alt": "Fruit roll-ups made with sea moss gel",
-            "heading": "Made into <em>snacks</em>",
-            "text": "Dips, ice blocks, roll-ups: get creative and tag @naturesfarmersea."
+            "image": "shopify://shop_images/Gel_Mask_Pool.webp",
+            "heading": "<em>Mask</em> with Ocean Me Time",
+            "text": "Once or twice a week, 10–15 minutes after cleansing, then rinse.",
+            "link_label": "Gel mask",
+            "link": "shopify://products/sea-moss-gel-mask"
           }
         }
       },
@@ -605,96 +393,24 @@
         "c1",
         "c2",
         "c3",
-        "c4",
-        "c5"
+        "c4"
       ],
       "settings": {
+        "product_tag": "Skincare",
         "style": "cards",
-        "eyebrow_icon": "heart",
-        "eyebrow": "Made for every day",
+        "eyebrow_icon": "drop",
+        "eyebrow": "Morning and evening",
         "heading": "<em>Built for</em> your routine",
-        "text": "We recommend two tablespoons a day. Here's how people enjoy theirs.",
+        "text": "Four everyday essentials, and how to use them together.",
         "scheme": "salt"
-      }
-    },
-    "pdp_bento": {
-      "type": "bento-grid",
-      "blocks": {
-        "b1": {
-          "type": "tile",
-          "settings": {
-            "design_image": "v7-four-jars.png",
-            "image_style": "cutout",
-            "heading": "Lab <em>tested</em>",
-            "text": "Tested for bacteria and heavy metals. See the reports.",
-            "link": "shopify://pages/lab-reports"
-          }
-        },
-        "b2": {
-          "type": "tile",
-          "settings": {
-            "design_image": "v7-raw-sea-moss-cluster.png",
-            "image_style": "cutout",
-            "heading": "Trace <em>minerals</em>",
-            "text": "Independent lab testing confirms a diverse range of trace minerals, including iodine."
-          }
-        },
-        "b3": {
-          "type": "tile",
-          "settings": {
-            "design_image": "v7-empty-glass-jar.png",
-            "image_style": "cutout",
-            "heading": "<em>Recyclable</em> glass jars",
-            "text": "Every gel comes in a 100% recyclable glass jar, ready to reuse."
-          }
-        },
-        "b4": {
-          "type": "tile",
-          "settings": {
-            "design_image": "v7-kraft-mailer.png",
-            "image_style": "cutout",
-            "heading": "<em>Compostable</em> mailers",
-            "text": "Australian-made recyclable boxes and home-compostable mailers.",
-            "link": "shopify://pages/sustainability"
-          }
-        },
-        "b5": {
-          "type": "tile",
-          "settings": {
-            "design_image": "v7-gel-lime.png",
-            "image_style": "cutout",
-            "heading": "<em>Nothing</em> artificial",
-            "text": "No fillers and nothing artificial, just the good stuff."
-          }
-        }
-      },
-      "block_order": [
-        "b1",
-        "b2",
-        "b3",
-        "b4",
-        "b5"
-      ],
-      "settings": {
-        "badge_icon": "laurel",
-        "badge_strong": "5x",
-        "badge_text": "award winning",
-        "heading": "<em>Small jars,</em> high standards",
-        "text": "People's Choice winner at the Naturally Good Awards 2024.",
-        "scheme": "sand"
       }
     }
   },
   "order": [
     "main",
     "pdp_ticker",
-    "pdp_wide",
-    "pdp_showcase",
     "pdp_cards",
-    "taste",
     "about",
-    "pdp_bento",
-    "videos",
     "reviews",
     "faq",
     "more",

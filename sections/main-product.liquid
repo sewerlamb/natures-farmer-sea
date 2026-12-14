@@ -32,6 +32,7 @@
             <span class="pdp__tag pdp__tag--dark">{{ 'products.product.sold_out' | t }}</span>
           {%- endif -%}
           {%- for block in section.blocks -%}
+            {%- if block.type == 'badge' and block.settings.subscription_only and product.selling_plan_groups.size == 0 -%}{%- continue -%}{%- endif -%}
             {%- if block.type == 'badge' and block.settings.placement == 'media' and block.settings.text != blank -%}
               <span class="pdp__tag" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</span>
             {%- endif -%}
@@ -106,7 +107,9 @@
           {%- endif -%}
           {%- case block.type -%}
             {%- when 'badge' -%}
-              {%- if block.settings.placement != 'media' and block.settings.text != blank -%}
+              {%- assign badge_allowed = true -%}
+              {%- if block.settings.subscription_only and product.selling_plan_groups.size == 0 -%}{%- assign badge_allowed = false -%}{%- endif -%}
+              {%- if badge_allowed and block.settings.placement != 'media' and block.settings.text != blank -%}
                 <div class="pdp__b{{ top }}" {{ block.shopify_attributes }}><p class="pill pill--accent">{{ block.settings.text | escape }}</p></div>
               {%- endif -%}
 
@@ -615,7 +618,8 @@
     { "type": "@app" },
     { "type": "badge", "name": "Badge", "settings": [
       { "type": "text", "id": "text", "label": "Text", "default": "Bestseller" },
-      { "type": "select", "id": "placement", "label": "Placement", "default": "media", "options": [{ "value": "media", "label": "On the first image" }, { "value": "info", "label": "In the buy column, where the block sits" }] }
+      { "type": "select", "id": "placement", "label": "Placement", "default": "media", "options": [{ "value": "media", "label": "On the first image" }, { "value": "info", "label": "In the buy column, where the block sits" }] },
+      { "type": "checkbox", "id": "subscription_only", "label": "Only on products with a subscription", "default": false }
     ] },
     { "type": "title", "name": "Title", "limit": 1, "settings": [{ "type": "checkbox", "id": "show_range", "label": "Show the range name above the title", "default": true }] },
     { "type": "rating", "name": "Star rating", "limit": 1, "settings": [
