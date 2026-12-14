@@ -7,7 +7,7 @@
     "wholesale": {
       "type": "wholesale-order-grid",
       "settings": {
-        "collection": "all-products"
+        "collection": "all"
       }
     }
   },
