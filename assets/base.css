@@ -511,8 +511,9 @@ a.announcement-bar__link:focus-visible .announcement-bar__text { background-size
   .mega:has(.mega-tabs) { container-type: inline-size; }
   .mega-tabs { isolation: isolate; }
   .mega-tabs::before { content: ''; grid-column: 1 / span 3; grid-row: 1 / -1; z-index: -1; margin: calc(var(--space-6) * -1) calc(var(--space-5) / -2) calc(var(--space-6) * -1) -100vw; background: var(--color-surface-warm); border-right: 1px solid rgb(0 0 0 / 8%); }
-  /* While switching tabs (see prepareTabTransition in global.js) the panes clip to their gliding height */
-  .mega-tabs__panes[data-animating] { overflow: clip; }
+  /* While switching tabs (see prepareTabTransition in global.js) the panes clip to their gliding height.
+     Only top and bottom: the collections carousel runs past the sides, to the sheet's edge. */
+  .mega-tabs__panes[data-animating] { overflow-x: visible; overflow-y: clip; }
 
 }
 @media (prefers-reduced-motion: reduce) {
