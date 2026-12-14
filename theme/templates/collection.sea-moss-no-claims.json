@@ -1,10 +1,26 @@
 {
   "sections": {
-    "image_with_text_hDMhBd_0": {
-      "type": "video",
+    "banner": {
+      "type": "main-collection-banner",
+      "blocks": {
+        "gels": {
+          "type": "wide_photo",
+          "settings": {
+            "collection": "sea-moss-gels",
+            "design_photo": "sea-moss-gels-banner-beach.jpg",
+            "design_alt": "Five jars of sea moss gel on a sandstone rock beside the beach",
+            "text_color": "navy"
+          }
+        }
+      },
+      "block_order": [
+        "gels"
+      ],
       "settings": {
-        "video_url": "https://youtu.be/OL7DvAaXstM",
-        "description": "Video"
+        "show_image": true,
+        "height": "medium",
+        "show_description": false,
+        "show_all_card": false
       }
     },
     "image_with_text_hDMhBd_1": {
@@ -14,7 +30,7 @@
           "type": "heading",
           "settings": {
             "heading": "Discover Our Award Winning Sea Moss Gels",
-            "as_h1": true
+            "as_h1": false
           }
         },
         "heading_aNVwQT_text": {
@@ -77,7 +93,7 @@
     }
   },
   "order": [
-    "image_with_text_hDMhBd_0",
+    "banner",
     "image_with_text_hDMhBd_1",
     "collection_cards",
     "product_grid"
