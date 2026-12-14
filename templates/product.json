@@ -377,7 +377,8 @@
         "c1": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Facial_Cleanser_2.webp",
+            "design_image": "routine-ocean-fresh.webp",
+            "alt": "Woman washing her face with Ocean Fresh sea moss facial cleanser, the bottle beside her",
             "heading": "<em>Cleanse</em> with Ocean Fresh",
             "text": "Massage onto wet skin, then rinse and pat dry.",
             "link_label": "Facial cleanser",
@@ -387,7 +388,8 @@
         "c2": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Facial_Serum_3.webp",
+            "design_image": "routine-ocean-glow.webp",
+            "alt": "Woman applying Ocean Glow sea moss facial serum to her cheek with the dropper",
             "heading": "<em>Hydrate</em> with Ocean Glow",
             "text": "Pat 3–4 drops into your face and neck.",
             "link_label": "Facial serum",
@@ -397,7 +399,8 @@
         "c3": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Daily_Moisturiser_2.webp",
+            "design_image": "routine-ocean-embrace.webp",
+            "alt": "Woman smoothing Ocean Embrace sea moss daily moisturiser onto her cheek, holding the open jar",
             "heading": "<em>Finish</em> with Ocean Embrace",
             "text": "Smooth on a pea-sized amount after serum.",
             "link_label": "Daily moisturiser",
@@ -407,7 +410,8 @@
         "c4": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Gel_Mask_Pool.webp",
+            "design_image": "routine-ocean-me-time.webp",
+            "alt": "Woman relaxing with Ocean Me Time sea moss gel mask on her face, the open jar in front of her",
             "heading": "<em>Mask</em> with Ocean Me Time",
             "text": "Once or twice a week, 10–15 minutes after cleansing, then rinse.",
             "link_label": "Gel mask",
