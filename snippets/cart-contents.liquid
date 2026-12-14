@@ -55,35 +55,35 @@
                 </p>
               {%- endif -%}
             {%- endfor -%}
-            <div class="cart-line__controls">
-              <quantity-input class="quantity">
-                <button type="button" class="quantity__button" data-step="-1" aria-label="{{ 'cart.remove_one' | t: title: item.product.title | escape }}">
-                  {% render 'icon', icon: 'minus' %}
-                </button>
-                <input
-                  class="quantity__input"
-                  type="number"
-                  name="updates[]"
-                  value="{{ item.quantity }}"
-                  min="0"
-                  inputmode="numeric"
-                  data-line-quantity="{{ forloop.index }}"
-                  aria-label="{{ 'cart.quantity_for' | t: title: item.product.title | escape }}"
-                >
-                <button type="button" class="quantity__button" data-step="1" aria-label="{{ 'cart.add_one' | t: title: item.product.title | escape }}">
-                  {% render 'icon', icon: 'plus' %}
-                </button>
-              </quantity-input>
-              <button type="button" class="text-link cart-line__remove" data-line-remove="{{ forloop.index }}">
-                {{ 'cart.remove' | t }}<span class="visually-hidden"> {{ item.product.title | escape }}</span>
-              </button>
-            </div>
           </div>
           <div class="cart-line__price">
             {%- if item.original_line_price != item.final_line_price -%}
               <s class="price__compare">{{ item.original_line_price | money }}</s>
             {%- endif -%}
             <span>{{ item.final_line_price | money }}</span>
+          </div>
+          <div class="cart-line__controls">
+            <quantity-input class="quantity">
+              <button type="button" class="quantity__button" data-step="-1" aria-label="{{ 'cart.remove_one' | t: title: item.product.title | escape }}">
+                {% render 'icon', icon: 'minus' %}
+              </button>
+              <input
+                class="quantity__input"
+                type="number"
+                name="updates[]"
+                value="{{ item.quantity }}"
+                min="0"
+                inputmode="numeric"
+                data-line-quantity="{{ forloop.index }}"
+                aria-label="{{ 'cart.quantity_for' | t: title: item.product.title | escape }}"
+              >
+              <button type="button" class="quantity__button" data-step="1" aria-label="{{ 'cart.add_one' | t: title: item.product.title | escape }}">
+                {% render 'icon', icon: 'plus' %}
+              </button>
+            </quantity-input>
+            <button type="button" class="text-link cart-line__remove" data-line-remove="{{ forloop.index }}">
+              {{ 'cart.remove' | t }}<span class="visually-hidden"> {{ item.product.title | escape }}</span>
+            </button>
           </div>
         </li>
       {%- endfor -%}

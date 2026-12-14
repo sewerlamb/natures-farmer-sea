@@ -724,7 +724,7 @@ html.menu-drawer-open { overflow: hidden; }
 /* Quick view drawer, after Highseller: a rounded white panel floating 16px inside the right edge (full screen on
    phones), with a ringed close button over a hairline. It glides in from the right and back out when it closes.
    Below: an image carousel on the product's tile colour, then rating, name, price, short description, stock, option
-   dropdowns, the full details link, and quantity beside add to cart. The carousel arrows are the card's, in the
+   dropdowns and the full details link. Quantity and add to cart stay pinned along the bottom. The carousel arrows are the card's, in the
    deep colour and always showing. */
 .quick-view { --qv-inset: 0px; --qv-line: rgb(11 55 75 / 22%); --qv-ease: cubic-bezier(0.165, 0.84, 0.44, 1); width: 100%; overflow: hidden; }
 @media (min-width: 576px) {
@@ -747,8 +747,11 @@ html.menu-drawer-open { overflow: hidden; }
 .quick-view__close-ring circle { stroke: currentColor; stroke-width: 1; stroke-dasharray: 100 110; stroke-dashoffset: 104; transition: stroke-dashoffset 500ms cubic-bezier(0.65, 0, 0.35, 1); }
 @media (hover: hover) { .quick-view__close:hover .quick-view__close-ring circle { stroke-dashoffset: 0; } }
 .quick-view__content { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
-.quick-view__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 24px 24px max(24px, env(safe-area-inset-bottom)); }
-.quick-view__gallery { position: relative; display: block; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--tile, var(--color-surface-cool)); }
+.quick-view__body { display: flex; flex-direction: column; min-height: 100%; padding: 24px 24px 0; }
+/* The wrappers step aside so everything down to the buy row is laid out by the body itself: that lets the row stick
+   to the bottom while the rest scrolls, and sit at the very bottom when the content is short. */
+.quick-view :is(.quick-view__info, .quick-view__product, .quick-view__form, .product-form, .product-form__form) { display: contents; }
+.quick-view__gallery { flex: none; margin-bottom: 32px; position: relative; display: block; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--tile, var(--color-surface-cool)); }
 .quick-view__window { position: absolute; inset: 0; overflow: hidden; }
 .quick-view__slide { flex: 0 0 100%; display: flex; align-items: center; justify-content: center; min-width: 0; height: 100%; }
 .quick-view__packshot { width: auto; max-width: 46%; height: 58%; object-fit: contain; }
@@ -760,10 +763,8 @@ html.menu-drawer-open { overflow: hidden; }
 .quick-view .card-product__arrow { transform: none; background: var(--color-surface-inverse); color: var(--color-text-inverse); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .quick-view .card-product__arrow::after { inset: -10px; }
 .quick-view .card-product__arrow:hover { background: var(--color-action-hover); }
-.quick-view__info { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
-.quick-view__rating { justify-self: start; min-height: 16px; margin-bottom: 20px; line-height: 16px; }
+.quick-view__rating { align-self: flex-start; min-height: 16px; margin-bottom: 20px; line-height: 16px; }
 .quick-view__title { margin: 0 0 16px; font-size: 22px; line-height: 1.2; letter-spacing: -0.2px; }
-.quick-view__product { display: grid; grid-template-columns: minmax(0, 1fr); }
 .quick-view__price { font-size: 15px; font-weight: 500; line-height: 1.3; }
 .quick-view__price .price__compare { font-size: 1em; }
 .quick-view__description { margin: 16px 0 0; color: var(--color-text-secondary); font-size: 14px; line-height: 1.5; }
@@ -772,20 +773,21 @@ html.menu-drawer-open { overflow: hidden; }
 .quick-view__stock-line .icon { flex: none; width: 22px; height: 22px; margin-left: -2px; }
 .quick-view__stock-line--out, .quick-view__stock-line--low { color: var(--color-error); }
 .quick-view__stock-dot { width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--color-error); box-shadow: 0 0 0 4px rgb(185 71 57 / 15%); margin-inline: 5px; }
-.quick-view__form { margin-top: 32px; }
-.quick-view .product-form__form { gap: 32px; }
-.quick-view .form__error { margin-top: -20px; }
+.quick-view .variant-picker { margin-top: 32px; }
 .quick-view .pdp-select__input { border-color: var(--qv-line); border-radius: 12px; font-size: 14px; font-weight: 500; }
 .quick-view .pdp-select__input:hover { border-color: var(--color-text); }
 /* The name rolls and the arrow turns from up-right to straight ahead on hover */
-.quick-view__details { position: relative; justify-self: start; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; line-height: 1.3; text-decoration: none; }
+.quick-view__details { position: relative; align-self: flex-start; margin-top: 32px; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; line-height: 1.3; text-decoration: none; }
 .quick-view__details::after { content: ''; position: absolute; inset: -13px 0; }
 .quick-view__details .icon { width: 16px; height: 16px; transform: rotate(-45deg); transition: transform 300ms var(--qv-ease); }
 @media (hover: hover) {
   .quick-view__details:hover .icon { transform: none; }
   .quick-view__details:hover .roll__glyph { transform: translateY(calc(var(--roll) * -1)); }
 }
-.quick-view .product-form__buy { flex-wrap: nowrap; gap: 16px; }
+/* order puts the notes above the pinned row, and an add to cart error directly on top of it */
+.quick-view .product-form__buy { order: 2; position: sticky; bottom: 0; z-index: 2; flex-wrap: nowrap; gap: 16px; margin: auto -24px 0; padding: 16px 24px max(16px, env(safe-area-inset-bottom)); border-top: 1px solid var(--qv-line); background: var(--color-surface); }
+.quick-view .form__error { order: 1; position: sticky; bottom: calc(65px + max(16px, env(safe-area-inset-bottom))); z-index: 2; margin: 0 -24px; padding: 12px 24px; background: var(--color-surface); }
+.quick-view__body::after { content: ''; order: 0; flex: none; height: 24px; }
 .quick-view .product-form__buy .quantity { flex: none; justify-content: space-between; width: 130px; min-height: 48px; border-color: var(--qv-line); }
 .quick-view .product-form__buy .quantity__button { height: 46px; }
 .quick-view .product-form__buy .button { min-height: 48px; }
@@ -802,13 +804,15 @@ html.menu-drawer-open { overflow: hidden; }
 .cart.is-loading .cart__content { opacity: 0.5; pointer-events: none; }
 .cart__scroll { flex: 1; overflow-y: auto; padding: var(--space-4) var(--space-5); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-content: start; }
 .cart__empty { padding: var(--space-7) var(--space-5); display: grid; gap: var(--space-5); justify-items: start; }
-.cart__lines { display: grid; gap: var(--space-5); }
-.cart-line { display: grid; grid-template-columns: 80px 1fr auto; gap: var(--space-3); }
+/* Quantity and Remove take their own row under the title and price, so a narrow phone never pushes the price off the edge */
+.cart__lines { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+.cart-line { display: grid; grid-template-columns: 80px minmax(0, 1fr) auto; grid-template-rows: auto 1fr; gap: var(--space-2) var(--space-3); }
+.cart-line__media { grid-row: 1 / 3; }
 .cart-line__media img { width: 80px; height: 80px; object-fit: contain; border-radius: var(--radius-thumb); background: var(--color-surface-cool); }
 .cart-line__title { font-weight: 500; text-decoration: none; }
 .cart-line__meta { font-size: 14px; color: var(--color-text-secondary); margin: 2px 0 0; }
 .cart-line__discount { margin: 6px 0 0; }
-.cart-line__controls { display: flex; align-items: center; gap: var(--space-4); margin-top: var(--space-2); }
+.cart-line__controls { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; align-self: start; gap: 0 var(--space-4); }
 .cart-line__remove { font-size: 14px; font-weight: 400; text-decoration: underline; }
 .cart-line__price { text-align: right; display: grid; align-content: start; font-weight: 500; }
 .cart__nudge { background: var(--color-accent); color: var(--color-surface-inverse); padding: var(--space-3) var(--space-4); border-radius: var(--radius-panel); font-size: 14px; margin: 0; }
