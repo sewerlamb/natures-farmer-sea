@@ -30,13 +30,27 @@
     assign hide_section = true
   endif
 
+  # On product pages: only for the tagged products, and never on the product the button leads to
+  assign off_product = false
+  if product
+    if section.settings.product_tag != blank
+      unless product.tags contains section.settings.product_tag
+        assign off_product = true
+      endunless
+    endif
+    if section.settings.button_link contains product.url
+      assign off_product = true
+    endif
+  endif
+
   # The countdown as rendered on the server; the script corrects it on load, since pages are cached
   assign days = seconds_left | divided_by: 86400
   assign hours = seconds_left | modulo: 86400 | divided_by: 3600
   assign minutes = seconds_left | modulo: 3600 | divided_by: 60
   assign seconds = seconds_left | modulo: 60
 -%}
-{%- if hide_section and request.design_mode -%}
+{%- if off_product -%}
+{%- elsif hide_section and request.design_mode -%}
   <div class="page-width bundle-banner-note">
     <p>The bundle banner's countdown has ended, so the section is hidden on the store. Change the end date or the offer type to show it again.</p>
   </div>
@@ -229,6 +243,7 @@
   "name": "Bundle banner",
   "tag": "div",
   "settings": [
+    { "type": "text", "id": "product_tag", "label": "Only on products tagged", "info": "On product pages, hides this section unless the product has this tag, for example Skincare. It is always hidden on the product the button leads to. Leave empty to show it on every product." },
     {
       "type": "select", "id": "mode", "label": "Offer type", "default": "showcase",
       "options": [

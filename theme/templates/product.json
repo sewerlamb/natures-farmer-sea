@@ -26,6 +26,7 @@
         "bullets": {
           "type": "bullets",
           "settings": {
+            "use_card_benefits": true,
             "fallback": ""
           }
         },
@@ -54,7 +55,10 @@
         "desc": {
           "type": "description",
           "settings": {
-            "heading": "Description"
+            "heading": "Description",
+            "collapsible": true,
+            "open": true,
+            "split_headings": true
           }
         },
         "a1": {
@@ -113,6 +117,24 @@
             "text": "<p>Australian owned.</p>",
             "style": "panel"
           }
+        },
+        "made": {
+          "type": "icon_text",
+          "settings": {
+            "icon": "drop",
+            "text": "<p>Made with sea moss extract.</p>",
+            "style": "panel",
+            "product_tag": "Skincare"
+          }
+        },
+        "patch": {
+          "type": "icon_text",
+          "settings": {
+            "icon": "shield",
+            "text": "<p>Patch test before first use.</p>",
+            "style": "panel",
+            "product_tag": "Skincare"
+          }
         }
       },
       "block_order": [
@@ -126,6 +148,8 @@
         "sibling",
         "buy",
         "advisory",
+        "made",
+        "patch",
         "origin",
         "delivery",
         "details_heading",
@@ -169,7 +193,8 @@
       ],
       "settings": {
         "image": "shopify://shop_images/No-Claims-Web-Image06.webp",
-        "scheme": "cool"
+        "scheme": "cool",
+        "product_tag_hide": "Skincare"
       }
     },
     "more": {
@@ -179,7 +204,8 @@
         "heading": "You may also like",
         "button_label": "Shop all",
         "layout": "rail",
-        "limit": 8
+        "limit": 8,
+        "use_sibling_collection": true
       }
     },
     "faq": {
@@ -404,12 +430,82 @@
         "text": "Four everyday essentials, and how to use them together.",
         "scheme": "salt"
       }
+    },
+    "pdp_showcase": {
+      "type": "feature-showcase",
+      "blocks": {
+        "f1": {
+          "type": "feature",
+          "settings": {
+            "icon": "wave",
+            "title": "Sea moss extract",
+            "text": "In every formula in the range."
+          }
+        },
+        "f2": {
+          "type": "feature",
+          "settings": {
+            "icon": "leaf",
+            "title": "Aloe vera",
+            "text": "In the cleanser, serum, moisturiser and gel mask."
+          }
+        },
+        "f3": {
+          "type": "feature",
+          "settings": {
+            "icon": "shield",
+            "title": "Patch test first",
+            "text": "Try it on your inner forearm before first use."
+          }
+        },
+        "f4": {
+          "type": "feature",
+          "settings": {
+            "icon": "australia",
+            "title": "Australian owned",
+            "text": "Packed in Australia from imported ingredients."
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ],
+      "settings": {
+        "product_tag": "Skincare",
+        "heading": "<em>Made</em> down to the detail",
+        "text": "What goes into every bottle and jar.",
+        "use_product_jar": true,
+        "design_image": "menu-skin-care.jpg",
+        "scheme": "sand"
+      }
+    },
+    "skin_bundle": {
+      "type": "bundle-banner",
+      "settings": {
+        "product_tag": "Skincare",
+        "mode": "showcase",
+        "eyebrow": "The skincare bundle",
+        "heading": "Your whole routine, <em>from the sea</em>",
+        "text": "Cleanser, serum, moisturiser and gel mask, all made with sea moss. Four everyday essentials, morning to night, together in one bundle.",
+        "button_label": "Shop the bundle",
+        "button_link": "shopify://products/skin-care-bundle",
+        "design_image": "bundle-skincare-rockpool.webp",
+        "design_image_alt": "Ocean Fresh cleanser, Ocean Glow serum, Ocean Me Time gel mask and Ocean Embrace moisturiser on a wet rock beside a rock pool, with a folded towel",
+        "mobile_focus": 95,
+        "width": "full",
+        "text_colour": "light"
+      }
     }
   },
   "order": [
     "main",
     "pdp_ticker",
+    "pdp_showcase",
     "pdp_cards",
+    "skin_bundle",
     "about",
     "reviews",
     "faq",
