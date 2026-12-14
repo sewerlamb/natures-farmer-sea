@@ -31,7 +31,7 @@
     assign has_packshot = true
   endif
   assign media_offset = 0
-  if has_packshot
+  if has_packshot and product.media.size > 1
     assign media_offset = 1
   endif
 

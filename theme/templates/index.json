@@ -44,6 +44,7 @@
         "skin": {
           "type": "tile",
           "settings": {
+            "collection": "skin-care-range",
             "title": "Skincare",
             "button_label": "Shop skincare",
             "text": "A serum, cleanser, moisturiser and gel mask.",
@@ -234,66 +235,17 @@
     "skincare": {
       "type": "featured-collection",
       "settings": {
+        "collection": "skin-care-range",
+        "exclude": [
+          "skin-care-bundle"
+        ],
         "heading": "Sea moss, <em>for your skin</em>",
         "text": "Four everyday essentials. All natural and vegan.",
         "button_label": "Shop skincare",
         "layout": "grid",
         "limit": 4,
-        "scheme": "salt",
-        "button_link": "shopify://collections/all"
-      },
-      "blocks": {
-        "glow": {
-          "type": "coming_soon",
-          "settings": {
-            "name": "Ocean Glow",
-            "design_image": "skin-ocean-glow.webp",
-            "pill": "Serum",
-            "line": "Sea moss facial serum · 60 mL",
-            "benefit_1": "drop: Hydrates skin",
-            "benefit_2": "sparkle: Plumps skin"
-          }
-        },
-        "fresh": {
-          "type": "coming_soon",
-          "settings": {
-            "name": "Ocean Fresh",
-            "design_image": "skin-ocean-fresh.webp",
-            "pill": "Cleanser",
-            "line": "Sea moss hydrating facial cleanser · 160 mL",
-            "benefit_1": "leaf: Gently cleanses",
-            "benefit_2": "drop: Hydrates skin"
-          }
-        },
-        "embrace": {
-          "type": "coming_soon",
-          "settings": {
-            "name": "Ocean Embrace",
-            "design_image": "skin-ocean-embrace.webp",
-            "pill": "Moisturiser",
-            "line": "Sea moss daily moisturiser · 60 g",
-            "benefit_1": "drop: Hydrates skin",
-            "benefit_2": "sparkle: Softens skin"
-          }
-        },
-        "me_time": {
-          "type": "coming_soon",
-          "settings": {
-            "name": "Ocean Me Time",
-            "design_image": "skin-ocean-me-time.webp",
-            "pill": "Gel mask",
-            "line": "Sea moss gel mask · 120 g",
-            "benefit_1": "drop: Hydrates skin",
-            "benefit_2": "sparkle: Refreshes skin"
-          }
-        }
-      },
-      "block_order": [
-        "glow",
-        "fresh",
-        "embrace",
-        "me_time"
-      ]
+        "scheme": "salt"
+      }
     },
     "capsules": {
       "type": "featured-product",
@@ -831,7 +783,7 @@
         "heading": "Your whole routine, <em>from the sea</em>",
         "text": "Cleanser, serum, moisturiser and gel mask, all made with sea moss. Four everyday essentials, morning to night, together in one bundle.",
         "button_label": "Shop the bundle",
-        "button_link": "shopify://collections/all",
+        "button_link": "shopify://products/skin-care-bundle",
         "timed_eyebrow": "Limited-time offer",
         "timed_text": "All four sea moss essentials, together for less. Your full routine, morning to night, in one bundle, for a short time only.",
         "end_date": "2026-12-31",
