@@ -189,14 +189,14 @@
     .collection-nav__controls .slide-rail__arrow[disabled] { opacity: 0; pointer-events: none; }
   }
   /* The photo's corners are concentric with the card's: the card's radius less the gap between them. */
-  .collection-nav__card { --card-radius: 8px; --card-inset: 4px; position: relative; display: flex; align-items: center; gap: 32px; height: 100%; padding: var(--card-inset) 64px var(--card-inset) var(--card-inset); border-radius: var(--card-radius); background: var(--color-surface-warm); color: var(--color-text); text-decoration: none; }
+  .collection-nav__card { --card-radius: 8px; --card-inset: 4px; position: relative; display: flex; align-items: center; gap: var(--space-4); height: 100%; padding: var(--card-inset) 48px var(--card-inset) var(--card-inset); border-radius: var(--card-radius); background: var(--color-surface-warm); color: var(--color-text); text-decoration: none; }
   .collection-nav__media { flex: none; width: 64px; height: 64px; overflow: hidden; border-radius: calc(var(--card-radius) - var(--card-inset)); background: var(--color-surface); }
   .collection-nav__media img { width: 100%; height: 100%; object-fit: cover; }
   .collection-nav__title { flex: 1; min-width: 0; font-size: 15px; font-weight: 500; line-height: 1.3; }
   .collection-nav__count { margin-left: 2px; font-size: 10px; font-weight: 500; vertical-align: super; line-height: 0; }
   .collection-nav__soon { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--color-text-secondary); }
   /* The arrow sits in the middle of the card's right padding, so it takes no room of its own while hidden. */
-  .collection-nav__arrow { position: absolute; top: calc(50% - 8px); right: 24px; display: inline-flex; opacity: 0; transform: translateX(-8px); transition: opacity var(--dur-mid) var(--ease), transform var(--dur-mid) var(--ease); }
+  .collection-nav__arrow { position: absolute; top: calc(50% - 8px); right: 16px; display: inline-flex; opacity: 0; transform: translateX(-8px); transition: opacity var(--dur-mid) var(--ease), transform var(--dur-mid) var(--ease); }
   .collection-nav__arrow .icon { width: 16px; height: 16px; }
   @media (hover: hover) {
     .collection-nav__card:hover .collection-nav__arrow { opacity: 1; transform: none; }
