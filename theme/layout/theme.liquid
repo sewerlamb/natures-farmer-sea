@@ -82,8 +82,9 @@
     <quick-view-dialog>
       <dialog class="drawer quick-view" data-animated-close aria-labelledby="QuickViewTitle" aria-label="{{ 'products.product.quick_view' | t }}">
         <div class="quick-view__header">
-          <button type="button" class="icon-button quick-view__close" data-close aria-label="{{ 'accessibility.close' | t }}">
+          <button type="button" class="quick-view__close" data-close aria-label="{{ 'accessibility.close' | t }}">
             {% render 'icon', icon: 'close' %}
+            <svg class="quick-view__close-ring" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15.5" pathLength="100"/></svg>
           </button>
         </div>
         <div class="quick-view__content" data-content></div>

@@ -516,16 +516,6 @@
   .pdp__info > .pdp__buy + :is(.pdp__advisory, .pdp__text) { margin-top: var(--space-4); }
   .pdp__info > .pdp__pairs[hidden] { display: none; }
 
-  .pdp__rating { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 24px; font-size: 14px; text-decoration: none; }
-  .pdp__stars { position: relative; display: inline-flex; }
-  .pdp__stars-row { display: inline-flex; gap: 1px; }
-  .pdp__stars-row .icon { width: 16px; height: 16px; }
-  .pdp__stars > .pdp__stars-row:first-child { opacity: 0.22; }
-  .pdp__stars-fill { position: absolute; inset: 0; width: var(--rating); overflow: hidden; }
-  .pdp__stars-fill .icon { flex: none; }
-  .pdp__rating-score { font-weight: 500; }
-  .pdp__rating-count { position: relative; padding-left: 9px; }
-  .pdp__rating-count::before { content: ''; position: absolute; left: 0; top: 50%; width: 1px; height: 12px; transform: translateY(-50%); background: var(--color-border); }
   .pdp__rating:hover .pdp__rating-count { text-decoration: underline; text-underline-offset: 3px; }
   .pdp__range { margin-bottom: 6px; }
   .pdp__range a { text-decoration: none; }
@@ -548,14 +538,10 @@
   .pdp__stock-dot { width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--color-error); box-shadow: 0 0 0 4px rgb(185 71 57 / 15%); margin-inline: 5px; }
 
   /* Options: a labelled dropdown, as on Highseller. Pills remain as a block setting. */
-  .pdp__label, .pdp .variant-picker__group legend { display: block; margin: 0 0 8px; padding: 0; font-size: 14px; font-weight: 500; }
+  .pdp .variant-picker__group legend { display: block; margin: 0 0 8px; padding: 0; font-size: 14px; font-weight: 500; }
   .pdp__siblings { display: grid; grid-template-columns: minmax(0, 1fr); }
   .pdp__siblings .variant-picker__options { margin-top: 0; }
   .pdp__siblings .pill { text-decoration: none; }
-  .pdp-select { position: relative; }
-  .pdp-select__input { width: 100%; min-height: 48px; padding: 12px 44px 12px 16px; border: 1px solid rgb(11 55 75 / 22%); border-radius: var(--radius-thumb); background: var(--color-surface); color: var(--color-text); font: inherit; font-size: 15px; appearance: none; -webkit-appearance: none; cursor: pointer; transition: border-color var(--dur-fast) linear; }
-  .pdp-select__input:hover { border-color: var(--color-text); }
-  .pdp-select > .icon { position: absolute; right: 16px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); pointer-events: none; }
   .pdp .variant-picker { display: grid; gap: var(--space-4); margin-bottom: var(--space-5); }
   .pdp .variant-picker__group { border: 0; margin: 0; padding: 0; min-width: 0; }
 
