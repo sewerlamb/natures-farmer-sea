@@ -71,16 +71,19 @@ Audited: the unpublished theme "NFS 2026 rebuild (review)" (id 181966536897) on 
 - [ ] Brand name: footer copyright now reads "Nature's Farmer Sea" (15 Dec). Page titles still say "Natures": fix in Yoast and the store name. `Wes`
 - [x] Footer now lists the store policies (refund, privacy, terms, shipping) beside the copyright, 15 Dec
 - [ ] Footer still has no Contact link, ABN or business address. Add "Contact" (`/pages/contact-us`) to the Support menu in Shopify admin, and supply the ABN and address. `Wes`
-- [ ] 404 page is plain. Add a search box and best sellers. `Claude`
-- [ ] Phone: chat button covers the footer copyright and sits over product cards. Move it up or shrink it. `Claude`
-- [ ] Phone: product cards always show two gallery arrows and a quick-view eye over a small photo. Hide arrows on touch, keep swipe. `Claude`
-- [ ] Old-look pages still linked from the menus: About, Sustainability, About sea moss, Our ingredients, Our results. Bring headings, buttons and spacing into line with the new sections. `Claude`, one pass
+- [x] 404 page now has a search box and four best sellers, 15 Dec
+- [ ] Phone: chat button over the footer copyright. The footer already leaves room for it; the overlap seen in the audit looks caused by the preview bar. Re-check on a real phone after publishing. `Wes`
+- [ ] Phone: product cards show two gallery arrows and a quick-view icon. Left as built: the arrows are the only way to see a product's other photos on a phone, as the gallery has no swipe. Removing them would drop that. `Wes` decides
+- [x] Content pages pass, 15 Dec: photos beside text now alternate sides on About, Sustainability, About sea moss and Our ingredients; About's values read in sentence case; About's three raw YouTube embeds are now the Video reviews section
+- [ ] Our results still uses a raw grid of 18+ YouTube embeds. The Video reviews section holds 12, so converting means choosing which to keep. `Wes` decides
+- [ ] About sea moss ends with an old Google reviews widget and an uppercase "LEAVE A REVIEW" button. Keep, restyle or remove. `Wes` decides
 - [ ] Card tags are uneven: some cards carry "Skin" or "Energy", others none. Fill for all or remove. `Wes` decides
 
 ## 3. SEO and accessibility
 
 - [ ] `/collections/all` browser title is "Products Archive". Change in Yoast to "Shop All". `Wes`
-- [ ] No `H1` on Our ingredients, Our results, Help desk. Two `H1`s on "A Fresh Start". `Claude`
+- [x] `H1` added on Our ingredients and Our results, 15 Dec
+- [ ] No `H1` on Help desk (waits on the Gorgias fix). Two `H1`s on "A Fresh Start": change the first heading in the page content to Heading 2 in Shopify admin. `Wes`
 - [ ] No meta description on 12 landing pages (welcome, SMS sign-up, expo, Black Friday, NZ interest, collab, help desk). Add, or noindex the campaign ones. `Wes`
 - [ ] Images with no alt text on every gel product page (1 each) and Hydrate & Glow (11). `Claude` to trace, `Wes` to fill product photo alt text in admin
 - [ ] Retire dead campaign pages: Black Friday flash, Naturally Good Expo 2025. Redirect to home. `Wes`

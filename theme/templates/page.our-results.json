@@ -6,7 +6,8 @@
         "heading_VxKHHQ": {
           "type": "heading",
           "settings": {
-            "heading": "From daily discomfort to daily glow"
+            "heading": "From daily discomfort to daily glow",
+            "as_h1": true
           }
         },
         "heading_VxKHHQ_text": {
