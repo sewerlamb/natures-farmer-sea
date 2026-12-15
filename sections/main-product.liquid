@@ -251,6 +251,25 @@
                       </select>
                       {% render 'icon', icon: 'chevron' %}
                     </div>
+                  {%- elsif block.settings.style == 'images' -%}
+                    <p class="pdp__label" id="Sibling-label-{{ section.id }}">{{ sibling_label | escape }}: <span class="text-secondary" data-sibling-name>{{ sibling_name | escape }}</span></p>
+                    <ul class="pdp-swatches" role="list" aria-labelledby="Sibling-label-{{ section.id }}" data-sibling-swatches>
+                      {%- for sibling in sibling_collection.products limit: 50 -%}
+                        {%- assign name = sibling.metafields.custom.sibling_name.value -%}
+                        {%- if name != blank -%}
+                          <li class="pdp-swatches__item">
+                            <a href="{{ sibling.url }}" class="pdp-swatch{% unless sibling.available %} is-sold-out{% endunless %}" data-name="{{ name | escape }}{% unless sibling.available %} ({{ 'products.product.sold_out' | t }}){% endunless %}"{% if sibling.id == product.id %} aria-current="true"{% endif %}>
+                              {%- if sibling.featured_image != blank -%}
+                                {{ sibling.featured_image | image_url: width: 216, height: 216, crop: 'center' | image_tag: widths: '72,144,216', sizes: '72px', alt: '', class: 'pdp-swatch__image', loading: 'eager' }}
+                              {%- else -%}
+                                {{ 'product-1' | placeholder_svg_tag: 'pdp-swatch__image' }}
+                              {%- endif -%}
+                              <span class="visually-hidden">{{ name | escape }}{% unless sibling.available %} ({{ 'products.product.sold_out' | t }}){% endunless %}</span>
+                            </a>
+                          </li>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </ul>
                   {%- else -%}
                     <p class="pdp__label">{{ sibling_label | escape }}: <span class="text-secondary">{{ sibling_name | escape }}</span></p>
                     <ul class="variant-picker__options" role="list">
@@ -462,6 +481,21 @@
     root.querySelectorAll('[data-sibling-select]').forEach(function (select) {
       select.addEventListener('change', function () { if (select.value) window.location.href = select.value; });
     });
+    /* Flavour images: pointing at or tabbing to one shows its name in the label, then the current name comes back. */
+    root.querySelectorAll('[data-sibling-swatches]').forEach(function (list) {
+      var label = list.parentElement.querySelector('[data-sibling-name]');
+      if (!label) return;
+      var current = label.textContent;
+      var show = function (event) {
+        var swatch = event.target.closest('[data-name]');
+        if (swatch) label.textContent = swatch.dataset.name;
+      };
+      var reset = function () { label.textContent = current; };
+      list.addEventListener('pointerover', function (event) { if (event.pointerType === 'mouse') show(event); });
+      list.addEventListener('pointerleave', reset);
+      list.addEventListener('focusin', show);
+      list.addEventListener('focusout', reset);
+    });
     /* "Pair it with": Shopify's complementary products, fetched once the page has loaded. */
     root.querySelectorAll('[data-pairs-url]').forEach(function (holder) {
       fetch(holder.dataset.pairsUrl).then(function (r) { return r.text(); }).then(function (html) {
@@ -539,11 +573,22 @@
   .pdp__stock-line--out { color: var(--color-error); }
   .pdp__stock-dot { width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--color-error); box-shadow: 0 0 0 4px rgb(185 71 57 / 15%); margin-inline: 5px; }
 
-  /* Options: a labelled dropdown, as on Highseller. Pills remain as a block setting. */
+  /* Options: a labelled dropdown, as on Highseller. Pills remain as a block setting, and gels use images. */
   .pdp .variant-picker__group legend { display: block; margin: 0 0 8px; padding: 0; font-size: 14px; font-weight: 500; }
   .pdp__siblings { display: grid; grid-template-columns: minmax(0, 1fr); }
   .pdp__siblings .variant-picker__options { margin-top: 0; }
   .pdp__siblings .pill { text-decoration: none; }
+  /* Flavours as round product photos: a thin ring, dark and thicker on the current one. Four to a row on phones,
+     seven to a row beside the gallery. */
+  .pdp-swatches { --swatch-gap: 8px; display: flex; flex-wrap: wrap; gap: var(--swatch-gap); margin: 0; padding: 0; list-style: none; }
+  .pdp-swatches__item { flex: none; width: min(72px, calc((100% - 3 * var(--swatch-gap) - 1px) / 4)); margin: 0; }
+  .pdp-swatch { position: relative; display: block; padding: 5px; border-radius: 50%; }
+  .pdp-swatch::after { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(11 55 75 / 22%); pointer-events: none; transition: box-shadow var(--dur-fast) linear; }
+  .pdp-swatch[aria-current]::after { box-shadow: inset 0 0 0 2px var(--color-text); }
+  @media (hover: hover) { .pdp-swatch:not([aria-current]):hover::after { box-shadow: inset 0 0 0 1px var(--color-text); } }
+  .pdp-swatch__image { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; background: var(--color-surface-warm); }
+  .pdp-swatch.is-sold-out .pdp-swatch__image { opacity: 0.4; }
+  @media (min-width: 1024px) { .pdp-swatches__item { width: clamp(52px, calc((100% - 6 * var(--swatch-gap) - 1px) / 7), 72px); } }
   .pdp .variant-picker { display: grid; gap: var(--space-4); margin-bottom: var(--space-5); }
   .pdp .variant-picker__group { border: 0; margin: 0; padding: 0; min-width: 0; }
 
@@ -682,7 +727,7 @@
     ] },
     { "type": "sibling_picker", "name": "Sibling picker", "limit": 1, "settings": [
       { "type": "paragraph", "content": "Links to the other products in this product's sibling collection, such as the other gel flavours." },
-      { "type": "select", "id": "style", "label": "Style", "default": "dropdown", "options": [{ "value": "dropdown", "label": "Dropdown" }, { "value": "buttons", "label": "Buttons" }] },
+      { "type": "select", "id": "style", "label": "Style", "default": "dropdown", "options": [{ "value": "dropdown", "label": "Dropdown" }, { "value": "images", "label": "Images" }, { "value": "buttons", "label": "Buttons" }], "info": "Images uses each product's first photo." },
       { "type": "text", "id": "label", "label": "Label", "default": "Choose your gel", "info": "A range's own picker label wins when the product has a range." },
       { "type": "checkbox", "id": "save_property", "label": "Save the choice on the cart line", "default": true }
     ] },
