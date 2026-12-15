@@ -13,7 +13,7 @@ Audited: the unpublished theme "NFS 2026 rebuild (review)" (id 181966536897) on 
 | Homepage | Close. Three placeholders, one empty section, one sold-out feature |
 | Shop menu, collection pages, Shop All | Good. Three goal tiles lead to a 404 |
 | Skincare product pages | Good. Thin photo galleries (1 to 2 photos each) |
-| Gel product pages | Working, but too long and visibly mixed old and new sections |
+| Gel product pages | Trimmed 15 Dec to the new sections only. Buy area photo stack is still long |
 | Cart and cart drawer | Working. Plain next to the reference |
 | Search | Fixed 15 Dec: header icon added |
 | Reviews | Not displaying on product pages, on the live site too (Judge.me) |
@@ -42,9 +42,11 @@ Audited: the unpublished theme "NFS 2026 rebuild (review)" (id 181966536897) on 
 ## 2. Cohesion: what stops it looking A+
 
 ### Gel product pages
-- [ ] Page is 15,700px tall with 15 sections. Cut to about 8: buy area, ticker, detail showcase, routine carousel, one FAQ, reviews, you may also like, trust row. `Claude`, `Wes` approves the cut
-- [ ] Two FAQ blocks on one page ("Ingredients We Use" and the product FAQ). Merge. `Claude`
-- [ ] Old-theme leftovers: "What is Sea Moss?" banner, large video block, uppercase "SHOP ALL SEA MOSS" button, three YouTube embeds. Restyle or remove. `Claude`
+- [x] Page trimmed 15 Dec from 15 sections to 11 (15,700px to 13,200px on desktop). Kept the Highseller run: buy area, ticker, wide carousel, detail showcase, routine cards, award grid, video reviews, reviews, FAQ, you may also like, trust row. Switched off, not deleted: "Ingredients We Use" FAQ, "What is Sea Moss?" banner, large video, product banner pictures, "SHOP ALL SEA MOSS" button. Turn any back on in the theme editor
+- [x] Two FAQ blocks merged to one: the ingredients list stays in the "Ingredients" accordion beside the buy button
+- [x] Three raw YouTube embeds replaced with the Video reviews section, same videos
+- [ ] Still long because the buy area stacks 7 photos (5,500px). Shorter option: a two-column photo grid or a slider. `Wes` decides
+- [ ] The wide carousel, detail showcase and award grid repeat the same points (zero ocean taste, lab tested, ocean-harvested). Dropping one would tighten the page. `Wes` decides
 - [ ] Product titles read "Sea Moss Gel - The OG" on the page and in the cart, "The OG" on cards. Pick one form. `Wes` decides, `Claude` applies
 - [ ] "Sold out" capsules card appears in "You may also like". Push sold-out products to the end. `Claude`
 

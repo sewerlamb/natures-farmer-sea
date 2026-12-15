@@ -129,7 +129,8 @@
       "type": "custom-liquid",
       "settings": {
         "custom_liquid": "<style>\n  .yt-shorts-grid {\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n    gap: 16px;\n    align-items: start;\n    max-width: 100%;\n  }\n\n  /* Tablet */\n  @media (max-width: 990px) {\n    .yt-shorts-grid { grid-template-columns: repeat(2, 1fr); }\n  }\n\n  /* Mobile: switch to swipeable row */\n  @media (max-width: 640px) {\n    .yt-shorts-grid {\n      display: flex;\n      overflow-x: auto;\n      gap: 12px;\n      scroll-snap-type: x mandatory;\n      -webkit-overflow-scrolling: touch;\n      padding-bottom: 8px;\n    }\n    .yt-shorts-grid::-webkit-scrollbar { display: none; }\n\n    .yt-short {\n      flex: 0 0 78vw;        /* card width on mobile */\n      max-width: 420px;\n      scroll-snap-align: start;\n    }\n  }\n\n  .yt-short {\n    position: relative;\n    width: 100%;\n    overflow: hidden;\n    border-radius: 12px;\n    background: #000;\n  }\n\n  /* 9:16 aspect for Shorts */\n  .yt-short::before {\n    content: \"\";\n    display: block;\n    padding-top: 177.78%;\n  }\n\n  .yt-short iframe {\n    position: absolute;\n    inset: 0;\n    width: 100%;\n    height: 100%;\n    border: 0;\n  }\n</style>\n\n<div class=\"yt-shorts-grid\">\n  <div class=\"yt-short\">\n    <iframe\n      src=\"https://www.youtube.com/embed/Ae6-CdwocmI?rel=0&modestbranding=1&playsinline=1\"\n      title=\"YouTube Short 1\"\n      allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\"\n      loading=\"lazy\" allowfullscreen\n      referrerpolicy=\"strict-origin-when-cross-origin\">\n    </iframe>\n  </div>\n\n  <div class=\"yt-short\">\n    <iframe\n      src=\"https://www.youtube.com/embed/-d_mtQCthgU\"\n      title=\"YouTube Short 2\"\n      allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\"\n      loading=\"lazy\" allowfullscreen\n      referrerpolicy=\"strict-origin-when-cross-origin\">\n    </iframe>\n  </div>\n\n  <div class=\"yt-short\">\n    <iframe\n      src=\"https://www.youtube.com/embed/t_OZUEG7IkE?rel=0&modestbranding=1&playsinline=1\"\n      title=\"YouTube Short 3\"\n      allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\"\n      loading=\"lazy\" allowfullscreen\n      referrerpolicy=\"strict-origin-when-cross-origin\">\n    </iframe>\n  </div>\n</div>"
-      }
+      },
+      "disabled": true
     },
     "faq_amxKH9": {
       "type": "faq",
@@ -175,7 +176,8 @@
         "layout": "cards",
         "scheme": "salt",
         "open_first": true
-      }
+      },
+      "disabled": true
     },
     "promotion_banner_hfC9xH": {
       "type": "hero",
@@ -200,7 +202,8 @@
       ],
       "settings": {
         "main_heading": false
-      }
+      },
+      "disabled": true
     },
     "featured_collection_gitXG3": {
       "type": "featured-collection",
@@ -227,14 +230,16 @@
       ],
       "settings": {
         "align": "center"
-      }
+      },
+      "disabled": true
     },
     "video_9YjycN": {
       "type": "video",
       "settings": {
         "description": "Video",
         "video_url": "https://youtu.be/OL7DvAaXstM"
-      }
+      },
+      "disabled": true
     },
     "faq_rJgYrc": {
       "type": "faq",
@@ -650,6 +655,48 @@
         "text": "People's Choice winner at the Naturally Good Awards 2024.",
         "scheme": "sand"
       }
+    },
+    "pdp_videos": {
+      "type": "video-reviews",
+      "blocks": {
+        "v1": {
+          "type": "story",
+          "settings": {
+            "video_id": "Ae6-CdwocmI",
+            "design_cover": "v7-review-3.webp",
+            "product": "sea-moss-gel-the-og-nz",
+            "title": "The OG review"
+          }
+        },
+        "v2": {
+          "type": "story",
+          "settings": {
+            "video_id": "-d_mtQCthgU"
+          }
+        },
+        "v3": {
+          "type": "story",
+          "settings": {
+            "video_id": "t_OZUEG7IkE",
+            "design_cover": "v7-review-1.webp",
+            "product": "sea-moss-gel-blue-tongue-wizard-nz",
+            "title": "Blue Tongue Wizard review"
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "settings": {
+        "card_style": "plain",
+        "header_align": "center",
+        "eyebrow_icon": "verified",
+        "eyebrow": "Loved by our community",
+        "heading": "Hear it from people who <em>actually</em> eat it",
+        "button_label": ""
+      }
     }
   },
   "order": [
@@ -662,6 +709,7 @@
     "promotion_banner_hfC9xH",
     "video_9YjycN",
     "pdp_bento",
+    "pdp_videos",
     "custom_liquid_RMxNPx",
     "1743934202e9e48d56",
     "faq_rJgYrc",

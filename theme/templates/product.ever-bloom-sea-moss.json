@@ -177,13 +177,15 @@
       ],
       "settings": {
         "main_heading": false
-      }
+      },
+      "disabled": true
     },
     "custom_liquid_RMxNPx": {
       "type": "custom-liquid",
       "settings": {
         "custom_liquid": "<style>.yt-shorts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start;max-width:100%}@media(max-width:990px){.yt-shorts-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.yt-shorts-grid{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:8px}.yt-shorts-grid::-webkit-scrollbar{display:none}.yt-short{flex:0 0 78vw;max-width:420px;scroll-snap-align:start}}.yt-short{position:relative;width:100%;overflow:hidden;border-radius:12px;background:#000}.yt-short::before{content:\"\";display:block;padding-top:177.78%}.yt-short iframe{position:absolute;inset:0;width:100%;height:100%;border:0}</style><div class=\"yt-shorts-grid\"><div class=\"yt-short\"><iframe src=\"https://www.youtube.com/embed/Ae6-CdwocmI?rel=0&modestbranding=1&playsinline=1\" title=\"YouTube Short 1\" allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" loading=\"lazy\" allowfullscreen referrerpolicy=\"strict-origin-when-cross-origin\"></iframe></div><div class=\"yt-short\"><iframe src=\"https://www.youtube.com/embed/KQq77bHQTHk?rel=0&modestbranding=1&playsinline=1\" title=\"YouTube Short 2\" allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" loading=\"lazy\" allowfullscreen referrerpolicy=\"strict-origin-when-cross-origin\"></iframe></div><div class=\"yt-short\"><iframe src=\"https://www.youtube.com/embed/t_OZUEG7IkE?rel=0&modestbranding=1&playsinline=1\" title=\"YouTube Short 3\" allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" loading=\"lazy\" allowfullscreen referrerpolicy=\"strict-origin-when-cross-origin\"></iframe></div></div>"
-      }
+      },
+      "disabled": true
     },
     "faq_EBv1": {
       "type": "faq",
@@ -253,13 +255,15 @@
         "layout": "cards",
         "scheme": "salt",
         "open_first": true
-      }
+      },
+      "disabled": true
     },
     "custom_liquid_fczrLU": {
       "type": "custom-liquid",
       "settings": {
         "custom_liquid": "<style>.nfs-picture-wrap{box-sizing:border-box}@media(min-width:768px){.nfs-picture-wrap{padding-left:300px;padding-right:300px}}@media(max-width:767px){.nfs-picture-wrap{padding-left:0;padding-right:0}}.nfs-picture-wrap img{display:block;width:100%;height:auto}</style><div class=\"nfs-picture-wrap\"><picture><source srcset=\"https://cdn.shopify.com/s/files/1/0537/2405/3697/files/Product-Mobile-Banner-01.webp?v=1758690825\" media=\"(max-width: 767px)\"><img src=\"https://cdn.shopify.com/s/files/1/0537/2405/3697/files/Product-Web-Banner-01_3.webp?v=1758690824\" alt=\"Product banner for Nature's Farmer Sea\" loading=\"lazy\" decoding=\"async\"></picture></div>"
-      }
+      },
+      "disabled": true
     },
     "promotion_banner_AGXF4J": {
       "type": "hero",
@@ -284,7 +288,8 @@
       ],
       "settings": {
         "main_heading": false
-      }
+      },
+      "disabled": true
     },
     "featured_collection_gitXG3": {
       "type": "featured-collection",
@@ -311,14 +316,16 @@
       ],
       "settings": {
         "align": "center"
-      }
+      },
+      "disabled": true
     },
     "video_T34icU": {
       "type": "video",
       "settings": {
         "description": "Video",
         "video_url": "https://youtu.be/OL7DvAaXstM"
-      }
+      },
+      "disabled": true
     },
     "faq_rJgYrc": {
       "type": "faq",
@@ -734,6 +741,48 @@
         "text": "People's Choice winner at the Naturally Good Awards 2024.",
         "scheme": "sand"
       }
+    },
+    "pdp_videos": {
+      "type": "video-reviews",
+      "blocks": {
+        "v1": {
+          "type": "story",
+          "settings": {
+            "video_id": "Ae6-CdwocmI",
+            "design_cover": "v7-review-3.webp",
+            "product": "sea-moss-gel-the-og-nz",
+            "title": "The OG review"
+          }
+        },
+        "v2": {
+          "type": "story",
+          "settings": {
+            "video_id": "KQq77bHQTHk"
+          }
+        },
+        "v3": {
+          "type": "story",
+          "settings": {
+            "video_id": "t_OZUEG7IkE",
+            "design_cover": "v7-review-1.webp",
+            "product": "sea-moss-gel-blue-tongue-wizard-nz",
+            "title": "Blue Tongue Wizard review"
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "settings": {
+        "card_style": "plain",
+        "header_align": "center",
+        "eyebrow_icon": "verified",
+        "eyebrow": "Loved by our community",
+        "heading": "Hear it from people who <em>actually</em> eat it",
+        "button_label": ""
+      }
     }
   },
   "order": [
@@ -748,6 +797,7 @@
     "promotion_banner_AGXF4J",
     "video_T34icU",
     "pdp_bento",
+    "pdp_videos",
     "custom_liquid_RMxNPx",
     "1743934202e9e48d56",
     "faq_rJgYrc",
