@@ -101,7 +101,7 @@ Audited: the unpublished theme "NFS 2026 rebuild (review)" (id 181966536897) on 
 - [ ] Wholesale: log in as a wholesale customer on the preview, check the order grid and forms. `Wes`
 - [ ] Checkout branding (logo, colours, fonts) matches the new theme. Set in admin, Settings, Checkout. `Wes`
 - [ ] Order and shipping notification emails carry the new logo and colours. `Wes`
-- [ ] Shipping rates and Christmas cut-off. Gels ship Monday to Thursday: add the last-order date to the announcement bar before launch. `Wes`
+- [ ] Shipping rates and Christmas cut-off. Gels ship Monday to Friday: add the last-order date to the announcement bar before launch. `Wes`
 - [ ] New skincare products appear on Shop All (they need the `Skincare` tag) and have weights set for shipping. `Wes`
 - [ ] Still-open decisions from the preservation report: Easter popup (recommend remove), voice search, tab-title messages, page transition, scrolling banner (recommend leave out). `Wes`
 
