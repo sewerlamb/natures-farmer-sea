@@ -25,7 +25,7 @@ WIDE = {"type": "media-carousel", "blocks": {
     "w1": {"type": "slide", "settings": {"design_image": "range-gels.jpg", "alt": "A spoonful of sea moss gel", "heading": "Made <em>fresh</em>", "text": "Your gel is made fresh and hand-crafted daily in Queensland."}},
     "w2": {"type": "slide", "settings": {"design_image": "v7-hero-jars-rock.webp", "alt": "Sea moss gel jars on a rock by the beach", "heading": "<em>Zero</em> ocean taste", "text": "From citrus to a unique floral blend, every gel carries subtle hints of all-natural botanicals and no ocean flavour."}},
     "w3": {"type": "slide", "settings": {"design_image": "v7-raw-sea-moss-sand.webp", "alt": "Raw sea moss on the sand", "heading": "<em>Ocean-harvested</em> sea moss", "text": "From the pristine waters of St Lucia in the Caribbean, carefully washed and sun-dried before it becomes gel."}},
-    "w4": {"type": "slide", "settings": {"design_image": "help-taster-pack.jpg", "alt": "Three sea moss gel jars", "heading": "Shipped <em>Monday to Friday</em>", "text": "So your jar never sits idle in transit over the weekend."}}},
+    "w4": {"type": "slide", "settings": {"design_image": "help-taster-pack.jpg", "alt": "Three sea moss gel jars", "heading": "Shipped <em>Monday to Friday</em>", "text": "Made fresh to order, then sent straight to you."}}},
     "block_order": ["w1", "w2", "w3", "w4"],
     "settings": {"style": "wide", "eyebrow_icon": "sparkle", "eyebrow": "Thoughtfully made", "heading": "Every <em>spoonful</em> counts", "text": "Real ingredients, made fresh to order and sent out the same week.", "start": 2, "scheme": "salt"}}
 
@@ -56,7 +56,7 @@ BENTO = {"type": "bento-grid", "blocks": {
     "settings": {"badge_icon": "laurel", "badge_strong": "5x", "badge_text": "award winning", "heading": "<em>Small jars,</em> high standards", "text": "People's Choice winner at the Naturally Good Awards 2024.", "scheme": "sand"}}
 
 TRUST = {"type": "multicolumn", "blocks": {
-    "r1": {"type": "column", "settings": {"icon": "truck", "title": "Shipped <em>Monday to Friday</em>", "text": "<p>Made fresh to order and sent early in the week, so it never sits idle over the weekend.</p>", "link_label": "Delivery information", "link": "/policies/shipping-policy"}},
+    "r1": {"type": "column", "settings": {"icon": "truck", "title": "Shipped <em>Monday to Friday</em>", "text": "<p>Made fresh to order and sent every weekday.</p>", "link_label": "Delivery information", "link": "/policies/shipping-policy"}},
     "r2": {"type": "column", "settings": {"icon": "card", "title": "<em>Secure</em> checkout", "text": "<p>Pay with all major cards and digital wallets through Shopify's encrypted checkout.</p>", "link_label": "Questions", "link": "shopify://pages/faqs"}},
     "r3": {"type": "column", "settings": {"icon": "return", "title": "Subscribe and <em>save</em>", "text": "<p>Save 10% from your first order, 15% after your second and 20% after your fifth.</p>", "link_label": "How it works", "link": "shopify://pages/subscription"}}},
     "block_order": ["r1", "r2", "r3"],

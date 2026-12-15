@@ -622,7 +622,7 @@
           "type": "question",
           "settings": {
             "question": "When will it ship, and what does it cost?",
-            "answer": "<p>Our Sea Moss Gels are made fresh to order and shipped Monday-Friday, which means your order could be with our kitchen team and in production within minutes! You will receive shipping confirmation via email along with your tracking details once it is on its way. Orders placed from Friday morning won't be shipped until the following Monday to avoid them sitting idle in transit over the weekend.</p><p>[Shipping cost]</p>"
+            "answer": "<p>Our Sea Moss Gels are made fresh to order and shipped Monday-Friday, which means your order could be with our kitchen team and in production within minutes! You will receive shipping confirmation via email along with your tracking details once it is on its way. Orders placed from Friday morning won't be shipped until the following Monday.</p><p>[Shipping cost]</p>"
           }
         },
         "q7": {
