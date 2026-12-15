@@ -165,6 +165,8 @@
           <p class="quick-view__stock-line quick-view__stock-line--out">{% render 'icon', icon: 'close' %}{{ 'products.product.sold_out' | t }}</p>
         {%- elsif current_variant.inventory_management == 'shopify' and current_variant.inventory_policy == 'deny' and current_variant.inventory_quantity > 0 and current_variant.inventory_quantity <= settings.low_stock_threshold -%}
           <p class="quick-view__stock-line quick-view__stock-line--low"><span class="quick-view__stock-dot" aria-hidden="true"></span>{{ 'products.product.low_stock' | t: count: current_variant.inventory_quantity }}</p>
+        {%- elsif current_variant.inventory_management != blank and current_variant.inventory_policy == 'continue' and current_variant.inventory_quantity < 1 -%}
+          {%- comment -%} Back order or preorder: the button says so, and "In stock" would be wrong {%- endcomment -%}
         {%- else -%}
           <p class="quick-view__stock-line">{% render 'icon', icon: 'check' %}{{ 'products.product.in_stock' | t }}</p>
         {%- endif -%}

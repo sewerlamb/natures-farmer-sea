@@ -72,6 +72,14 @@
     ]
   },
   {
+    "name": "Preorder",
+    "settings": [
+      { "type": "paragraph", "content": "For lines that haven't been released yet. While a product picked here has no stock and \"Continue selling when out of stock\" is on, its button says Preorder. Any other product in that state says Back Order. The date on the button comes from the Stock ETA field on the variant or product." },
+      { "type": "product_list", "id": "preorder_products", "label": "Preorder products", "limit": 50 },
+      { "type": "collection_list", "id": "preorder_collections", "label": "Preorder collections", "info": "Every product in these collections counts." }
+    ]
+  },
+  {
     "name": "Cart",
     "settings": [
       {

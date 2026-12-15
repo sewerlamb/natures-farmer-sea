@@ -53,7 +53,7 @@
                   {%- form 'product', product, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
                     <input type="hidden" name="id" value="{{ variant.id }}">
                     <button type="submit" class="button"{% unless variant.available %} disabled{% endunless %}>
-                      {%- if variant.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+                      <span>{% render 'buy-button-label', product: product, variant: variant %}</span>
                     </button>
                     <p class="form-error" data-form-error role="alert" hidden></p>
                   {%- endform -%}

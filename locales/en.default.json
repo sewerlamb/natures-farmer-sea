@@ -137,6 +137,10 @@
     "product": {
       "add_to_cart": "Add to cart",
       "sold_out": "Sold out",
+      "button_sold_out": "Sold Out",
+      "button_back_order": "Back Order",
+      "button_preorder": "Preorder",
+      "button_status_eta": "{{ status }} - ETA {{ date }}",
       "unavailable": "Unavailable",
       "added": "Added to cart",
       "add_error": "That couldn't be added to your cart. Please try again.",

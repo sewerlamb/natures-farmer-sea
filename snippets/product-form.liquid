@@ -54,6 +54,15 @@
         <script type="application/json" data-variants>
           {{ product.variants | json }}
         </script>
+        {%- comment -%} Each variant's button label, so switching size shows the right status and ETA at once {%- endcomment -%}
+        <script type="application/json" data-variant-labels>
+          {
+            {%- for variant in product.variants -%}
+              {%- capture variant_label -%}{% render 'buy-button-label', product: product, variant: variant %}{%- endcapture -%}
+              "{{ variant.id }}": {{ variant_label | strip | json }}{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+          }
+        </script>
       </variant-picker>
     {%- endunless -%}
 
@@ -69,13 +78,7 @@
         </quantity-input>
       {%- endif -%}
       <button type="submit" name="add" class="button button--full product-form__submit" data-add-button {% unless current_variant.available %}disabled{% endunless %}>
-        <span data-add-label>
-          {%- if current_variant.available -%}
-            {{ 'products.product.add_to_cart' | t }}
-          {%- else -%}
-            {{ 'products.product.sold_out' | t }}
-          {%- endif -%}
-        </span>
+        <span data-add-label>{% render 'buy-button-label', product: product, variant: current_variant %}</span>
       </button>
     </div>
     <p class="form__error" role="alert" data-form-error hidden></p>

@@ -4,6 +4,7 @@
     "social_tiktok_link": "https://www.tiktok.com/@naturesfarmersea",
     "social_facebook_link": "https://www.facebook.com/Natures-Farmer-Sea-102740745231384",
     "email_address": "info@naturesfarmersea.com",
+    "preorder_collections": ["skin-care-range"],
     "cart_nudge_enabled": true,
     "cart_nudge_collections": ["sea-moss-gels", "hydration"],
     "blocks": {
