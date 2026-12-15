@@ -63,7 +63,8 @@ Audited: the unpublished theme "NFS 2026 rebuild (review)" (id 181966536897) on 
 ### Cart
 - [x] Desktop cart page is now items left, order summary card right (stays in view while scrolling), 15 Dec
 - [x] Payment icons added under Checkout on the cart page, 15 Dec
-- [ ] Free shipping progress bar: still waiting on the threshold. `Wes` gives the number, `Claude` builds
+- [x] Cart drawer rebuilt after Highseller, 15 Dec: floating panel, progress bar, black footer, discount and note accordions
+- [ ] Free shipping bar is built but off: shipping is still charged on a $180 order, so the drawer's bar counts towards Buy 3 Get 1 Free instead. To switch, set up a free rate in Shopify, then fill in Theme settings, Cart, "Free shipping from". `Wes`
 - [ ] Upsell cards use long titles and taste lines, product cards do not. Match them. `Claude`
 
 ### Site-wide

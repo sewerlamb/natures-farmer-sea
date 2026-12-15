@@ -33,13 +33,49 @@
   document.addEventListener('click', (event) => {
     const closer = event.target.closest('[data-close]');
     if (closer && !closer.closest('[data-animated-close]')) closer.closest('dialog')?.close();
-    /* The menu drawer and quick view animate shut, so they handle their own close buttons and backdrop clicks. */
+    /* The menu drawer, quick view and cart drawer animate shut, so they handle their own close buttons and backdrop clicks. */
     if (event.target instanceof HTMLDialogElement && event.target.open && !event.target.matches('[data-menu-drawer], [data-animated-close]')) {
       const rect = event.target.getBoundingClientRect();
       const inside = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
       if (!inside) event.target.close();
     }
   });
+
+  /*
+    Drawers marked data-animated-close (quick view and the cart) slide out before they close: the is-closing class runs
+    the exit animation, then the dialog closes. instant skips the slide, for when another drawer opens next.
+  */
+  const slideShut = (dialog, { instant = false, done } = {}) => {
+    if (!dialog.open || dialog.classList.contains('is-closing')) return;
+    const finish = () => {
+      dialog.classList.remove('is-closing');
+      dialog.close();
+      done?.();
+    };
+    if (instant || reducedMotion.matches) return finish();
+    dialog.classList.add('is-closing');
+    const onEnd = (event) => {
+      if (event.target !== dialog || event.pseudoElement) return;
+      dialog.removeEventListener('animationend', onEnd);
+      if (dialog.classList.contains('is-closing')) finish();
+    };
+    dialog.addEventListener('animationend', onEnd);
+  };
+  /* Its close button, a click on the page beside it, and Escape all run close. */
+  const onDismiss = (dialog, close) => {
+    dialog.addEventListener('click', (event) => {
+      if (event.target.closest('[data-close]')) return close();
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      const inside = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
+      if (!inside) close();
+    });
+    dialog.addEventListener('cancel', (event) => {
+      if (event.target !== dialog) return;
+      event.preventDefault();
+      close();
+    });
+  };
 
   /* Cart state shared by the drawer, the cart page and the header count. */
   const Cart = {
@@ -55,8 +91,7 @@
           const html = sections[el.dataset.sectionId];
           if (!html) return;
           const next = new DOMParser().parseFromString(html, 'text/html').querySelector('[data-cart-content]');
-          const current = el.querySelector('[data-cart-content]');
-          if (next && current) current.innerHTML = next.innerHTML;
+          if (next) el.render(next);
         });
       }
       const state = cart || (await fetch(`${routes.cart}.js`).then((r) => r.json()));
@@ -82,21 +117,55 @@
         this.input.value = next;
         this.input.dispatchEvent(new Event('change', { bubbles: true }));
       });
+      /* data-lock-min (cart drawer): the minus button greys out at the minimum; the bin removes the item instead. */
+      if (this.hasAttribute('data-lock-min')) {
+        this.addEventListener('change', () => {
+          this.querySelector('[data-step="-1"]').disabled = Number(this.input.value) <= Number(this.input.min || 0);
+        });
+      }
     }
   }
   customElements.define('quantity-input', QuantityInput);
 
+  /*
+    The cart's contents, in the drawer and on the cart page. Quantity clicks are gathered up and sent together once they
+    pause, so pressing plus three times is one request. While a request runs the cart is locked (is-loading) and the
+    affected lines show a spinner (is-updating). Lines are addressed by key, as a discount can split or reorder them.
+  */
   class CartItems extends HTMLElement {
     connectedCallback() {
+      this.pending = new Map();
       this.addEventListener('change', (event) => {
         const quantity = event.target.closest('[data-line-quantity]');
-        if (quantity) this.change(Number(quantity.dataset.lineQuantity), Number(quantity.value));
+        if (quantity) {
+          const min = Number(quantity.min || 0);
+          const value = Math.max(min, Math.floor(Number(quantity.value)) || min);
+          quantity.value = value;
+          this.queue(quantity.dataset.lineQuantity, value);
+        }
         if (event.target.matches('[data-cart-note]')) postJSON(routes.cartUpdate, { note: event.target.value }).catch(() => {});
       });
       this.addEventListener('click', (event) => {
         const remove = event.target.closest('[data-line-remove]');
-        if (remove) this.change(Number(remove.dataset.lineRemove), 0);
+        if (remove) {
+          this.queue(remove.dataset.lineRemove, 0);
+          this.flush();
+        }
         if (event.target.closest('[data-discount-apply]')) this.applyDiscount();
+        const code = event.target.closest('[data-discount-remove]');
+        if (code && !this.isBusy) this.saving = this.removeDiscount(code.dataset.discountRemove);
+        /* Leaving for the cart page: save a quantity change that is still waiting first. */
+        const link = event.target.closest('[data-cart-link]');
+        if (link && this.isBusy && !event.metaKey && !event.ctrlKey && !event.shiftKey) {
+          event.preventDefault();
+          this.flush().then(() => (window.location.href = link.href));
+        }
+      });
+      /* The same for checkout, so it always opens with the quantities on screen. */
+      this.addEventListener('submit', (event) => {
+        if (!event.target.matches('[data-cart-form]') || !this.isBusy) return;
+        event.preventDefault();
+        this.flush().then((saved) => saved && this.querySelector('[data-cart-form] [name="checkout"]')?.click());
       });
       this.addEventListener('keydown', (event) => {
         if (event.key === 'Enter' && event.target.matches('[data-discount-input]')) {
@@ -105,41 +174,147 @@
         }
       });
     }
-    async change(line, quantity) {
+    get isBusy() {
+      return this.pending.size > 0 || this.classList.contains('is-loading');
+    }
+    /* Swaps in freshly rendered contents, carrying over what the shopper has open, typed, scrolled to and focused. */
+    render(next) {
+      const current = this.querySelector('[data-cart-content]');
+      if (!current) return;
+      current.querySelectorAll('details[data-extra]').forEach((details) => {
+        const match = next.querySelector(`details[data-extra="${details.dataset.extra}"]`);
+        if (match) match.open = details.open;
+      });
+      const note = current.querySelector('[data-cart-note]');
+      const code = current.querySelector('[data-discount-input]')?.value;
+      const scroll = current.querySelector('[data-cart-scroll]')?.scrollTop;
+      const focusKey = current.contains(document.activeElement) ? document.activeElement.dataset.focus : null;
+      /* The bar starts from its old length, then moves to the new one */
+      const fill = next.querySelector('[data-goal-fill]');
+      const fillTo = fill?.style.width;
+      const fillFrom = current.querySelector('[data-goal-fill]')?.style.width;
+      if (fill && fillFrom) fill.style.width = fillFrom;
+
+      current.innerHTML = next.innerHTML;
+
+      const newNote = current.querySelector('[data-cart-note]');
+      if (note && newNote) newNote.value = note.value;
+      const newCode = current.querySelector('[data-discount-input]');
+      if (code && newCode) newCode.value = code;
+      const newScroll = current.querySelector('[data-cart-scroll]');
+      if (scroll && newScroll) newScroll.scrollTop = scroll;
+      const newFill = current.querySelector('[data-goal-fill]');
+      if (newFill && fillFrom && fillFrom !== fillTo) {
+        newFill.getBoundingClientRect();
+        newFill.style.width = fillTo;
+      }
+      if (focusKey) {
+        const line = focusKey.split('-')[1];
+        const target = [focusKey, `quantity-${line}`, 'quantity-1']
+          .map((key) => current.querySelector(`[data-focus="${key}"]`))
+          .find((el) => el && !el.disabled);
+        (target || this.closest('dialog')?.querySelector('[data-close]'))?.focus({ preventScroll: true });
+      }
+    }
+    queue(key, quantity) {
+      if (this.classList.contains('is-loading')) return;
+      this.pending.set(key, quantity);
+      window.clearTimeout(this.timer);
+      this.timer = window.setTimeout(() => this.flush(), 300);
+    }
+    /* Sends what is waiting. Resolves to true once the cart on screen is the saved one. */
+    flush() {
+      window.clearTimeout(this.timer);
+      if (this.pending.size) {
+        const updates = Object.fromEntries(this.pending);
+        this.pending.clear();
+        this.saving = this.save(updates);
+      }
+      return this.saving || Promise.resolve(true);
+    }
+    line(key) {
+      return [...this.querySelectorAll('[data-line]')].find((el) => el.dataset.line === key);
+    }
+    async save(updates) {
+      const keys = Object.keys(updates);
+      keys.forEach((key) => this.line(key)?.classList.add('is-updating'));
       this.classList.add('is-loading');
       try {
-        const cart = await postJSON(routes.cartChange, { line, quantity });
+        const cart = keys.length === 1
+          ? await postJSON(routes.cartChange, { id: keys[0], quantity: updates[keys[0]] })
+          : await postJSON(routes.cartUpdate, { updates });
         await Cart.refresh(cart);
+        return true;
       } catch (error) {
-        announce(error.message);
-        await Cart.refresh();
+        /* Shopify's own message when there is one, such as how many are left; the refresh puts the old quantity back */
+        const message = error.data ? error.message : strings.addError;
+        await Cart.refresh().catch(() => {});
+        const line = this.line(keys[0]);
+        line?.classList.remove('is-updating');
+        const errorEl = line?.querySelector('[data-line-error]');
+        if (errorEl) {
+          errorEl.textContent = message;
+          errorEl.hidden = false;
+        }
+        announce(message);
+        return false;
       } finally {
         this.classList.remove('is-loading');
       }
     }
+    /* Saves a set of codes, dropping any that don't work, and returns the resulting cart. */
+    async saveCodes(codes) {
+      let cart = await postJSON(routes.cartUpdate, { discount: codes.join(',') });
+      const working = (cart.discount_codes || []).filter((d) => d.applicable).map((d) => d.code);
+      if (working.length < (cart.discount_codes || []).length) cart = await postJSON(routes.cartUpdate, { discount: working.join(',') });
+      return cart;
+    }
+    async savedCodes() {
+      const cart = await fetch(`${routes.cart}.js`).then((r) => r.json());
+      return (cart.discount_codes || []).filter((d) => d.applicable).map((d) => d.code);
+    }
     async applyDiscount() {
       const input = this.querySelector('[data-discount-input]');
-      const errorEl = this.querySelector('[data-discount-error]');
       const code = input?.value.trim();
-      if (!code) return;
-      this.classList.add('is-loading');
+      if (!code || this.classList.contains('is-applying')) return;
+      const same = (other) => other.toLowerCase() === code.toLowerCase();
+      this.classList.add('is-applying');
+      let message = '[data-discount-error]';
       try {
-        const cart = await postJSON(routes.cartUpdate, { discount: code });
-        const applied = (cart.discount_codes || []).some((d) => d.code.toLowerCase() === code.toLowerCase() && d.applicable);
+        await this.flush();
+        const codes = await this.savedCodes();
+        const cart = await this.saveCodes([...codes.filter((other) => !same(other)), code]);
+        const field = this.querySelector('[data-discount-input]');
+        if (field) field.value = '';
         await Cart.refresh(cart);
-        if (!applied) {
-          const freshError = this.querySelector('[data-discount-error]');
-          if (freshError) {
-            freshError.hidden = false;
-            freshError.closest('details').open = true;
-            announce(freshError.textContent);
-          }
+        if ((cart.discount_codes || []).some((d) => d.applicable && same(d.code))) {
+          /* A code that works but takes nothing off yet is a shipping discount: it shows at checkout */
+          const listed = [...this.querySelectorAll('[data-discount-remove]')].some((el) => same(el.dataset.discountRemove));
+          message = listed ? null : '[data-discount-shipping]';
         }
       } catch (error) {
-        if (errorEl) errorEl.hidden = false;
+        /* Leaves the code in the field, with the error under it */
+      } finally {
+        this.classList.remove('is-applying');
+      }
+      const messageEl = message && this.querySelector(message);
+      if (messageEl) {
+        this.querySelectorAll('[data-discount-error], [data-discount-shipping]').forEach((el) => (el.hidden = el !== messageEl));
+        messageEl.closest('details').open = true;
+        announce(messageEl.textContent);
+      }
+    }
+    async removeDiscount(code) {
+      this.classList.add('is-loading');
+      try {
+        const codes = await this.savedCodes();
+        await Cart.refresh(await this.saveCodes(codes.filter((other) => other.toLowerCase() !== code.toLowerCase())));
+      } catch (error) {
+        announce(strings.addError);
       } finally {
         this.classList.remove('is-loading');
       }
+      return true;
     }
   }
   customElements.define('cart-items', CartItems);
@@ -154,11 +329,14 @@
         this.open(opener);
       });
       document.addEventListener('cart:open', () => this.open());
+      onDismiss(this.dialog, () => slideShut(this.dialog));
+      this.dialog.addEventListener('close', () => this.opener?.focus?.({ preventScroll: true }));
     }
     open(opener) {
+      this.dialog.classList.remove('is-closing');
+      if (this.dialog.open) return;
       this.opener = opener || document.activeElement;
-      if (!this.dialog.open) this.dialog.showModal();
-      this.dialog.addEventListener('close', () => this.opener?.focus?.(), { once: true });
+      this.dialog.showModal();
     }
   }
   customElements.define('cart-drawer', CartDrawer);
@@ -292,18 +470,7 @@
         const trigger = event.target.closest?.('[data-quick-view]');
         if (trigger) this.load(trigger.dataset.quickView).catch(() => {});
       });
-      /* The global dialog handlers skip this drawer (data-animated-close); it closes itself so it can slide out. */
-      this.dialog.addEventListener('click', (event) => {
-        if (event.target.closest('[data-close]')) return this.close();
-        if (event.target !== this.dialog) return;
-        const rect = this.dialog.getBoundingClientRect();
-        const inside = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
-        if (!inside) this.close();
-      });
-      this.dialog.addEventListener('cancel', (event) => {
-        event.preventDefault();
-        this.close();
-      });
+      onDismiss(this.dialog, () => this.close());
     }
     load(href) {
       const url = href.split('?')[0];
@@ -339,22 +506,11 @@
         this.dialog.showModal();
       }
     }
-    /* Slides the drawer out, then closes it. instant skips the slide, for when the cart drawer opens next. */
     close({ instant = false } = {}) {
-      if (!this.dialog.open || this.dialog.classList.contains('is-closing')) return;
-      const finish = () => {
-        this.dialog.classList.remove('is-closing');
-        this.dialog.close();
-        if (this.trigger?.isConnected) this.trigger.focus({ preventScroll: true });
-      };
-      if (instant || reducedMotion.matches) return finish();
-      this.dialog.classList.add('is-closing');
-      const onEnd = (event) => {
-        if (event.target !== this.dialog || event.pseudoElement) return;
-        this.dialog.removeEventListener('animationend', onEnd);
-        finish();
-      };
-      this.dialog.addEventListener('animationend', onEnd);
+      slideShut(this.dialog, {
+        instant,
+        done: () => this.trigger?.isConnected && this.trigger.focus({ preventScroll: true }),
+      });
     }
   }
   customElements.define('quick-view-dialog', QuickViewDialog);

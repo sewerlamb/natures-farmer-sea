@@ -1,0 +1,45 @@
+{%- comment -%}
+  The message and progress bar at the top of the cart drawer. Counts towards free shipping when a free shipping amount
+  is set (Theme settings > Cart), and otherwise towards the offer nudge, e.g. buy 3 get 1 free.
+{%- endcomment -%}
+{%- liquid
+  assign goal_icon = blank
+  assign shipping_goal = settings.cart_shipping_goal | default: 0 | times: 100
+
+  if shipping_goal > 0 and cart.currency.iso_code == shop.currency
+    assign goal_icon = 'truck-solid'
+    assign goal_left = shipping_goal | minus: cart.total_price
+    assign goal_progress = cart.total_price | times: 100.0 | divided_by: shipping_goal
+    if goal_left > 0
+      assign goal_money = goal_left | money
+      assign goal_text = 'cart.shipping_goal' | t: amount: goal_money
+    else
+      assign goal_text = 'cart.shipping_goal_reached' | t
+    endif
+  elsif settings.cart_nudge_enabled
+    capture offer_count
+      render 'cart-offer-count'
+    endcapture
+    assign offer_count = offer_count | strip | plus: 0
+    if offer_count > 0
+      assign goal_icon = 'gift-solid'
+      assign goal_left = settings.cart_nudge_threshold | minus: offer_count
+      assign goal_progress = offer_count | times: 100.0 | divided_by: settings.cart_nudge_threshold
+      if goal_left > 0
+        assign goal_text = settings.cart_nudge_text | replace: '[count]', goal_left | escape
+      else
+        assign goal_text = settings.cart_nudge_done_text | escape
+      endif
+    endif
+  endif
+
+  if goal_progress > 100
+    assign goal_progress = 100
+  endif
+-%}
+{%- if goal_icon != blank -%}
+  <div class="cart-drawer__goal">
+    <p class="cart-drawer__goal-text">{% render 'icon', icon: goal_icon %}<span>{{ goal_text }}</span></p>
+    <span class="cart-drawer__goal-bar" aria-hidden="true"><span class="cart-drawer__goal-fill" data-goal-fill style="width: {{ goal_progress | round: 2 }}%"></span></span>
+  </div>
+{%- endif -%}
