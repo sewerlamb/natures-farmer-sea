@@ -6,7 +6,7 @@
   <div class="cart-drawer__empty">
     <p class="cart-drawer__empty-title">{{ 'cart.empty_title' | t }}</p>
     <p class="cart-drawer__empty-text">{{ 'cart.empty_text' | t }}</p>
-    <a href="{{ routes.all_products_collection_url }}" class="button cart-drawer__button cart-drawer__button--dark"><span>{{ 'cart.continue_shopping' | t }}</span></a>
+    <a href="{{ routes.all_products_collection_url }}" class="button"><span>{{ 'cart.continue_shopping' | t }}</span></a>
   </div>
 {%- else -%}
   {%- liquid
@@ -106,7 +106,7 @@
     {%- endif -%}
   </div>
 
-  <div class="cart-drawer__footer">
+  <div class="cart-drawer__footer scheme-deep">
     <dl class="cart-drawer__totals">
       {%- for discount in cart.discount_applications -%}
         {%- if discount.total_allocated_amount > 0 -%}
@@ -137,7 +137,7 @@
               <div class="cart-drawer__code">
                 <label class="visually-hidden" for="CartDrawerDiscount">{{ 'cart.discount_code' | t }}</label>
                 <input class="cart-drawer__field" type="text" id="CartDrawerDiscount" placeholder="{{ 'cart.discount_code' | t }}" autocomplete="off" autocapitalize="characters" spellcheck="false" data-discount-input data-focus="discount-input">
-                <button type="button" class="cart-drawer__apply" data-discount-apply data-focus="discount-apply" aria-label="{{ 'cart.apply' | t }}">
+                <button type="button" class="chip-button chip-button--inverse cart-drawer__apply" data-discount-apply data-focus="discount-apply" aria-label="{{ 'cart.apply' | t }}">
                   {% render 'icon', icon: 'plus-solid' %}
                   <span class="cart-drawer__spinner" aria-hidden="true"></span>
                 </button>
@@ -170,9 +170,9 @@
     {%- endif -%}
 
     <form action="{{ routes.cart_url }}" method="post" id="CartDrawerForm" class="cart-drawer__actions" data-cart-form>
-      <button type="submit" name="checkout" class="button cart-drawer__button" data-focus="checkout"><span>{{ 'cart.go_to_checkout' | t }}</span></button>
+      <button type="submit" name="checkout" class="button" data-focus="checkout"><span>{{ 'cart.go_to_checkout' | t }}</span></button>
       {%- if settings.cart_show_view_cart -%}
-        <a href="{{ routes.cart_url }}" class="button cart-drawer__button cart-drawer__button--outline" data-cart-link><span>{{ 'cart.view_cart' | t }}</span></a>
+        <a href="{{ routes.cart_url }}" class="button button--outline" data-cart-link><span>{{ 'cart.view_cart' | t }}</span></a>
       {%- endif -%}
     </form>
 
