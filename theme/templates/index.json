@@ -800,6 +800,53 @@
         "flush_top": true,
         "text_colour": "light"
       }
+    },
+    "trust_row": {
+      "type": "multicolumn",
+      "blocks": {
+        "r1": {
+          "type": "column",
+          "settings": {
+            "icon": "truck",
+            "title": "Shipped <em>Monday to Friday</em>",
+            "text": "<p>Made fresh to order and sent every weekday.</p>",
+            "link_label": "Delivery information",
+            "link": "/policies/shipping-policy"
+          }
+        },
+        "r2": {
+          "type": "column",
+          "settings": {
+            "icon": "card",
+            "title": "<em>Secure</em> checkout",
+            "text": "<p>Pay with all major cards and digital wallets through Shopify's encrypted checkout.</p>",
+            "link_label": "Questions",
+            "link": "shopify://pages/faqs"
+          }
+        },
+        "r3": {
+          "type": "column",
+          "settings": {
+            "icon": "return",
+            "title": "Subscribe and <em>save</em>",
+            "text": "<p>Save 10% from your first order, 15% after your second and 20% after your fifth.</p>",
+            "link_label": "How it works",
+            "link": "shopify://pages/subscription"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "settings": {
+        "style": "cards",
+        "heading": "",
+        "text": "",
+        "image_style": "icon",
+        "scheme": "sand"
+      }
     }
   },
   "order": [
@@ -819,6 +866,7 @@
     "ingredients",
     "recipes",
     "faq",
-    "instagram"
+    "instagram",
+    "trust_row"
   ]
 }

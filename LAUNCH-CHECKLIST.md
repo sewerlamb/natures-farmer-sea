@@ -55,21 +55,22 @@ Audited: the unpublished theme "NFS 2026 rebuild (review)" (id 181966536897) on 
 - [ ] No reviews section. Fine at launch with zero reviews; add a "be the first" request after first orders. `Wes` decides
 
 ### Homepage
-- [ ] Add the three-card trust row (shipping, secure checkout, subscribe and save) above the footer. It is on product pages and on the reference homepage. `Claude`
+- [x] Three-card trust row (shipping, secure checkout, subscribe and save) added above the footer, 15 Dec
 - [ ] Announcement bar still leads with "NEW! Hydrate & Glow is here" while both Hydrate & Glow homepage sections are switched off. Lead with the skincare range instead, or switch a section back on. `Wes` decides
 - [ ] Four switched-off sections sit in the homepage template (headline, two Hydrate & Glow, steps). Delete what will not return. `Claude`
 - [ ] Recipe cards showed blank image areas on phone during the sweep. Re-check on a real phone. `Claude`
 
 ### Cart
-- [ ] Desktop cart page is a single narrow column. Reference uses items left, summary right. `Claude`
-- [ ] No payment icons or reassurance line under Checkout. `Claude`
+- [x] Desktop cart page is now items left, order summary card right (stays in view while scrolling), 15 Dec
+- [x] Payment icons added under Checkout on the cart page, 15 Dec
 - [ ] Free shipping progress bar: still waiting on the threshold. `Wes` gives the number, `Claude` builds
 - [ ] Upsell cards use long titles and taste lines, product cards do not. Match them. `Claude`
 
 ### Site-wide
 - [x] Wording: every "made in Brisbane" and "Burleigh Heads" line now says Queensland (15 Dec). The street address on the Contact page keeps its suburb
-- [ ] Brand name: copyright and page titles say "Natures Farmer Sea", logo says "Nature's". Fix in the footer and Yoast titles. `Wes` + `Claude`
-- [ ] Footer has no Terms of Service, Refund policy or Contact link, and no ABN or business address. All policy pages exist; add the links. `Claude`, `Wes` supplies ABN and address
+- [ ] Brand name: footer copyright now reads "Nature's Farmer Sea" (15 Dec). Page titles still say "Natures": fix in Yoast and the store name. `Wes`
+- [x] Footer now lists the store policies (refund, privacy, terms, shipping) beside the copyright, 15 Dec
+- [ ] Footer still has no Contact link, ABN or business address. Add "Contact" (`/pages/contact-us`) to the Support menu in Shopify admin, and supply the ABN and address. `Wes`
 - [ ] 404 page is plain. Add a search box and best sellers. `Claude`
 - [ ] Phone: chat button covers the footer copyright and sits over product cards. Move it up or shrink it. `Claude`
 - [ ] Phone: product cards always show two gallery arrows and a quick-view eye over a small photo. Hide arrows on touch, keep swipe. `Claude`
