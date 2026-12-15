@@ -6,7 +6,8 @@
         "heading_VxKHHQ": {
           "type": "heading",
           "settings": {
-            "heading": "Ingredients We Use"
+            "heading": "Ingredients We Use",
+            "as_h1": true
           }
         },
         "heading_VxKHHQ_text": {
@@ -98,7 +99,7 @@
       ],
       "settings": {
         "image": "shopify://shop_images/Rebrand-Mobile-Banner_4_copy_2.webp",
-        "image_position": "left"
+        "image_position": "right"
       }
     },
     "faq_yEkfAK": {

@@ -2,11 +2,19 @@
   <div class="page-width not-found">
     <h1>{{ 'general.not_found.heading' | t }}</h1>
     <p class="lead text-secondary">{{ 'general.not_found.text' | t }}</p>
-    <a href="{{ routes.all_products_collection_url }}" class="button"><span>{{ 'general.not_found.button' | t }}</span></a>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="not-found__search">
+      <label class="visually-hidden" for="Search-{{ section.id }}">{{ 'sections.header.search_label' | t }}</label>
+      <input class="field__input" type="search" id="Search-{{ section.id }}" name="q" placeholder="{{ 'sections.header.search_placeholder' | t }}">
+      <input type="hidden" name="options[prefix]" value="last">
+      <button type="submit" class="button"><span>{{ 'sections.header.search_label' | t }}</span></button>
+    </form>
+    <a href="{{ routes.all_products_collection_url }}" class="text-link">{{ 'general.not_found.button' | t }} {% render 'icon', icon: 'arrow' %}</a>
   </div>
 </section>
 {% stylesheet %}
-  .not-found { display: grid; gap: var(--space-4); justify-items: start; padding-block: var(--space-7); }
+  .not-found { display: grid; gap: var(--space-4); justify-items: start; padding-top: var(--space-7); }
+  .not-found__search { display: flex; flex-wrap: wrap; gap: var(--space-2); width: 100%; max-width: 640px; }
+  .not-found__search input { flex: 1 1 220px; border-radius: var(--radius-pill); padding-inline: 20px; min-height: 52px; }
 {% endstylesheet %}
 {% schema %}
 { "name": "404", "tag": "div" }

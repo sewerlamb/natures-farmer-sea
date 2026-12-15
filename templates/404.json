@@ -3,9 +3,21 @@
     "main": {
       "type": "main-404",
       "settings": {}
+    },
+    "best_sellers": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "most-popular",
+        "heading": "Best sellers",
+        "button_label": "Shop all",
+        "layout": "grid",
+        "limit": 4,
+        "scheme": "salt"
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "best_sellers"
   ]
 }
