@@ -387,6 +387,7 @@
   class VariantPicker extends HTMLElement {
     connectedCallback() {
       this.variants = JSON.parse(this.querySelector('[data-variants]').textContent);
+      this.labels = JSON.parse(this.querySelector('[data-variant-labels]').textContent);
       this.addEventListener('change', () => this.update());
     }
     update() {
@@ -409,9 +410,10 @@
       idInput.value = variant.id;
       idInput.dispatchEvent(new Event('change', { bubbles: true }));
       button.disabled = !variant.available;
-      label.textContent = variant.available ? strings.addToCart : strings.soldOut;
+      /* Add to cart, Sold Out, Back Order or Preorder, with its ETA (snippets/buy-button-label.liquid) */
+      label.textContent = this.labels[variant.id];
       window.rollButtonLabel?.(label);
-      this.dispatchEvent(new CustomEvent('variant:change', { bubbles: true, detail: { variant } }));
+      this.dispatchEvent(new CustomEvent('variant:change', { bubbles: true, detail: { variant, buttonLabel: this.labels[variant.id] } }));
     }
   }
   customElements.define('variant-picker', VariantPicker);
@@ -953,9 +955,14 @@
       update();
       this.querySelector('[data-sticky-add]')?.addEventListener('click', () => find()?.closest('form')?.requestSubmit());
       document.addEventListener('variant:change', (event) => {
-        const { variant } = event.detail;
+        const { variant, buttonLabel } = event.detail;
         const button = this.querySelector('[data-sticky-add]');
         if (button) button.disabled = !variant.available;
+        const label = this.querySelector('[data-sticky-label]');
+        if (label) {
+          label.textContent = buttonLabel;
+          window.rollButtonLabel?.(label);
+        }
         const title = this.querySelector('[data-sticky-variant]');
         if (title) title.textContent = variant.title;
       });

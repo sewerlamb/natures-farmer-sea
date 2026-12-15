@@ -799,7 +799,7 @@ html.menu-drawer-open { overflow: hidden; }
 .quick-view__body::after { content: ''; order: 0; flex: none; height: 24px; }
 .quick-view .product-form__buy .quantity { flex: none; justify-content: space-between; width: 130px; min-height: 48px; border-color: var(--qv-line); }
 .quick-view .product-form__buy .quantity__button { height: 46px; }
-.quick-view .product-form__buy .button { min-height: 48px; }
+.quick-view .product-form__buy .button { min-height: 48px; padding-inline: 12px; }
 .quick-view .advisory, .quick-view__note { margin: 16px 0 0; }
 @media (prefers-reduced-motion: reduce) {
   .quick-view[open], .quick-view.is-closing, .quick-view::backdrop, .quick-view.is-closing::backdrop { animation: none; }
@@ -1035,7 +1035,8 @@ html:has(.cart-drawer[open]) { overflow: hidden; }
 .product-form__buy { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: stretch; }
 /* Subscription apps insert their widget beside the add button. Give it its own row above the buttons. */
 .product-form__buy > :not(quantity-input):not(button) { flex: 0 0 100%; order: -1; min-width: 0; margin-bottom: var(--space-2); }
-.product-form__buy .button { flex: 1 1 0; min-width: 0; }
+/* A long label ("Back Order - ETA 21 December 2026") that doesn't fit beside the quantity takes its own row. */
+.product-form__buy .button { flex: 1 1 max-content; min-width: 0; text-wrap: balance; }
 .product-form__dynamic:empty { display: none; }
 .form-error { color: var(--color-error); font-size: 14px; margin: 8px 0 0; }
 .recipient { display: grid; gap: var(--space-3); }

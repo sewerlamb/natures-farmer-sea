@@ -216,6 +216,8 @@
                   <p class="pdp__stock-line pdp__stock-line--out">{% render 'icon', icon: 'close' %}{{ 'products.product.sold_out' | t }}</p>
                 {%- elsif current_variant.inventory_management == 'shopify' and current_variant.inventory_policy == 'deny' and current_variant.inventory_quantity > 0 and current_variant.inventory_quantity <= settings.low_stock_threshold -%}
                   <p class="pdp__stock-line pdp__stock-line--low"><span class="pdp__stock-dot" aria-hidden="true"></span>{{ 'products.product.low_stock' | t: count: current_variant.inventory_quantity }}</p>
+                {%- elsif current_variant.inventory_management != blank and current_variant.inventory_policy == 'continue' and current_variant.inventory_quantity < 1 -%}
+                  {%- comment -%} Back order or preorder: the button says so, and "In stock" would be wrong {%- endcomment -%}
                 {%- elsif block.settings.show_in_stock -%}
                   <p class="pdp__stock-line">{% render 'icon', icon: 'check' %}{{ 'products.product.in_stock' | t }}</p>
                 {%- endif -%}
@@ -401,7 +403,7 @@
           <span class="caption text-secondary" data-sticky-variant>{% unless product.has_only_default_variant %}{{ current_variant.title | escape }}{% endunless %}</span>
         </div>
         <button type="button" class="button button--inverse sticky-atc__button" data-sticky-add {% unless current_variant.available %}disabled{% endunless %}>
-          <span>{{ 'products.product.add_to_cart' | t }}</span>
+          <span data-sticky-label>{% render 'buy-button-label', product: product, variant: current_variant %}</span>
         </button>
       </div>
     </sticky-atc>
@@ -549,7 +551,7 @@
   .pdp .product-form__buy { display: flex; gap: var(--space-3); align-items: stretch; }
   .pdp .product-form__buy .quantity { min-height: 48px; flex: none; border-color: rgb(11 55 75 / 22%); }
   .pdp .product-form__buy .quantity__button { height: 46px; }
-  .pdp .product-form__submit { flex: 1; min-height: 48px; font-size: 15px; }
+  .pdp .product-form__submit { flex: 1 1 max-content; min-height: 48px; font-size: 15px; }
   .pdp .product-form__dynamic { margin-top: var(--space-3); }
   .pdp .product-form__dynamic .shopify-payment-button__button { min-height: 48px; border-radius: var(--radius-pill); overflow: hidden; }
 
@@ -605,8 +607,8 @@
   .sticky-atc__text { display: none; flex-direction: column; min-width: 0; flex: 1; }
   .sticky-atc__title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sticky-atc__text .caption { color: var(--color-text-inverse-secondary); }
-  .sticky-atc__button { flex: 1; }
-  @media (min-width: 480px) { .sticky-atc__text { display: flex; } .sticky-atc__button { flex: none; } }
+  .sticky-atc__button { flex: 1; padding-inline: 12px; }
+  @media (min-width: 480px) { .sticky-atc__text { display: flex; } .sticky-atc__button { flex: none; padding-inline: 23px; } }
 
   @media (min-width: 768px) {
     .pdp__media { margin-inline: 0; gap: var(--gutter); }

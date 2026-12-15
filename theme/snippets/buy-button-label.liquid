@@ -1,0 +1,65 @@
+{%- comment -%}
+  The words on a product's buy button, for one variant.
+  Accepts: product, variant.
+
+  In stock, or stock not tracked                                    Add to cart
+  No stock, "Continue selling when out of stock" off                Sold Out - ETA 21 December 2026
+  No stock, continue selling on                                     Back Order - ETA 21 December 2026
+  As above, and picked under Theme settings > Preorder              Preorder - ETA 21 December 2026
+
+  The date is the variant's Stock ETA field (custom.stock_eta), else the product's. A blank or past date
+  leaves the status on its own. When one size is sold out but others can be bought, only that size's own
+  date counts, because the product's date may be about another size.
+{%- endcomment -%}
+{%- liquid
+  assign label = 'products.product.add_to_cart' | t
+  assign show_eta = false
+  assign use_product_eta = true
+
+  if variant == blank
+    assign label = 'products.product.unavailable' | t
+  elsif variant.available == false
+    assign label = 'products.product.button_sold_out' | t
+    assign show_eta = true
+    assign use_product_eta = false
+    unless product.available
+      assign use_product_eta = true
+    endunless
+  elsif variant.inventory_management != blank and variant.inventory_policy == 'continue' and variant.inventory_quantity < 1
+    assign label = 'products.product.button_back_order' | t
+    assign show_eta = true
+    assign preorder_product_ids = settings.preorder_products | map: 'id'
+    assign preorder_collection_ids = settings.preorder_collections | map: 'id'
+    assign is_preorder = false
+    if preorder_product_ids contains product.id
+      assign is_preorder = true
+    else
+      for product_collection in product.collections
+        if preorder_collection_ids contains product_collection.id
+          assign is_preorder = true
+          break
+        endif
+      endfor
+    endif
+    if is_preorder
+      assign label = 'products.product.button_preorder' | t
+    endif
+  endif
+
+  if show_eta
+    assign eta = variant.metafields.custom.stock_eta.value
+    if eta == blank and use_product_eta
+      assign eta = product.metafields.custom.stock_eta.value
+    endif
+    if eta != blank
+      assign eta_day = eta | date: '%Y%m%d' | plus: 0
+      assign today = 'now' | date: '%Y%m%d' | plus: 0
+      if eta_day >= today
+        assign eta_date = eta | date: '%-d %B %Y'
+        assign label = 'products.product.button_status_eta' | t: status: label, date: eta_date
+      endif
+    endif
+  endif
+
+  echo label
+-%}
