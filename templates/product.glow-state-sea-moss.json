@@ -129,7 +129,8 @@
       "type": "custom-liquid",
       "settings": {
         "custom_liquid": "<style>.yt-shorts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start;max-width:100%}@media(max-width:990px){.yt-shorts-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.yt-shorts-grid{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:8px}.yt-shorts-grid::-webkit-scrollbar{display:none}.yt-short{flex:0 0 78vw;max-width:420px;scroll-snap-align:start}}.yt-short{position:relative;width:100%;overflow:hidden;border-radius:12px;background:#000}.yt-short::before{content:\"\";display:block;padding-top:177.78%}.yt-short iframe{position:absolute;inset:0;width:100%;height:100%;border:0}</style><div class=\"yt-shorts-grid\"><div class=\"yt-short\"><iframe src=\"https://www.youtube.com/embed/nplxds68dmY?rel=0&modestbranding=1&playsinline=1\" title=\"YouTube Short 1\" allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" loading=\"lazy\" allowfullscreen referrerpolicy=\"strict-origin-when-cross-origin\"></iframe></div><div class=\"yt-short\"><iframe src=\"https://www.youtube.com/embed/t_OZUEG7IkE?rel=0&modestbranding=1&playsinline=1\" title=\"YouTube Short 2\" allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" loading=\"lazy\" allowfullscreen referrerpolicy=\"strict-origin-when-cross-origin\"></iframe></div><div class=\"yt-short\"><iframe src=\"https://www.youtube.com/embed/VXgC0cr_ErA?rel=0&modestbranding=1&playsinline=1\" title=\"YouTube Short 3\" allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" loading=\"lazy\" allowfullscreen referrerpolicy=\"strict-origin-when-cross-origin\"></iframe></div></div>"
-      }
+      },
+      "disabled": true
     },
     "faq_GS_ingredients": {
       "type": "faq",
@@ -223,7 +224,8 @@
         "layout": "cards",
         "scheme": "salt",
         "open_first": true
-      }
+      },
+      "disabled": true
     },
     "promotion_banner_hfC9xH": {
       "type": "hero",
@@ -248,7 +250,8 @@
       ],
       "settings": {
         "main_heading": false
-      }
+      },
+      "disabled": true
     },
     "featured_collection_gitXG3": {
       "type": "featured-collection",
@@ -275,14 +278,16 @@
       ],
       "settings": {
         "align": "center"
-      }
+      },
+      "disabled": true
     },
     "video_9YjycN": {
       "type": "video",
       "settings": {
         "description": "Video",
         "video_url": "https://youtu.be/OL7DvAaXstM"
-      }
+      },
+      "disabled": true
     },
     "faq_rJgYrc": {
       "type": "faq",
@@ -698,6 +703,48 @@
         "text": "People's Choice winner at the Naturally Good Awards 2024.",
         "scheme": "sand"
       }
+    },
+    "pdp_videos": {
+      "type": "video-reviews",
+      "blocks": {
+        "v1": {
+          "type": "story",
+          "settings": {
+            "video_id": "nplxds68dmY"
+          }
+        },
+        "v2": {
+          "type": "story",
+          "settings": {
+            "video_id": "t_OZUEG7IkE",
+            "design_cover": "v7-review-1.webp",
+            "product": "sea-moss-gel-blue-tongue-wizard-nz",
+            "title": "Blue Tongue Wizard review"
+          }
+        },
+        "v3": {
+          "type": "story",
+          "settings": {
+            "video_id": "VXgC0cr_ErA",
+            "design_cover": "v7-review-2.webp",
+            "product": "sea-moss-gel-glow-state-nz",
+            "title": "Glow State taste test"
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "settings": {
+        "card_style": "plain",
+        "header_align": "center",
+        "eyebrow_icon": "verified",
+        "eyebrow": "Loved by our community",
+        "heading": "Hear it from people who <em>actually</em> eat it",
+        "button_label": ""
+      }
     }
   },
   "order": [
@@ -710,6 +757,7 @@
     "promotion_banner_hfC9xH",
     "video_9YjycN",
     "pdp_bento",
+    "pdp_videos",
     "custom_liquid_RMxNPx",
     "1743934202e9e48d56",
     "faq_rJgYrc",

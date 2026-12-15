@@ -142,13 +142,15 @@
       "type": "custom-liquid",
       "settings": {
         "custom_liquid": "<style>\n  .yt-shorts-grid {\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n    gap: 16px;\n    align-items: start;\n    max-width: 100%;\n  }\n\n  /* Tablet */\n  @media (max-width: 990px) {\n    .yt-shorts-grid { grid-template-columns: repeat(2, 1fr); }\n  }\n\n  /* Mobile */\n  @media (max-width: 640px) {\n    .yt-shorts-grid { grid-template-columns: 1fr; }\n  }\n\n  .yt-short {\n    position: relative;\n    width: 100%;\n    overflow: hidden;\n    border-radius: 12px;\n    background: #000;\n  }\n\n  /* 9:16 aspect for Shorts ( = 177.78% ) */\n  .yt-short::before {\n    content: \"\";\n    display: block;\n    padding-top: 177.78%;\n  }\n\n  .yt-short iframe {\n    position: absolute;\n    inset: 0;\n    width: 100%;\n    height: 100%;\n    border: 0;\n  }\n</style>\n\n<div class=\"yt-shorts-grid\">\n  <div class=\"yt-short\">\n    <iframe\n      src=\"https://www.youtube.com/embed/Ae6-CdwocmI?rel=0&modestbranding=1&playsinline=1\"\n      title=\"YouTube Short 1\"\n      allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\"\n      loading=\"lazy\" allowfullscreen\n      referrerpolicy=\"strict-origin-when-cross-origin\">\n    </iframe>\n  </div>\n\n  <div class=\"yt-short\">\n    <iframe\n      src=\"https://www.youtube.com/embed/KQq77bHQTHk?rel=0&modestbranding=1&playsinline=1\"\n      title=\"YouTube Short 2\"\n      allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\"\n      loading=\"lazy\" allowfullscreen\n      referrerpolicy=\"strict-origin-when-cross-origin\">\n    </iframe>\n  </div>\n\n  <div class=\"yt-short\">\n    <iframe\n      src=\"https://www.youtube.com/embed/t_OZUEG7IkE?rel=0&modestbranding=1&playsinline=1\"\n      title=\"YouTube Short 2\"\n      allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\"\n      loading=\"lazy\" allowfullscreen\n      referrerpolicy=\"strict-origin-when-cross-origin\">\n    </iframe>\n  </div>\n</div>"
-      }
+      },
+      "disabled": true
     },
     "custom_liquid_ybdqWP": {
       "type": "custom-liquid",
       "settings": {
         "custom_liquid": "<div class=\"props-section\">\n    \n    <!-- Row 2: Content -->\n    <div class=\"row content-row\">\n      <!-- Left text content -->\n      <div class=\"column text-content\">\n        All of our gels have zero ocean flavour. From citrus to a unique floral blend, there are subtle hints of the all-natural superfood ingredients within our gels.\n      </div>\n\n      <!-- Right image content -->\n      <div class=\"column image-content\">\n        <div class=\"image-grid\">\n          <div class=\"image-item\"><img src=\"https://cdn.shopify.com/s/files/1/0537/2405/3697/files/Difference-Icons-01.webp?v=1753059713\" alt=\"Image 1\"></div>\n          <div class=\"image-item\"><img src=\"https://cdn.shopify.com/s/files/1/0537/2405/3697/files/Difference-Icons-02.webp?v=1753059713\" alt=\"Image 2\"></div>\n          <div class=\"image-item\"><img src=\"https://cdn.shopify.com/s/files/1/0537/2405/3697/files/Difference-Icons-04.webp?v=1753059713\" alt=\"Image 4\"></div>\n        </div>\n      </div>\n    </div>\n\n  </div>"
-      }
+      },
+      "disabled": true
     },
     "promotion_banner_AGXF4J": {
       "type": "hero",
@@ -173,7 +175,8 @@
       ],
       "settings": {
         "main_heading": false
-      }
+      },
+      "disabled": true
     },
     "featured_collection_gitXG3": {
       "type": "featured-collection",
@@ -200,14 +203,16 @@
       ],
       "settings": {
         "align": "center"
-      }
+      },
+      "disabled": true
     },
     "video_T34icU": {
       "type": "video",
       "settings": {
         "description": "Video",
         "video_url": "https://youtu.be/3nCj5ZybWg4"
-      }
+      },
+      "disabled": true
     },
     "faq_rJgYrc": {
       "type": "faq",
@@ -621,6 +626,48 @@
         "text": "People's Choice winner at the Naturally Good Awards 2024.",
         "scheme": "sand"
       }
+    },
+    "pdp_videos": {
+      "type": "video-reviews",
+      "blocks": {
+        "v1": {
+          "type": "story",
+          "settings": {
+            "video_id": "Ae6-CdwocmI",
+            "design_cover": "v7-review-3.webp",
+            "product": "sea-moss-gel-the-og-nz",
+            "title": "The OG review"
+          }
+        },
+        "v2": {
+          "type": "story",
+          "settings": {
+            "video_id": "KQq77bHQTHk"
+          }
+        },
+        "v3": {
+          "type": "story",
+          "settings": {
+            "video_id": "t_OZUEG7IkE",
+            "design_cover": "v7-review-1.webp",
+            "product": "sea-moss-gel-blue-tongue-wizard-nz",
+            "title": "Blue Tongue Wizard review"
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "settings": {
+        "card_style": "plain",
+        "header_align": "center",
+        "eyebrow_icon": "verified",
+        "eyebrow": "Loved by our community",
+        "heading": "Hear it from people who <em>actually</em> eat it",
+        "button_label": ""
+      }
     }
   },
   "order": [
@@ -633,6 +680,7 @@
     "promotion_banner_AGXF4J",
     "video_T34icU",
     "pdp_bento",
+    "pdp_videos",
     "custom_liquid_RMxNPx",
     "1743934202e9e48d56",
     "faq_rJgYrc",

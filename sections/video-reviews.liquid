@@ -45,7 +45,7 @@
       </ul>
     {%- else -%}
       {%- comment -%} Blocks pair up into columns: each story with the quote after it. Every second column flips. {%- endcomment -%}
-      <ul class="rail video-reviews video-reviews--wall" role="list">
+      <ul class="rail video-reviews video-reviews--wall{% if section.settings.header_align == 'center' %} video-reviews--centred{% endif %}" role="list">
         {%- assign column_open = false -%}
         {%- assign column_index = 0 -%}
         {%- for block in section.blocks -%}
@@ -189,6 +189,9 @@
   @media (min-width: 1024px) {
     .video-reviews--wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; margin: 0; padding: 0; align-items: start; }
     .video-reviews__column--flip { flex-direction: column-reverse; }
+    /* Under a centred heading, fewer than four tiles sit in the middle at the same width */
+    .video-reviews--centred { display: flex; justify-content: center; }
+    .video-reviews--centred > li { flex: 0 0 calc((100% - var(--gutter) * 3) / 4); }
   }
   .video-story__play-icon { display: none; }
   /* Creator cards (Highseller): 3:4 tiles, a frosted play button in the middle, the creator along the bottom */
