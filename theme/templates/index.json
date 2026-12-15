@@ -110,16 +110,13 @@
             ]
           }
         },
-        "energy": {
+        "hydration": {
           "type": "tab",
           "settings": {
-            "label": "More energy",
-            "collection": "more-energy",
+            "label": "Hydration",
+            "collection": "hydration",
             "products": [
-              "sea-moss-gel-blue-tongue-wizard-nz",
-              "sea-moss-gel-green-warrior-nz",
-              "sea-moss-gel-ginger-ninja-1",
-              "sea-moss-gel-purple-butterfly-nz"
+              "hydration-hydrate-glow"
             ]
           }
         },
@@ -141,8 +138,8 @@
         "best",
         "gut",
         "skin",
-        "energy",
-        "wellness"
+        "wellness",
+        "hydration"
       ],
       "settings": {
         "heading": "Shop by goal",
