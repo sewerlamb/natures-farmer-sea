@@ -88,7 +88,7 @@
           "type": "shipping",
           "settings": {
             "icon": "truck",
-            "title": "Made fresh, shipped Monday to Thursday",
+            "title": "Made fresh, shipped Monday to Friday",
             "link_label": "Delivery information",
             "link": "/policies/shipping-policy"
           }
@@ -226,7 +226,7 @@
           "type": "column",
           "settings": {
             "icon": "truck",
-            "title": "Shipped <em>Monday to Thursday</em>",
+            "title": "Shipped <em>Monday to Friday</em>",
             "text": "<p>Made fresh to order and sent early in the week, so it never sits idle over the weekend.</p>",
             "link_label": "Delivery information",
             "link": "/policies/shipping-policy"
