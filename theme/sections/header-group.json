@@ -96,14 +96,14 @@
             "link": "/collections/skin-health"
           }
         },
-        "goal_energy": {
+        "goal_hydration": {
           "type": "mega_goal_card",
           "settings": {
-            "title": "More energy",
+            "title": "Hydration",
             "descriptor": "",
-            "design_image": "goal-more-energy.jpg",
-            "colour": "#D5ECF3",
-            "link": "/collections/more-energy"
+            "design_image": "menu-hydrate-glow.jpg",
+            "colour": "#F3D1D3",
+            "link": "/collections/hydration"
           }
         },
         "goal_daily": {
@@ -139,7 +139,7 @@
         "shop_goals",
         "goal_gut",
         "goal_skin",
-        "goal_energy",
+        "goal_hydration",
         "goal_daily",
         "shop_help",
         "account",
