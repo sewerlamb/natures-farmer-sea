@@ -23,7 +23,7 @@
           <div class="product-tabs__title">
             <h2{% unless section.settings.show_heading %} class="visually-hidden"{% endunless %}>{{ section.settings.heading }}</h2>
             {%- if section.settings.shop_all_link != blank and section.settings.shop_all_label != blank -%}
-              <a href="{{ section.settings.shop_all_link }}" class="product-tabs__shop-all">{{ section.settings.shop_all_label | escape }}</a>
+              <a href="{{ section.settings.shop_all_link }}" class="button button--outline product-tabs__shop-all"><span>{{ section.settings.shop_all_label | escape }}</span></a>
             {%- endif -%}
           </div>
         {%- endif -%}
@@ -94,8 +94,8 @@
 {% stylesheet %}
   .product-tabs { display: block; }
   .product-tabs__head { display: grid; gap: var(--space-4); margin-bottom: var(--space-6); }
-  .product-tabs__title { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); }
-  .product-tabs__shop-all { font-size: 14px; font-weight: 500; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; flex: none; }
+  .product-tabs__title { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+  .product-tabs__shop-all { flex: none; }
   .product-tabs__tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--margin) * -1); padding-inline: var(--margin); }
   .product-tabs__tabs::-webkit-scrollbar { display: none; }
   .product-tabs__tab { flex: none; display: inline-flex; align-items: center; min-height: 36px; margin-block: 4px; padding: 0 16px; border: 1px solid rgb(11 55 75 / 22%); border-radius: var(--radius-pill); background: none; font-size: 14px; font-weight: 500; color: var(--color-text); transition: background-color var(--dur-fast) linear, color var(--dur-fast) linear, border-color var(--dur-fast) linear; }
