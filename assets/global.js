@@ -194,6 +194,13 @@
       const fillTo = fill?.style.width;
       const fillFrom = current.querySelector('[data-goal-fill]')?.style.width;
       if (fill && fillFrom) fill.style.width = fillFrom;
+      /* So do its markers: each keeps its old look until the bar moves */
+      const oldTiers = [...current.querySelectorAll('[data-goal-tier]')].map((tier) => tier.classList.contains('is-reached'));
+      const tiersTo = [...next.querySelectorAll('[data-goal-tier]')].map((tier, i) => {
+        const reached = tier.classList.contains('is-reached');
+        if (i in oldTiers) tier.classList.toggle('is-reached', oldTiers[i]);
+        return reached;
+      });
 
       current.innerHTML = next.innerHTML;
 
@@ -208,6 +215,7 @@
         newFill.getBoundingClientRect();
         newFill.style.width = fillTo;
       }
+      current.querySelectorAll('[data-goal-tier]').forEach((tier, i) => tier.classList.toggle('is-reached', tiersTo[i]));
       if (focusKey) {
         const line = focusKey.split('-')[1];
         const target = [focusKey, `quantity-${line}`, 'quantity-1']

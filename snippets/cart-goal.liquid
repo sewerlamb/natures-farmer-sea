@@ -1,9 +1,11 @@
 {%- comment -%}
   The message and progress bar at the top of the cart drawer. Counts towards free shipping when a free shipping amount
-  is set (Theme settings > Cart), and otherwise towards the offer nudge, e.g. buy 3 get 1 free.
+  is set (Theme settings > Cart), and otherwise towards the offer nudge, e.g. buy 3 get 1 free. With a second offer, e.g.
+  buy 5 get 2 free, the bar runs to that one and carries a marker for each.
 {%- endcomment -%}
 {%- liquid
   assign goal_icon = blank
+  assign goal_tiers = false
   assign shipping_goal = settings.cart_shipping_goal | default: 0 | times: 100
 
   if shipping_goal > 0 and cart.currency.iso_code == shop.currency
@@ -23,10 +25,31 @@
     assign offer_count = offer_count | strip | plus: 0
     if offer_count > 0
       assign goal_icon = 'gift-solid'
-      assign goal_left = settings.cart_nudge_threshold | minus: offer_count
-      assign goal_progress = offer_count | times: 100.0 | divided_by: settings.cart_nudge_threshold
+      assign tier_1 = settings.cart_nudge_threshold
+      assign tier_2 = settings.cart_nudge_threshold_2 | default: 0
+      assign goal_end = tier_1
+      if tier_2 > tier_1
+        assign goal_tiers = true
+        assign goal_end = tier_2
+        assign tier_1_at = tier_1 | times: 100.0 | divided_by: tier_2 | round: 2
+      endif
+      assign goal_left = tier_1 | minus: offer_count
+      assign goal_left_2 = tier_2 | minus: offer_count
+      assign goal_progress = offer_count | times: 100.0 | divided_by: goal_end
       if goal_left > 0
         assign goal_text = settings.cart_nudge_text | replace: '[count]', goal_left | escape
+      elsif goal_tiers and goal_left_2 > 0
+        assign goal_text = settings.cart_nudge_text_2 | replace: '[count]', goal_left_2 | escape
+      elsif goal_tiers
+        # Bigger carts earn more than 2 (12 items get 3 free), so say what the cart really holds
+        assign free_count = 0
+        for item in cart.items
+          if item.final_line_price == 0 and item.original_line_price > 0
+            assign free_count = free_count | plus: item.quantity
+          endif
+        endfor
+        assign free_count = free_count | at_least: 2
+        assign goal_text = settings.cart_nudge_done_text_2 | replace: '[free]', free_count | escape
       else
         assign goal_text = settings.cart_nudge_done_text | escape
       endif
@@ -38,8 +61,20 @@
   endif
 -%}
 {%- if goal_icon != blank -%}
-  <div class="cart-drawer__goal">
+  <div class="cart-drawer__goal{% if goal_tiers %} cart-drawer__goal--tiers{% endif %}">
     <p class="cart-drawer__goal-text">{% render 'icon', icon: goal_icon %}<span>{{ goal_text }}</span></p>
-    <span class="cart-drawer__goal-bar" aria-hidden="true"><span class="cart-drawer__goal-fill" data-goal-fill style="width: {{ goal_progress | round: 2 }}%"></span></span>
+    <div class="cart-drawer__goal-track" aria-hidden="true">
+      <span class="cart-drawer__goal-bar"><span class="cart-drawer__goal-fill" data-goal-fill style="width: {{ goal_progress | round: 2 }}%"></span></span>
+      {%- if goal_tiers -%}
+        <span class="cart-drawer__tier{% if goal_left <= 0 %} is-reached{% endif %}" data-goal-tier style="left: {{ tier_1_at }}%">
+          <span class="cart-drawer__tier-dot">{% render 'icon', icon: 'gift-solid' %}{% render 'icon', icon: 'check' %}</span>
+          <span class="cart-drawer__tier-label">{{ settings.cart_nudge_label | escape }}</span>
+        </span>
+        <span class="cart-drawer__tier cart-drawer__tier--end{% if goal_left_2 <= 0 %} is-reached{% endif %}" data-goal-tier>
+          <span class="cart-drawer__tier-dot">{% render 'icon', icon: 'gift-solid' %}{% render 'icon', icon: 'check' %}</span>
+          <span class="cart-drawer__tier-label">{{ settings.cart_nudge_label_2 | escape }}</span>
+        </span>
+      {%- endif -%}
+    </div>
   </div>
 {%- endif -%}
