@@ -5,7 +5,8 @@
 {%- liquid
   assign img_sizes = sizes | default: '100vw'
   assign img_widths = widths | default: '240, 360, 480, 720, 960, 1280, 1600, 2000'
-  assign img_alt = alt | default: image.alt
+  # An image with no alt text set still gets an empty alt, so screen readers skip it and do not read the file name
+  assign img_alt = alt | default: image.alt | default: ''
   if priority
     assign img_loading = 'eager'
     assign img_priority = 'high'
