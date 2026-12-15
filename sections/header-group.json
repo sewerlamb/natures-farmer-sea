@@ -65,7 +65,7 @@
           "settings": {
             "menu_item": "Shop",
             "label": "Shop by collection",
-            "design_images": "All Products | menu-all-products.jpg | #CBD5DB\nSea Moss Gels | menu-sea-moss-gels.jpg | #D5D6C6\nSkin Care | menu-skin-care.jpg | #CEDCE0\nHydrate & Glow | menu-hydrate-glow.jpg | #F3D1D3\nCapsules | menu-capsules.jpg | #F4E0BF",
+            "design_images": "All Products | menu-all-products.jpg | #CBD5DB\nSea Moss Gels | menu-sea-moss-gels.jpg | #D5D6C6\nSkin Care | menu-skin-care-range.jpg | #D9D2E2\nHydrate & Glow | menu-hydrate-glow.jpg | #F3D1D3\nCapsules | menu-capsules.jpg | #F4E0BF",
             "hidden_links": "Kids Sea Moss"
           }
         },
