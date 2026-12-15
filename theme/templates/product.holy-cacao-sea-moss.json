@@ -342,7 +342,7 @@
           "type": "item",
           "settings": {
             "icon": "pin",
-            "text": "Hand-crafted in Burleigh Heads"
+            "text": "Hand-crafted in Queensland"
           }
         },
         "t3": {
@@ -395,8 +395,8 @@
           "settings": {
             "design_image": "range-gels.jpg",
             "alt": "A spoonful of sea moss gel",
-            "heading": "Made <em>fresh</em> to order",
-            "text": "Your gel is made fresh to order and hand-crafted daily in Burleigh Heads."
+            "heading": "Made <em>fresh</em>",
+            "text": "Your gel is made fresh and hand-crafted daily in Queensland."
           }
         },
         "w2": {

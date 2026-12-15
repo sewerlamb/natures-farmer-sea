@@ -14,7 +14,7 @@ GEL_SKIP = {'product.hydrate-glow.json', 'product.mystery-box.json'}
 
 TICKER = {"type": "ticker", "blocks": {
     "t1": {"type": "item", "settings": {"icon": "sparkle", "text": "Made fresh to order"}},
-    "t2": {"type": "item", "settings": {"icon": "pin", "text": "Hand-crafted in Burleigh Heads"}},
+    "t2": {"type": "item", "settings": {"icon": "pin", "text": "Hand-crafted in Queensland"}},
     "t3": {"type": "item", "settings": {"icon": "wave", "text": "Zero ocean taste"}},
     "t4": {"type": "item", "settings": {"icon": "shield", "text": "Lab tested"}},
     "t5": {"type": "item", "settings": {"icon": "laurel", "text": "5x award winning"}},
@@ -22,7 +22,7 @@ TICKER = {"type": "ticker", "blocks": {
     "block_order": ["t1", "t2", "t3", "t4", "t5", "t6"], "settings": {"scheme": "deep", "duration": 40}}
 
 WIDE = {"type": "media-carousel", "blocks": {
-    "w1": {"type": "slide", "settings": {"design_image": "range-gels.jpg", "alt": "A spoonful of sea moss gel", "heading": "Made <em>fresh</em> to order", "text": "Your gel is made fresh to order and hand-crafted daily in Burleigh Heads."}},
+    "w1": {"type": "slide", "settings": {"design_image": "range-gels.jpg", "alt": "A spoonful of sea moss gel", "heading": "Made <em>fresh</em>", "text": "Your gel is made fresh and hand-crafted daily in Queensland."}},
     "w2": {"type": "slide", "settings": {"design_image": "v7-hero-jars-rock.webp", "alt": "Sea moss gel jars on a rock by the beach", "heading": "<em>Zero</em> ocean taste", "text": "From citrus to a unique floral blend, every gel carries subtle hints of all-natural botanicals and no ocean flavour."}},
     "w3": {"type": "slide", "settings": {"design_image": "v7-raw-sea-moss-sand.webp", "alt": "Raw sea moss on the sand", "heading": "<em>Ocean-harvested</em> sea moss", "text": "From the pristine waters of St Lucia in the Caribbean, carefully washed and sun-dried before it becomes gel."}},
     "w4": {"type": "slide", "settings": {"design_image": "help-taster-pack.jpg", "alt": "Three sea moss gel jars", "heading": "Shipped <em>Monday to Thursday</em>", "text": "So your jar never sits idle in transit over the weekend."}}},

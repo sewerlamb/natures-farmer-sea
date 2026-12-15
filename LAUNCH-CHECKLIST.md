@@ -67,7 +67,7 @@ Audited: the unpublished theme "NFS 2026 rebuild (review)" (id 181966536897) on 
 - [ ] Upsell cards use long titles and taste lines, product cards do not. Match them. `Claude`
 
 ### Site-wide
-- [ ] Wording: "Freshly made in Brisbane" on the Sea Moss Gels collection, "Made in Burleigh Heads" everywhere else. `Wes` confirms, `Claude` fixes
+- [x] Wording: every "made in Brisbane" and "Burleigh Heads" line now says Queensland (15 Dec). The street address on the Contact page keeps its suburb
 - [ ] Brand name: copyright and page titles say "Natures Farmer Sea", logo says "Nature's". Fix in the footer and Yoast titles. `Wes` + `Claude`
 - [ ] Footer has no Terms of Service, Refund policy or Contact link, and no ABN or business address. All policy pages exist; add the links. `Claude`, `Wes` supplies ABN and address
 - [ ] 404 page is plain. Add a search box and best sellers. `Claude`
