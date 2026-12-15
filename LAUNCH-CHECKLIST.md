@@ -85,10 +85,13 @@ Audited: the unpublished theme "NFS 2026 rebuild (review)" (id 181966536897) on 
 - [x] `H1` added on Our ingredients and Our results, 15 Dec
 - [ ] No `H1` on Help desk (waits on the Gorgias fix). Two `H1`s on "A Fresh Start": change the first heading in the page content to Heading 2 in Shopify admin. `Wes`
 - [ ] No meta description on 12 landing pages (welcome, SMS sign-up, expo, Black Friday, NZ interest, collab, help desk). Add, or noindex the campaign ones. `Wes`
-- [ ] Images with no alt text on every gel product page (1 each) and Hydrate & Glow (11). `Claude` to trace, `Wes` to fill product photo alt text in admin
+- [x] Images with no alt text, 15 Dec: traced to section photos (not product photos) that have no alt text saved in Shopify. The theme now marks them as decorative so screen readers skip them. 142 pages re-checked: 4 left, three of them Shopify's own video fallbacks and one in the page content of "Get a free sea moss gel"
+- [ ] Optional: write alt text for the Hydrate & Glow section photos (11) in Content > Files, so they describe the product for search. `Wes`
 - [ ] Retire dead campaign pages: Black Friday flash, Naturally Good Expo 2025. Redirect to home. `Wes`
-- [ ] Run PageSpeed on home, a gel page and Shop All after the gel page is trimmed. Target: phone LCP under 2.5s. `Claude`
-- [ ] Keyboard pass: menu, cart drawer, filters, quick view, accordions. `Claude`
+- [x] Load check on the preview, desktop on a fast connection, 15 Dec: main image shows in 0.6 to 0.7s on home, The OG and Shop All; layout shift 0 to 0.02 (target under 0.1). The theme's own script is 40 KB; Shopify and the apps add about 6 MB uncompressed, most of it Shopify's checkout preload
+- [ ] Phone score: PageSpeed cannot open an unpublished theme, so run it on home, The OG and Shop All straight after publishing. Target: phone LCP under 2.5s. `Claude`
+- [ ] Globo form builder adds 184 KB of script to every page. If its forms are only on one or two pages, limit it in the app or remove it. `Wes`
+- [x] Keyboard pass, 15 Dec: skip link, Shop menu, search, cart drawer, filters, quick view and product accordions all open, hold focus, close on Escape and return focus, with a visible focus ring. No unnamed buttons, links or fields in the theme on seven page types; text contrast passes on home, The OG and Shop All
 
 ## 4. Compliance: get a yes from the owners
 
