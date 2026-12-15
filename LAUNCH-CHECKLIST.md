@@ -48,7 +48,7 @@ Audited: the unpublished theme "NFS 2026 rebuild (review)" (id 181966536897) on 
 - [ ] Still long because the buy area stacks 7 photos (5,500px). Shorter option: a two-column photo grid or a slider. `Wes` decides
 - [ ] The wide carousel, detail showcase and award grid repeat the same points (zero ocean taste, lab tested, ocean-harvested). Dropping one would tighten the page. `Wes` decides
 - [ ] Product titles read "Sea Moss Gel - The OG" on the page and in the cart, "The OG" on cards. Pick one form. `Wes` decides, `Claude` applies
-- [ ] "Sold out" capsules card appears in "You may also like". Push sold-out products to the end. `Claude`
+- [x] Sold-out products now come last in "You may also like" and every other collection row, 15 Dec. A product page also no longer lists its own product there
 
 ### Skincare product pages
 - [ ] Ocean Me Time has 1 photo, the other three have 2. Reference pages carry 5 or more. Add lifestyle, texture and ingredients shots. `Wes`
@@ -65,7 +65,7 @@ Audited: the unpublished theme "NFS 2026 rebuild (review)" (id 181966536897) on 
 - [x] Payment icons added under Checkout on the cart page, 15 Dec
 - [x] Cart drawer rebuilt after Highseller, 15 Dec: floating panel, progress bar, black footer, discount and note accordions
 - [ ] Free shipping bar is built but off: shipping is still charged on a $180 order, so the drawer's bar counts towards Buy 3 Get 1 Free instead. To switch, set up a free rate in Shopify, then fill in Theme settings, Cart, "Free shipping from". `Wes`
-- [ ] Upsell cards use long titles and taste lines, product cards do not. Match them. `Claude`
+- [x] Cart upsell titles use the same short name as product cards ("The OG"), 15 Dec. The benefit and taste lines stay: product cards carry a benefit line too
 
 ### Site-wide
 - [x] Wording: every "made in Brisbane" and "Burleigh Heads" line now says Queensland (15 Dec). The street address on the Contact page keeps its suburb

@@ -2,8 +2,11 @@
 {%- liquid
   assign collection = section.settings.collection
   assign current_handle = ''
-  if product and section.settings.use_sibling_collection
+  # On a product page, never list the product being viewed
+  if product
     assign current_handle = product.handle
+  endif
+  if product and section.settings.use_sibling_collection
     assign sibling_handle = product.metafields.custom.sibling_collection.value
     assign sibling_collection = collections[sibling_handle]
     if sibling_handle.products
@@ -44,6 +47,8 @@
         <ul class="{% if section.settings.layout == 'rail' %}rail{% else %}grid{% if has_panel %} featured-collection__grid{% endif %}{% endif %}" role="list">
           {%- for product in collection.products -%}
             {%- if left_out contains product.handle or product.handle == current_handle -%}{%- continue -%}{%- endif -%}
+            {%- comment -%} Sold-out products wait for the second loop below, so they come last {%- endcomment -%}
+            {%- unless product.available -%}{%- continue -%}{%- endunless -%}
             {%- if shown >= section.settings.limit -%}{%- break -%}{%- endif -%}
             {%- assign shown = shown | plus: 1 -%}
             <li>{% render 'card-product', card_product: product %}</li>
@@ -105,6 +110,12 @@
                 <li>{% render 'card-product', card_product: blank %}</li>
               {%- endfor -%}
             {%- endif -%}
+          {%- endfor -%}
+          {%- for product in collection.products -%}
+            {%- if product.available or left_out contains product.handle or product.handle == current_handle -%}{%- continue -%}{%- endif -%}
+            {%- if shown >= section.settings.limit -%}{%- break -%}{%- endif -%}
+            {%- assign shown = shown | plus: 1 -%}
+            <li>{% render 'card-product', card_product: product %}</li>
           {%- endfor -%}
         </ul>
       </div>
