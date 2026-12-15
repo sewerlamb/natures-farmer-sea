@@ -79,6 +79,17 @@
       {% section 'cart-drawer' %}
     {%- endif -%}
 
+    {%- comment -%} Header search: a sheet that drops from the top with one field. It submits to the search results page. {%- endcomment -%}
+    <dialog class="search-dialog" id="SearchDialog" aria-label="{{ 'sections.header.search_label' | t }}">
+      <form action="{{ routes.search_url }}" method="get" role="search" class="search-dialog__form page-width">
+        <label class="visually-hidden" for="SearchDialogInput">{{ 'sections.header.search_label' | t }}</label>
+        <input class="field__input" type="search" id="SearchDialogInput" name="q" placeholder="{{ 'sections.header.search_placeholder' | t }}" autocomplete="off" autocapitalize="off" enterkeyhint="search" required autofocus>
+        <input type="hidden" name="options[prefix]" value="last">
+        <button type="submit" class="button"><span>{{ 'sections.header.search_label' | t }}</span></button>
+        <button type="button" class="icon-button" data-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', icon: 'close' %}</button>
+      </form>
+    </dialog>
+
     <quick-view-dialog>
       <dialog class="drawer quick-view" data-animated-close aria-labelledby="QuickViewTitle" aria-label="{{ 'products.product.quick_view' | t }}">
         <div class="quick-view__header">

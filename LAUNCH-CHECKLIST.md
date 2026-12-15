@@ -1,0 +1,131 @@
+# Launch checklist
+
+Nature's Farmer Sea theme, audited Tuesday 15 December 2026. Target: publish Monday 21 December.
+
+Audited: the unpublished theme "NFS 2026 rebuild (review)" (id 181966536897) on desktop (1728px) and phone (375px), every page in the sitemap (156 URLs), the theme code, and the Highseller reference store.
+
+**Who:** `Wes` = needs Shopify admin or a decision. `Claude` = theme code, can be done in a session. `Owners` = Chris and Steve.
+
+## Where it stands
+
+| Area | State |
+|---|---|
+| Homepage | Close. Three placeholders, one empty section, one sold-out feature |
+| Shop menu, collection pages, Shop All | Good. Three goal tiles lead to a 404 |
+| Skincare product pages | Good. Thin photo galleries (1 to 2 photos each) |
+| Gel product pages | Working, but too long and visibly mixed old and new sections |
+| Cart and cart drawer | Working. Plain next to the reference |
+| Search | Fixed 15 Dec: header icon added |
+| Reviews | Not displaying on product pages, on the live site too (Judge.me) |
+| Help and Contact pages | Show "404 This page could not be found", on the live site too (Gorgias) |
+| About, Sustainability, landing pages | Working, still in the old theme's look |
+| Code health | 0 Liquid errors, 0 theme check errors (19 warnings), no sideways scroll |
+
+## 1. Blockers: must be fixed before publishing
+
+- [ ] **Reviews do not show on product pages. Not a theme fault: the live theme shows the same.** The OG and Glow State both say "Be the first to write a review" on the live site today, while Judge.me reports 4.9 from 1,331 reviews shop-wide. The reviews exist but are not attached to the current products. In Judge.me, check which products hold the reviews and move or group them onto the current ones. `Wes`
+- [ ] **No star rating near the product title or on cards.** The theme prints stars as soon as a product has reviews, so this clears with the item above
+- [ ] **Help and Contact pages are broken. Not a theme fault: the live theme shows the same.** `/pages/help-desk` and `/pages/contact` render "404 This page could not be found". The page loads the Gorgias help centre (id `elo1s5qh`) and Gorgias answers 404. Check in Gorgias that the help centre is published, or repoint "Help" at `/pages/faqs` and `/pages/contact-us`, which both work. `Wes`
+- [ ] **Goal collections do not exist.** Gut health, Skin health and Daily wellness tiles in the Shop menu go to a 404. Create the three collections (handles `gut-health`, `skin-health`, `daily-wellness`) and tag products. `Wes`
+- [x] **No search in the header.** Added 15 Dec: a search icon on desktop and phone opens a one-field sheet that goes to the results page. The larger search panel removed on 8 Dec was not brought back
+- [ ] **Homepage placeholders:**
+  - [ ] Four video review cards say `[Customer name]`. Supply names or drop the name line. `Wes`
+  - [ ] FAQ "Does it contain any allergens?" answer is `[Answer]`. `Wes`
+  - [ ] FAQ shipping answer contains `[Shipping cost]`. `Wes`
+- [ ] **`/pages/create` (Make Your Own, linked in the footer)** shows three bracketed photo placeholders. `Wes` to supply photos or `Claude` to remove the tiles
+- [ ] **Instagram section is empty** on the homepage: a 160px blank band above the footer. Re-save Instafeed on this theme or remove the section. `Wes`
+- [ ] **Capsules are sold out** but have a full homepage section with a greyed "Sold out" button. Restock date, swap the feature, or hide until back. `Wes` decides
+- [ ] **Skincare bundle countdown** ends 31 Dec 2026 and is labelled "Limited-time offer". Confirm a real offer exists in Shopify for it, or switch the section to plain showcase. `Wes`
+- [ ] **Test orders on the preview:** one-off gel, subscription (Appstle), skincare, Buy 3 Get 1 Free, a discount code (MOSS10). Confirm Klaviyo, pixels and order emails fire. `Wes`
+- [ ] **Owner sign-off.** `Owners`
+
+## 2. Cohesion: what stops it looking A+
+
+### Gel product pages
+- [ ] Page is 15,700px tall with 15 sections. Cut to about 8: buy area, ticker, detail showcase, routine carousel, one FAQ, reviews, you may also like, trust row. `Claude`, `Wes` approves the cut
+- [ ] Two FAQ blocks on one page ("Ingredients We Use" and the product FAQ). Merge. `Claude`
+- [ ] Old-theme leftovers: "What is Sea Moss?" banner, large video block, uppercase "SHOP ALL SEA MOSS" button, three YouTube embeds. Restyle or remove. `Claude`
+- [ ] Product titles read "Sea Moss Gel - The OG" on the page and in the cart, "The OG" on cards. Pick one form. `Wes` decides, `Claude` applies
+- [ ] "Sold out" capsules card appears in "You may also like". Push sold-out products to the end. `Claude`
+
+### Skincare product pages
+- [ ] Ocean Me Time has 1 photo, the other three have 2. Reference pages carry 5 or more. Add lifestyle, texture and ingredients shots. `Wes`
+- [ ] No reviews section. Fine at launch with zero reviews; add a "be the first" request after first orders. `Wes` decides
+
+### Homepage
+- [ ] Add the three-card trust row (shipping, secure checkout, subscribe and save) above the footer. It is on product pages and on the reference homepage. `Claude`
+- [ ] Announcement bar still leads with "NEW! Hydrate & Glow is here" while both Hydrate & Glow homepage sections are switched off. Lead with the skincare range instead, or switch a section back on. `Wes` decides
+- [ ] Four switched-off sections sit in the homepage template (headline, two Hydrate & Glow, steps). Delete what will not return. `Claude`
+- [ ] Recipe cards showed blank image areas on phone during the sweep. Re-check on a real phone. `Claude`
+
+### Cart
+- [ ] Desktop cart page is a single narrow column. Reference uses items left, summary right. `Claude`
+- [ ] No payment icons or reassurance line under Checkout. `Claude`
+- [ ] Free shipping progress bar: still waiting on the threshold. `Wes` gives the number, `Claude` builds
+- [ ] Upsell cards use long titles and taste lines, product cards do not. Match them. `Claude`
+
+### Site-wide
+- [ ] Wording: "Freshly made in Brisbane" on the Sea Moss Gels collection, "Made in Burleigh Heads" everywhere else. `Wes` confirms, `Claude` fixes
+- [ ] Brand name: copyright and page titles say "Natures Farmer Sea", logo says "Nature's". Fix in the footer and Yoast titles. `Wes` + `Claude`
+- [ ] Footer has no Terms of Service, Refund policy or Contact link, and no ABN or business address. All policy pages exist; add the links. `Claude`, `Wes` supplies ABN and address
+- [ ] 404 page is plain. Add a search box and best sellers. `Claude`
+- [ ] Phone: chat button covers the footer copyright and sits over product cards. Move it up or shrink it. `Claude`
+- [ ] Phone: product cards always show two gallery arrows and a quick-view eye over a small photo. Hide arrows on touch, keep swipe. `Claude`
+- [ ] Old-look pages still linked from the menus: About, Sustainability, About sea moss, Our ingredients, Our results. Bring headings, buttons and spacing into line with the new sections. `Claude`, one pass
+- [ ] Card tags are uneven: some cards carry "Skin" or "Energy", others none. Fill for all or remove. `Wes` decides
+
+## 3. SEO and accessibility
+
+- [ ] `/collections/all` browser title is "Products Archive". Change in Yoast to "Shop All". `Wes`
+- [ ] No `H1` on Our ingredients, Our results, Help desk. Two `H1`s on "A Fresh Start". `Claude`
+- [ ] No meta description on 12 landing pages (welcome, SMS sign-up, expo, Black Friday, NZ interest, collab, help desk). Add, or noindex the campaign ones. `Wes`
+- [ ] Images with no alt text on every gel product page (1 each) and Hydrate & Glow (11). `Claude` to trace, `Wes` to fill product photo alt text in admin
+- [ ] Retire dead campaign pages: Black Friday flash, Naturally Good Expo 2025. Redirect to home. `Wes`
+- [ ] Run PageSpeed on home, a gel page and Shop All after the gel page is trimmed. Target: phone LCP under 2.5s. `Claude`
+- [ ] Keyboard pass: menu, cart drawer, filters, quick view, accordions. `Claude`
+
+## 4. Compliance: get a yes from the owners
+
+- [ ] Health claims on gels ("Helps your gut with digestion^", "84% of customers felt improvements in their gut"). Food health claims in Australia fall under FSANZ Standard 1.2.7. Owners confirm each claim is substantiated and the `^` footnote shows wherever a claim does. `Owners`
+- [ ] Skincare copy stays cosmetic (hydrates, plumps the look of skin), nothing therapeutic. Never "all natural" or "vegan" for the range. `Owners`
+- [ ] Review quotes and video testimonials are real customers with permission to use. `Owners`
+- [ ] "Loved by 250,000+ Australians" and "5x award winning": have the source to hand. `Owners`
+
+## 5. Shopify admin: outside the theme
+
+- [ ] Re-save each app on the new theme: Judge.me, Appstle, Klaviyo, Gorgias, Instafeed, Globo forms. `Wes`
+- [ ] Decide Gorgias or Shopify Inbox. Both chat embeds are on. `Wes`
+- [ ] Recharge: confirm nobody is still billed through it, then remove its blocks from four product templates. `Wes` confirms, `Claude` removes
+- [ ] Wholesale: log in as a wholesale customer on the preview, check the order grid and forms. `Wes`
+- [ ] Checkout branding (logo, colours, fonts) matches the new theme. Set in admin, Settings, Checkout. `Wes`
+- [ ] Order and shipping notification emails carry the new logo and colours. `Wes`
+- [ ] Shipping rates and Christmas cut-off. Gels ship Monday to Thursday: add the last-order date to the announcement bar before launch. `Wes`
+- [ ] New skincare products appear on Shop All (they need the `Skincare` tag) and have weights set for shipping. `Wes`
+- [ ] Still-open decisions from the preservation report: Easter popup (recommend remove), voice search, tab-title messages, page transition, scrolling banner (recommend leave out). `Wes`
+
+## 6. Publish day
+
+- [ ] Duplicate the current live theme as a dated backup
+- [ ] Publish before 8am AEST, a low-traffic window
+- [ ] Straight after: place one real order, check a subscription product, the cart drawer, search, the Help page, and one page on a phone
+- [ ] Check analytics and pixels are recording within the hour
+- [ ] Watch orders and chat for 24 hours. Roll back by republishing the backup if checkout or subscriptions misbehave
+
+## Suggested order
+
+| Day | Focus |
+|---|---|
+| Tue 15 | Wes: Judge.me reviews, Gorgias help centre, goal collections, placeholder copy, capsule and Hydrate & Glow decisions. Claude: header search (done) |
+| Wed 16 | Claude: gel product page trim, footer, homepage trust row, cart layout |
+| Thu 17 | Claude: old-look pages pass, phone fixes, 404, SEO items. Wes: skincare photos, Yoast titles |
+| Fri 18 | Wes: test orders, wholesale check, app re-saves, checkout and email branding. Claude: PageSpeed and keyboard pass |
+| Sat 19 | Owners review the preview and the compliance list |
+| Sun 20 | Fix sign-off notes. Freeze |
+| Mon 21 | Publish |
+
+## Not checked in this audit
+
+- Checkout, payments and a completed order
+- The wholesale order grid (needs a wholesale login)
+- Gift card purchase flow
+- Page speed scores
