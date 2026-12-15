@@ -16,7 +16,22 @@
       {%- for upsell in settings.cart_upsell_collection.products limit: 20 -%}
         {%- if upsell_shown >= settings.cart_upsell_limit -%}{%- break -%}{%- endif -%}
         {%- if handle_list contains upsell.handle or upsell.available == false -%}{%- continue -%}{%- endif -%}
-        {%- assign upsell_shown = upsell_shown | plus: 1 -%}
+        {%- liquid
+          assign upsell_shown = upsell_shown | plus: 1
+          # Same short name as on product cards: "Sea Moss Gel - The OG" reads "The OG"
+          assign upsell_title = upsell.title
+          assign strips = settings.card_title_strip | split: ','
+          for strip_text in strips
+            assign prefix = strip_text | strip
+            if prefix != blank
+              assign start = upsell_title | slice: 0, prefix.size
+              if start == prefix
+                assign upsell_title = upsell_title | remove_first: prefix | strip
+                break
+              endif
+            endif
+          endfor
+        -%}
         <li class="cart-upsell__item">
           <a href="{{ upsell.url }}" class="cart-upsell__media" tabindex="-1" aria-hidden="true">
             {%- if upsell.featured_image -%}
@@ -24,7 +39,7 @@
             {%- endif -%}
           </a>
           <div class="cart-upsell__body">
-            <a href="{{ upsell.url }}" class="cart-upsell__title">{{ upsell.title | escape }}</a>
+            <a href="{{ upsell.url }}" class="cart-upsell__title">{{ upsell_title | escape }}</a>
             {%- if upsell.metafields.custom.selling_proposition.value != blank -%}
               <p class="cart-line__meta">{{ upsell.metafields.custom.selling_proposition.value | escape }}</p>
             {%- endif -%}
