@@ -17,6 +17,12 @@
   endcapture
   assign offer_count = offer_count | strip | plus: 0
   assign nudge_left = settings.cart_nudge_threshold | minus: offer_count
+  assign nudge_text = settings.cart_nudge_text
+  assign nudge_threshold_2 = settings.cart_nudge_threshold_2 | default: 0
+  if nudge_left <= 0 and nudge_threshold_2 > settings.cart_nudge_threshold
+    assign nudge_left = nudge_threshold_2 | minus: offer_count
+    assign nudge_text = settings.cart_nudge_text_2
+  endif
 -%}
 {%- if cart == empty -%}
   <div class="cart__empty">
@@ -91,7 +97,7 @@
     </ul>
 
     {%- if settings.cart_nudge_enabled and offer_count > 0 and nudge_left > 0 -%}
-      <p class="cart__nudge">{{ settings.cart_nudge_text | replace: '[count]', nudge_left | escape }}</p>
+      <p class="cart__nudge">{{ nudge_text | replace: '[count]', nudge_left | escape }}</p>
     {%- endif -%}
 
     {%- if advisory_list.size > 0 -%}

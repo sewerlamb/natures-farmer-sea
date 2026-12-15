@@ -42,7 +42,7 @@ Status words used below:
 | Size variant buttons and the "1000ml ships as 2 x 500ml" note | **Kept** | Sizes are pill buttons. The note is part of each product's description, which shows unchanged. |
 | Dynamic checkout buttons (Shop Pay and others) | **Kept** | Shown under Add to cart. A setting on the Buy buttons block turns them off. |
 | AJAX add to cart opening the cart drawer | **Kept** | Tested on phone and desktop. |
-| Cart drawer: quantity, remove, note, discount code, savings, upsell row, View cart, Checkout | **Kept** | All present. The upsell row reads from the Sea Moss Gels collection ("You'll love this too") and can be pointed elsewhere in Theme settings, Cart. The drawer also shows a "Add 3 more and get one free" nudge tied to the live Buy 3 Get 1 Free offer. |
+| Cart drawer: quantity, remove, note, discount code, savings, upsell row, View cart, Checkout | **Kept** | All present. The upsell row reads from the Sea Moss Gels collection ("You'll love this too") and can be pointed elsewhere in Theme settings, Cart. The drawer also shows a progress bar for the live Buy 3 Get 1 Free (4 items) and Buy 5 Get 2 Free (7 items) offers. Subscription items are not counted, as the discounts skip them. |
 | Cart page with the same functions | **Kept** | Same parts as the drawer. |
 | Predictive search across products, pages, collections and articles | **Kept, not tested** | Built into the search panel in the header. I checked the search results page; I did not type through the predictive panel on the preview. |
 | Collection filtering (drawer), sorting and pagination | **Kept** | Filters update the grid without a page reload, active filters show as removable pills. |

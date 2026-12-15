@@ -1,6 +1,7 @@
 {%- comment -%}
   Prints how many items in the cart count towards the offer nudge (Theme settings > Cart > Offer nudge): those in the
-  chosen collections, or every item when none are chosen. Capture it, then strip.
+  chosen collections, or every item when none are chosen. Subscription items are left out, as the discount only covers
+  one-off purchases. Capture it, then strip.
 {%- endcomment -%}
 {%- liquid
   assign offer_handles = ','
@@ -8,11 +9,14 @@
     assign offer_handles = offer_handles | append: offer_collection.handle | append: ','
   endfor
 
-  if offer_handles == ','
-    assign offer_count = cart.item_count
-  else
-    assign offer_count = 0
-    for item in cart.items
+  assign offer_count = 0
+  for item in cart.items
+    if item.selling_plan_allocation
+      continue
+    endif
+    if offer_handles == ','
+      assign offer_count = offer_count | plus: item.quantity
+    else
       for item_collection in item.product.collections
         assign needle = item_collection.handle | prepend: ',' | append: ','
         if offer_handles contains needle
@@ -20,7 +24,7 @@
           break
         endif
       endfor
-    endfor
-  endif
+    endif
+  endfor
 -%}
 {{- offer_count -}}
