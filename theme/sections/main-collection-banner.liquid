@@ -68,9 +68,9 @@
     endif
   endfor
 -%}
-<section class="collection-head{% if section.settings.show_hero == false %} collection-head--cards-only{% elsif has_photo %} collection-head--photo{% endif %}">
+<section class="collection-head{% if section.settings.show_hero == false %} collection-head--cards-only{% endif %}">
   {%- if section.settings.show_hero -%}
-  <div class="collection-hero collection-hero--{{ section.settings.height }}{% if has_photo %} collection-hero--image scheme-deep{% if show_range_photo %} collection-hero--range{% unless wide_shade %} collection-hero--clear{% endunless %}{% if wide_text == 'navy' %} collection-hero--navy-text{% endif %}{% endif %}{% else %} section--band scheme-sand{% endif %}">
+  <div class="collection-hero collection-hero--{{ section.settings.height }}{% if has_photo %} collection-hero--image scheme-deep{% if show_range_photo %} collection-hero--range{% unless wide_shade %} collection-hero--clear{% endunless %}{% if wide_text == 'navy' %} collection-hero--navy-text{% endif %}{% endif %}{% else %} scheme-sand{% endif %}">
     {%- if show_range_photo -%}
       <div class="collection-hero__media">
         {%- if wide_image != blank -%}
@@ -121,10 +121,9 @@
 </section>
 
 {% stylesheet %}
-  .collection-head { padding-top: var(--gutter); }
+  /* The band runs edge to edge, straight under the header, with or without a photo. */
+  .collection-head--cards-only { padding-top: var(--gutter); }
   .collection-head--cards-only .collection-nav { margin-top: 0; }
-  /* A photo band runs edge to edge, straight under the header; without a photo it stays an inset sand card. */
-  .collection-head--photo { padding-top: 0; }
   /* The band: square-ish on phones, a wide strip on desktop, title bottom left as on Highseller. */
   .collection-hero { position: relative; display: flex; overflow: hidden; isolation: isolate; min-height: 220px; }
   .collection-hero--medium { min-height: 260px; }
