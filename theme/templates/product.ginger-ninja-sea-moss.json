@@ -34,7 +34,7 @@
           "settings": {
             "label": "Choose your gel",
             "save_property": true,
-            "style": "dropdown"
+            "style": "images"
           }
         },
         "buy_buttons": {

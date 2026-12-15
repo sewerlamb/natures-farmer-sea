@@ -111,12 +111,13 @@ def main_blocks(main, name):
     if 'pairs' not in blocks:
         blocks['pairs'] = json.loads(json.dumps(NEW_BLOCKS['pairs']))
         order.append('pairs')
-    # Buy column options as dropdowns
+    # Buy column options as dropdowns, gel flavours as images
     for k in order:
         if blocks[k]['type'] == 'buy_buttons':
             blocks[k]['settings'].setdefault('picker_style', 'dropdown')
         if blocks[k]['type'] == 'sibling_picker':
-            blocks[k]['settings'].setdefault('style', 'dropdown')
+            gel = blocks[k]['settings'].get('label') == 'Choose your gel'
+            blocks[k]['settings'].setdefault('style', 'images' if gel else 'dropdown')
     main['settings'].setdefault('gallery_layout', 'stack')
 
 

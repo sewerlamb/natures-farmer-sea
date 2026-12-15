@@ -20,7 +20,7 @@
           "settings": {
             "label": "Choose your gel",
             "save_property": true,
-            "style": "dropdown"
+            "style": "images"
           }
         },
         "recharge_subscriptions_subscription_widget_v2_9zPaUF": {
