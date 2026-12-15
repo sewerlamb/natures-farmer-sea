@@ -1,0 +1,50 @@
+{%- comment -%}
+  Products from the upsell collection that are not in the cart yet (Theme settings > Cart > Upsell).
+{%- endcomment -%}
+{%- if settings.cart_upsell_enabled and settings.cart_upsell_collection != blank -%}
+  {%- liquid
+    assign upsell_shown = 0
+    assign cart_handles = ''
+    for item in cart.items
+      assign cart_handles = cart_handles | append: item.product.handle | append: ','
+    endfor
+    assign handle_list = cart_handles | split: ','
+  -%}
+  <div class="cart-upsell">
+    <h3 class="cart-upsell__heading h5">{{ settings.cart_upsell_heading | escape }}</h3>
+    <ul class="cart-upsell__rail rail" role="list">
+      {%- for upsell in settings.cart_upsell_collection.products limit: 20 -%}
+        {%- if upsell_shown >= settings.cart_upsell_limit -%}{%- break -%}{%- endif -%}
+        {%- if handle_list contains upsell.handle or upsell.available == false -%}{%- continue -%}{%- endif -%}
+        {%- assign upsell_shown = upsell_shown | plus: 1 -%}
+        <li class="cart-upsell__item">
+          <a href="{{ upsell.url }}" class="cart-upsell__media" tabindex="-1" aria-hidden="true">
+            {%- if upsell.featured_image -%}
+              {{ upsell.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', widths: '80, 160', sizes: '80px' }}
+            {%- endif -%}
+          </a>
+          <div class="cart-upsell__body">
+            <a href="{{ upsell.url }}" class="cart-upsell__title">{{ upsell.title | escape }}</a>
+            {%- if upsell.metafields.custom.selling_proposition.value != blank -%}
+              <p class="cart-line__meta">{{ upsell.metafields.custom.selling_proposition.value | escape }}</p>
+            {%- endif -%}
+            {%- if upsell.metafields.custom.taste.value != blank -%}
+              <p class="cart-line__meta">{{ 'products.product.taste' | t: taste: upsell.metafields.custom.taste.value | escape }}</p>
+            {%- endif -%}
+            {% render 'price', product: upsell, show_from: true %}
+          </div>
+          {%- if upsell.has_only_default_variant or upsell.variants.size == 1 -%}
+            <product-form>
+              {%- form 'product', upsell, novalidate: 'novalidate' -%}
+                <input type="hidden" name="id" value="{{ upsell.selected_or_first_available_variant.id }}">
+                <button type="submit" class="chip-button" aria-label="{{ 'products.product.add_named' | t: title: upsell.title | escape }}">{% render 'icon', icon: 'plus' %}</button>
+              {%- endform -%}
+            </product-form>
+          {%- else -%}
+            <button type="button" class="chip-button" data-quick-view="{{ upsell.url }}" aria-haspopup="dialog" aria-label="{{ 'products.product.choose_options_named' | t: title: upsell.title | escape }}">{% render 'icon', icon: 'plus' %}</button>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}

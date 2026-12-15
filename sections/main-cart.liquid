@@ -3,7 +3,7 @@
     <h1>{{ 'cart.title' | t }}</h1>
     <cart-items class="cart cart--page" data-section-id="{{ section.id }}">
       <div class="cart__content" data-cart-content>
-        {% render 'cart-contents', context: 'page' %}
+        {% render 'cart-contents' %}
       </div>
     </cart-items>
   </div>
