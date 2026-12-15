@@ -89,12 +89,29 @@
         "all_label": "Shop All",
         "show_counts": true
       }
+    },
+    "bundle": {
+      "type": "bundle-banner",
+      "settings": {
+        "mode": "showcase",
+        "eyebrow": "Bundle and save",
+        "heading": "Buy 3, get 1 <em>free</em>",
+        "text": "Buy 3 sea moss gels and get 1 free, or buy 5 and get 2 free. The discount comes off in your cart.",
+        "button_label": "",
+        "design_image": "bundle-gels-beach-tote.webp",
+        "design_image_alt": "An open jar of Glow State sea moss gel with a spoon on top, beside a canvas tote holding three more gels on the beach",
+        "mobile_focus": 85,
+        "width": "full",
+        "text_colour": "light",
+        "flush_top": true
+      }
     }
   },
   "order": [
     "banner",
     "image_with_text_hDMhBd_1",
     "collection_cards",
-    "product_grid"
+    "product_grid",
+    "bundle"
   ]
 }
