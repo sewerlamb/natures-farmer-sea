@@ -350,7 +350,7 @@
           "settings": {
             "icon": "truck",
             "title": "Shipped <em>Monday to Friday</em>",
-            "text": "<p>Made fresh to order and sent early in the week, so it never sits idle over the weekend.</p>",
+            "text": "<p>Made fresh to order and sent every weekday.</p>",
             "link_label": "Delivery information",
             "link": "/policies/shipping-policy"
           }
@@ -484,7 +484,7 @@
             "design_image": "help-taster-pack.jpg",
             "alt": "Three sea moss gel jars",
             "heading": "Shipped <em>Monday to Friday</em>",
-            "text": "So your jar never sits idle in transit over the weekend."
+            "text": "Made fresh to order, then sent straight to you."
           }
         }
       },

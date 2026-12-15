@@ -355,7 +355,7 @@
           "type": "question",
           "settings": {
             "question": "When will my order be shipped?",
-            "answer": "<p>Our Sea Moss gels are made fresh to order and shipped Monday to Friday. Orders placed from Friday morning will ship the following Monday to avoid sitting in transit over the weekend.</p>"
+            "answer": "<p>Our Sea Moss gels are made fresh to order and shipped Monday to Friday. Orders placed from Friday morning will ship the following Monday.</p>"
           }
         }
       },
@@ -404,7 +404,7 @@
           "settings": {
             "icon": "truck",
             "title": "Shipped <em>Monday to Friday</em>",
-            "text": "<p>Made fresh to order and sent early in the week, so it never sits idle over the weekend.</p>",
+            "text": "<p>Made fresh to order and sent every weekday.</p>",
             "link_label": "Delivery information",
             "link": "/policies/shipping-policy"
           }
@@ -538,7 +538,7 @@
             "design_image": "help-taster-pack.jpg",
             "alt": "Three sea moss gel jars",
             "heading": "Shipped <em>Monday to Friday</em>",
-            "text": "So your jar never sits idle in transit over the weekend."
+            "text": "Made fresh to order, then sent straight to you."
           }
         }
       },
