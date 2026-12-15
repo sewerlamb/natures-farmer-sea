@@ -189,6 +189,7 @@
     "add_one": "Add one {{ title }}",
     "quantity_for": "Quantity for {{ title }}",
     "note": "Order note",
+    "payment_methods": "Payment methods",
     "discount_code": "Discount code",
     "apply": "Apply",
     "discount_error": "That code can't be applied to this cart.",

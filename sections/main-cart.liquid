@@ -10,7 +10,16 @@
 </section>
 
 {% stylesheet %}
-  .cart-page { display: grid; gap: var(--space-5); max-width: 880px; }
+  .cart-page { display: grid; gap: var(--space-5); }
+  .cart--page .cart__content:not(:has(.cart__footer)) { max-width: 880px; }
+  .cart__payment { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: var(--space-2) 0 0; padding: 0; }
+  .cart__payment-icon { display: block; width: 38px; height: 24px; }
+  /* Desktop: items on the left, the order summary in a card on the right that stays in view */
+  @media (min-width: 1024px) {
+    .cart--page .cart__content:has(.cart__footer) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 400px); gap: var(--space-7); align-items: start; }
+    .cart--page .cart__content .cart__footer { position: sticky; top: calc(var(--header-height, 72px) + var(--space-5)); padding: var(--space-5); border: 0; border-radius: var(--radius-panel); background: var(--color-surface-warm); }
+    .cart--page .cart__scroll { padding-block: 0; }
+  }
   .cart--page .cart__scroll { overflow: visible; padding-inline: 0; }
   .cart--page .cart__footer { padding-inline: 0; background: none; }
   .cart--page .cart__empty { padding-inline: 0; }

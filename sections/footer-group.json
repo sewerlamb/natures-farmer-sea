@@ -57,7 +57,8 @@
       ],
       "settings": {
         "disclaimer": "<p>The information on this website is not intended to be medical advice, nor does it replace professional medical advice, diagnosis or treatment. Please check with your health practitioner before making any changes to your diet or taking supplements or herbs, especially if you are pregnant or have a health condition. Always read instructions for use carefully.</p>",
-        "show_payment_icons": true
+        "show_payment_icons": true,
+        "business_name": "Nature's Farmer Sea"
       }
     }
   },
