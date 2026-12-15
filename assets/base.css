@@ -656,6 +656,15 @@ a.announcement-bar__link:focus-visible .announcement-bar__text { background-size
 .mega-tabs--drawer .mega-goal__media img { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 22%), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
 .mega-tabs--drawer .mega-tabs__all { align-self: flex-start; }
 
+/* Header search: a sheet that drops from the top of the page */
+.search-dialog { position: fixed; inset: 0 0 auto; margin: 0; width: 100%; padding-block: var(--space-5); background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-overlay); }
+.search-dialog[open] { animation: search-dialog-in var(--dur-slow) var(--ease); }
+.search-dialog__form { display: flex; align-items: center; gap: var(--space-2); }
+.search-dialog__form .field__input { flex: 1; min-width: 0; border-radius: var(--radius-pill); padding-inline: 20px; }
+@keyframes search-dialog-in { from { transform: translateY(-100%); } }
+@media (max-width: 749px) { .search-dialog__form .button { display: none; } }
+@media (prefers-reduced-motion: reduce) { .search-dialog[open] { animation: none; } }
+
 /* Drawers and dialogs */
 .drawer { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(100%, 440px); height: 100dvh; max-height: 100dvh; background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-overlay); flex-direction: column; }
 .drawer[open] { display: flex; animation: drawer-in var(--dur-slow) var(--ease); }

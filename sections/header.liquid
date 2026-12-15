@@ -220,6 +220,9 @@
       </div>
 
       <div class="header__icons">
+        <button type="button" class="icon-button header__search" data-open-dialog="SearchDialog" aria-haspopup="dialog" aria-label="{{ 'sections.header.search_label' | t }}">
+          {% render 'icon', icon: 'search' %}
+        </button>
         {%- if shop.customer_accounts_enabled -%}
           <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="icon-button header__account" aria-label="{{ 'sections.header.account' | t }}">
             {% render 'icon', icon: 'account' %}
