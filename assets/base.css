@@ -1014,6 +1014,32 @@ html:has(.cart-drawer[open]) { overflow: hidden; }
 .pagination__list { display: flex; justify-content: center; gap: 4px; }
 .pagination__item { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; border-radius: var(--radius-pill); text-decoration: none; }
 .pagination__item--current { background: var(--color-action); color: var(--color-action-inverse); }
+/* Page numbers: theme pagination and Judge.me's review pagination share one look. A sand pill on hover like the
+   header menu, navy for the current page. Judge.me's own hover darkened the button but left the number black.
+   nav.jm-pagination-controls outranks Judge.me's scoped .jm-button--primary[data-v]:hover rules. */
+.pagination__item { color: var(--color-text); font-variant-numeric: tabular-nums; transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease; }
+.jm-review-widget .jm-pagination-controls { margin-top: var(--space-5); }
+nav.jm-pagination-controls > .jm-cluster { gap: 2px; }
+nav.jm-pagination-controls .jm-button.jm-pagination-controls__button {
+  min-inline-size: 36px; min-block-size: 36px; padding: 0 6px; border: 0; border-radius: var(--radius-pill);
+  background: transparent; color: var(--color-text); font-size: 15px; font-variant-numeric: tabular-nums; opacity: 1;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+nav.jm-pagination-controls .jm-pagination-controls__ellipsis { color: var(--color-text-secondary); min-inline-size: 16px; padding: 0; }
+nav.jm-pagination-controls .jm-button.jm-pagination-controls__button--active { background: var(--color-action); color: var(--color-action-inverse); cursor: default; }
+nav.jm-pagination-controls .jm-button.jm-pagination-controls__button:disabled { opacity: 0.3; cursor: default; }
+nav.jm-pagination-controls .jm-button.jm-pagination-controls__button:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
+@media (hover: hover) {
+  a.pagination__item:hover,
+  nav.jm-pagination-controls .jm-button.jm-pagination-controls__button:not(:disabled, .jm-pagination-controls__button--active):hover { background: var(--color-surface-warm); color: var(--color-text); }
+}
+a.pagination__item:active,
+nav.jm-pagination-controls .jm-button.jm-pagination-controls__button:not(:disabled, .jm-pagination-controls__button--active):active { background: color-mix(in srgb, var(--color-text) 10%, var(--color-surface-warm)); }
+@media (min-width: 768px) {
+  nav.jm-pagination-controls > .jm-cluster { gap: 4px; }
+  nav.jm-pagination-controls .jm-button.jm-pagination-controls__button { min-inline-size: 44px; min-block-size: 44px; padding: 0 var(--space-2); }
+  nav.jm-pagination-controls .jm-pagination-controls__ellipsis { min-inline-size: 24px; }
+}
 .accordion { border-top: 1px solid var(--color-border); }
 .accordion:last-of-type { border-bottom: 1px solid var(--color-border); }
 .accordion summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 64px; padding-block: var(--space-3); }
