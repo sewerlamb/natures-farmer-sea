@@ -23,7 +23,7 @@
       ],
       "settings": {
         "main_heading": true,
-        "height": "plain"
+        "height": "fit"
       }
     },
     "ranges": {
@@ -851,8 +851,8 @@
   },
   "order": [
     "hero",
-    "ranges",
     "trust",
+    "ranges",
     "tabs",
     "headline",
     "skincare",
