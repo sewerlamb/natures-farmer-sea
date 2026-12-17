@@ -7,6 +7,18 @@
     {%- for block in section.blocks -%}
       {% render block %}
     {%- endfor -%}
+    {%- if request.page_type == 'product' -%}
+      {%- comment -%}
+        Some products still carry an empty record in Judge.me's old format. Judge.me then loads its retired widget,
+        which has no "Write a review" button and ignores the empty state setting. Drop the record when it holds no
+        reviews or questions, before Judge.me's deferred script looks for it, so the current widget loads.
+      {%- endcomment -%}
+      <script>
+        document.currentScript.closest('section').querySelectorAll('.jdgm-legacy-widget-content').forEach((legacy) => {
+          if (legacy.querySelector('.jdgm-rev-widg[data-number-of-reviews="0"][data-number-of-questions="0"]')) legacy.remove();
+        });
+      </script>
+    {%- endif -%}
   </div>
 </section>
 

@@ -16,14 +16,14 @@ Audited: the unpublished theme "NFS 2026 rebuild (review)" (id 181966536897) on 
 | Gel product pages | Trimmed 15 Dec to the new sections only. Buy area photo stack is still long |
 | Cart and cart drawer | Working. Plain next to the reference |
 | Search | Fixed 15 Dec: header icon added |
-| Reviews | Not displaying on product pages, on the live site too (Judge.me) |
+| Reviews | Showing on the gels, 17 Dec, through a stand-in. Old gel reviews still need linking in Judge.me |
 | Help and Contact pages | Show "404 This page could not be found", on the live site too (Gorgias) |
 | About, Sustainability, landing pages | Working, still in the old theme's look |
 | Code health | 0 Liquid errors, 0 theme check errors (19 warnings), no sideways scroll |
 
 ## 1. Blockers: must be fixed before publishing
 
-- [ ] **Reviews do not show on product pages. Not a theme fault: the live theme shows the same.** The OG and Glow State both say "Be the first to write a review" on the live site today, while Judge.me reports 4.9 from 1,331 reviews shop-wide. The reviews exist but are not attached to the current products. In Judge.me, check which products hold the reviews and move or group them onto the current ones. `Wes`
+- [ ] **Link the gels' old reviews to the current products in Judge.me.** The reviews sit on the old gel listings, which were replaced by new ones (six gels: The OG, Glow State, Blue Tongue Wizard, Green Warrior, Purple Butterfly, Ginger Ninja). In Judge.me, Product Groups: put each old listing in a group with its current product. The old Glow State and Blue Tongue Wizard look to be in Beauty Biome's group already, and a product can only be in one group. Until then those pages show "Reviews for other products" (Judge.me's own setting, on since 17 Dec), which gives way by itself once a product has reviews. `Wes`
 - [ ] **No star rating near the product title or on cards.** The theme prints stars as soon as a product has reviews, so this clears with the item above
 - [ ] **Help and Contact pages are broken. Not a theme fault: the live theme shows the same.** `/pages/help-desk` and `/pages/contact` render "404 This page could not be found". The page loads the Gorgias help centre (id `elo1s5qh`) and Gorgias answers 404. Check in Gorgias that the help centre is published, or repoint "Help" at `/pages/faqs` and `/pages/contact-us`, which both work. `Wes`
 - [ ] **Goal collections do not exist.** Gut health, Skin health and Daily wellness tiles in the Shop menu go to a 404. Create the three collections (handles `gut-health`, `skin-health`, `daily-wellness`) and tag products. `Wes`
