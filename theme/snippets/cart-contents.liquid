@@ -23,6 +23,10 @@
     assign nudge_left = nudge_threshold_2 | minus: offer_count
     assign nudge_text = settings.cart_nudge_text_2
   endif
+  assign nudge_items = settings.cart_nudge_items
+  if nudge_left == 1
+    assign nudge_items = settings.cart_nudge_item
+  endif
 -%}
 {%- if cart == empty -%}
   <div class="cart__empty">
@@ -97,7 +101,7 @@
     </ul>
 
     {%- if settings.cart_nudge_enabled and offer_count > 0 and nudge_left > 0 -%}
-      <p class="cart__nudge">{{ nudge_text | replace: '[count]', nudge_left | escape }}</p>
+      <p class="cart__nudge">{{ nudge_text | replace: '[count]', nudge_left | replace: '[items]', nudge_items | escape }}</p>
     {%- endif -%}
 
     {%- if advisory_list.size > 0 -%}

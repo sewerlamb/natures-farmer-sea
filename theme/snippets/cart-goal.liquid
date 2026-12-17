@@ -37,9 +37,17 @@
       assign goal_left_2 = tier_2 | minus: offer_count
       assign goal_progress = offer_count | times: 100.0 | divided_by: goal_end
       if goal_left > 0
-        assign goal_text = settings.cart_nudge_text | replace: '[count]', goal_left | escape
+        assign goal_items = settings.cart_nudge_items
+        if goal_left == 1
+          assign goal_items = settings.cart_nudge_item
+        endif
+        assign goal_text = settings.cart_nudge_text | replace: '[count]', goal_left | replace: '[items]', goal_items | escape
       elsif goal_tiers and goal_left_2 > 0
-        assign goal_text = settings.cart_nudge_text_2 | replace: '[count]', goal_left_2 | escape
+        assign goal_items = settings.cart_nudge_items
+        if goal_left_2 == 1
+          assign goal_items = settings.cart_nudge_item
+        endif
+        assign goal_text = settings.cart_nudge_text_2 | replace: '[count]', goal_left_2 | replace: '[items]', goal_items | escape
       elsif goal_tiers
         # Bigger carts earn more than 2 (12 items get 3 free), so say what the cart really holds
         assign free_count = 0
