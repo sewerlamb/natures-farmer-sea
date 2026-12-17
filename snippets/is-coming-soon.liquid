@@ -1,0 +1,12 @@
+{%- comment -%}
+  Outputs "true" when a product carries the coming-soon tag (any capitals), otherwise nothing.
+  Such a product shows Theme settings > Product cards > Coming soon label in place of its price and buy button,
+  whatever its stock or price in Shopify. Removing the tag puts it on sale as normal.
+  Accepts: product. Use: capture it, then compare with 'true'.
+{%- endcomment -%}
+{%- liquid
+  assign tags = product.tags | join: '||' | downcase | split: '||'
+  if tags contains 'coming-soon'
+    echo 'true'
+  endif
+-%}

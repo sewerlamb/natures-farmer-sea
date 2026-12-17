@@ -20,6 +20,8 @@
 
     <div class="wholesale-order-products">
       {% for product in order_collection.products %}
+        {%- capture coming_soon -%}{% render 'is-coming-soon', product: product %}{%- endcapture -%}
+        {%- if coming_soon == 'true' -%}{%- continue -%}{%- endif -%}
         <article
           class="wholesale-product-card"
           data-product-card

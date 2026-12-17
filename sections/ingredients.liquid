@@ -40,7 +40,10 @@
               <a href="{{ product.url }}" class="ingredients__product-title">{{ mini_title | escape }}</a>
               {% render 'price', product: product, show_from: true %}
             </span>
-            {%- if product.has_only_default_variant -%}
+            {%- capture coming_soon -%}{% render 'is-coming-soon', product: product %}{%- endcapture -%}
+            {%- if coming_soon == 'true' -%}
+              {%- comment -%} Nothing to add yet: the price line says Coming soon {%- endcomment -%}
+            {%- elsif product.has_only_default_variant -%}
               <product-form>
                 {%- form 'product', product, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
                   <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">

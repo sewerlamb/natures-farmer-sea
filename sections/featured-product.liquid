@@ -8,6 +8,7 @@
   assign variant = product.selected_or_first_available_variant
   assign ticks = section.settings.ticks | newline_to_br | split: '<br />'
 -%}
+{%- capture coming_soon -%}{% render 'is-coming-soon', product: product %}{%- endcapture -%}
 <section class="featured-product scheme-{{ section.settings.scheme }}">
   <div class="page-width">
     <div class="featured-product__inner featured-product__inner--{{ section.settings.image_position }}">
@@ -48,7 +49,9 @@
         {%- if product != blank -%}
           {%- if section.settings.layout == 'compact' -%}
             <div class="featured-product__buy">
-              {%- if product.has_only_default_variant or product.variants.size == 1 -%}
+              {%- if coming_soon == 'true' -%}
+                <button type="button" class="button" disabled><span>{{ settings.coming_soon_label | escape }}</span></button>
+              {%- elsif product.has_only_default_variant or product.variants.size == 1 -%}
                 <product-form>
                   {%- form 'product', product, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
                     <input type="hidden" name="id" value="{{ variant.id }}">
@@ -64,15 +67,15 @@
               <div class="featured-product__buy-text">
                 <h3 class="featured-product__buy-title"><a href="{{ product.url }}">{{ section.settings.buy_title | default: product.title | escape }}</a></h3>
                 <span>
-                  {%- if section.settings.buy_subtitle != blank -%}{{ section.settings.buy_subtitle | escape }} · {% endif -%}
-                  <strong>{% render 'price', product: product, show_from: true %}</strong>
+                  {%- if section.settings.buy_subtitle != blank -%}{{ section.settings.buy_subtitle | escape }}{% unless coming_soon == 'true' %} · {% endunless %}{% endif -%}
+                  {%- unless coming_soon == 'true' -%}<strong>{% render 'price', product: product, show_from: true %}</strong>{%- endunless -%}
                 </span>
               </div>
             </div>
           {%- else -%}
             {% render 'rating', product: product %}
             <product-info data-section="{{ section.id }}" data-url="{{ product.url }}">
-              <div data-price>{% render 'price', product: product, variant: variant %}</div>
+              {%- unless coming_soon == 'true' -%}<div data-price>{% render 'price', product: product, variant: variant %}</div>{%- endunless -%}
               {%- assign form_id = 'FeaturedProduct-' | append: section.id -%}
               {% render 'product-form', product: product, form_id: form_id, show_dynamic_checkout: false, context: 'featured' %}
             </product-info>

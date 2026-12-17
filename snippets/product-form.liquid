@@ -5,11 +5,24 @@
            extra_fields and app_blocks (captured HTML placed inside the form).
   The form stays a standard form[action="/cart/add"] with a hidden "id" input,
   because subscription apps (Appstle) inject their widget into it.
+  A product tagged coming-soon gets a disabled Coming soon button and no form, so there is nothing to add to
+  the cart and nowhere for a subscription widget or express checkout to appear.
 {%- endcomment -%}
+{%- capture coming_soon -%}{% render 'is-coming-soon', product: product %}{%- endcapture -%}
 {%- liquid
   assign current_variant = product.selected_or_first_available_variant
   assign show_qty = show_quantity | default: true, allow_false: true
 -%}
+{%- if coming_soon == 'true' -%}
+<div class="product-form">
+  {{ extra_fields }}
+  <div class="product-form__buy">
+    <button type="button" class="button button--full product-form__submit" data-add-button disabled>
+      <span data-add-label>{% render 'buy-button-label', product: product, variant: current_variant %}</span>
+    </button>
+  </div>
+</div>
+{%- else -%}
 <product-form class="product-form" data-product-form>
   {%- form 'product', product, id: form_id, class: 'form product-form__form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
     <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
@@ -88,3 +101,4 @@
     {%- endif -%}
   {%- endform -%}
 </product-form>
+{%- endif -%}

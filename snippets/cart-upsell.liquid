@@ -15,7 +15,8 @@
     <ul class="cart-upsell__rail rail" role="list">
       {%- for upsell in settings.cart_upsell_collection.products limit: 20 -%}
         {%- if upsell_shown >= settings.cart_upsell_limit -%}{%- break -%}{%- endif -%}
-        {%- if handle_list contains upsell.handle or upsell.available == false -%}{%- continue -%}{%- endif -%}
+        {%- capture coming_soon -%}{% render 'is-coming-soon', product: upsell %}{%- endcapture -%}
+        {%- if handle_list contains upsell.handle or upsell.available == false or coming_soon == 'true' -%}{%- continue -%}{%- endif -%}
         {%- liquid
           assign upsell_shown = upsell_shown | plus: 1
           # Same short name as on product cards: "Sea Moss Gel - The OG" reads "The OG"

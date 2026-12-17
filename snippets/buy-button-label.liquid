@@ -6,17 +6,21 @@
   No stock, "Continue selling when out of stock" off                Sold Out - ETA 21 December 2026
   No stock, continue selling on                                     Back Order - ETA 21 December 2026
   As above, and picked under Theme settings > Preorder              Preorder - ETA 21 December 2026
+  Product tagged coming-soon, whatever its stock                    Coming soon (Theme settings > Product cards)
 
   The date is the variant's Stock ETA field (custom.stock_eta), else the product's. A blank or past date
   leaves the status on its own. When one size is sold out but others can be bought, only that size's own
   date counts, because the product's date may be about another size.
 {%- endcomment -%}
+{%- capture coming_soon -%}{% render 'is-coming-soon', product: product %}{%- endcapture -%}
 {%- liquid
   assign label = 'products.product.add_to_cart' | t
   assign show_eta = false
   assign use_product_eta = true
 
-  if variant == blank
+  if coming_soon == 'true'
+    assign label = settings.coming_soon_label | escape
+  elsif variant == blank
     assign label = 'products.product.unavailable' | t
   elsif variant.available == false
     assign label = 'products.product.button_sold_out' | t
