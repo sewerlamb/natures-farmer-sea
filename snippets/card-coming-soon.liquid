@@ -1,0 +1,51 @@
+{%- comment -%}
+  A stand-in product card for something that isn't on sale yet, made from a Coming soon card block's own text
+  and not from a Shopify product. Same layout as card-product, with the Coming soon tag, and nothing to buy.
+  Accepts: block (settings: name, line, benefit_1, benefit_2, image, design_image, pill, price, link, colour).
+{%- endcomment -%}
+{%- liquid
+  assign card_colour = block.settings.colour
+  if settings.card_background == 'sand'
+    assign card_colour = 'var(--color-surface-warm)'
+  endif
+-%}
+<div class="card-product"{% if card_colour != blank %} style="--tile: {{ card_colour }}"{% endif %}>
+  <div class="card-product__media">
+    {%- if block.settings.image != blank -%}
+      {% render 'image', image: block.settings.image, sizes: '(min-width: 1024px) 25vw, 50vw', class: 'card-product__image', alt: '', widths: '240, 360, 480, 640' %}
+    {%- elsif block.settings.design_image != blank -%}
+      <img src="{{ block.settings.design_image | asset_url }}" alt="" width="456" height="800" class="card-product__image" loading="lazy">
+    {%- else -%}
+      <span class="card-product__no-photo" aria-hidden="true">{% render 'icon', icon: 'drop' %}</span>
+    {%- endif -%}
+    <span class="card-product__badges">
+      <span><span class="pill pill--inverse">{{ settings.coming_soon_label | escape }}</span></span>
+      {%- if block.settings.pill != blank -%}<span class="pill pill--surface">{{ block.settings.pill | escape }}</span>{%- endif -%}
+    </span>
+  </div>
+  <div class="card-product__info">
+    <div class="card-product__heading">
+      <h3 class="card-product__title">
+        {%- if block.settings.link != blank -%}
+          <a href="{{ block.settings.link }}" class="card-product__link">{{ block.settings.name | escape }}</a>
+        {%- else -%}
+          {{ block.settings.name | escape }}
+        {%- endif -%}
+      </h3>
+      {%- if block.settings.line != blank -%}<p class="card-product__benefit">{{ block.settings.line | escape }}</p>{%- endif -%}
+    </div>
+    <ul class="card-product__facts" role="list">
+      {%- assign rows = block.settings.benefit_1 | append: '||' | append: block.settings.benefit_2 | split: '||' -%}
+      {%- for row in rows -%}
+        {%- assign row_icon = row | split: ':' | first | strip -%}
+        {%- assign row_text = row | remove_first: row_icon | remove_first: ':' | strip -%}
+        {%- if row_text != blank -%}
+          <li class="card-product__fact">{% render 'icon', icon: row_icon %}<span>{{ row_text | escape }}</span></li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+  {%- if block.settings.price != blank -%}
+    <div class="card-product__buy"><span>{{ block.settings.price | escape }}</span></div>
+  {%- endif -%}
+</div>

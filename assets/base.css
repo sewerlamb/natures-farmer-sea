@@ -289,6 +289,9 @@ li:has(> .card-product) { container-type: inline-size; }
 /* Tags are small squared labels, as on Highseller's cards: dark for sale or sold out, white for the benefit */
 .card-product__badges .pill { min-height: max(20px, calc(6.5 * var(--u))); padding: calc(1.1 * var(--u)) calc(3.3 * var(--u)); border-radius: 4px; font-size: var(--cp-body); line-height: 1; }
 .card-product__badges .pill--surface { background: #fff; }
+/* Coming soon card without a photo yet: a faint drop where the product would sit */
+.card-product__no-photo { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: var(--color-text-secondary); opacity: 0.3; }
+.card-product__no-photo .icon { width: 35%; height: auto; stroke-width: 0.75; }
 .card-product__info { display: flex; flex-direction: column; gap: 0; flex: 1; }
 .card-product__heading { display: flex; flex-direction: column; gap: calc(1.1 * var(--u)); padding: var(--cp-pad) 0 var(--cp-group); }
 .card-product__title { font-size: max(12px, calc(4.2 * var(--u))); line-height: 1.2; font-weight: 500; letter-spacing: 0; }
