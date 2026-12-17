@@ -3,7 +3,8 @@
   Uses Shopify's own filters (Search & Discovery), so new ranges get filters with no code.
   Promo tile blocks can be placed between products. A tile can be kept to the Shop All page, and can stand in
   for a range: until that range has products it says "Coming soon" and has no link. Tiles hide while
-  shoppers are filtering, so only matching products show.
+  shoppers are filtering, so only matching products show. Coming soon cards stand in for products that aren't
+  on sale yet: they come after the last product, and hide while filtering too.
 {%- endcomment -%}
 {%- liquid
   assign sort_by = collection.sort_by | default: collection.default_sort_by
@@ -236,6 +237,13 @@
                 {%- endif -%}
               </li>
             {%- endfor -%}
+            {%- if active_count == 0 and paginate.current_page == paginate.pages -%}
+              {%- for block in section.blocks -%}
+                {%- if block.type != 'coming_soon' -%}{%- continue -%}{%- endif -%}
+                {%- if block.settings.collection != blank and block.settings.collection.handle != collection.handle -%}{%- continue -%}{%- endif -%}
+                <li {{ block.shopify_attributes }}>{% render 'card-coming-soon', block: block %}</li>
+              {%- endfor -%}
+            {%- endif -%}
           </ul>
           {% render 'pagination', paginate: paginate %}
         {%- endif -%}
@@ -390,6 +398,24 @@
         { "type": "url", "id": "button_link", "label": "Button link" },
         { "type": "select", "id": "text_position", "label": "Text position", "default": "centre", "options": [{ "value": "centre", "label": "Centre" }, { "value": "top_left", "label": "Top left, for a light photo" }] },
         { "type": "select", "id": "scheme", "label": "Colour scheme", "default": "deep", "options": [{ "value": "salt", "label": "Salt" }, { "value": "sand", "label": "Sand" }, { "value": "cool", "label": "Cool" }, { "value": "deep", "label": "Deep Sea" }] }
+      ]
+    },
+    {
+      "type": "coming_soon",
+      "name": "Coming soon card",
+      "settings": [
+        { "type": "paragraph", "content": "A stand-in for a product that isn't on sale yet. Shows after the last product. Delete it once the real product is live." },
+        { "type": "collection", "id": "collection", "label": "Only in this collection", "info": "Leave empty to show it in every collection that uses this template." },
+        { "type": "text", "id": "name", "label": "Product name", "default": "Product name" },
+        { "type": "image_picker", "id": "image", "label": "Packshot", "info": "A cut-out on a transparent background works best." },
+        { "type": "text", "id": "design_image", "label": "Theme asset packshot", "info": "File name in the theme's assets, used until a packshot is picked above." },
+        { "type": "text", "id": "pill", "label": "Tag", "info": "Shows top right." },
+        { "type": "text", "id": "line", "label": "Short line" },
+        { "type": "text", "id": "benefit_1", "label": "Benefit 1", "info": "icon: text, for example drop: Hydrates skin. Icons: drop, sparkle, leaf, heart, bolt, shield, check." },
+        { "type": "text", "id": "benefit_2", "label": "Benefit 2" },
+        { "type": "text", "id": "price", "label": "Price", "info": "Optional. Leave empty to show no price." },
+        { "type": "url", "id": "link", "label": "Link", "info": "Optional. Without one the card can't be clicked." },
+        { "type": "color", "id": "colour", "label": "Card colour", "info": "Ignored when Theme settings > Product cards uses the sand background." }
       ]
     }
   ]

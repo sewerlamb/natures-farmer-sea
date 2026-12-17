@@ -67,9 +67,27 @@
             "text_position": "top_left",
             "scheme": "salt"
           }
+        },
+        "ocean_smooth": {
+          "type": "coming_soon",
+          "settings": {
+            "collection": "skin-care-range",
+            "name": "Ocean Smooth",
+            "line": "Sea moss skin care",
+            "benefit_1": "sparkle: The newest addition to the Ocean range"
+          }
+        },
+        "ocean_dew": {
+          "type": "coming_soon",
+          "settings": {
+            "collection": "skin-care-range",
+            "name": "Ocean Dew",
+            "line": "Sea moss skin care",
+            "benefit_1": "sparkle: The newest addition to the Ocean range"
+          }
         }
       },
-      "block_order": ["skincare"],
+      "block_order": ["skincare", "ocean_smooth", "ocean_dew"],
       "settings": {
         "products_per_page": 24,
         "columns_desktop": "4",

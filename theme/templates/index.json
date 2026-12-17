@@ -801,6 +801,56 @@
         "text_colour": "light"
       }
     },
+    "hair_care_soon": {
+      "type": "featured-collection",
+      "blocks": {
+        "shampoo": {
+          "type": "coming_soon",
+          "settings": {
+            "name": "Sea Moss Fusion Shampoo",
+            "line": "Sea moss hair care",
+            "benefit_1": "sparkle: Gentle, non-stripping cleanse"
+          }
+        },
+        "conditioner": {
+          "type": "coming_soon",
+          "settings": {
+            "name": "Sea Moss Fusion Conditioner",
+            "line": "Sea moss hair care",
+            "benefit_1": "sparkle: Softness without the weight"
+          }
+        },
+        "hair_mask": {
+          "type": "coming_soon",
+          "settings": {
+            "name": "Ocean Silk",
+            "line": "Sea Moss Hair Gel Mask",
+            "benefit_1": "sparkle: A weekly drink for thirsty hair"
+          }
+        },
+        "sea_spray": {
+          "type": "coming_soon",
+          "settings": {
+            "name": "Sea Spray",
+            "line": "Sea moss hair care",
+            "benefit_1": "sparkle: Beach hair, without the beach"
+          }
+        }
+      },
+      "block_order": [
+        "shampoo",
+        "conditioner",
+        "hair_mask",
+        "sea_spray"
+      ],
+      "settings": {
+        "heading": "Hair care, <em>coming soon</em>",
+        "button_label": "",
+        "layout": "grid",
+        "limit": 4,
+        "scheme": "salt"
+      }
+    },
     "trust_row": {
       "type": "multicolumn",
       "blocks": {
@@ -857,6 +907,7 @@
     "headline",
     "skincare",
     "skincare_bundle",
+    "hair_care_soon",
     "hydrate_moments",
     "hydrate_details",
     "videos",
