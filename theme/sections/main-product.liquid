@@ -573,7 +573,7 @@
   .pdp__stock-line--out { color: var(--color-error); }
   .pdp__stock-dot { width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--color-error); box-shadow: 0 0 0 4px rgb(185 71 57 / 15%); margin-inline: 5px; }
 
-  /* Options: a labelled dropdown, as on Highseller. Pills remain as a block setting, and gels use images. */
+  /* Options: a labelled dropdown, as on Highseller. Pills remain as a block setting, and sibling products use images. */
   .pdp .variant-picker__group legend { display: block; margin: 0 0 8px; padding: 0; font-size: 14px; font-weight: 500; }
   .pdp__siblings { display: grid; grid-template-columns: minmax(0, 1fr); }
   .pdp__siblings .variant-picker__options { margin-top: 0; }
@@ -582,6 +582,8 @@
      seven to a row beside the gallery. */
   .pdp-swatches { --swatch-gap: 8px; display: flex; flex-wrap: wrap; gap: var(--swatch-gap); margin: 0; padding: 0; list-style: none; }
   .pdp-swatches__item { flex: none; width: min(72px, calc((100% - 3 * var(--swatch-gap) - 1px) / 4)); margin: 0; }
+  /* A set of five stays on one row, rather than leaving one by itself */
+  .pdp-swatches__item:first-child:nth-last-child(5), .pdp-swatches__item:first-child:nth-last-child(5) ~ .pdp-swatches__item { width: min(72px, calc((100% - 4 * var(--swatch-gap) - 1px) / 5)); }
   .pdp-swatch { position: relative; display: block; padding: 5px; border-radius: 50%; }
   .pdp-swatch::after { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(11 55 75 / 22%); pointer-events: none; transition: box-shadow var(--dur-fast) linear; }
   .pdp-swatch[aria-current]::after { box-shadow: inset 0 0 0 2px var(--color-text); }

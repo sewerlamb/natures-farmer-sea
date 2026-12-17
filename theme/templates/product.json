@@ -39,7 +39,7 @@
           "settings": {
             "label": "Explore the skincare range",
             "save_property": false,
-            "style": "dropdown"
+            "style": "images"
           }
         },
         "buy": {
