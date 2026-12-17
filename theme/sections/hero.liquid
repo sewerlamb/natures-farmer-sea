@@ -33,7 +33,9 @@
   <div class="hero__rail{% if section.blocks.size > 1 %} hero__rail--multi{% endif %}">
     {%- for block in section.blocks -%}
       <div class="hero__slide hero__slide--{{ block.settings.text_colour }}{% if block.settings.text_colour == 'light' %} scheme-deep{% endif %}" {{ block.shopify_attributes }}>
-        {%- if block.settings.image != blank -%}
+        {%- if section.settings.height == 'plain' -%}
+          {%- comment -%} No photo: the words sit straight on the page. Picked images stay saved for later. {%- endcomment -%}
+        {%- elsif block.settings.image != blank -%}
           <picture class="hero__media">
             {%- if block.settings.image_mobile != blank -%}
               <source media="(max-width: 767px)" srcset="{{ block.settings.image_mobile | image_url: width: 480 }} 480w, {{ block.settings.image_mobile | image_url: width: 828 }} 828w, {{ block.settings.image_mobile | image_url: width: 1200 }} 1200w" sizes="100vw">
@@ -173,6 +175,17 @@
     .hero--height-fit .hero__content > * { max-width: min(520px, 36vw); }
     .hero--height-fit .hero__heading { font-size: clamp(27px, 2.55vw, 48px); }
   }
+  /* No photo, after Huel's: the words on the plain page, in line with the cards below. The next section's own top
+     padding makes the gap underneath. Desktop puts the button on the right, level with the review proof. */
+  .hero--height-plain .hero__slide.hero__slide { min-height: 0; background: none; color: var(--color-text); }
+  .hero--height-plain .hero__slide .hero__content.hero__content { padding-block: 40px 0; }
+  .hero--height-plain .hero__heading { max-width: 960px; text-wrap: balance; }
+  @media (min-width: 768px) {
+    .hero--height-plain .hero__slide .hero__content.hero__content { padding-top: var(--section-space); gap: var(--space-5); }
+    .hero--height-plain .hero__cta { justify-self: stretch; flex-direction: row-reverse; justify-content: space-between; align-items: flex-end; margin-top: 0; }
+    .hero--height-plain .hero__heading { font-size: 44px; line-height: 1.08; letter-spacing: -0.02em; }
+  }
+  @media (min-width: 1024px) { .hero--height-plain .hero__heading { font-size: 56px; } }
 {% endstylesheet %}
 
 {% schema %}
@@ -187,7 +200,7 @@
     { "type": "color", "id": "star_colour", "label": "Star colour", "info": "Leave empty for the text colour (Deep Sea)." },
     { "type": "text", "id": "label", "label": "Accessible name", "default": "Welcome" },
     { "type": "select", "id": "layout", "label": "Width", "default": "full", "options": [{ "value": "full", "label": "Full width" }, { "value": "inset", "label": "Inset card" }] },
-    { "type": "select", "id": "height", "label": "Height", "default": "screen", "options": [{ "value": "screen", "label": "Tall, photo cropped to fill" }, { "value": "fit", "label": "Fit the photo" }], "info": "Fit the photo uses the first slide's proportions on desktop. Phones show the words first, then a crop from the right of the photo." },
+    { "type": "select", "id": "height", "label": "Height", "default": "screen", "options": [{ "value": "screen", "label": "Tall, photo cropped to fill" }, { "value": "fit", "label": "Fit the photo" }, { "value": "plain", "label": "No photo, words only" }], "info": "No photo hides the slide images without removing them; use Deep Sea text with it. Fit the photo uses the first slide's proportions on desktop. Phones show the words first, then a crop from the right of the photo." },
     { "type": "checkbox", "id": "main_heading", "label": "The first heading is the page's main heading", "default": false, "info": "Turn on when this is the top of the page and nothing else carries the page title." }
   ],
   "blocks": [
