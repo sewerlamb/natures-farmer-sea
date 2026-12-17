@@ -34,6 +34,8 @@ summary::-webkit-details-marker { display: none; }
 .header__bar :focus-visible { outline-color: #000; box-shadow: 0 0 0 4px #fff; }
 .scheme-deep :focus-visible, .announcement-bar :focus-visible { outline-color: var(--color-text-inverse); box-shadow: 0 0 0 4px var(--color-surface-inverse); }
 main:focus { outline: none; }
+/* Clicking a blank part of a drawer or popup focuses the whole panel, which is no control, so it gets no ring */
+:where(dialog):focus-visible { outline: none; box-shadow: none; }
 
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .skip-link { position: absolute; left: 16px; top: -100px; z-index: 100; }
@@ -935,11 +937,11 @@ html:has(.cart-drawer[open]) { overflow: hidden; }
 .cart-drawer__extra-content { padding-top: 12px; }
 .cart-drawer__code { position: relative; }
 /* 16px on phones stops iOS zooming in on the field */
-.cart-drawer__field { display: block; width: 100%; height: 56px; padding: 8px 64px 8px 16px; border: 1px solid var(--cd-dark-field); border-radius: var(--cd-radius); background: var(--cd-dark-field); color: #fff; font: inherit; font-size: 16px; line-height: 1.5; transition: border-color 300ms ease-in-out; }
+.cart-drawer__field { display: block; width: 100%; height: 56px; padding: 8px 64px 8px 24px; border: 1px solid var(--cd-dark-field); border-radius: var(--radius-pill); background: var(--cd-dark-field); color: #fff; font: inherit; font-size: 16px; line-height: 1.5; transition: border-color 300ms ease-in-out; }
 @media (min-width: 576px) { .cart-drawer__field { font-size: 14px; } }
 .cart-drawer__field::placeholder { color: var(--cd-dark-grey); opacity: 1; }
 .cart-drawer__field:focus { outline: 0; box-shadow: none; border-color: #fff; }
-.cart-drawer__field--note { height: 120px; padding: 16px; resize: none; }
+.cart-drawer__field--note { height: 120px; padding: 16px; border-radius: var(--cd-radius); resize: none; }
 .cart-drawer__apply { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; padding: 0; }
 .cart-drawer__apply .icon { width: 18px; height: 18px; }
 .cart-drawer__code-message { margin-top: 8px !important; font-size: 12px; line-height: 1.5; }
