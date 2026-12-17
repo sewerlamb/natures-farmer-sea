@@ -808,6 +808,7 @@
           "type": "coming_soon",
           "settings": {
             "name": "Sea Moss Fusion Shampoo",
+            "design_image": "hair-sea-moss-fusion-shampoo.webp",
             "line": "Sea moss hair care",
             "benefit_1": "sparkle: Gentle, non-stripping cleanse"
           }
@@ -816,6 +817,7 @@
           "type": "coming_soon",
           "settings": {
             "name": "Sea Moss Fusion Conditioner",
+            "design_image": "hair-sea-moss-fusion-conditioner.webp",
             "line": "Sea moss hair care",
             "benefit_1": "sparkle: Softness without the weight"
           }
