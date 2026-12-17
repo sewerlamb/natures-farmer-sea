@@ -42,6 +42,7 @@
           {%- endif -%}
           {%- for block in section.blocks -%}
             {%- if block.type == 'badge' and block.settings.subscription_only and product.selling_plan_groups.size == 0 -%}{%- continue -%}{%- endif -%}
+            {%- if block.type == 'badge' and block.settings.subscription_only and coming_soon == 'true' -%}{%- continue -%}{%- endif -%}
             {%- if block.type == 'badge' and block.settings.placement == 'media' and block.settings.text != blank -%}
               <span class="pdp__tag" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</span>
             {%- endif -%}
@@ -118,6 +119,7 @@
             {%- when 'badge' -%}
               {%- assign badge_allowed = true -%}
               {%- if block.settings.subscription_only and product.selling_plan_groups.size == 0 -%}{%- assign badge_allowed = false -%}{%- endif -%}
+              {%- if block.settings.subscription_only and coming_soon == 'true' -%}{%- assign badge_allowed = false -%}{%- endif -%}
               {%- if badge_allowed and block.settings.placement != 'media' and block.settings.text != blank -%}
                 <div class="pdp__b{{ top }}" {{ block.shopify_attributes }}><p class="pill pill--accent">{{ block.settings.text | escape }}</p></div>
               {%- endif -%}
