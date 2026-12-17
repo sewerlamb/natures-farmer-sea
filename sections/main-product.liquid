@@ -428,17 +428,29 @@
     endif
   -%}
   {%- if section.settings.sticky_atc and sticky_shown -%}
-    <sticky-atc class="sticky-atc" data-target="#MainProduct-{{ section.id }} [data-add-button]">
-      <div class="sticky-atc__inner page-width">
+    {%- comment -%}
+      Floating add to cart pill (after Deck the Halls): photo, name, price and the buy button. The button keeps
+      the status (Add to cart, Back Order...) and any ETA moves to the line under the name, so it fits a phone.
+    {%- endcomment -%}
+    {%- capture sticky_label -%}{% render 'buy-button-label', product: product, variant: current_variant %}{%- endcapture -%}
+    {%- assign sticky_parts = sticky_label | split: ' - ETA ' -%}
+    <sticky-atc class="sticky-atc" data-target="#MainProduct-{{ section.id }} [data-add-button]" data-price-source="#MainProduct-{{ section.id }} [data-price]" role="region" aria-label="{{ product.title | escape }}">
+      <div class="sticky-atc__inner">
         {%- if product.featured_media -%}
-          {{ product.featured_media.preview_image | image_url: width: 96 | image_tag: loading: 'lazy', alt: '', width: 48, height: 48, class: 'sticky-atc__image' }}
+          {{ product.featured_media.preview_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '', width: 44, height: 44, class: 'sticky-atc__image' }}
         {%- endif -%}
-        <div class="sticky-atc__text">
-          <span class="sticky-atc__title">{{ product.title | escape }}</span>
-          <span class="caption text-secondary" data-sticky-variant>{% unless product.has_only_default_variant %}{{ current_variant.title | escape }}{% endunless %}</span>
-        </div>
-        <button type="button" class="button button--inverse sticky-atc__button" data-sticky-add {% if coming_soon == 'true' or current_variant.available == false %}disabled{% endif %}>
-          <span data-sticky-label>{% render 'buy-button-label', product: product, variant: current_variant %}</span>
+        <span class="sticky-atc__title">{{ product.title | escape }}</span>
+        <span class="sticky-atc__sub">
+          {%- unless coming_soon == 'true' -%}
+            <span class="sticky-atc__price" data-sticky-price>{% render 'price', product: product, variant: current_variant %}</span>
+          {%- endunless -%}
+          <span class="sticky-atc__variant" data-sticky-variant>
+            {%- unless product.has_only_default_variant %}{{ current_variant.title | escape }}{% endunless -%}
+          </span>
+          <span class="sticky-atc__eta" data-sticky-eta>{% if sticky_parts.size > 1 %}ETA {{ sticky_parts[1] }}{% endif %}</span>
+        </span>
+        <button type="button" class="button sticky-atc__button" data-sticky-add {% if coming_soon == 'true' or current_variant.available == false %}disabled{% endif %}>
+          <span data-sticky-label>{{ sticky_parts[0] }}</span>
         </button>
       </div>
     </sticky-atc>
@@ -659,19 +671,48 @@
   .pdp__pair:hover .pdp__pair-chip { background: var(--color-action); color: var(--color-action-inverse); border-color: var(--color-action); }
   .pdp__image-block img { width: 100%; height: auto; border-radius: var(--radius-panel); }
 
-  /* Sticky add to cart bar (kept from the previous page) */
-  .sticky-atc { position: fixed; inset: auto 0 0; z-index: 25; background: var(--color-surface-inverse); color: var(--color-text-inverse); transform: translateY(110%); transition: transform var(--dur-mid) var(--ease); padding-bottom: env(safe-area-inset-bottom); }
-  .sticky-atc.is-visible { transform: none; }
-  /* Lift the floating chat widget clear of the bar. */
-  shopify-chat, #gorgias-chat-container { transition: transform var(--duration-default, 0.25s) ease; }
-  .has-sticky-atc shopify-chat, .has-sticky-atc #gorgias-chat-container { transform: translateY(-76px); }
-  .sticky-atc__inner { display: flex; align-items: center; gap: var(--space-3); padding-block: var(--space-2); }
-  .sticky-atc__image { width: 48px; height: 48px; object-fit: contain; border-radius: var(--radius-thumb); background: var(--color-surface-cool); flex: none; }
-  .sticky-atc__text { display: none; flex-direction: column; min-width: 0; flex: 1; }
-  .sticky-atc__title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .sticky-atc__text .caption { color: var(--color-text-inverse-secondary); }
-  .sticky-atc__button { flex: 1; padding-inline: 12px; }
-  @media (min-width: 480px) { .sticky-atc__text { display: flex; } .sticky-atc__button { flex: none; padding-inline: 23px; } }
+  /* Floating add to cart pill (after Deck the Halls). White pill on a soft navy shadow, centred near the bottom
+     of the screen; it rises in once the main button has scrolled away. Phones: photo, name over price, button.
+     Wider: the price gets its own column beside the button. */
+  .sticky-atc { position: fixed; left: 50%; bottom: calc(var(--space-3) + env(safe-area-inset-bottom)); z-index: 25; width: min(calc(100% - var(--space-4)), 640px); transform: translate(-50%, calc(100% + 32px)); opacity: 0; transition: transform 400ms cubic-bezier(0.32, 0.72, 0, 1), opacity var(--dur-mid) linear; }
+  .sticky-atc.is-visible { transform: translate(-50%, 0); opacity: 1; }
+  .sticky-atc__inner {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "img title btn" "img sub btn"; align-items: center; column-gap: var(--space-3);
+    padding: 6px; padding-left: 6px; border: 1px solid rgb(0 38 51 / 8%); border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-text);
+    box-shadow: 0 12px 32px rgb(0 38 51 / 16%), 0 2px 6px rgb(0 38 51 / 8%);
+  }
+  .sticky-atc__inner:not(:has(.sticky-atc__image)) { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title btn" "sub btn"; padding-left: var(--space-5); }
+  .sticky-atc__image { grid-area: img; width: 44px; height: 44px; object-fit: contain; border-radius: 50%; background: var(--color-surface-warm); }
+  .sticky-atc__title { grid-area: title; align-self: end; font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 15px; line-height: 1.2; letter-spacing: -0.1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sticky-atc__sub { grid-area: sub; align-self: start; display: flex; align-items: baseline; gap: 6px; min-width: 0; font-size: 13px; line-height: 1.35; color: var(--color-text-secondary); white-space: nowrap; overflow: hidden; }
+  .sticky-atc__sub > :empty { display: none; }
+  .sticky-atc__sub > * + *::before { content: '·'; margin-right: 6px; color: var(--color-text-secondary); }
+  .sticky-atc__price { color: var(--color-text); font-weight: 600; }
+  .sticky-atc__price .price { gap: 4px; flex-wrap: nowrap; }
+  .sticky-atc__price .price__compare { font-weight: 400; }
+  .sticky-atc__variant, .sticky-atc__eta { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  /* A back order date matters more than the size, which the page already shows. */
+  .sticky-atc__variant:has(+ .sticky-atc__eta:not(:empty)) { display: none; }
+  .sticky-atc__button { grid-area: btn; min-height: 44px; padding-inline: 20px; white-space: nowrap; }
+  /* Lift the floating chat widget clear of the pill, and keep the footer's last line out from under it. */
+  html:has(sticky-atc) { --chat-offset: 96px; }
+  shopify-chat, #gorgias-chat-container { transition: transform var(--dur-mid) var(--ease); }
+  .has-sticky-atc shopify-chat, .has-sticky-atc #gorgias-chat-container { transform: translateY(-68px); }
+  @media (min-width: 750px) {
+    .sticky-atc { bottom: calc(var(--space-5) + env(safe-area-inset-bottom)); }
+    .sticky-atc__inner { grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: "img title price btn" "img sub price btn"; column-gap: var(--space-4); padding: 8px; }
+    .sticky-atc__inner:not(:has(.sticky-atc__image)) { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "title price btn" "sub price btn"; }
+    .sticky-atc__image { width: 48px; height: 48px; }
+    .sticky-atc__title { font-size: 17px; }
+    .sticky-atc__sub { display: contents; }
+    .sticky-atc__sub > * + *::before { content: none; }
+    .sticky-atc__variant, .sticky-atc__eta { grid-area: sub; align-self: start; font-size: 13px; color: var(--color-text-secondary); white-space: nowrap; }
+    .sticky-atc__price { grid-area: price; font-size: 16px; }
+    .sticky-atc__button { min-height: 48px; padding-inline: 28px; }
+  }
+  /* Past this width the pill sits well left of the chat bubble, so the bubble stays put. */
+  @media (min-width: 1100px) { .has-sticky-atc shopify-chat, .has-sticky-atc #gorgias-chat-container { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .sticky-atc { transition: opacity var(--dur-mid) linear; } }
 
   @media (min-width: 768px) {
     .pdp__media { margin-inline: 0; gap: var(--gutter); }

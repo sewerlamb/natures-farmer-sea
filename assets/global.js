@@ -962,17 +962,27 @@
       window.addEventListener('resize', onScroll, { passive: true });
       update();
       this.querySelector('[data-sticky-add]')?.addEventListener('click', () => find()?.closest('form')?.requestSubmit());
+      /* The price mirrors the page's own price, so variant changes and apps that rewrite it carry over. */
+      const priceSource = document.querySelector(this.dataset.priceSource);
+      const price = this.querySelector('[data-sticky-price]');
+      if (priceSource && price) {
+        new MutationObserver(() => { price.innerHTML = priceSource.innerHTML; }).observe(priceSource, { childList: true, subtree: true, characterData: true });
+      }
       document.addEventListener('variant:change', (event) => {
         const { variant, buttonLabel } = event.detail;
         const button = this.querySelector('[data-sticky-add]');
         if (button) button.disabled = !variant.available;
+        /* "Back Order - ETA 21 December 2026": the status stays on the button, the date goes under the name. */
+        const [status, eta] = String(buttonLabel || '').split(' - ETA ');
         const label = this.querySelector('[data-sticky-label]');
         if (label) {
-          label.textContent = buttonLabel;
+          label.textContent = status;
           window.rollButtonLabel?.(label);
         }
+        const etaLine = this.querySelector('[data-sticky-eta]');
+        if (etaLine) etaLine.textContent = eta ? `ETA ${eta}` : '';
         const title = this.querySelector('[data-sticky-variant]');
-        if (title) title.textContent = variant.title;
+        if (title) title.textContent = variant.title === 'Default Title' ? '' : variant.title;
       });
     }
   }
