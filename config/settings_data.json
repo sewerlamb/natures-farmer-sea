@@ -6,7 +6,7 @@
     "email_address": "info@naturesfarmersea.com",
     "preorder_collections": ["skin-care-range"],
     "cart_nudge_enabled": true,
-    "cart_nudge_collections": ["sea-moss-gels", "hydration"],
+    "cart_nudge_collections": ["sea-moss-gels"],
     "blocks": {
       "1232542678405107163": {
         "type": "shopify://apps/instafeed/blocks/head-block/c447db20-095d-4a10-9725-b5977662c9d5",
