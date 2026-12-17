@@ -1,6 +1,8 @@
 {%- comment -%}
   Accepts: product (required), variant (optional), show_from (boolean).
+  A product tagged coming-soon shows the Coming soon label instead of a price.
 {%- endcomment -%}
+{%- capture coming_soon -%}{% render 'is-coming-soon', product: product %}{%- endcapture -%}
 {%- liquid
   assign target = variant | default: product
   assign price = target.price
@@ -16,6 +18,9 @@
     assign on_sale = true
   endif
 -%}
+{%- if coming_soon == 'true' -%}
+<span class="price">{{ settings.coming_soon_label | escape }}</span>
+{%- else -%}
 <span class="price{% if on_sale %} price--sale{% endif %}">
   {%- if on_sale -%}
     <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
@@ -33,3 +38,4 @@
     <s class="price__compare">{{ compare_at | money }}</s>
   {%- endif -%}
 </span>
+{%- endif -%}

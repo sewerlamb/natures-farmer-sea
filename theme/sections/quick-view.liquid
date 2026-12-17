@@ -99,6 +99,7 @@
   assign rating = product.metafields.reviews.rating.value
   assign rating_count = product.metafields.reviews.rating_count.value | default: 0
 -%}
+{%- capture coming_soon -%}{% render 'is-coming-soon', product: product %}{%- endcapture -%}
 <div class="quick-view__body">
   <card-slider class="quick-view__gallery"{% if tile_colour != blank %} style="--tile: {{ tile_colour }}"{% endif %}>
     <div class="quick-view__window">
@@ -123,7 +124,9 @@
       </div>
     </div>
     <div class="quick-view__badges">
-      {%- if product.available == false -%}
+      {%- if coming_soon == 'true' -%}
+        <span class="pill pill--inverse">{{ settings.coming_soon_label | escape }}</span>
+      {%- elsif product.available == false -%}
         <span class="pill pill--inverse">{{ settings.card_sold_out_label | escape }}</span>
       {%- elsif product.compare_at_price > product.price -%}
         <span class="pill pill--inverse">{{ settings.card_sale_label | escape }}</span>
@@ -156,12 +159,16 @@
     {%- endif -%}
     <h2 class="quick-view__title" id="QuickViewTitle">{{ title | escape }}</h2>
     <product-info data-section="{{ section.id }}" data-url="{{ product.url }}" class="quick-view__product">
-      <div class="quick-view__price" data-price>{% render 'price', product: product, variant: current_variant %}</div>
+      {%- unless coming_soon == 'true' -%}
+        <div class="quick-view__price" data-price>{% render 'price', product: product, variant: current_variant %}</div>
+      {%- endunless -%}
       {%- if short_description != blank -%}
         <p class="quick-view__description">{{ short_description | escape_once }}</p>
       {%- endif -%}
       <div class="quick-view__stock" data-live="quick-view-stock">
-        {%- if current_variant.available == false -%}
+        {%- if coming_soon == 'true' -%}
+          {%- comment -%} The tag and the button say Coming soon, so no stock line {%- endcomment -%}
+        {%- elsif current_variant.available == false -%}
           <p class="quick-view__stock-line quick-view__stock-line--out">{% render 'icon', icon: 'close' %}{{ 'products.product.sold_out' | t }}</p>
         {%- elsif current_variant.inventory_management == 'shopify' and current_variant.inventory_policy == 'deny' and current_variant.inventory_quantity > 0 and current_variant.inventory_quantity <= settings.low_stock_threshold -%}
           <p class="quick-view__stock-line quick-view__stock-line--low"><span class="quick-view__stock-dot" aria-hidden="true"></span>{{ 'products.product.low_stock' | t: count: current_variant.inventory_quantity }}</p>

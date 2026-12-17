@@ -25,16 +25,19 @@
     assign on_sale = true
   endif
 -%}
+{%- capture coming_soon -%}{% render 'is-coming-soon', product: product %}{%- endcapture -%}
 <section class="section pdp pdp--{{ section.settings.gallery_layout }}" id="MainProduct-{{ section.id }}">
   <div class="page-width">
     {%- if section.settings.show_breadcrumbs -%}{% render 'breadcrumbs' %}{%- endif -%}
     <product-info class="pdp__grid" data-section="{{ section.id }}" data-url="{{ product.url }}" data-update-url="true">
       <div class="pdp__gallery">
         <div class="pdp__badges" data-live="badges">
-          {%- if section.settings.show_sale_badge and on_sale -%}
+          {%- if section.settings.show_sale_badge and on_sale and coming_soon != 'true' -%}
             <span class="pdp__tag pdp__tag--dark">{{ 'products.product.sale' | t }}</span>
           {%- endif -%}
-          {%- if current_variant.available == false and section.settings.show_sale_badge -%}
+          {%- if coming_soon == 'true' and section.settings.show_sale_badge -%}
+            <span class="pdp__tag pdp__tag--dark">{{ settings.coming_soon_label | escape }}</span>
+          {%- elsif current_variant.available == false and section.settings.show_sale_badge -%}
             <span class="pdp__tag pdp__tag--dark">{{ 'products.product.sold_out' | t }}</span>
           {%- endif -%}
           {%- for block in section.blocks -%}
@@ -203,6 +206,7 @@
               {%- endif -%}
 
             {%- when 'price' -%}
+              {%- if coming_soon == 'true' -%}{%- continue -%}{%- endif -%}
               <div class="pdp__b pdp__price{{ top }}" {{ block.shopify_attributes }}>
                 <div data-price>{% render 'price', product: product, variant: current_variant %}</div>
                 {%- if block.settings.show_tax_note and cart.taxes_included -%}
@@ -212,7 +216,9 @@
 
             {%- when 'inventory' -%}
               <div class="pdp__b pdp__stock{{ top }}" data-live="inventory-{{ block.id }}" {{ block.shopify_attributes }}>
-                {%- if current_variant.available == false -%}
+                {%- if coming_soon == 'true' -%}
+                  {%- comment -%} The tag and the button say Coming soon, so no stock line {%- endcomment -%}
+                {%- elsif current_variant.available == false -%}
                   <p class="pdp__stock-line pdp__stock-line--out">{% render 'icon', icon: 'close' %}{{ 'products.product.sold_out' | t }}</p>
                 {%- elsif current_variant.inventory_management == 'shopify' and current_variant.inventory_policy == 'deny' and current_variant.inventory_quantity > 0 and current_variant.inventory_quantity <= settings.low_stock_threshold -%}
                   <p class="pdp__stock-line pdp__stock-line--low"><span class="pdp__stock-dot" aria-hidden="true"></span>{{ 'products.product.low_stock' | t: count: current_variant.inventory_quantity }}</p>
@@ -244,8 +250,9 @@
                       <select id="Sibling-{{ section.id }}" class="pdp-select__input" data-sibling-select>
                         {%- for sibling in sibling_collection.products limit: 50 -%}
                           {%- assign name = sibling.metafields.custom.sibling_name.value -%}
+                          {%- capture sibling_soon -%}{% render 'is-coming-soon', product: sibling %}{%- endcapture -%}
                           {%- if name != blank -%}
-                            <option value="{{ sibling.url }}"{% if sibling.id == product.id %} selected{% endif %}{% unless sibling.available %} class="is-sold-out"{% endunless %}>{{ name | escape }}{% unless sibling.available %} ({{ 'products.product.sold_out' | t }}){% endunless %}</option>
+                            <option value="{{ sibling.url }}"{% if sibling.id == product.id %} selected{% endif %}{% unless sibling.available %} class="is-sold-out"{% endunless %}>{{ name | escape }}{% if sibling_soon == 'true' %} ({{ settings.coming_soon_label | escape }}){% elsif sibling.available == false %} ({{ 'products.product.sold_out' | t }}){% endif %}</option>
                           {%- endif -%}
                         {%- endfor -%}
                       </select>
@@ -256,15 +263,16 @@
                     <ul class="pdp-swatches" role="list" aria-labelledby="Sibling-label-{{ section.id }}" data-sibling-swatches>
                       {%- for sibling in sibling_collection.products limit: 50 -%}
                         {%- assign name = sibling.metafields.custom.sibling_name.value -%}
+                        {%- capture sibling_soon -%}{% render 'is-coming-soon', product: sibling %}{%- endcapture -%}
                         {%- if name != blank -%}
                           <li class="pdp-swatches__item">
-                            <a href="{{ sibling.url }}" class="pdp-swatch{% unless sibling.available %} is-sold-out{% endunless %}" data-name="{{ name | escape }}{% unless sibling.available %} ({{ 'products.product.sold_out' | t }}){% endunless %}"{% if sibling.id == product.id %} aria-current="true"{% endif %}>
+                            <a href="{{ sibling.url }}" class="pdp-swatch{% unless sibling.available %} is-sold-out{% endunless %}" data-name="{{ name | escape }}{% if sibling_soon == 'true' %} ({{ settings.coming_soon_label | escape }}){% elsif sibling.available == false %} ({{ 'products.product.sold_out' | t }}){% endif %}"{% if sibling.id == product.id %} aria-current="true"{% endif %}>
                               {%- if sibling.featured_image != blank -%}
                                 {{ sibling.featured_image | image_url: width: 216, height: 216, crop: 'center' | image_tag: widths: '72,144,216', sizes: '72px', alt: '', class: 'pdp-swatch__image', loading: 'eager' }}
                               {%- else -%}
                                 {{ 'product-1' | placeholder_svg_tag: 'pdp-swatch__image' }}
                               {%- endif -%}
-                              <span class="visually-hidden">{{ name | escape }}{% unless sibling.available %} ({{ 'products.product.sold_out' | t }}){% endunless %}</span>
+                              <span class="visually-hidden">{{ name | escape }}{% if sibling_soon == 'true' %} ({{ settings.coming_soon_label | escape }}){% elsif sibling.available == false %} ({{ 'products.product.sold_out' | t }}){% endif %}</span>
                             </a>
                           </li>
                         {%- endif -%}
@@ -411,7 +419,13 @@
     </product-info>
   </div>
 
-  {%- if section.settings.sticky_atc and product.available -%}
+  {%- liquid
+    assign sticky_shown = product.available
+    if coming_soon == 'true'
+      assign sticky_shown = true
+    endif
+  -%}
+  {%- if section.settings.sticky_atc and sticky_shown -%}
     <sticky-atc class="sticky-atc" data-target="#MainProduct-{{ section.id }} [data-add-button]">
       <div class="sticky-atc__inner page-width">
         {%- if product.featured_media -%}
@@ -421,7 +435,7 @@
           <span class="sticky-atc__title">{{ product.title | escape }}</span>
           <span class="caption text-secondary" data-sticky-variant>{% unless product.has_only_default_variant %}{{ current_variant.title | escape }}{% endunless %}</span>
         </div>
-        <button type="button" class="button button--inverse sticky-atc__button" data-sticky-add {% unless current_variant.available %}disabled{% endunless %}>
+        <button type="button" class="button button--inverse sticky-atc__button" data-sticky-add {% if coming_soon == 'true' or current_variant.available == false %}disabled{% endif %}>
           <span data-sticky-label>{% render 'buy-button-label', product: product, variant: current_variant %}</span>
         </button>
       </div>
@@ -429,7 +443,7 @@
   {%- endif -%}
 </section>
 
-{%- unless settings.seo_app_outputs_meta -%}
+{%- unless settings.seo_app_outputs_meta or coming_soon == 'true' -%}
   <script type="application/ld+json">{{ product | structured_data }}</script>
 {%- endunless -%}
 

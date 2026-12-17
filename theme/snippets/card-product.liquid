@@ -93,6 +93,7 @@
     </div>
   </div>
 {%- else -%}
+  {%- capture coming_soon -%}{% render 'is-coming-soon', product: card_product %}{%- endcapture -%}
   <div class="card-product" data-product-card{% if tile_colour != blank %} style="--tile: {{ tile_colour }}"{% endif %}>
     {%- liquid
       assign extra_slides = 0
@@ -136,7 +137,9 @@
       </span>
       <span class="card-product__badges">
         <span>
-          {%- if card_product.available == false -%}
+          {%- if coming_soon == 'true' -%}
+            <span class="pill pill--inverse">{{ settings.coming_soon_label | escape }}</span>
+          {%- elsif card_product.available == false -%}
             <span class="pill pill--inverse">{{ settings.card_sold_out_label | escape }}</span>
           {%- elsif card_product.compare_at_price > card_product.price -%}
             <span class="pill pill--inverse">{{ settings.card_sale_label | escape }}</span>
@@ -235,8 +238,10 @@
       </ul>
     </div>
 
-    <div class="card-product__buy">
-      {% render 'price', product: card_product, show_from: true %}
-    </div>
+    {%- unless coming_soon == 'true' -%}
+      <div class="card-product__buy">
+        {% render 'price', product: card_product, show_from: true %}
+      </div>
+    {%- endunless -%}
   </div>
 {%- endif -%}

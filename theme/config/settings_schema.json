@@ -64,6 +64,7 @@
       { "type": "checkbox", "id": "card_show_quick_add", "label": "Show Quick view button", "default": true, "info": "Shows on the image when a card is hovered, and always on phones. Opens the product in a drawer." },
       { "type": "text", "id": "card_sale_label", "label": "Sale label", "default": "Sale" },
       { "type": "text", "id": "card_sold_out_label", "label": "Sold out label", "default": "Sold out" },
+      { "type": "text", "id": "coming_soon_label", "label": "Coming soon label", "default": "Coming soon", "info": "Shown on cards, quick view and the product page, in place of the price and the Add to cart button, for any product tagged coming-soon." },
       { "type": "text", "id": "card_title_strip", "label": "Words to drop from the start of card titles", "default": "Sea Moss Gel - , Hydration - ", "info": "Comma separated. \"Sea Moss Gel - The OG\" shows as \"The OG\" on cards. The product page keeps the full title." },
       { "type": "text", "id": "card_title_names", "label": "Product names to show on their own", "info": "Comma separated. \"Ocean Glow Sea Moss Facial Serum – 60 mL\" shows as \"Ocean Glow\" on cards, with the rest of the title on the line below." },
       { "type": "textarea", "id": "card_design", "label": "Card design data", "info": "A stopgap until products have their Tile image, Tile colour and Primary benefit fields. One product a line: handle | image file in the theme | colour | pill | claim | note | size. Put \"large\" as the size for a group shot, such as a bundle. Product fields win when they are filled in." },
