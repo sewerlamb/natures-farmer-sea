@@ -44,7 +44,7 @@ Status words used below:
 | AJAX add to cart opening the cart drawer | **Kept** | Tested on phone and desktop. |
 | Cart drawer: quantity, remove, note, discount code, savings, upsell row, View cart, Checkout | **Kept** | All present. The upsell row reads from the Sea Moss Gels collection ("You'll love this too") and can be pointed elsewhere in Theme settings, Cart. The drawer also shows a progress bar for the live Buy 3 Get 1 Free (4 items) and Buy 5 Get 2 Free (7 items) offers, worded for gels and counting gels only. Subscription items are not counted, as the discounts skip them. |
 | Cart page with the same functions | **Kept** | Same parts as the drawer. |
-| Predictive search across products, pages, collections and articles | **Kept, not tested** | Built into the search panel in the header. I checked the search results page; I did not type through the predictive panel on the preview. |
+| Predictive search across products, pages, collections and articles | **Kept** | Rebuilt 18 Dec after the live theme: results as you type in the header and on the results page, with suggestions, voice search (Chrome) and the typed prompts. Same search as live; phones show 6 results, not 3, so articles and pages are not squeezed out. The results page has filters and sorting. Not carried over: the vendor line and the list view |
 | Collection filtering (drawer), sorting and pagination | **Kept** | Filters update the grid without a page reload, active filters show as removable pills. |
 | Sale and sold-out labels on cards | **Kept** | |
 | Star ratings on cards and product pages | **Kept** | Read from Judge.me's rating metafields. The product page rating links down to the reviews. |
@@ -98,9 +98,9 @@ Status words used below:
 
 Nothing in this section has been dropped for good. Each one is either parked or kept until you answer.
 
-### 3.1 Voice search, tab-title messages, page transition, scrolling text banner
+### 3.1 Tab-title messages, page transition, scrolling text banner
 
-I asked about these after the audit and after the design map and have no answer yet. They are **not in the new theme today**. My recommendation is still to leave them out: voice search is barely used and unsupported in several browsers, tab-title messages and the page transition both cost speed and accessibility, and V7 has no tickers. If you want any of them, tell me which and I will build them.
+I asked about these after the audit and after the design map and have no answer yet. They are **not in the new theme today**. My recommendation is still to leave them out: tab-title messages and the page transition both cost speed and accessibility, and V7 has no tickers. If you want any of them, tell me which and I will build them.
 
 The one scrolling banner in a live page (New Zealand info) currently shows as a single still line.
 

@@ -21,146 +21,25 @@
 <section class="section section--flush-top collection">
   <div class="page-width">
     {%- paginate collection.products by section.settings.products_per_page -%}
-      <facets-form class="facets">
-        <form id="FacetsForm-{{ section.id }}" class="facets__form">
-          <div class="facets__bar">
-            {%- if section.settings.enable_filtering and collection.filters.size > 0 -%}
-              <button type="button" class="button button--outline facets__open" data-open-dialog="FacetsDrawer-{{ section.id }}" aria-haspopup="dialog">
-                <span>{{ 'sections.collection.filter' | t }}</span>
-                <span class="facets__badge-slot" data-facet-sync="badge-{{ section.id }}">{%- if active_count > 0 -%}<span class="facets__badge"><span class="visually-hidden">, </span>{{ active_count }}<span class="visually-hidden"> {{ 'sections.collection.active' | t }}</span></span>{%- endif -%}</span>
-                {% render 'icon', icon: 'filter' %}
-              </button>
-            {%- endif -%}
-            {%- if section.settings.show_count -%}
-              <p class="text-secondary facets__count" data-facet-count role="status">
-                {%- if active_count > 0 -%}
-                  {{- 'sections.collection.filtered_count' | t: count: collection.products_count, total: collection.all_products_count -}}
-                {%- else -%}
-                  {{- 'sections.collection.item_count' | t: count: collection.products_count -}}
-                {%- endif -%}
-              </p>
-            {%- endif -%}
-            {%- if section.settings.enable_sorting -%}
-              {%- liquid
-                assign sort_label = ''
-                for option in collection.sort_options
-                  if option.value == sort_by
-                    assign sort_label = option.name
-                  endif
-                endfor
-              -%}
-              <sort-dropdown class="facets__sort">
-                <input type="hidden" name="sort_by" value="{{ sort_by | escape }}" id="SortBy-{{ section.id }}">
-                <button type="button" class="button button--outline facets__sort-button" aria-haspopup="listbox" aria-expanded="false" aria-controls="SortList-{{ section.id }}" aria-label="{{ 'sections.collection.sort_by' | t }}: {{ sort_label | escape }}" data-sort-toggle>
-                  <span data-sort-label>{{ sort_label | escape }}</span>
-                  {% render 'icon', icon: 'chevron' %}
-                </button>
-                <ul class="facets__sort-list" id="SortList-{{ section.id }}" role="listbox" aria-label="{{ 'sections.collection.sort_by' | t }}" tabindex="-1">
-                  {%- for option in collection.sort_options -%}
-                    <li class="facets__sort-option" role="option" tabindex="-1" data-value="{{ option.value | escape }}" aria-selected="{% if option.value == sort_by %}true{% else %}false{% endif %}">
-                      <span>{{ option.name | escape }}</span>{% render 'icon', icon: 'check' %}
-                    </li>
-                  {%- endfor -%}
-                </ul>
-              </sort-dropdown>
-            {%- endif -%}
-          </div>
-
-          {%- if section.settings.enable_filtering and collection.filters.size > 0 -%}
-            <dialog class="drawer drawer--left facets__drawer" id="FacetsDrawer-{{ section.id }}" aria-labelledby="FacetsTitle-{{ section.id }}">
-              <div class="drawer__header facets__header">
-                <h2 class="facets__title" id="FacetsTitle-{{ section.id }}">
-                  {{ 'sections.collection.filter' | t }}
-                  <span class="facets__badge-slot" data-facet-sync="drawer-badge-{{ section.id }}">{%- if active_count > 0 -%}<span class="facets__badge">{{ active_count }}</span>{%- endif -%}</span>
-                </h2>
-                <button type="button" class="icon-button facets__close" data-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', icon: 'close' %}</button>
-              </div>
-              <div class="facets__filters">
-                {%- for filter in collection.filters -%}
-                  {%- liquid
-                    assign group_count = filter.active_values.size
-                    if filter.type == 'price_range'
-                      if filter.min_value.value != blank or filter.max_value.value != blank
-                        assign group_count = 1
-                      endif
-                    endif
-                  -%}
-                  <div class="facets__group">
-                    <details class="facets__details" name="Facets-{{ section.id }}" {% if group_count > 0 %}open{% endif %}>
-                      <summary class="facets__summary">
-                        <span class="facets__group-title">
-                          {{- filter.label | escape -}}
-                          <span class="facets__badge-slot" data-facet-sync="group-{{ section.id }}-{{ forloop.index }}">{%- if group_count > 0 -%}<span class="facets__badge"><span class="visually-hidden">, </span>{{ group_count }}<span class="visually-hidden"> {{ 'sections.collection.active' | t }}</span></span>{%- endif -%}</span>
-                        </span>
-                        {% render 'icon', icon: 'plus' %}
-                      </summary>
-                      <div class="facets__content">
-                        {%- case filter.type -%}
-                          {%- when 'list' -%}
-                            <ul class="facets__list" role="list">
-                              {%- for value in filter.values -%}
-                                <li>
-                                  <label class="facets__option">
-                                    <input type="checkbox" id="Filter-{{ section.id }}-{{ filter.param_name | handleize }}-{{ forloop.index }}" name="{{ value.param_name }}" value="{{ value.value | escape }}" {% if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %}>
-                                    <span>{{ value.label | escape }}</span>
-                                  </label>
-                                </li>
-                              {%- endfor -%}
-                            </ul>
-                          {%- when 'boolean' -%}
-                            <label class="facets__option">
-                              <input type="checkbox" id="Filter-{{ section.id }}-{{ filter.param_name | handleize }}" name="{{ filter.param_name }}" value="{{ filter.true_value.value | escape }}" {% if filter.true_value.active %}checked{% endif %} {% if filter.true_value.count == 0 and filter.true_value.active == false %}disabled{% endif %}>
-                              <span>{{ filter.label | escape }}</span>
-                            </label>
-                          {%- when 'price_range' -%}
-                            <div class="facets__price">
-                              <div class="field">
-                                <label for="Filter-{{ section.id }}-min">{{ 'sections.collection.from' | t }} ({{ cart.currency.symbol }})</label>
-                                <input class="field__input" type="number" inputmode="decimal" min="0" id="Filter-{{ section.id }}-min" name="{{ filter.min_value.param_name }}" {% if filter.min_value.value %}value="{{ filter.min_value.value | money_without_currency | remove: ',' }}"{% endif %} placeholder="0">
-                              </div>
-                              <div class="field">
-                                <label for="Filter-{{ section.id }}-max">{{ 'sections.collection.to' | t }} ({{ cart.currency.symbol }})</label>
-                                <input class="field__input" type="number" inputmode="decimal" min="0" id="Filter-{{ section.id }}-max" name="{{ filter.max_value.param_name }}" {% if filter.max_value.value %}value="{{ filter.max_value.value | money_without_currency | remove: ',' }}"{% endif %} placeholder="{{ filter.range_max | money_without_currency | remove: ',' }}">
-                              </div>
-                            </div>
-                        {%- endcase -%}
-                      </div>
-                    </details>
-                    {%- comment -%} Outside the summary so a click resets the group rather than opening or closing it. {%- endcomment -%}
-                    <span class="facets__reset-slot" data-facet-sync="reset-{{ section.id }}-{{ forloop.index }}">
-                      {%- if group_count > 0 -%}
-                        <a href="{{ filter.url_to_remove }}" class="facets__reset" data-facet-link aria-label="{{ 'sections.collection.reset_group' | t: label: filter.label | escape }}">{{ 'sections.collection.reset' | t }}</a>
-                      {%- endif -%}
-                    </span>
-                  </div>
-                {%- endfor -%}
-              </div>
-              <div class="facets__footer">
-                <button type="button" class="button" data-close><span>{{ 'sections.collection.apply' | t }}</span></button>
-                <a href="{{ collection.url }}?sort_by={{ sort_by }}" class="button button--outline" data-facet-link><span>{{ 'sections.collection.clear_all' | t }}</span></a>
-              </div>
-            </dialog>
-          {%- endif -%}
-        </form>
-      </facets-form>
-
-      <div class="facets__active" data-active-facets>
+      {%- capture count_text -%}
         {%- if active_count > 0 -%}
-          {%- for filter in collection.filters -%}
-            {%- for value in filter.active_values -%}
-              <a href="{{ value.url_to_remove }}" class="facets__pill" data-facet-link aria-label="{{ 'sections.collection.remove_filter' | t: label: value.label | escape }}">{{ filter.label | escape }}: {{ value.label | escape }} {% render 'icon', icon: 'close' %}</a>
-            {%- endfor -%}
-            {%- if filter.type == 'price_range' -%}
-              {%- if filter.min_value.value != blank or filter.max_value.value != blank -%}
-                <a href="{{ filter.url_to_remove }}" class="facets__pill" data-facet-link aria-label="{{ 'sections.collection.remove_filter' | t: label: filter.label | escape }}">
-                  {{- filter.min_value.value | default: 0 | money }} – {{ filter.max_value.value | default: filter.range_max | money }} {% render 'icon', icon: 'close' -%}
-                </a>
-              {%- endif -%}
-            {%- endif -%}
-          {%- endfor -%}
-          <a href="{{ collection.url }}?sort_by={{ sort_by }}" class="facets__clear" data-facet-link>{{ 'sections.collection.clear_all' | t }}</a>
+          {{- 'sections.collection.filtered_count' | t: count: collection.products_count, total: collection.all_products_count -}}
+        {%- else -%}
+          {{- 'sections.collection.item_count' | t: count: collection.products_count -}}
         {%- endif -%}
-      </div>
+      {%- endcapture -%}
+      {%- assign clear_url = collection.url | append: '?sort_by=' | append: sort_by -%}
+      {% render 'facets',
+        results: collection,
+        section_id: section.id,
+        sort_by: sort_by,
+        active_count: active_count,
+        count_text: count_text,
+        clear_url: clear_url,
+        enable_filtering: section.settings.enable_filtering,
+        enable_sorting: section.settings.enable_sorting,
+        show_count: section.settings.show_count
+      %}
 
       <div data-collection-results>
         {%- if collection.products.size == 0 -%}

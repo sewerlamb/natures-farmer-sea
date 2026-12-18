@@ -1,38 +1,80 @@
-<section class="section">
-  <div class="page-width search-page">
-    <h1>{% if search.performed %}{{ 'search.results_for' | t: terms: search.terms }}{% else %}{{ 'search.title' | t }}{% endif %}</h1>
-    <form action="{{ routes.search_url }}" method="get" role="search" class="search-page__form">
-      <label class="visually-hidden" for="Search-{{ section.id }}">{{ 'sections.header.search_label' | t }}</label>
-      <input class="field__input" type="search" id="Search-{{ section.id }}" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'sections.header.search_placeholder' | t }}">
-      <input type="hidden" name="options[prefix]" value="last">
-      <button type="submit" class="button"><span>{{ 'sections.header.search_label' | t }}</span></button>
-    </form>
+{%- comment -%}
+  Search results: products, articles and pages in one grid, in the order Shopify ranks them. Filters and sorting are
+  the collection page's toolbar; Shopify only offers them when the results include products.
+{%- endcomment -%}
+{%- liquid
+  assign sort_by = search.sort_by | default: search.default_sort_by
+  assign active_count = 0
+  for filter in search.filters
+    assign active_count = active_count | plus: filter.active_values.size
+    if filter.type == 'price_range'
+      if filter.min_value.value != blank or filter.max_value.value != blank
+        assign active_count = active_count | plus: 1
+      endif
+    endif
+  endfor
+  assign clear_terms = search.terms | url_encode
+  assign clear_url = routes.search_url | append: '?q=' | append: clear_terms | append: '&options%5Bprefix%5D=last&sort_by=' | append: sort_by
+  assign has_filters = false
+  if search.filters != empty
+    assign has_filters = true
+  endif
+  assign enable_filtering = false
+  assign enable_sorting = false
+  if has_filters
+    assign enable_filtering = section.settings.enable_filtering
+    assign enable_sorting = section.settings.enable_sorting
+  endif
+-%}
+<section class="section search-page">
+  <div class="page-width">
+    <h1 class="search-page__title">{% if search.performed %}{{ 'search.results_for' | t: terms: search.terms }}{% else %}{{ 'search.title' | t }}{% endif %}</h1>
+    {%- assign field_id = 'Search-' | append: section.id -%}
+    {% render 'search-field', id: field_id, variant: 'page', value: search.terms %}
+
     {%- if search.performed -%}
       {%- paginate search.results by section.settings.per_page -%}
-        {%- if search.results_count == 0 -%}
-          <p class="lead" role="status">{{ 'search.no_results' | t: terms: search.terms }}</p>
+        {%- if search.results_count == 0 and has_filters == false -%}
+          <div class="search-page__empty">
+            <p class="lead" role="status">{{ 'search.no_results' | t: terms: search.terms }}</p>
+            <a href="{{ routes.all_products_collection_url }}" class="button"><span>{{ 'search.shop_all' | t }}</span></a>
+          </div>
         {%- else -%}
-          <p class="text-secondary" role="status">{{ 'search.count' | t: count: search.results_count }}</p>
-          <ul class="grid search-page__grid" role="list">
-            {%- for item in search.results -%}
-              <li>
-                {%- case item.object_type -%}
-                  {%- when 'product' -%}
-                    {% render 'card-product', card_product: item %}
-                  {%- when 'article' -%}
-                    {% render 'article-card', article: item, sizes: '(min-width: 1024px) 25vw, 50vw' %}
+          {%- capture count_text -%}{{ 'search.count' | t: count: search.results_count }}{%- endcapture -%}
+          {% render 'facets',
+            results: search,
+            section_id: section.id,
+            sort_by: sort_by,
+            active_count: active_count,
+            count_text: count_text,
+            clear_url: clear_url,
+            enable_filtering: enable_filtering,
+            enable_sorting: enable_sorting,
+            show_count: true,
+            terms: search.terms
+          %}
+          <div data-collection-results>
+            {%- if search.results_count == 0 -%}
+              <div class="collection__empty">
+                <p class="lead">{{ 'sections.collection.empty' | t }}</p>
+                <a href="{{ clear_url }}" class="button" data-facet-link><span>{{ 'sections.collection.clear_all' | t }}</span></a>
+              </div>
+            {%- else -%}
+              <h2 class="visually-hidden">{{ 'sections.collection.results' | t }}</h2>
+              <ul class="grid collection__grid collection__grid--4" role="list">
+                {%- for item in search.results -%}
+                  {%- if item.object_type == 'product' -%}
+                    {%- assign priority = false -%}
+                    {%- if forloop.index <= 4 -%}{%- assign priority = true -%}{%- endif -%}
+                    <li>{% render 'card-product', card_product: item, priority: priority, sizes: '(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw' %}</li>
                   {%- else -%}
-                    <a href="{{ item.url }}" class="article-card">
-                      <div class="article-card__body search-page__other">
-                        <h2 class="h4">{{ item.title | escape }}</h2>
-                        <span class="text-link">{{ 'blogs.article.read_more' | t }} {% render 'icon', icon: 'arrow' %}</span>
-                      </div>
-                    </a>
-                {%- endcase -%}
-              </li>
-            {%- endfor -%}
-          </ul>
-          {% render 'pagination', paginate: paginate %}
+                    <li class="search-page__other">{% render 'search-card', item: item, sizes: '(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw' %}</li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+              {% render 'pagination', paginate: paginate %}
+            {%- endif -%}
+          </div>
         {%- endif -%}
       {%- endpaginate -%}
     {%- endif -%}
@@ -40,14 +82,46 @@
 </section>
 
 {% stylesheet %}
-  .search-page { display: grid; gap: var(--space-5); }
-  .search-page__form { display: flex; flex-wrap: wrap; gap: var(--space-2); max-width: 640px; }
-  .search-page__form input { flex: 1 1 220px; border-radius: var(--radius-pill); padding-inline: 20px; min-height: 52px; }
-  .search-page__form .button { padding-right: 6px; }
-  .search-page__grid { row-gap: var(--space-6); }
-  .search-page__other { padding-top: var(--space-5); }
+  .search-page { padding-top: var(--space-6); }
+  .search-page__title { margin-bottom: var(--space-5); max-width: none; overflow-wrap: anywhere; }
+  .search-page .facets__bar { padding-top: var(--space-5); }
+  .search-page__empty { display: grid; gap: var(--space-5); justify-items: start; max-width: 560px; padding-block: var(--space-6); }
+  .search-page__other { grid-row: span 4; }
+  @media (min-width: 1024px) { .search-page { padding-top: var(--space-7); } }
+
+  /* Article and page cards stand as tall as the product cards beside them, with the same corners and padding scale. */
+  .search-card { position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 12px; background: var(--color-surface-warm); color: var(--color-text); text-decoration: none; }
+  .search-card__media { display: block; aspect-ratio: 1; overflow: hidden; }
+  .search-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .search-card__tag { position: absolute; top: 12px; left: 12px; border-radius: 4px; background: #fff; }
+  .search-card__body { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 12px; }
+  .search-card--page .search-card__body { padding-top: 52px; }
+  .search-card__title { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; font-size: 16px; line-height: 1.25; letter-spacing: 0; overflow-wrap: break-word; }
+  .search-card__meta { font-size: 12px; line-height: 1.4; color: var(--color-text-secondary); }
+  .search-card__text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; font-size: 13px; line-height: 1.45; color: var(--color-text-secondary); }
+  .search-card__body > :nth-last-child(2) { margin-bottom: 8px; }
+  .search-card__chip { width: 32px; height: 32px; margin-top: auto; background: var(--color-action); color: var(--color-action-inverse); }
+  .search-card__chip .icon { width: 16px; height: 16px; }
+  @media (hover: hover) { .search-card:hover img { transform: scale(1.03); } }
+  @media (min-width: 768px) {
+    .search-card__tag { top: 20px; left: 20px; }
+    .search-card__body { gap: 8px; padding: 20px; }
+    .search-card--page .search-card__body { padding-top: 64px; }
+    .search-card__title { font-size: 20px; }
+    .search-card__meta, .search-card__text { font-size: 14px; }
+    .search-card__chip { width: 40px; height: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .search-card__media img { transition: none; } }
 {% endstylesheet %}
 
 {% schema %}
-{ "name": "Search results", "tag": "div", "settings": [{ "type": "range", "id": "per_page", "min": 8, "max": 36, "step": 4, "label": "Results per page", "default": 16 }] }
+{
+  "name": "Search results",
+  "tag": "div",
+  "settings": [
+    { "type": "range", "id": "per_page", "min": 8, "max": 36, "step": 4, "label": "Results per page", "default": 20 },
+    { "type": "checkbox", "id": "enable_filtering", "label": "Show filters", "default": true, "info": "Filters are set up in the Search & Discovery app." },
+    { "type": "checkbox", "id": "enable_sorting", "label": "Show sorting", "default": true }
+  ]
+}
 {% endschema %}

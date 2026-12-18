@@ -44,7 +44,8 @@
           cart: {{ routes.cart_url | json }},
           cartAdd: {{ routes.cart_add_url | append: '.js' | json }},
           cartChange: {{ routes.cart_change_url | append: '.js' | json }},
-          cartUpdate: {{ routes.cart_update_url | append: '.js' | json }}
+          cartUpdate: {{ routes.cart_update_url | append: '.js' | json }},
+          predictiveSearch: {{ routes.predictive_search_url | json }}
         },
         cartType: {{ settings.cart_type | json }},
         strings: {
@@ -79,15 +80,9 @@
       {% section 'cart-drawer' %}
     {%- endif -%}
 
-    {%- comment -%} Header search: a sheet that drops from the top with one field. It submits to the search results page. {%- endcomment -%}
-    <dialog class="search-dialog" id="SearchDialog" aria-label="{{ 'sections.header.search_label' | t }}">
-      <form action="{{ routes.search_url }}" method="get" role="search" class="search-dialog__form page-width">
-        <label class="visually-hidden" for="SearchDialogInput">{{ 'sections.header.search_label' | t }}</label>
-        <input class="field__input" type="search" id="SearchDialogInput" name="q" placeholder="{{ 'sections.header.search_placeholder' | t }}" autocomplete="off" autocapitalize="off" enterkeyhint="search" required autofocus>
-        <input type="hidden" name="options[prefix]" value="last">
-        <button type="submit" class="button"><span>{{ 'sections.header.search_label' | t }}</span></button>
-        <button type="button" class="icon-button" data-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', icon: 'close' %}</button>
-      </form>
+    {%- comment -%} Header search: a sheet that drops from the top and shows results as you type (PredictiveSearch in global.js). {%- endcomment -%}
+    <dialog class="search-dialog" id="SearchDialog" data-animated-close aria-label="{{ 'sections.header.search_label' | t }}">
+      {% render 'search-field', id: 'SearchDialogInput', variant: 'sheet' %}
     </dialog>
 
     <quick-view-dialog>

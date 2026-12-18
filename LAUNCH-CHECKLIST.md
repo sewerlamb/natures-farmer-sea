@@ -27,7 +27,7 @@ Audited: the unpublished theme "NFS 2026 rebuild (review)" (id 181966536897) on 
 - [ ] **No star rating near the product title or on cards.** The theme prints stars as soon as a product has reviews, so this clears with the item above
 - [ ] **Help and Contact pages are broken. Not a theme fault: the live theme shows the same.** `/pages/help-desk` and `/pages/contact` render "404 This page could not be found". The page loads the Gorgias help centre (id `elo1s5qh`) and Gorgias answers 404. Check in Gorgias that the help centre is published, or repoint "Help" at `/pages/faqs` and `/pages/contact-us`, which both work. `Wes`
 - [ ] **Goal collections do not exist.** Gut health, Skin health and Daily wellness tiles in the Shop menu go to a 404. Create the three collections (handles `gut-health`, `skin-health`, `daily-wellness`) and tag products. `Wes`
-- [x] **No search in the header.** Added 15 Dec: a search icon on desktop and phone opens a one-field sheet that goes to the results page. The larger search panel removed on 8 Dec was not brought back
+- [x] **No search in the header.** Added 15 Dec: a search icon on desktop and phone opens a one-field sheet that goes to the results page. The larger search panel removed on 8 Dec was not brought back. Rebuilt 18 Dec with results as you type, after the live theme
 - [ ] **Homepage placeholders:**
   - [ ] Four video review cards say `[Customer name]`. Supply names or drop the name line. `Wes`
   - [ ] FAQ "Does it contain any allergens?" answer is `[Answer]`. `Wes`
@@ -112,7 +112,7 @@ Audited: the unpublished theme "NFS 2026 rebuild (review)" (id 181966536897) on 
 - [ ] Order and shipping notification emails carry the new logo and colours. `Wes`
 - [ ] Shipping rates and Christmas cut-off. Gels ship Monday to Friday: add the last-order date to the announcement bar before launch. `Wes`
 - [ ] New skincare products appear on Shop All (they need the `Skincare` tag) and have weights set for shipping. `Wes`
-- [ ] Still-open decisions from the preservation report: Easter popup (recommend remove), voice search, tab-title messages, page transition, scrolling banner (recommend leave out). `Wes`
+- [ ] Still-open decisions from the preservation report: Easter popup (recommend remove), tab-title messages, page transition, scrolling banner (recommend leave out). `Wes`
 
 ## 6. Publish day
 
