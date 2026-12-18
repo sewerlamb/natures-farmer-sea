@@ -1,0 +1,95 @@
+{%- comment -%}
+  Store map, after Highseller's Stores page: details on the left, a large rounded map on the right. The map is a
+  Google My Maps embed; its header bar takes the Deep Sea colour through the embed's ehbc setting, so Google's
+  own retailer list (the icon at its top left) stays. Also links to the full-screen map, handy on phones.
+{%- endcomment -%}
+{%- liquid
+  assign map_id = section.settings.map_id | strip
+  assign header_colour = settings.color_surface_inverse | remove: '#'
+-%}
+<section class="section store-map">
+  <div class="page-width store-map__grid">
+    <div class="store-map__aside">
+      {%- if section.settings.badge != blank -%}<p class="pill pill--accent">{{ section.settings.badge | escape }}</p>{%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        {%- if section.settings.as_h1 -%}
+          <h1 class="store-map__heading">{{ section.settings.heading }}</h1>
+        {%- else -%}
+          <h2 class="store-map__heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}<div class="rte text-secondary store-map__text">{{ section.settings.text }}</div>{%- endif -%}
+      {%- if section.settings.note != blank -%}
+        <div class="store-map__note">
+          <span class="store-map__note-icon" aria-hidden="true">{% render 'icon', icon: 'info' %}</span>
+          <div>
+            {%- if section.settings.note_heading != blank -%}<p class="store-map__note-heading">{{ section.settings.note_heading | escape }}</p>{%- endif -%}
+            <p>{{ section.settings.note | escape }}</p>
+          </div>
+        </div>
+      {%- endif -%}
+      {%- if map_id != blank and section.settings.button_label != blank -%}
+        <a class="button button--outline store-map__open" href="https://www.google.com/maps/d/viewer?mid={{ map_id | url_encode }}" target="_blank" rel="noopener">
+          {{ section.settings.button_label | escape }} {% render 'icon', icon: 'arrow-up-right' %}
+          <span class="visually-hidden">(opens in a new tab)</span>
+        </a>
+      {%- endif -%}
+    </div>
+    <div class="store-map__map">
+      {%- if map_id != blank -%}
+        <iframe
+          src="https://www.google.com/maps/d/embed?mid={{ map_id | url_encode }}&ehbc={{ header_colour }}"
+          title="{{ section.settings.map_title | escape }}"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      {%- elsif request.design_mode -%}
+        <div class="store-map__empty">Add a Google My Maps map ID in the section settings.</div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .store-map__grid { display: grid; gap: var(--space-6); }
+  .store-map__aside { display: grid; gap: var(--space-4); align-content: start; justify-items: start; }
+  .store-map__heading { margin: 0; font-size: 40px; line-height: 1.05; letter-spacing: -0.4px; }
+  .store-map__text { max-width: 460px; font-size: 16px; }
+  .store-map__note { display: flex; gap: var(--space-3); max-width: 460px; margin-top: var(--space-2); padding: var(--space-4) var(--space-5) var(--space-4) var(--space-4); border-radius: var(--radius-panel); background: var(--color-surface-warm); font-size: 15px; line-height: 1.5; color: var(--color-text-secondary); }
+  .store-map__note p { margin: 0; }
+  .store-map__note-heading { font-weight: 500; color: var(--color-text); }
+  .store-map__note-icon { display: flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-text); }
+  .store-map__note-icon .icon { width: 18px; height: 18px; }
+  .store-map__open { margin-top: var(--space-2); }
+  .store-map__open .icon { width: 18px; height: 18px; }
+  .store-map__map { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: var(--radius-card); background: var(--color-surface-cool); }
+  .store-map__map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .store-map__empty { display: grid; place-items: center; height: 100%; padding: var(--space-5); text-align: center; color: var(--color-text-secondary); }
+  @media (min-width: 768px) { .store-map__map { aspect-ratio: 4 / 3; } }
+  @media (min-width: 1024px) {
+    .store-map__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: center; }
+    .store-map__heading { font-size: 56px; letter-spacing: -0.8px; }
+    .store-map__text { font-size: 18px; }
+    .store-map__map { aspect-ratio: auto; height: min(680px, calc(100vh - var(--header-height) - 80px)); min-height: 520px; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Store map",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "badge", "label": "Badge" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Find us in store" },
+    { "type": "checkbox", "id": "as_h1", "label": "This is the page's main heading", "default": true },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "note_heading", "label": "Note heading" },
+    { "type": "textarea", "id": "note", "label": "Note" },
+    { "type": "text", "id": "map_id", "label": "Google My Maps map ID", "info": "The mid= part of the map's share link." },
+    { "type": "text", "id": "map_title", "label": "Map description for screen readers", "default": "Map of stockists" },
+    { "type": "text", "id": "button_label", "label": "Full map link label", "default": "Open the full map" }
+  ],
+  "presets": [{ "name": "Store map" }]
+}
+{% endschema %}

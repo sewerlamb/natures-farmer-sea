@@ -1,0 +1,70 @@
+{
+  "sections": {
+    "map": {
+      "type": "store-map",
+      "settings": {
+        "badge": "Stockists",
+        "heading": "Retail Locations",
+        "as_h1": true,
+        "text": "<p>Use this interactive map to find the name of retailers who have been customers of Nature’s Farmer Sea.</p>",
+        "note_heading": "Before you visit",
+        "note": "Availability of products may vary between retailers, so we recommend contacting your chosen retailer prior to visiting them.",
+        "map_id": "1DzBOupbHE6BLsyOl9DN2DTbW_HAtiG0",
+        "map_title": "Map of retailers who stock Nature’s Farmer Sea",
+        "button_label": "Open the full map"
+      }
+    },
+    "more": {
+      "type": "multicolumn",
+      "blocks": {
+        "online": {
+          "type": "column",
+          "settings": {
+            "icon": "jar",
+            "title": "Shop online",
+            "text": "<p>No stockist nearby? Browse the full range and order from our online store.</p>",
+            "link_label": "Shop all products",
+            "link": "shopify://collections/all"
+          }
+        },
+        "wholesale": {
+          "type": "column",
+          "settings": {
+            "icon": "pin",
+            "title": "Stock our range",
+            "text": "<p>Interested in stocking Nature’s Farmer Sea? Find out about becoming a wholesale partner.</p>",
+            "link_label": "Wholesale",
+            "link": "/pages/wholesale"
+          }
+        },
+        "contact": {
+          "type": "column",
+          "settings": {
+            "icon": "heart",
+            "title": "Questions?",
+            "text": "<p>Our team is happy to help with anything about our products or your order.</p>",
+            "link_label": "Contact our team",
+            "link": "/pages/contact-us-support"
+          }
+        }
+      },
+      "block_order": [
+        "online",
+        "wholesale",
+        "contact"
+      ],
+      "settings": {
+        "heading": "Can’t find a store near you?",
+        "text": "",
+        "style": "cards",
+        "image_style": "icon",
+        "swipe_on_mobile": false,
+        "scheme": "sand"
+      }
+    }
+  },
+  "order": [
+    "map",
+    "more"
+  ]
+}
