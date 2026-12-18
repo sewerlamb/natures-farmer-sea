@@ -124,10 +124,18 @@
   "search": {
     "title": "Search",
     "results_for": "Results for \"{{ terms }}\"",
-    "no_results": "No results for \"{{ terms }}\".",
+    "no_results": "No results found for \"{{ terms }}\". Check the spelling or use a different word or phrase.",
+    "suggestions": "Suggestions",
     "products": "Products",
-    "pages_and_more": "Pages and collections",
-    "view_all": "See all results for \"{{ terms }}\"",
+    "collections": "Collections",
+    "articles": "Articles",
+    "pages": "Pages",
+    "blog": "Blog",
+    "page": "Page",
+    "view_all": "See all results",
+    "shop_all": "Shop all",
+    "clear": "Clear search",
+    "voice": "Search by voice",
     "count": {
       "one": "{{ count }} result",
       "other": "{{ count }} results"

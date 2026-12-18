@@ -1,0 +1,151 @@
+{%- comment -%}
+  Results as you type. Fetched by PredictiveSearch in global.js through Shopify's search/suggest address, so it is
+  never placed on a page. Suggestions, products, collections, articles and pages, then a button to the full results.
+  On desktop the suggestions and pages sit in a sand rail on the left, as in the Shop menu.
+{%- endcomment -%}
+{%- if predictive_search.performed -%}
+  {%- liquid
+    assign found = predictive_search.resources
+    assign total = found.products.size | plus: found.collections.size | plus: found.articles.size | plus: found.pages.size
+    # The rail needs something to sit beside: a search that only finds pages lays them out across the sheet instead
+    assign has_rail = false
+    assign beside_rail = total | minus: found.pages.size
+    if beside_rail > 0
+      if found.queries.size > 0 or found.pages.size > 0
+        assign has_rail = true
+      endif
+    endif
+    assign design_lines = settings.card_design | newline_to_br | split: '<br />'
+  -%}
+  <div class="search-results{% if has_rail %} search-results--rail{% endif %}{% if total == 0 %} search-results--none{% endif %}">
+    <div class="search-results__scroll" data-scroll>
+      <div class="search-results__grid">
+        {%- if found.queries.size > 0 -%}
+          <div class="search-group search-group--queries">
+            <h2 class="search-group__title" id="SearchQueries">{{ 'search.suggestions' | t }}</h2>
+            <ul class="search-group__list" role="list" aria-labelledby="SearchQueries">
+              {%- for query in found.queries -%}
+                <li><a href="{{ query.url }}" class="search-query" data-result>{% render 'icon', icon: 'search' %}<span>{{ query.styled_text }}</span></a></li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        {%- if total == 0 -%}
+          <p class="search-results__message">{{ 'search.no_results' | t: terms: predictive_search.terms }}</p>
+        {%- endif -%}
+
+        {%- if found.products.size > 0 -%}
+          <div class="search-group search-group--products">
+            <h2 class="search-group__title" id="SearchProducts">{{ 'search.products' | t }}</h2>
+            <ul class="search-group__list" role="list" aria-labelledby="SearchProducts">
+              {%- for product in found.products -%}
+                {%- liquid
+                  # Same packshot and tint as the product cards
+                  assign design_image = blank
+                  assign design_colour = blank
+                  for line in design_lines
+                    assign parts = line | split: '|'
+                    assign line_handle = parts[0] | strip
+                    if line_handle == product.handle
+                      assign design_image = parts[1] | strip
+                      assign design_colour = parts[2] | strip
+                      break
+                    endif
+                  endfor
+                  assign tile_colour = product.metafields.custom.tile_colour.value | default: design_colour
+                  if settings.card_background == 'sand'
+                    assign tile_colour = 'var(--color-surface-warm)'
+                  endif
+                  assign tile_image = product.metafields.custom.tile_image.value
+                -%}
+                <li>
+                  <a href="{{ product.url }}" class="search-item" data-result>
+                    <span class="search-item__tile"{% if tile_colour != blank %} style="--tile: {{ tile_colour }}"{% endif %}>
+                      {%- if tile_image != blank -%}
+                        {{ tile_image | image_url: width: 320 | image_tag: widths: '160, 240, 320', sizes: '96px', alt: '', class: 'search-item__packshot' }}
+                      {%- elsif design_image != blank -%}
+                        <img src="{{ design_image | asset_url }}" alt="" width="456" height="800" class="search-item__packshot">
+                      {%- elsif product.featured_image != blank -%}
+                        {{ product.featured_image | image_url: width: 320 | image_tag: widths: '160, 240, 320', sizes: '96px', alt: '' }}
+                      {%- endif -%}
+                    </span>
+                    <span class="search-item__body">
+                      <span class="search-item__title">{{ product.title | escape }}</span>
+                      {% render 'price', product: product, show_from: true %}
+                    </span>
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        {%- if found.collections.size > 0 -%}
+          <div class="search-group search-group--collections">
+            <h2 class="search-group__title" id="SearchCollections">{{ 'search.collections' | t }}</h2>
+            <ul class="search-group__list" role="list" aria-labelledby="SearchCollections">
+              {%- for collection in found.collections -%}
+                <li>
+                  <a href="{{ collection.url }}" class="search-item" data-result>
+                    <span class="search-item__tile">
+                      {%- if collection.featured_image != blank -%}
+                        {{ collection.featured_image | image_url: width: 320 | image_tag: widths: '160, 240, 320', sizes: '96px', alt: '' }}
+                      {%- endif -%}
+                    </span>
+                    <span class="search-item__body"><span class="search-item__title">{{ collection.title | escape }}</span></span>
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        {%- if found.articles.size > 0 -%}
+          <div class="search-group search-group--articles">
+            <h2 class="search-group__title" id="SearchArticles">{{ 'search.articles' | t }}</h2>
+            <ul class="search-group__list" role="list" aria-labelledby="SearchArticles">
+              {%- for article in found.articles -%}
+                <li>
+                  <a href="{{ article.url }}" class="search-item" data-result>
+                    <span class="search-item__tile">
+                      {%- if article.image != blank -%}
+                        {{ article.image | image_url: width: 320 | image_tag: widths: '160, 240, 320', sizes: '96px', alt: '' }}
+                      {%- else -%}
+                        {% render 'icon', icon: 'file' %}
+                      {%- endif -%}
+                    </span>
+                    <span class="search-item__body"><span class="search-item__title">{{ article.title | escape }}</span></span>
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        {%- if found.pages.size > 0 -%}
+          <div class="search-group search-group--pages">
+            <h2 class="search-group__title" id="SearchPages">{{ 'search.pages' | t }}</h2>
+            <ul class="search-group__list" role="list" aria-labelledby="SearchPages">
+              {%- for page in found.pages -%}
+                <li><a href="{{ page.url }}" class="search-page-link" data-result><span>{{ page.title | escape }}</span>{% render 'icon', icon: 'arrow' %}</a></li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+    {%- if total > 0 -%}
+      <div class="search-results__footer">
+        <button type="submit" class="button" data-result><span>{{ 'search.view_all' | t }}</span></button>
+      </div>
+    {%- endif -%}
+    <span hidden data-status-text>
+      {%- if total == 0 -%}{{ 'search.no_results' | t: terms: predictive_search.terms }}{%- else -%}{{ 'search.count' | t: count: total }}{%- endif -%}
+    </span>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{ "name": "Search suggestions", "settings": [] }
+{% endschema %}

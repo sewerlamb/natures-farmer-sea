@@ -1222,7 +1222,201 @@
   }
   customElements.define('tab-group', TabGroup);
 
-  /* Collection filters and sorting without a full page load. The grid, chips and count are swapped for the new
+  /* Search as you type, in the header sheet and on the results page. After the live theme: waits 300ms after the last
+     key, asks Shopify for suggestions, products, pages, collections and articles, and keeps each answer for the visit.
+     Arrow keys move through the results; Enter, the magnifier and See all results open the results page. */
+  class PredictiveSearch extends HTMLElement {
+    connectedCallback() {
+      if (this.input) return;
+      this.input = this.querySelector('input[type="search"]');
+      this.panel = this.querySelector('[data-panel]');
+      this.status = this.querySelector('[data-status]');
+      this.clearButton = this.querySelector('[data-clear]');
+      this.voiceButton = this.querySelector('[data-voice-button]');
+      this.dialog = this.closest('dialog');
+      this.cache = new Map();
+
+      this.input.addEventListener('input', () => this.changed());
+      this.querySelector('form').addEventListener('submit', (event) => {
+        if (this.input.value.trim()) return;
+        event.preventDefault();
+        this.input.focus();
+      });
+      this.clearButton.addEventListener('click', () => {
+        this.input.value = '';
+        this.changed();
+        this.input.focus();
+      });
+      this.addEventListener('keydown', (event) => this.move(event));
+      /* A finger on the results puts the phone's keyboard away, so there is room to look through them. */
+      this.panel.addEventListener('touchmove', () => this.input.blur(), { passive: true });
+      this.setUpVoice();
+      if (this.dialog) this.setUpSheet();
+      else this.setUpPopover();
+      this.syncButtons();
+    }
+
+    setUpSheet() {
+      onDismiss(this.dialog, () => slideShut(this.dialog));
+      this.dialog.addEventListener('close', () => {
+        this.stopPrompts();
+        this.recognition?.abort();
+        this.opener?.focus({ preventScroll: true });
+      });
+      document.addEventListener('click', (event) => {
+        const opener = event.target.closest(`[data-open-dialog="${this.dialog.id}"]`);
+        if (!opener) return;
+        this.opener = opener;
+        this.fit();
+        this.input.focus();
+        this.input.select();
+        this.startPrompts();
+      });
+      window.visualViewport?.addEventListener('resize', () => this.fit());
+    }
+    fit() {
+      if (window.visualViewport && this.dialog.open) this.dialog.style.setProperty('--search-vh', `${Math.round(window.visualViewport.height)}px`);
+    }
+    setUpPopover() {
+      document.addEventListener('click', (event) => { if (!this.contains(event.target)) this.hide(); });
+      this.addEventListener('focusout', (event) => { if (event.relatedTarget && !this.contains(event.relatedTarget)) this.hide(); });
+    }
+
+    syncButtons() {
+      const empty = this.input.value === '';
+      this.clearButton.hidden = empty;
+      this.voiceButton.hidden = !this.recognition || !empty;
+    }
+    changed() {
+      this.syncButtons();
+      clearTimeout(this.timer);
+      const query = this.input.value.trim();
+      if (!query) return this.hide();
+      if (this.hasAttribute('data-predictive')) this.timer = setTimeout(() => this.search(query), 300);
+    }
+    hide() {
+      clearTimeout(this.timer);
+      this.latest = null;
+      this.removeAttribute('aria-busy');
+      this.panel.hidden = true;
+      this.panel.replaceChildren();
+      this.status.textContent = '';
+    }
+    async search(query) {
+      const limit = window.matchMedia('(min-width: 768px)').matches ? this.dataset.limitDesktop : this.dataset.limitMobile;
+      const key = `${query.toLowerCase()}|${limit}`;
+      /* Answers can come back out of order: each is kept, but only the one for the latest search is shown. */
+      this.latest = key;
+      if (this.cache.has(key)) {
+        this.removeAttribute('aria-busy');
+        return this.show(this.cache.get(key));
+      }
+      this.setAttribute('aria-busy', 'true');
+      if (this.panel.hidden) {
+        this.panel.replaceChildren(this.querySelector('[data-skeleton]').content.cloneNode(true));
+        this.panel.hidden = false;
+      }
+      const params = new URLSearchParams({
+        q: query,
+        'resources[type]': 'query,product,page,collection,article',
+        'resources[options][fields]': 'author,body,product_type,tag,title,variants.barcode,variants.sku,variants.title,vendor',
+        'resources[limit]': limit,
+        section_id: 'predictive-search',
+      });
+      try {
+        const response = await fetch(`${routes.predictiveSearch}?${params}`);
+        if (!response.ok) throw new Error(response.statusText);
+        const results = new DOMParser().parseFromString(await response.text(), 'text/html').querySelector('.search-results');
+        if (!results) throw new Error('No results markup');
+        this.cache.set(key, results.outerHTML);
+        if (this.latest !== key) return;
+        this.removeAttribute('aria-busy');
+        this.show(results.outerHTML);
+      } catch (error) {
+        /* Enter still opens the results page if the suggestions can't load. */
+        if (this.latest === key) this.hide();
+      }
+    }
+    show(html) {
+      const fresh = this.panel.hidden || Boolean(this.panel.querySelector('.search-results--loading'));
+      this.panel.classList.toggle('is-fresh', fresh);
+      this.panel.innerHTML = html;
+      this.panel.hidden = false;
+      this.status.textContent = this.panel.querySelector('[data-status-text]')?.textContent.trim() || '';
+    }
+    move(event) {
+      if (event.key === 'Escape' && !this.dialog && !this.panel.hidden) {
+        event.preventDefault();
+        this.input.focus();
+        return this.hide();
+      }
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      const stops = [this.input, ...this.panel.querySelectorAll('[data-result]')];
+      const index = stops.indexOf(document.activeElement);
+      if (index < 0 || stops.length < 2) return;
+      event.preventDefault();
+      stops[(index + (event.key === 'ArrowDown' ? 1 : -1) + stops.length) % stops.length].focus();
+    }
+
+    /* Voice search, in the browser the live theme offers it in: Chrome, not Edge. */
+    setUpVoice() {
+      const agent = navigator.userAgent.toLowerCase();
+      if (!this.hasAttribute('data-voice') || !('webkitSpeechRecognition' in window) || !window.chrome || !agent.includes('chrome') || agent.includes('edg/')) return;
+      this.recognition = new window.webkitSpeechRecognition();
+      this.recognition.continuous = false;
+      this.recognition.interimResults = true;
+      const listening = (on) => {
+        this.listening = on;
+        this.voiceButton.setAttribute('aria-pressed', String(on));
+        if (!on) this.syncButtons();
+      };
+      this.recognition.addEventListener('start', () => listening(true));
+      this.recognition.addEventListener('end', () => listening(false));
+      this.recognition.addEventListener('result', (event) => {
+        this.input.value = event.results[0][0].transcript;
+        this.changed();
+        /* Keep the button in place, pulsing, until the shopper stops talking. */
+        this.voiceButton.hidden = !this.listening;
+      });
+      this.voiceButton.addEventListener('click', () => {
+        if (this.listening) this.recognition.stop();
+        else this.recognition.start();
+      });
+    }
+
+    /* Prompts type themselves into the empty field on desktop while the sheet is open. */
+    async startPrompts() {
+      this.stopPrompts();
+      const prompts = JSON.parse(this.dataset.prompts || '[]').map((text) => text.trim()).filter(Boolean);
+      if (!prompts.length || reducedMotion.matches || !window.matchMedia('(min-width: 768px)').matches) return;
+      const run = (this.prompting = {});
+      const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+      this.restingPlaceholder ??= this.input.placeholder;
+      this.input.setAttribute('aria-label', this.querySelector('label').textContent);
+      this.input.placeholder = prompts[0];
+      for (let i = 1; prompts.length > 1; i++) {
+        const next = prompts[i % prompts.length];
+        await wait(1800);
+        while (run === this.prompting && !next.startsWith(this.input.placeholder)) {
+          this.input.placeholder = this.input.placeholder.slice(0, -1);
+          await wait(40);
+        }
+        await wait(250);
+        while (run === this.prompting && this.input.placeholder.length < next.length) {
+          this.input.placeholder = next.slice(0, this.input.placeholder.length + 1);
+          await wait(70);
+        }
+        if (run !== this.prompting) return;
+      }
+    }
+    stopPrompts() {
+      this.prompting = null;
+      if (this.restingPlaceholder) this.input.placeholder = this.restingPlaceholder;
+    }
+  }
+  customElements.define('predictive-search', PredictiveSearch);
+
+  /* Collection and search results filters and sorting without a full page load. The grid, chips and count are swapped for the new
      page's; the filter drawer stays open, and only its badges, Reset links and box states are brought up to date,
      so focus and the open group are kept. */
   class FacetsForm extends HTMLElement {

@@ -661,14 +661,148 @@ a.announcement-bar__link:focus-visible .announcement-bar__text { background-size
 .mega-tabs--drawer .mega-goal__media img { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 22%), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
 .mega-tabs--drawer .mega-tabs__all { align-self: flex-start; }
 
-/* Header search: a sheet that drops from the top of the page */
-.search-dialog { position: fixed; inset: 0 0 auto; margin: 0; width: 100%; padding-block: var(--space-5); background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-overlay); }
-.search-dialog[open] { animation: search-dialog-in var(--dur-slow) var(--ease); }
-.search-dialog__form { display: flex; align-items: center; gap: var(--space-2); }
-.search-dialog__form .field__input { flex: 1; min-width: 0; border-radius: var(--radius-pill); padding-inline: 20px; }
+/* Search field (snippets/search-field.liquid). In the header sheet it is a large serif line of type over a hairline;
+   on the results page it is a sand pill with the results in a panel under it. */
+.search-field { display: block; position: relative; }
+.search-field__bar { display: flex; align-items: center; }
+.search-field__input { flex: 1; min-width: 0; height: 48px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-overflow: ellipsis; -webkit-appearance: none; appearance: none; }
+.search-field__input::-webkit-search-cancel-button, .search-field__input::-webkit-search-decoration { display: none; -webkit-appearance: none; }
+.search-field__input::placeholder { color: var(--color-text-secondary); opacity: 1; }
+.search-field__input:focus-visible { outline: none; box-shadow: none; }
+.search-field__button { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; }
+.search-field__submit { margin-left: -11px; }
+.search-field__submit .icon { width: 22px; height: 22px; transition: opacity var(--dur-fast) linear; }
+.search-field__spinner { position: absolute; width: 18px; height: 18px; border: 1.5px solid var(--color-border); border-top-color: currentColor; border-radius: 50%; opacity: 0; transition: opacity var(--dur-fast) linear; }
+.search-field[aria-busy='true'] .search-field__spinner { opacity: 1; animation: search-spin 700ms linear infinite; }
+.search-field[aria-busy='true'] .search-field__submit .icon { opacity: 0; }
+@keyframes search-spin { to { transform: rotate(1turn); } }
+.search-field__clear > span { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--color-surface-warm); transition: background-color var(--dur-fast) linear; }
+.search-field__clear .icon { width: 12px; height: 12px; stroke-width: 2.25; }
+.search-field__voice::before { content: ''; position: absolute; inset: 4px; z-index: -1; border-radius: 50%; background: var(--color-accent); opacity: 0; }
+.search-field__voice { isolation: isolate; }
+.search-field__voice[aria-pressed='true']::before { opacity: 1; animation: search-listening 1.2s ease-in-out infinite; }
+@keyframes search-listening { 50% { transform: scale(1.18); opacity: 0.55; } }
+.search-field__close { flex: none; min-height: 44px; margin-left: var(--space-1); padding: 0 0 0 var(--space-3); border: 0; background: none; font-size: 14px; font-weight: 500; }
+@media (hover: hover) {
+  .search-field__clear:hover > span { background: var(--color-border); }
+  .search-field__close:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+/* The sheet. --search-vh is the height left above the on-screen keyboard (global.js), so the results scroll and the
+   button to all results stays in view while typing on a phone. */
+.search-dialog { position: fixed; inset: 0 0 auto; margin: 0; width: 100%; max-height: var(--search-vh, 100dvh); overflow: hidden; background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-overlay); }
+.search-dialog[open] { display: flex; animation: search-dialog-in 400ms cubic-bezier(0.165, 0.84, 0.44, 1); }
+.search-dialog.is-closing { animation: search-dialog-out 260ms ease-in forwards; }
+.search-dialog::backdrop { animation: quick-view-scrim var(--dur-slow) ease; }
+.search-dialog.is-closing::backdrop { animation: quick-view-scrim-out 260ms ease forwards; }
 @keyframes search-dialog-in { from { transform: translateY(-100%); } }
-@media (max-width: 749px) { .search-dialog__form .button { display: none; } }
-@media (prefers-reduced-motion: reduce) { .search-dialog[open] { animation: none; } }
+@keyframes search-dialog-out { to { transform: translateY(-100%); } }
+html:has(.search-dialog[open]) { overflow: hidden; }
+.search-field--sheet, .search-field--sheet .search-field__form { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
+.search-field--sheet { --sr-inset: max(var(--margin), (100% - var(--page-width)) / 2); }
+.search-field--sheet .search-field__bar { flex: none; min-height: var(--header-height); margin-inline: var(--sr-inset); border-bottom: 1px solid var(--color-border); transition: border-color var(--dur-mid) linear; }
+.search-field--sheet .search-field__bar:has(.search-field__input:focus) { border-bottom-color: var(--color-text); }
+.search-field--sheet .search-field__input { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 20px; letter-spacing: -0.1px; }
+/* Phones: room for the whole prompt beside the microphone and Close */
+@media (max-width: 767px) {
+  .search-field--sheet .search-field__submit { width: 36px; margin-left: -7px; }
+  .search-field--sheet .search-field__input::placeholder { font-size: 18px; }
+}
+.search-field--sheet .search-field__form:has(.search-field__panel[hidden]) { padding-bottom: var(--space-5); }
+.search-field--sheet .search-field__panel { display: flex; flex: 1; min-height: 0; }
+@media (min-width: 768px) {
+  .search-dialog { max-height: min(var(--search-vh, 100dvh), 860px); }
+  .search-field--sheet .search-field__bar { gap: var(--space-2); min-height: 96px; }
+  .search-field--sheet .search-field__input { height: 60px; font-size: 30px; letter-spacing: -0.3px; }
+  .search-field--sheet .search-field__submit .icon { width: 26px; height: 26px; }
+  .search-field--sheet .search-field__form:has(.search-field__panel[hidden]) { padding-bottom: var(--space-6); }
+}
+
+/* On the results page */
+.search-field--page { --sr-inset: var(--space-4); z-index: 6; max-width: 680px; }
+.search-field--page .search-field__bar { padding-inline: 18px 8px; border: 1px solid transparent; border-radius: var(--radius-pill); background: var(--color-surface-warm); transition: border-color var(--dur-fast) linear; }
+.search-field--page .search-field__bar:has(.search-field__input:focus) { border-color: var(--color-text); }
+.search-field--page .search-field__input { height: 50px; font-size: 16px; }
+.search-field--page .search-field__clear > span { background: #fff; }
+.search-field--page .search-field__panel { position: absolute; top: calc(100% + 8px); left: 0; right: 0; display: flex; max-height: min(60vh, 560px); overflow: hidden; border-radius: var(--radius-panel); background: var(--color-surface); box-shadow: var(--shadow-overlay); }
+@media (min-width: 768px) { .search-field--page { --sr-inset: var(--space-5); } }
+
+/* Results as you type (sections/predictive-search.liquid) */
+.search-results { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
+.search-field__panel.is-fresh .search-results { animation: search-results-in 320ms ease-out; }
+@keyframes search-results-in { from { opacity: 0; transform: translateY(8px); } }
+.search-field[aria-busy='true'] .search-results:not(.search-results--loading) { opacity: 0.55; transition: opacity var(--dur-mid) linear 120ms; }
+.search-results__scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: var(--space-5) var(--sr-inset); }
+.search-results__grid { display: grid; gap: var(--space-5); }
+.search-results__grid > * { min-width: 0; }
+.search-results__message { margin: 0; max-width: 46ch; overflow-wrap: anywhere; }
+.search-group__title { margin-bottom: var(--space-2); max-width: none; font-family: var(--font-body); font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-text-secondary); }
+.search-group__list { display: grid; gap: var(--space-1); }
+.search-item { display: flex; align-items: center; gap: var(--space-4); margin-inline: -8px; padding: 8px; border-radius: 12px; color: inherit; text-decoration: none; transition: background-color var(--dur-fast) linear; }
+.search-item__tile { display: flex; flex: none; align-items: center; justify-content: center; width: 72px; height: 72px; overflow: hidden; border-radius: var(--radius-thumb); background: var(--tile, var(--color-surface-warm)); color: var(--color-text-secondary); }
+.search-item__tile img { width: 100%; height: 100%; object-fit: cover; }
+.search-item__tile .search-item__packshot { width: auto; max-width: 84%; height: 84%; object-fit: contain; }
+.search-item__body { display: grid; gap: 4px; min-width: 0; font-size: 14px; line-height: 1.35; }
+.search-item__title { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 16px; font-weight: 500; }
+.search-item__body .price { color: var(--color-text-secondary); }
+/* Phones: suggestions are pills that wrap */
+.search-group--queries .search-group__list { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.search-query { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px 8px 12px; border-radius: 20px; background: var(--color-surface-warm); font-size: 14px; line-height: 1.3; text-decoration: none; transition: background-color var(--dur-fast) linear; }
+.search-query .icon { flex: none; width: 16px; height: 16px; opacity: 0.6; }
+.search-query { font-weight: 500; }
+.search-query mark { background: none; color: var(--color-text-secondary); font-weight: 400; }
+.search-page-link { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 48px; padding-block: 10px; border-bottom: 1px solid var(--color-border); font-weight: 500; line-height: 1.35; text-decoration: none; }
+.search-group--pages li:last-child .search-page-link { border-bottom: 0; }
+.search-page-link .icon { flex: none; width: 18px; height: 18px; transition: transform var(--dur-mid) var(--ease); }
+.search-results__footer { flex: none; padding: var(--space-3) var(--sr-inset) calc(var(--space-3) + env(safe-area-inset-bottom)); border-top: 1px solid var(--color-border); background: var(--color-surface); }
+.search-results__footer .button { width: 100%; min-height: 48px; }
+@media (hover: hover) {
+  .search-item:hover { background: var(--color-surface-warm); }
+  .search-item:hover .search-item__tile { background: var(--tile, #fff); }
+  .search-query:hover { background: var(--color-border); }
+  .search-page-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .search-page-link:hover .icon { transform: translateX(4px); }
+}
+/* Grey rows while the first results load */
+.search-results--loading .search-item__tile, .search-results--loading i { background: var(--color-surface-warm); animation: search-loading 1.2s ease-in-out infinite; }
+.search-results--loading .search-item__body { flex: 1; gap: 10px; }
+.search-results--loading i { display: block; width: min(60%, 220px); height: 12px; border-radius: 6px; }
+.search-results--loading i + i { width: min(25%, 80px); }
+@keyframes search-loading { 50% { opacity: 0.45; } }
+
+/* The sheet on desktop: suggestions and pages in a sand rail that runs to the left edge, as in the Shop menu */
+@media (min-width: 1024px) {
+  .search-field--sheet .search-results__scroll { padding-block: 0; }
+  .search-field--sheet .search-results__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); padding-block: var(--space-6); }
+  .search-field--sheet :is(.search-group--products, .search-results__message) { grid-column: 1 / -1; }
+  .search-field--sheet .search-group--products .search-group__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2) var(--space-6); }
+  .search-field--sheet .search-results--none .search-results__grid { display: block; }
+  .search-field--sheet .search-item__tile { width: 88px; height: 88px; }
+  .search-field--sheet .search-results--rail:not(.search-results--none) .search-results__grid { position: relative; isolation: isolate; grid-template-columns: 240px minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: var(--space-7); }
+  .search-field--sheet .search-results--rail:not(.search-results--none) .search-results__grid::before { content: ''; position: absolute; inset: 0 auto 0 -100vw; z-index: -1; width: calc(100vw + 240px + var(--space-7) / 2); background: var(--color-surface-warm); }
+  .search-field--sheet .search-results--rail:not(.search-results--none) .search-results__scroll { overflow-x: clip; }
+  .search-field--sheet .search-results--rail .search-group--queries { grid-column: 1; grid-row: 1; }
+  .search-field--sheet .search-results--rail .search-group--pages { grid-column: 1; grid-row: 2 / span 2; }
+  .search-field--sheet .search-results--rail .search-group--pages:first-child, .search-field--sheet .search-results--rail .search-results__grid:not(:has(.search-group--queries)) .search-group--pages { grid-row: 1 / span 3; }
+  .search-field--sheet .search-results--rail .search-group--products { grid-column: 2 / -1; grid-row: 1; }
+  .search-field--sheet .search-results--rail .search-group--collections { grid-column: 2; }
+  .search-field--sheet .search-results--rail .search-group--articles { grid-column: 3; }
+  /* Articles without collections, or the other way round, take the whole width and run across it */
+  .search-field--sheet .search-results__grid:not(:has(.search-group--collections)) .search-group--articles, .search-field--sheet .search-results__grid:not(:has(.search-group--articles)) .search-group--collections { grid-column: 1 / -1; }
+  .search-field--sheet .search-results--rail .search-results__grid:not(:has(.search-group--collections)) .search-group--articles, .search-field--sheet .search-results--rail .search-results__grid:not(:has(.search-group--articles)) .search-group--collections { grid-column: 2 / -1; }
+  .search-field--sheet .search-results__grid:not(:has(.search-group--collections)) .search-group--articles .search-group__list, .search-field--sheet .search-results__grid:not(:has(.search-group--articles)) .search-group--collections .search-group__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2) var(--space-6); }
+  .search-field--sheet .search-group--queries .search-group__list { display: grid; gap: 0; }
+  .search-field--sheet .search-query { display: flex; min-height: 44px; padding: 8px 0; border-radius: 0; background: none; font-size: 16px; }
+  .search-field--sheet .search-page-link { border-bottom: 0; min-height: 44px; }
+  .search-field--sheet .search-results__footer { display: flex; justify-content: center; padding-block: var(--space-4); }
+  .search-field--sheet .search-results__footer .button { width: auto; min-width: 240px; min-height: 44px; }
+}
+@media (min-width: 1024px) and (hover: hover) {
+  .search-field--sheet .search-query:hover { background: none; text-decoration: underline; text-underline-offset: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .search-dialog[open], .search-dialog.is-closing, .search-field__panel.is-fresh .search-results, .search-results--loading .search-item__tile, .search-results--loading i, .search-field__voice[aria-pressed='true']::before { animation: none; }
+}
 
 /* Drawers and dialogs */
 .drawer { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(100%, 440px); height: 100dvh; max-height: 100dvh; background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-overlay); flex-direction: column; }

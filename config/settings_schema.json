@@ -126,6 +126,16 @@
     ]
   },
   {
+    "name": "Search",
+    "settings": [
+      { "type": "checkbox", "id": "search_predictive", "label": "Show results as you type", "info": "Suggestions, products, collections, articles and pages.", "default": true },
+      { "type": "range", "id": "search_limit_desktop", "min": 3, "max": 10, "step": 1, "label": "Results on desktop", "info": "Shared between products, collections, articles and pages.", "default": 6 },
+      { "type": "range", "id": "search_limit_mobile", "min": 3, "max": 10, "step": 1, "label": "Results on phones", "default": 6 },
+      { "type": "textarea", "id": "search_prompts", "label": "Prompts typed into the empty field", "info": "One per line. Desktop only.", "default": "Search for products\nSearch for articles\nSearch for collections" },
+      { "type": "checkbox", "id": "search_voice", "label": "Voice search button", "info": "Shows in Chrome, the browser that supports it.", "default": true }
+    ]
+  },
+  {
     "name": "Social media",
     "settings": [
       { "type": "text", "id": "social_instagram_link", "label": "Instagram" },

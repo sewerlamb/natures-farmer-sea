@@ -1,0 +1,22 @@
+{%- comment -%}
+  An article or a page on the search results page, beside the product cards: a Blog or Page tag, the title, then
+  who wrote it and when (articles) or the opening words (pages).
+  Accepts: item (required), sizes.
+{%- endcomment -%}
+{%- assign is_article = false -%}
+{%- if item.object_type == 'article' -%}{%- assign is_article = true -%}{%- endif -%}
+<a href="{{ item.url }}" class="search-card{% unless is_article %} search-card--page{% endunless %}">
+  {%- if is_article and item.image -%}
+    <span class="search-card__media">{% render 'image', image: item.image, sizes: sizes, alt: '', widths: '240, 360, 480, 640, 800' %}</span>
+  {%- endif -%}
+  <span class="pill pill--surface search-card__tag">{% if is_article %}{{ 'search.blog' | t }}{% else %}{{ 'search.page' | t }}{% endif %}</span>
+  <span class="search-card__body">
+    <h3 class="search-card__title">{{ item.title | escape }}</h3>
+    {%- if is_article -%}
+      <span class="search-card__meta">{{ item.author | escape }}{% if item.author != blank %} · {% endif %}{{ item.published_at | time_tag: format: 'date' }}</span>
+    {%- else -%}
+      <span class="search-card__text">{{ item.content | strip_html | strip_newlines | truncatewords: 28 }}</span>
+    {%- endif -%}
+    <span class="button__chip search-card__chip" aria-hidden="true">{% render 'arrow-roll' %}</span>
+  </span>
+</a>

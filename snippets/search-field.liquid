@@ -1,0 +1,56 @@
+{%- comment -%}
+  Search field with results as you type, shared by the header search sheet and the search results page.
+  Behaviour is PredictiveSearch in global.js; the results come from sections/predictive-search.liquid.
+  The magnifier submits the search. The slot on the right holds the microphone (browsers that can listen only) until
+  there is text, then the clear button.
+  Accepts: id (required), variant ('sheet' or 'page'), value.
+{%- endcomment -%}
+<predictive-search
+  class="search-field search-field--{{ variant }}"
+  data-limit-desktop="{{ settings.search_limit_desktop }}"
+  data-limit-mobile="{{ settings.search_limit_mobile }}"
+  {% if settings.search_predictive %}data-predictive{% endif %}
+  {% if settings.search_voice %}data-voice{% endif %}
+  data-prompts="{{ settings.search_prompts | strip | newline_to_br | split: '<br />' | json | escape }}"
+>
+  <form action="{{ routes.search_url }}" method="get" role="search" class="search-field__form">
+    <div class="search-field__bar">
+      <button type="submit" class="search-field__button search-field__submit" aria-label="{{ 'sections.header.search_label' | t }}">
+        {% render 'icon', icon: 'search' %}
+        <span class="search-field__spinner" aria-hidden="true"></span>
+      </button>
+      <label class="visually-hidden" for="{{ id }}">{{ 'sections.header.search_label' | t }}</label>
+      <input
+        class="search-field__input"
+        type="search"
+        id="{{ id }}"
+        name="q"
+        value="{{ value | escape }}"
+        placeholder="{{ 'sections.header.search_placeholder' | t }}"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        enterkeyhint="search"
+        {% if variant == 'sheet' %}autofocus{% endif %}
+      >
+      <input type="hidden" name="options[prefix]" value="last">
+      <button type="button" class="search-field__button search-field__voice" data-voice-button aria-pressed="false" aria-label="{{ 'search.voice' | t }}" hidden>{% render 'icon', icon: 'mic' %}</button>
+      <button type="button" class="search-field__button search-field__clear" data-clear aria-label="{{ 'search.clear' | t }}"{% if value == blank %} hidden{% endif %}><span>{% render 'icon', icon: 'close' %}</span></button>
+      {%- if variant == 'sheet' -%}
+        <button type="button" class="search-field__close" data-close>{{ 'accessibility.close' | t }}</button>
+      {%- endif -%}
+    </div>
+    <div class="search-field__panel" data-panel hidden></div>
+    <p class="visually-hidden" role="status" data-status></p>
+  </form>
+  <template data-skeleton>
+    <div class="search-results search-results--loading" aria-hidden="true">
+      <div class="search-results__scroll">
+        {%- for i in (1..3) -%}
+          <div class="search-item"><span class="search-item__tile"></span><span class="search-item__body"><i></i><i></i></span></div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </template>
+</predictive-search>
