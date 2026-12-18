@@ -1,0 +1,95 @@
+{%- comment -%}
+  Dresses Appstle's subscription sign-in screen (/apps/subscriptions) in the site's system. Appstle writes the
+  markup and its own coral styles; these rules sit under the portal's id so they win. Only the sign-in card
+  (.as-magic-link-*) is touched, never the portal screens behind it. Rendered from layout/theme.liquid on that
+  path only. Layout follows Highseller's Contact page form panel: a quiet aside, then a roomy form column.
+{%- endcomment -%}
+<style>
+  #appstleSubscriptionCustomerPortal .as-magic-link-layout { padding: var(--section-space) var(--margin); }
+  #appstleSubscriptionCustomerPortal .as-magic-link-card {
+    width: 100%; max-width: 1080px; min-height: 560px; border-radius: var(--radius-card); overflow: hidden;
+    background: var(--color-surface-warm); box-shadow: none; border: 0;
+  }
+
+  /* Aside: Deep Sea panel with the coral mark, like the footer. */
+  #appstleSubscriptionCustomerPortal .as-magic-link-aside {
+    position: relative; isolation: isolate; overflow: hidden; padding: var(--space-7) var(--space-6);
+    background: var(--color-surface-inverse); color: var(--color-text-inverse); border: 0 !important;
+  }
+  #appstleSubscriptionCustomerPortal .as-magic-link-aside::after {
+    content: ''; position: absolute; z-index: -1; right: -90px; bottom: -110px; width: 420px; aspect-ratio: 113 / 108;
+    background: url('{{ 'coral-mark.svg' | asset_url }}') no-repeat center / contain; opacity: 0.07; pointer-events: none;
+  }
+  #appstleSubscriptionCustomerPortal .as-magic-link-eyebrow {
+    display: inline-flex; align-self: flex-start; align-items: center; min-height: 24px; padding: 2px 10px;
+    border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-surface-inverse);
+    font-family: var(--font-body); font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; line-height: 1.4;
+  }
+  #appstleSubscriptionCustomerPortal .as-magic-link-tagline {
+    margin: 0; font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 34px; line-height: 1.08;
+    letter-spacing: -0.4px; color: var(--color-text-inverse); text-wrap: balance;
+  }
+  #appstleSubscriptionCustomerPortal .as-magic-link-benefits { display: grid; gap: var(--space-3); margin-top: var(--space-5); padding: 0; }
+  #appstleSubscriptionCustomerPortal .as-magic-link-benefits li {
+    display: flex; align-items: center; gap: var(--space-3); margin: 0; font-size: 15px; line-height: 1.4; color: var(--color-text-inverse);
+  }
+  #appstleSubscriptionCustomerPortal .as-magic-link-benefit-icon {
+    display: flex; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px;
+    border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-surface-inverse);
+  }
+  #appstleSubscriptionCustomerPortal .as-magic-link-benefit-icon svg { width: 13px; height: 13px; color: inherit; stroke: currentColor; }
+  /* Appstle prints the shop name without its apostrophe; show the brand's spelling instead. */
+  #appstleSubscriptionCustomerPortal .as-magic-link-shop { font-size: 0; letter-spacing: 0; }
+  #appstleSubscriptionCustomerPortal .as-magic-link-shop::after {
+    content: 'Nature\2019s Farmer Sea'; font-family: var(--font-heading); font-size: 18px; letter-spacing: 0;
+    text-transform: none; color: var(--color-text-inverse-secondary);
+  }
+
+  /* Form column */
+  #appstleSubscriptionCustomerPortal .as-magic-link-main { padding: var(--space-7) var(--space-6); background: var(--color-surface-warm); justify-content: center; }
+  #appstleSubscriptionCustomerPortal .as-magic-link-title {
+    margin: 0; font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 34px; line-height: 1.1;
+    letter-spacing: -0.4px; color: var(--color-text);
+  }
+  #appstleSubscriptionCustomerPortal .as-magic-link-description { margin-top: var(--space-3); font-size: 16px; line-height: 1.55; color: var(--color-text-secondary); }
+  #appstleSubscriptionCustomerPortal .as-magic-link-form { margin-top: var(--space-6); }
+  #appstleSubscriptionCustomerPortal .as-magic-link-label { font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--color-text); }
+  #appstleSubscriptionCustomerPortal .as-magic-link-input {
+    min-height: 52px; padding: 12px 20px; border: 1px solid var(--color-border); border-radius: var(--radius-pill);
+    background: var(--color-surface); color: var(--color-text); font: inherit; font-size: 16px; box-shadow: none;
+    transition: border-color var(--dur-mid) var(--ease);
+  }
+  #appstleSubscriptionCustomerPortal .as-magic-link-input::placeholder { color: var(--color-text-secondary); opacity: 0.7; }
+  #appstleSubscriptionCustomerPortal .as-magic-link-input:hover { border-color: var(--color-text-secondary); }
+  #appstleSubscriptionCustomerPortal .as-magic-link-input:focus { outline: none; border-color: var(--color-text); box-shadow: 0 0 0 3px rgb(0 38 51 / 10%); }
+  #appstleSubscriptionCustomerPortal .as-magic-link-submit-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 52px; margin-top: var(--space-4);
+    border: 0; border-radius: var(--radius-pill); background: var(--color-action) !important; color: var(--color-action-inverse) !important;
+    font-family: var(--font-body); font-size: 15px; font-weight: 500; letter-spacing: 0; text-transform: none; box-shadow: none;
+    transition: background-color var(--dur-mid) var(--ease);
+  }
+  /* Appstle sets its button colours with !important, so these must too. */
+  #appstleSubscriptionCustomerPortal .as-magic-link-submit-btn:hover:not(:disabled) { background: var(--color-action-hover) !important; }
+  #appstleSubscriptionCustomerPortal .as-magic-link-submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  #appstleSubscriptionCustomerPortal .as-magic-link-submit-btn svg { width: 18px; height: 18px; color: inherit; stroke: currentColor; transition: transform var(--dur-mid) var(--ease); }
+  #appstleSubscriptionCustomerPortal .as-magic-link-submit-btn:hover:not(:disabled) svg { transform: translateX(4px); }
+  #appstleSubscriptionCustomerPortal .as-magic-link-footer { margin-top: var(--space-6); padding-top: var(--space-5); border-top: 1px solid var(--color-border); }
+  #appstleSubscriptionCustomerPortal .as-magic-link-secure { font-size: 14px; color: var(--color-text-secondary); }
+  #appstleSubscriptionCustomerPortal .as-magic-link-back {
+    font-family: var(--font-body); font-size: 14px; font-weight: 500; color: var(--color-text); background: none; border: 0;
+    text-decoration: underline; text-underline-offset: 4px; text-decoration-color: transparent; transition: text-decoration-color var(--dur-fast) linear;
+  }
+  #appstleSubscriptionCustomerPortal .as-magic-link-back:hover { text-decoration-color: currentColor; }
+
+  @media (max-width: 767px) {
+    #appstleSubscriptionCustomerPortal .as-magic-link-card { grid-template-columns: 1fr; min-height: 0; }
+    #appstleSubscriptionCustomerPortal .as-magic-link-aside, #appstleSubscriptionCustomerPortal .as-magic-link-main { padding: var(--space-6) var(--space-5); }
+    #appstleSubscriptionCustomerPortal .as-magic-link-tagline, #appstleSubscriptionCustomerPortal .as-magic-link-title { font-size: 28px; }
+  }
+  @media (min-width: 1024px) {
+    #appstleSubscriptionCustomerPortal .as-magic-link-aside { padding: var(--space-8) var(--space-7); }
+    #appstleSubscriptionCustomerPortal .as-magic-link-main { padding: var(--space-8) var(--space-7); }
+    #appstleSubscriptionCustomerPortal .as-magic-link-tagline { font-size: 40px; }
+    #appstleSubscriptionCustomerPortal .as-magic-link-title { font-size: 40px; }
+  }
+</style>
