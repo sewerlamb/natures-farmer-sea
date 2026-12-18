@@ -1,6 +1,6 @@
 {%- comment -%}
   Trust strip: a short row of proof points, each a small line icon and a label, split by hairlines.
-  Desktop: one centred row about 64px tall. Phones: a 2 x 2 grid (an odd last item spans the row).
+  Desktop: one centred row about 64px tall. Phones: stacked, one item per row, in line with the hero's words.
 {%- endcomment -%}
 {%- if section.blocks.size > 0 -%}
   <section class="trust-strip scheme-{{ section.settings.scheme }}" aria-label="{{ section.settings.label | escape }}">
@@ -16,17 +16,18 @@
 {%- endif -%}
 
 {% stylesheet %}
-  .trust-strip__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: 0; padding-block: 12px; }
-  .trust-strip__item { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 4px 12px; font-size: 14px; line-height: 1.3; font-weight: 500; text-align: left; }
+  /* Two classes, to beat the site's reset on lists, which clears margins and padding */
+  .trust-strip .trust-strip__list { display: grid; margin: 0 auto; padding: 8px var(--margin); }
+  .trust-strip__item { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 0; font-size: 14px; line-height: 1.3; font-weight: 500; text-align: left; }
+  .trust-strip__item > span { text-wrap: balance; }
   .trust-strip__item .icon { flex: none; width: 20px; height: 20px; }
   /* Hairlines between neighbours: 1px in the text colour at 20% */
-  .trust-strip__item:nth-child(2n) { border-left: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
-  .trust-strip__item:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .trust-strip__item:nth-child(n + 3) { border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
+  .trust-strip__item + .trust-strip__item { border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
   @media (min-width: 768px) {
-    .trust-strip__list { display: flex; justify-content: center; align-items: center; min-height: 64px; padding-block: 0; }
-    .trust-strip__item { flex: 0 1 auto; min-height: 24px; padding: 0 32px; border: 0 !important; }
-    .trust-strip__item + .trust-strip__item { border-left: 1px solid color-mix(in srgb, currentColor 20%, transparent) !important; }
+    .trust-strip .trust-strip__list { display: flex; justify-content: center; align-items: center; min-height: 64px; padding: 0; }
+    .trust-strip__item { flex: 0 1 auto; justify-content: center; gap: 8px; min-height: 24px; padding: 0 32px; }
+    .trust-strip__item > span { text-wrap: wrap; }
+    .trust-strip__item + .trust-strip__item { border-top: 0; border-left: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
   }
 {% endstylesheet %}
 
