@@ -208,16 +208,6 @@
       },
       "disabled": true
     },
-    "video_tDkwNG": {
-      "type": "video",
-      "settings": {
-        "heading": "Learn More About Natures Farmer Sea",
-        "video": "shopify://files/videos/25416990dd3543ccabfffbcf09ab2f6a.mp4",
-        "cover": "shopify://shop_images/FAQ_NFS_Banner.jpg",
-        "description": "Learn More About Natures Farmer Sea",
-        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
-      }
-    },
     "customer_videos": {
       "type": "video-reviews",
       "blocks": {
@@ -270,7 +260,6 @@
     "rich_text_PFP8xD",
     "rich_text_HtPfgF",
     "customer_videos",
-    "custom_liquid_RaUqa4",
-    "video_tDkwNG"
+    "custom_liquid_RaUqa4"
   ]
 }
