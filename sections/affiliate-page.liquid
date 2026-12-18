@@ -1,0 +1,69 @@
+{%- comment -%}
+  Holds the Shopify Collabs application page block and dresses it in the site's system, after Highseller's About
+  page: a centred badge, title and intro over a pill button, the four photos as tall rounded cards, then the
+  partnership types as pills on a sand panel. The app writes the markup; this only restyles its classes.
+{%- endcomment -%}
+<section class="section affiliate-page">
+  <div class="page-width">
+    {%- if section.settings.badge != blank -%}
+      <p class="affiliate-page__badge"><span class="pill pill--accent">{{ section.settings.badge | escape }}</span></p>
+    {%- endif -%}
+    {%- for block in section.blocks -%}
+      {% render block %}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .affiliate-page__badge { display: flex; justify-content: center; margin: 0 0 var(--space-4); }
+  .affiliate-page .collabs-page__main { padding: 0; gap: var(--space-7); }
+  .affiliate-page .collabs-page__intro { width: 680px; gap: var(--space-5); }
+  .affiliate-page .collabs-page__header h1 { font-size: 40px; line-height: 1.05; letter-spacing: -0.4px; text-wrap: balance; }
+  .affiliate-page .collabs-page__intro > p { max-width: 520px; font-size: 16px; line-height: 1.55; color: var(--color-text-secondary); text-wrap: pretty; }
+  .affiliate-page .collabs-page__cta { align-items: center; gap: var(--space-4); }
+  .affiliate-page .collabs-page__cta-main {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 32px;
+    border-radius: var(--radius-pill); background: var(--color-action); color: var(--color-action-inverse);
+    font-size: 15px; font-weight: 500; transition: background-color var(--dur-mid) var(--ease);
+  }
+  .affiliate-page .collabs-page__cta-main:hover { background: var(--color-action-hover); }
+  .affiliate-page .collabs-page__cta-login-section { font-size: 14px; color: var(--color-text-secondary); }
+  .affiliate-page .collabs-page__cta-login-section p { display: inline; }
+  .affiliate-page .collabs-page__cta-login-link { margin-left: 4px; color: var(--color-text); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+  .affiliate-page .collabs-page__cta-login-link:hover { color: var(--color-text); text-decoration-thickness: 2px; }
+
+  .affiliate-page .collabs-page__images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); width: 100%; max-width: none; margin: 0; }
+  .affiliate-page .collabs-page__image { aspect-ratio: 3 / 4; border-radius: var(--radius-card); }
+
+  .affiliate-page .collabs-page__partnership { display: grid; justify-items: center; gap: var(--space-5); padding: var(--space-7) var(--space-5); border-radius: var(--radius-card); background: var(--color-surface-warm); }
+  .affiliate-page .collabs-page__partnership h2 { font-size: 30px; line-height: 1.1; text-align: center; }
+  .affiliate-page .collabs-page__partnership-list { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); max-width: 720px; margin: 0; padding: 0; list-style: none; }
+  .affiliate-page .collabs-page__partnership-list li {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; padding: 0 20px 0 16px;
+    border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-text); font-size: 15px; font-weight: 500;
+  }
+  .affiliate-page .collabs-page__partnership-list li::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); }
+
+  @media (min-width: 750px) {
+    .affiliate-page .collabs-page__images { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .affiliate-page .collabs-page__main { gap: var(--space-8); }
+    .affiliate-page .collabs-page__header h1 { font-size: 56px; letter-spacing: -0.8px; }
+    .affiliate-page .collabs-page__intro > p { font-size: 18px; }
+    .affiliate-page .collabs-page__partnership { padding: var(--space-8) var(--space-6); }
+    .affiliate-page .collabs-page__partnership h2 { font-size: 40px; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Affiliate page",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "badge", "label": "Badge", "info": "Small label above the heading, for example Relaunching soon." }
+  ],
+  "blocks": [{ "type": "@app" }],
+  "presets": [{ "name": "Affiliate page" }]
+}
+{% endschema %}
