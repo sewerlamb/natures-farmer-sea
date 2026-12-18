@@ -14,7 +14,9 @@
             "design_image": "hero-beach-range-towel.webp",
             "design_image_alt": "A woman resting her head on her arms on a beach towel, beside Glow State sea moss gel, Hydrate & Glow, Irish Sea Moss capsules and Ocean Glow serum",
             "text_colour": "dark",
-            "design_image_size": "2000x667"
+            "design_image_size": "2000x667",
+            "design_image_mobile": "hero-beach-range-towel-mobile.webp",
+            "design_image_mobile_size": "1254x1254"
           }
         }
       },
