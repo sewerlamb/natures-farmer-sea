@@ -10,6 +10,7 @@
 {%- capture page_templates -%}
 contact-us-support:contact-support
 a-fresh-start-for-nature-s-farmer-sea:fresh-start
+retail-locations:retail-locations
 {%- endcapture -%}
 {%- if template.name == 'page' and template.suffix == blank and page -%}
   {%- assign lines = page_templates | strip | newline_to_br | split: '<br />' -%}
