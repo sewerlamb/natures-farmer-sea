@@ -166,6 +166,7 @@
   .footer__column-title { font-family: var(--font-body-family, inherit); font-size: 14px; font-weight: 500; line-height: 1.5; margin: 0 0 8px; color: var(--color-text-inverse-secondary); }
   .footer__column ul { display: grid; margin: 0; padding: 0; }
   .footer__column a { display: inline-flex; align-items: center; min-height: 40px; }
+  @media (max-width: 1023px) { .footer__column a { min-width: 44px; min-height: 44px; } }
   /* Menu links: the label rolls like a button's on hover (letters split in global.js) and the rest of the column fades back. */
   .footer__column--menu a { transition: opacity var(--dur-slow) cubic-bezier(0.215, 0.61, 0.355, 1); }
   .footer__column--menu a:hover { text-decoration: none; }

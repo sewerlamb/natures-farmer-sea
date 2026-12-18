@@ -63,6 +63,15 @@
   .multicolumn__media img { width: 100%; height: 100%; object-fit: cover; }
   .multicolumn__media--icon { width: 56px; aspect-ratio: 1; border-radius: 0; }
   .multicolumn__media--icon img { object-fit: contain; }
+  @media (max-width: 767px) {
+    .multicolumn .multicolumn__list--swipe { margin-inline: calc(var(--margin) * -1); padding-inline: var(--margin); }
+    /* Words only, no photos: nothing to swipe through, so they all show at once */
+    .multicolumn .multicolumn__list--swipe:not(:has(.multicolumn__media)) { display: grid; overflow: visible; gap: var(--space-5); margin-inline: 0; padding-inline: 0; }
+    /* Headings alone sit two to a row */
+    .multicolumn .multicolumn__list--swipe:not(:has(.multicolumn__media, .rte, .text-link)) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--gutter); }
+    .multicolumn__list--swipe:not(:has(.multicolumn__media, .rte, .text-link)) > li { justify-items: center; text-align: center; }
+    .multicolumn__list--swipe:not(:has(.multicolumn__media, .rte, .text-link)) > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
   @media (min-width: 768px) {
     .multicolumn__list, .multicolumn__list--swipe { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); overflow: visible; margin-inline: 0; padding-inline: 0; }
   }
@@ -76,9 +85,19 @@
   .multicolumn-cards__icon img { width: 48px; height: 48px; object-fit: contain; }
   .multicolumn-cards__title { font-size: 22px; line-height: 1.2; letter-spacing: -0.2px; }
   .multicolumn-cards__text { max-width: 340px; font-size: 14px; line-height: 1.5; color: var(--color-text-secondary); }
-  .multicolumn-cards__link { display: inline-flex; align-items: center; gap: 6px; margin-top: var(--space-2); font-size: 14px; font-weight: 600; text-decoration: none; }
+  .multicolumn-cards__link { position: relative; display: inline-flex; align-items: center; gap: 6px; margin-top: var(--space-2); font-size: 14px; font-weight: 600; text-decoration: none; }
   .multicolumn-cards__link .icon { width: 16px; height: 16px; transition: transform var(--dur-mid) var(--ease); }
   .multicolumn-cards__link:hover .icon { transform: translate(2px, -2px); }
+  .multicolumn-cards__link::after { content: ''; position: absolute; inset: -12px 0; }
+  /* Phones: the icon sits beside the words, so three cards take about half the height */
+  @media (max-width: 767px) {
+    .multicolumn-cards__item { padding: var(--space-5) 20px; gap: var(--space-2); }
+    .multicolumn-cards__item:has(> .multicolumn-cards__icon) { grid-template-columns: 32px minmax(0, 1fr); column-gap: var(--space-4); }
+    .multicolumn-cards__item > * { grid-column: -2; }
+    .multicolumn-cards__item > .multicolumn-cards__icon { grid-column: 1; grid-row: 1 / span 3; margin: 0; }
+    .multicolumn-cards__icon :is(.icon, img) { width: 32px; height: 32px; }
+    .multicolumn-cards__title { font-size: 20px; }
+  }
   @media (min-width: 768px) { .multicolumn-cards__list { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } .multicolumn-cards__item { padding: var(--space-6); } }
 {% endstylesheet %}
 

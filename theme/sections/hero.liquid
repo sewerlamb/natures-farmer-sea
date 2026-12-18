@@ -196,6 +196,17 @@
     .hero--height-fit .hero__slide--dark.hero__slide--mobile-image .hero__media { aspect-ratio: var(--hero-mobile-ratio); margin-top: -80px; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 32%); mask-image: linear-gradient(180deg, transparent 0%, #000 32%); }
     .hero--height-fit .hero__slide--dark.hero__slide--mobile-image .hero__media img { object-position: 50% 50%; }
   }
+  /* Phones, white words: the photo sits on top and the words on Deep Sea below it, as on the collection banners, so
+     they never run across the products. A slide with no words is just its photo. */
+  @media (max-width: 767px) {
+    .hero .hero__slide--light { flex-direction: column; align-items: stretch; min-height: 0; }
+    .hero .hero__slide--light::after { content: none; }
+    .hero .hero__slide--light .hero__media { position: relative; inset: auto; height: auto; aspect-ratio: 5 / 4; }
+    .hero .hero__slide--light .hero__content { padding-block: var(--space-5) var(--space-6); }
+    .hero .hero__slide--light .hero__text { font-size: 16px; line-height: 1.5; letter-spacing: 0; }
+    .hero .hero__slide--light .hero__cta:not(:has(.button, .hero__proof)) { display: none; }
+    .hero .hero__slide--light .hero__content:not(:has(.hero__heading, .hero__text, .pill, .button, .hero__proof, .hero__note)) { display: none; }
+  }
   /* Fit the photo, desktop: every slide takes the first slide's proportions, so the photo shows whole. If the
      words need more room than that, the slide grows and the photo crops a little top and bottom. */
   @media (min-width: 1024px) {

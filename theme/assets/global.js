@@ -1132,7 +1132,7 @@
   customElements.define('slide-rail', SlideRail);
 
   /* Product card image slider, after Highseller's cards: a looping row of the product's photos moved by two
-     arrows (no swiping, as there). The first and last slides are cloned onto the far ends so the row can keep
+     arrows, or by swiping on touch screens. The first and last slides are cloned onto the far ends so the row can keep
      going in one direction; once it lands on a clone it jumps back to the real slide without animating. */
   class CardSlider extends HTMLElement {
     connectedCallback() {
@@ -1147,7 +1147,9 @@
       this.track.prepend(head);
       this.track.append(tail);
       this.index = 1;
+      this.addDots();
       this.place(false);
+      this.enableSwipe();
       this.querySelector('[data-card-prev]')?.addEventListener('click', (event) => this.go(-1, event.currentTarget));
       this.querySelector('[data-card-next]')?.addEventListener('click', (event) => this.go(1, event.currentTarget));
       this.track.addEventListener('transitionend', (event) => {
@@ -1163,6 +1165,67 @@
     place(animate) {
       this.track.classList.toggle('is-sliding', animate && !reducedMotion.matches);
       this.track.style.transform = `translateX(${-100 * this.index}%)`;
+      [...this.track.children].forEach((slide, i) => slide.classList.toggle('is-current', i === this.index));
+      if (this.dots) {
+        const current = (this.index - 1 + this.count) % this.count;
+        [...this.dots.children].forEach((dot, i) => dot.classList.toggle('is-current', i === current));
+      }
+    }
+    /* Cards in a grid show dots on touch screens, so people know they can swipe. In a rail the swipe moves the rail. */
+    get swipes() {
+      return !this.closest('.rail');
+    }
+    addDots() {
+      if (!this.swipes || this.closest('.quick-view')) return;
+      this.dots = document.createElement('span');
+      this.dots.className = 'card-product__dots';
+      this.dots.setAttribute('aria-hidden', 'true');
+      for (let i = 0; i < this.count; i += 1) this.dots.append(document.createElement('span'));
+      this.append(this.dots);
+    }
+    /* Sideways swipes move the photos; CSS touch-action leaves up and down to the page. */
+    enableSwipe() {
+      if (!this.swipes) return;
+      this.dataset.swipe = '';
+      let start = null;
+      let moved = 0;
+      let swiping = false;
+      const finish = (cancelled) => {
+        if (!start) return;
+        start = null;
+        if (!swiping) return;
+        swiping = false;
+        this.track.classList.remove('is-dragging');
+        if (!cancelled && Math.abs(moved) > Math.min(40, this.offsetWidth / 5)) this.go(moved < 0 ? 1 : -1);
+        else this.place(true);
+        /* A swipe that ends on the card's link should not open the product. */
+        const block = (event) => { event.preventDefault(); event.stopPropagation(); };
+        this.addEventListener('click', block, { capture: true, once: true });
+        setTimeout(() => this.removeEventListener('click', block, { capture: true }), 300);
+      };
+      this.addEventListener('touchstart', (event) => {
+        if (event.touches.length > 1) { finish(true); return; }
+        start = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+        moved = 0;
+        this.loadAround();
+      }, { passive: true });
+      this.addEventListener('touchmove', (event) => {
+        if (!start) return;
+        const x = event.touches[0].clientX - start.x;
+        const y = event.touches[0].clientY - start.y;
+        if (!swiping) {
+          if (Math.abs(x) < 8 && Math.abs(y) < 8) return;
+          if (Math.abs(y) > Math.abs(x)) { start = null; return; }
+          if (this.index === 0 || this.index === this.count + 1) this.settle();
+          swiping = true;
+          this.track.classList.remove('is-sliding');
+          this.track.classList.add('is-dragging');
+        }
+        moved = x;
+        this.track.style.transform = `translateX(calc(${-100 * this.index}% + ${x}px))`;
+      }, { passive: true });
+      this.addEventListener('touchend', () => finish(false));
+      this.addEventListener('touchcancel', () => finish(true));
     }
     settle() {
       this.track.classList.remove('is-sliding');
