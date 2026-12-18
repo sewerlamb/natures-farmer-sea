@@ -34,6 +34,7 @@
 
     {% render 'css-variables' %}
     {{ 'base.css' | asset_url | stylesheet_tag: preload: true }}
+    {%- if request.path contains '/apps/subscriptions' -%}{% render 'subscription-portal-styles' %}{%- endif -%}
 
     <script>
       document.documentElement.classList.replace('no-js', 'js');
