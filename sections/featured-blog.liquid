@@ -36,6 +36,16 @@
 
 {% stylesheet %}
   .featured-blog { display: grid; gap: var(--gutter); }
+  /* Phones: one row to swipe, the next card peeking in, instead of a long stack of full-height cards */
+  @media (max-width: 767px) {
+    .featured-blog { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--margin) * -1); padding-inline: var(--margin); scroll-padding-inline: var(--margin); }
+    .featured-blog::-webkit-scrollbar { display: none; }
+    .featured-blog > * { flex: 0 0 82%; min-width: 0; scroll-snap-align: start; }
+    .featured-blog > :only-child { flex-basis: 100%; }
+    .featured-blog .article-card__body { padding: 20px; }
+    .featured-blog .article-card__title { font-size: 22px; }
+    .featured-blog .article-card__excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  }
   @media (min-width: 768px) { .featured-blog:not(.featured-blog--lead) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (min-width: 1024px) {
     .featured-blog--lead { grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(354px, auto); }

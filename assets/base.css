@@ -4,10 +4,10 @@
   --radius-thumb: 8px; --radius-panel: 16px; --radius-card: 24px; --radius-section: 32px; --radius-pill: 999px;
   --dur-fast: 150ms; --dur-mid: 250ms; --dur-slow: 300ms;
   --ease: cubic-bezier(0.75, 0, 0.25, 1);
-  --margin: 16px; --gutter: 8px; --section-space: 56px;
+  --margin: 16px; --gutter: 8px; --section-space: 44px;
   --header-height: 70px;
 }
-@media (min-width: 768px) { :root { --margin: 32px; --gutter: 16px; } }
+@media (min-width: 768px) { :root { --margin: 32px; --gutter: 16px; --section-space: 56px; } }
 @media (min-width: 1024px) { :root { --margin: 56px; --section-space: 80px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -80,10 +80,15 @@ h5, .h5 { font-size: 18px; line-height: 1.3; }
 .section__header > div > * + * { margin-top: var(--space-3); }
 .grid { display: grid; gap: var(--gutter); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 768px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Tablets: a set of exactly four products stays on one row, as on desktop, instead of leaving one on its own */
+@media (min-width: 768px) and (max-width: 1023px) { .grid:has(> li:nth-child(4):last-child > .card-product) { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); } }
 @media (min-width: 1024px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .rail { display: flex; gap: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--margin) * -1); padding-inline: var(--margin); scroll-padding-inline: var(--margin); }
 .rail::-webkit-scrollbar { display: none; }
 .rail > * { flex: 0 0 78%; scroll-snap-align: start; }
+/* Phones and tablets: a list rail runs to both screen edges. The list reset above outranks .rail on its own and would
+   cut the last card off at the page margin. */
+@media (max-width: 1023px) { ul.rail[role='list']:not(.cart-upsell__rail) { margin-inline: calc(var(--margin) * -1); padding-inline: var(--margin); } }
 @media (min-width: 768px) { .rail > * { flex-basis: calc((100% - var(--gutter) * 2) / 3); } }
 @media (min-width: 1024px) { .rail > * { flex-basis: calc((100% - var(--gutter) * 3) / 4); } }
 
@@ -105,6 +110,8 @@ h5, .h5 { font-size: 18px; line-height: 1.3; }
    cursor says it can't be pressed. */
 .button:disabled { opacity: 0.5; cursor: not-allowed; }
 .button--full { width: 100%; }
+/* Finger-sized on phones and tablets */
+@media (max-width: 1023px) { .button { min-height: 44px; } }
 /* Sizes follow Highseller: 40px high, text 24px in from each edge (23px padding plus the 1px border), 14px text.
    Small buttons now match the rest. */
 .button--inverse, .scheme-deep .button { background: var(--color-action-inverse); color: var(--color-surface-inverse); }
@@ -213,6 +220,18 @@ li:has(> .card-product) { container-type: inline-size; }
 }
 /* The image area runs from the top of the card to one card-width down; the name starts one padding below
    it (about 1.07x the card width from the top). Packshots sit centred at about half that height. */
+/* Phones and tablets: scaled to the card, this text came out at 10px. These floors keep it readable; swipe rails have
+   wider cards, so theirs are a step larger. */
+@media (max-width: 1023px) {
+  .card-product { --cp-body: max(12px, calc(3.3 * var(--u))); --cp-sub: max(13px, calc(3.85 * var(--u))); --cp-title: 15px; --cp-price: 14px; --cp-group: 12px; }
+  .rail > li > .card-product { --cp-body: 13px; --cp-sub: 14px; --cp-title: 17px; --cp-price: 15px; }
+  .card-product .card-product__facts { gap: 4px; padding-block: 10px; }
+  .card-product .card-product__fact { gap: 6px; line-height: 1.4; }
+  .card-product .card-product__fact .icon { width: 14px; height: 14px; margin-top: calc((1.4em - 14px) / 2); }
+  .card-product .card-product__benefit, .card-product .card-product__taste { line-height: 1.4; }
+  .card-product .card-product__heading { row-gap: 4px; }
+  .card-product .card-product__badges .pill { min-height: 24px; padding: 4px 8px; }
+}
 .card-product__media { position: relative; display: flex; align-items: center; justify-content: center; height: calc(calc(100 * var(--u)) - var(--cp-pad)); }
 .card-product__image { width: auto; max-width: 42%; height: 56%; object-fit: contain; transition: opacity var(--dur-mid) var(--ease); }
 .card-product__image--photo { width: 100%; max-width: 100%; height: 100%; object-fit: cover; }
@@ -227,6 +246,9 @@ li:has(> .card-product) { container-type: inline-size; }
 .card-product__slider { position: absolute; top: calc(-1 * var(--cp-pad)); bottom: 0; left: calc(-1 * var(--cp-pad)); right: calc(-1 * var(--cp-pad)); overflow: hidden; }
 .card-product__track { display: flex; height: 100%; will-change: transform; }
 .card-product__track.is-sliding { transition: transform 500ms ease; }
+/* At rest only the photo in view is drawn. Cards are rarely a whole number of pixels wide, so a sliver of the photos
+   either side would otherwise show along the card's edges. */
+.card-product__track:has(> .is-current):not(.is-sliding, .is-dragging) > :not(.is-current) { visibility: hidden; }
 .card-product__slide { flex: 0 0 100%; display: flex; align-items: center; justify-content: center; min-width: 0; height: 100%; padding: var(--cp-pad) var(--cp-pad) 0; }
 /* Photos run edge to edge across the top of the card, square-cornered apart from the card's own corners, as on Highseller. */
 .card-product__slide:has(> .card-product__image--photo) { padding: 0; }
@@ -251,6 +273,17 @@ li:has(> .card-product) { container-type: inline-size; }
   .card-product__arrow--prev { transform: translateX(calc(-100% - var(--cp-pad))); }
   .card-product__arrow--next { transform: translateX(calc(100% + var(--cp-pad))); }
   .card-product:hover .card-product__arrow, .card-product:has(:focus-visible) .card-product__arrow { transform: none; }
+}
+/* Touch screens: swipe the photo instead (CardSlider in global.js), with small dots to show there are more. That leaves
+   the card as clean as it is on desktop before the pointer arrives. In a swipe rail the swipe moves the rail, so its
+   cards have no dots; their other photos are in quick view. */
+.card-product__dots { display: none; }
+@media (pointer: coarse) {
+  .card-product .card-product__arrows { display: none; }
+  .card-product__top[data-swipe], .quick-view__gallery[data-swipe] { touch-action: pan-y pinch-zoom; }
+  .card-product .card-product__dots { position: absolute; z-index: 1; left: 0; bottom: max(8px, calc(3.3 * var(--u))); display: flex; align-items: center; gap: 5px; height: 32px; pointer-events: none; }
+  .card-product__dots > span { width: 5px; height: 5px; border-radius: 50%; background: var(--color-text); opacity: 0.25; transition: opacity var(--dur-mid) linear; }
+  .card-product__dots > .is-current { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .card-product__track.is-sliding { transition: none; } .card-product__arrow.is-nudging .icon { animation: none; } }
 /* Quick view, after Highseller: a frosted grey pill with an eye and a rolling label, centred one padding above the
@@ -277,9 +310,12 @@ li:has(> .card-product) { container-type: inline-size; }
   .card-product__quick-view-button { transform: translateY(calc(100% + var(--cp-pad))); }
   .card-product:hover .card-product__quick-view-button, .card-product:has(:focus-visible) .card-product__quick-view-button { transform: none; }
 }
-@media (max-width: 575px) {
+/* Phones and every touch screen: there is no hover to reveal the label, so it would always cover the product */
+@media (max-width: 575px), (pointer: coarse) {
   .card-product__quick-view { justify-content: flex-end; padding: max(8px, calc(3.3 * var(--u))); }
-  .card-product__quick-view-button { width: 32px; min-height: 32px; height: 32px; padding: 0; }
+  .card-product .card-product__quick-view-button { position: relative; overflow: visible; width: 32px; min-height: 32px; height: 32px; padding: 0; background: #fff; color: var(--color-text); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .card-product .card-product__quick-view-button::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; }
+  .card-product .card-product__quick-view-button:focus-visible { outline-color: var(--color-text); }
   .card-product__quick-view-button .icon { width: 16px; height: 16px; }
   .card-product__quick-view-label { display: none; }
 }
@@ -294,7 +330,7 @@ li:has(> .card-product) { container-type: inline-size; }
 .card-product__no-photo .icon { width: 35%; height: auto; stroke-width: 0.75; }
 .card-product__info { display: flex; flex-direction: column; gap: 0; flex: 1; }
 .card-product__heading { display: flex; flex-direction: column; gap: calc(1.1 * var(--u)); padding: var(--cp-pad) 0 var(--cp-group); }
-.card-product__title { font-size: max(12px, calc(4.2 * var(--u))); line-height: 1.2; font-weight: 500; letter-spacing: 0; }
+.card-product__title { font-size: var(--cp-title, max(12px, calc(4.2 * var(--u)))); line-height: 1.2; font-weight: 500; letter-spacing: 0; }
 /* Ruled list between the name and the price: benefits and advisory note, each with a small icon.
    The rules hug the list: about calc(3.3 * var(--u)) above the first row and below the last, rows on a calc(6 * var(--u)) pitch. */
 .card-product .card-product__facts { display: grid; align-content: start; gap: calc(1.1 * var(--u)); margin: 0 0 var(--cp-group); padding: calc(3.3 * var(--u)) 0; list-style: none; border-top: 1px solid rgb(0 0 0 / 10%); border-bottom: 1px solid rgb(0 0 0 / 10%); }
@@ -323,7 +359,7 @@ li:has(> .card-product) { container-type: inline-size; }
 .card-product__benefit, .card-product__taste { font-size: var(--cp-sub); line-height: 1.5; margin: 0; color: var(--color-text-secondary); }
 .card-product__advisory { font-weight: 500; color: var(--color-text); }
 /* Price and add button: the button shrinks to about calc(10 * var(--u)) and stays centred on the price line */
-.card-product__buy { display: flex; align-items: center; justify-content: space-between; gap: calc(3.3 * var(--u)); margin-top: auto; font-size: var(--cp-sub); line-height: 1.2; font-weight: 500; }
+.card-product__buy { display: flex; align-items: center; justify-content: space-between; gap: calc(3.3 * var(--u)); margin-top: auto; font-size: var(--cp-price, var(--cp-sub)); line-height: 1.2; font-weight: 500; }
 .card-product__buy .price, .card-product__buy .price * { font-size: inherit; line-height: inherit; }
 /* In a product grid, each card's image, name, list and price share rows with its neighbours, so both rules
    and the price line up across the row while hugging the text (CSS subgrid). Rails that scroll sideways on
@@ -441,7 +477,8 @@ a.announcement-bar__link:focus-visible .announcement-bar__text { background-size
 .header__nav { display: flex; align-items: center; align-self: stretch; }
 .header__links { display: none; }
 .header__logo { margin: 0; max-width: none; font-size: inherit; letter-spacing: 0; line-height: 1; }
-.header__logo a { display: block; text-decoration: none; }
+.header__logo a { position: relative; display: block; text-decoration: none; }
+.header__logo a::after { content: ''; position: absolute; inset: -10px 0; }
 .header__logo-image { width: 120px; height: auto; filter: brightness(0); }
 .header__logo-text { font-family: var(--font-heading); font-size: 20px; }
 .header__icons { display: flex; justify-content: flex-end; align-items: center; }
@@ -866,6 +903,8 @@ html.menu-drawer-open { overflow: hidden; }
 .pdp__label { display: block; margin: 0 0 8px; padding: 0; font-size: 14px; font-weight: 500; }
 .pdp-select { position: relative; }
 .pdp-select__input { width: 100%; min-height: 48px; padding: 12px 44px 12px 16px; border: 1px solid rgb(11 55 75 / 22%); border-radius: var(--radius-thumb); background: var(--color-surface); color: var(--color-text); font: inherit; font-size: 15px; appearance: none; -webkit-appearance: none; cursor: pointer; transition: border-color var(--dur-fast) linear; }
+/* Under 16px, iOS zooms the page in when a field is tapped */
+@media (max-width: 1023px) { .pdp-select .pdp-select__input { font-size: 16px; } }
 .pdp-select__input:hover { border-color: var(--color-text); }
 .pdp-select > .icon { position: absolute; right: 16px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); pointer-events: none; }
 
@@ -1011,6 +1050,15 @@ html:has(.cart-drawer[open]) { overflow: hidden; }
 .cart-drawer__header { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 24px; }
 .cart-drawer__title { display: flex; align-items: center; gap: 6px; font-family: var(--font-body); font-size: 14px; font-weight: 500; line-height: 1; letter-spacing: 0; }
 .cart-drawer .cart-count { min-width: 17px; height: 17px; padding: 0 4px; background: var(--cd-green); color: #fff; font-size: 10px; }
+@media (max-width: 1023px) {
+  .cart-drawer .cart-count { min-width: 20px; height: 20px; font-size: 12px; }
+  .cart-drawer .cart-drawer__quantity .quantity__input { font-size: 16px; }
+  .cart-drawer .cart-drawer__extras { gap: 0; }
+  .cart-drawer .cart-drawer__extra summary { min-height: 44px; }
+  .cart-drawer .cart-drawer__extra summary::after { inset: 0; }
+}
+/* Phones: the line under the promo tile's heading wraps before it reaches the palm fronds */
+@media (max-width: 767px) { .promo-tile.promo-tile--top-left .promo-tile__text { max-width: 24ch; } }
 
 .cart-drawer__body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 24px 24px; }
 .cart-drawer__goal { display: grid; gap: 12px; margin-bottom: 24px; }
@@ -1143,7 +1191,8 @@ html:has(.cart-drawer[open]) { overflow: hidden; }
 .breadcrumbs { font-size: 14px; color: var(--color-text-secondary); padding-block: var(--space-4); }
 .breadcrumbs__list { display: flex; flex-wrap: wrap; gap: 6px; }
 .breadcrumbs__list li + li::before { content: '/'; margin-right: 6px; }
-.breadcrumbs a { text-underline-offset: 3px; }
+.breadcrumbs a { position: relative; text-underline-offset: 3px; }
+.breadcrumbs a::after { content: ''; position: absolute; inset: -12px -4px; }
 .pagination { margin-top: var(--space-7); }
 .pagination__list { display: flex; justify-content: center; gap: 4px; }
 .pagination__item { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; border-radius: var(--radius-pill); text-decoration: none; }
@@ -1152,6 +1201,7 @@ html:has(.cart-drawer[open]) { overflow: hidden; }
    header menu, navy for the current page. Judge.me's own hover darkened the button but left the number black.
    nav.jm-pagination-controls outranks Judge.me's scoped .jm-button--primary[data-v]:hover rules. */
 .pagination__item { color: var(--color-text); font-variant-numeric: tabular-nums; transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease; }
+.pagination__item--current { color: var(--color-action-inverse); }
 .jm-review-widget .jm-pagination-controls { margin-top: var(--space-5); }
 nav.jm-pagination-controls > .jm-cluster { gap: 2px; }
 nav.jm-pagination-controls .jm-button.jm-pagination-controls__button {
@@ -1183,6 +1233,8 @@ nav.jm-pagination-controls .jm-button.jm-pagination-controls__button:not(:disabl
   nav.jm-pagination-controls .jm-button.jm-pagination-controls__button { min-inline-size: 44px; min-block-size: 44px; padding: 0 var(--space-2); }
   nav.jm-pagination-controls .jm-pagination-controls__ellipsis { min-inline-size: 24px; }
 }
+/* Judge.me's own buttons are 34 to 36px high */
+@media (max-width: 767px) { .jm-review-widget :is(.jm-action-buttons .jm-button, .jm-filters .jm-button, .jm-sort-filter__select, .jm-shop-reply__expand-button) { min-height: 44px; } }
 .accordion { border-top: 1px solid var(--color-border); }
 .accordion:last-of-type { border-bottom: 1px solid var(--color-border); }
 .accordion summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 64px; padding-block: var(--space-3); }
@@ -1269,5 +1321,11 @@ slide-rail.is-dragging [data-rail-track] { cursor: grabbing; user-select: none; 
 .slide-rail__dots { display: flex; align-items: center; gap: 6px; }
 .slide-rail__dot { width: 6px; height: 6px; padding: 0; border: 0; border-radius: var(--radius-pill); background: rgb(11 55 75 / 25%); transition: width var(--dur-mid) var(--ease), background-color var(--dur-mid) linear; }
 .slide-rail__dot[aria-current='true'] { width: 22px; background: var(--color-text); }
+/* Phones and tablets: full-size arrows, and a taller press area on the dots */
+@media (max-width: 1023px) {
+  .slide-rail__arrow { width: 44px; height: 44px; }
+  .slide-rail__dot { position: relative; }
+  .slide-rail__dot::after { content: ''; position: absolute; inset: -19px -3px; }
+}
 .scheme-deep .slide-rail__dot { background: rgb(253 249 246 / 35%); }
 .scheme-deep .slide-rail__dot[aria-current='true'] { background: var(--color-text-inverse); }
