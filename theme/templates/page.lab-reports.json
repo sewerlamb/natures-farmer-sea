@@ -12,7 +12,8 @@
         "heading_Vgmb37": {
           "type": "heading",
           "settings": {
-            "heading": "Lab Reports &amp; More"
+            "heading": "Lab Reports &amp; More",
+            "as_h1": true
           }
         },
         "heading_Vgmb37_text": {
@@ -32,16 +33,101 @@
         "image_position": "left"
       }
     },
-    "main": {
-      "type": "main-page",
+    "lab_results": {
+      "type": "document-list",
+      "blocks": {
+        "document_1": {
+          "type": "document",
+          "settings": {
+            "title": "Microbiological & Heavy Metals AGF",
+            "kind": "Lab report · PDF",
+            "link": "https://cdn.shopify.com/s/files/1/0537/2405/3697/files/J2411-0403-00349641-C.pdf"
+          }
+        },
+        "document_2": {
+          "type": "document",
+          "settings": {
+            "title": "Minerals Report",
+            "kind": "Lab report · PDF",
+            "link": "https://cdn.shopify.com/s/files/1/0625/0096/2503/files/Minerals_19.10.22_NMI.pdf"
+          }
+        },
+        "document_3": {
+          "type": "document",
+          "settings": {
+            "title": "Consumer Survey Results",
+            "kind": "Customer survey · PDF",
+            "link": "https://cdn.shopify.com/s/files/1/0537/2405/3697/files/Questionnaire_-_Sep_-_Website_Report_-_combined_responses.pdf"
+          }
+        }
+      },
+      "block_order": [
+        "document_1",
+        "document_2",
+        "document_3"
+      ],
       "settings": {
-        "show_title": true,
-        "width": "narrow"
+        "scheme": "salt",
+        "flush_top": false,
+        "eyebrow": "Lab reports",
+        "heading": "Our test results",
+        "text": "<p>Lab testing on our sea moss, plus what our customers told us in our survey.</p>"
+      }
+    },
+    "research": {
+      "type": "document-list",
+      "blocks": {
+        "document_1": {
+          "type": "document",
+          "settings": {
+            "title": "Prebiotic Effects on Diet with Sea Moss",
+            "kind": "Published study · PDF",
+            "link": "https://cdn.shopify.com/s/files/1/0537/2405/3697/files/Prebiotic_effects_of_diet_supplemented_with_the_cultivated_red_seaweed_Chondrus_crispus_or_with_fructo-oligo-saccharide_on_host_immunity_colonic_microbiota_and_gut_microbial_metabolit.pdf"
+          }
+        },
+        "document_2": {
+          "type": "document",
+          "settings": {
+            "title": "Neuroprotective Effects of the Cultivated Chondrus Crispus",
+            "kind": "Published study · PDF",
+            "link": "https://cdn.shopify.com/s/files/1/0537/2405/3697/files/Neuroprotective_Effects_of_the_Cultivated_Chondrus_crispus_in_a_C._elegans_Model_of_Parkinson_s_Disease.pdf"
+          }
+        },
+        "document_3": {
+          "type": "document",
+          "settings": {
+            "title": "Sea Moss and Antioxidant Activity in Human Skin Cells",
+            "kind": "Published study · PDF",
+            "link": "https://cdn.shopify.com/s/files/1/0537/2405/3697/files/Antioxidant_Activity_of_the_Sea_Bird_Nest_Eucheuma_cottonii_and_Its_Radical_Scavenging_Effect_on_Human_Keratinocytes_720be9e4-46b6-425c-b141-832209dceebd.pdf"
+          }
+        },
+        "document_4": {
+          "type": "document",
+          "settings": {
+            "title": "Sea Moss Composition and Antioxidant Effects in Lung Cells",
+            "kind": "Published study · PDF",
+            "link": "https://cdn.shopify.com/s/files/1/0537/2405/3697/files/Phytochemical_Profile_Antioxidant_Activity_and_Cell_Line_Study_of_Eucheuma_Cottonii_on_Lung_A-549_Cancer_Cells_88f83095-5acc-460e-9dda-ebd25fae3613.pdf"
+          }
+        }
+      },
+      "block_order": [
+        "document_1",
+        "document_2",
+        "document_3",
+        "document_4"
+      ],
+      "settings": {
+        "scheme": "salt",
+        "flush_top": true,
+        "eyebrow": "Research",
+        "heading": "Published studies",
+        "text": "<p>Research on sea moss by other scientists. Each study opens as a PDF.</p>"
       }
     }
   },
   "order": [
     "image_with_text_pjhxRU",
-    "main"
+    "lab_results",
+    "research"
   ]
 }

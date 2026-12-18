@@ -1,0 +1,92 @@
+{%- comment -%}
+  Document list: an intro beside a stack of rounded rows, each opening a file (a PDF) in a new tab.
+  Layout follows Highseller's Contact page FAQ (heading left, soft cards right). Used on the Lab Reports page.
+{%- endcomment -%}
+<section class="section document-list-section scheme-{{ section.settings.scheme }}{% if section.settings.flush_top %} section--flush-top{% endif %}">
+  <div class="page-width document-list">
+    <div class="document-list__intro">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="pill pill--accent">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}<h2 class="document-list__heading">{{ section.settings.heading }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<div class="rte text-secondary">{{ section.settings.text }}</div>{%- endif -%}
+    </div>
+    <ul class="document-list__items" role="list">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          {%- if block.settings.link != blank -%}
+            <a class="document-row" href="{{ block.settings.link }}" target="_blank" rel="noopener">
+          {%- else -%}
+            <div class="document-row">
+          {%- endif -%}
+            <span class="document-row__icon" aria-hidden="true">{% render 'icon', icon: 'file' %}</span>
+            <span class="document-row__text">
+              <span class="document-row__title">{{ block.settings.title | escape }}</span>
+              {%- if block.settings.kind != blank -%}<span class="document-row__meta">{{ block.settings.kind | escape }}</span>{%- endif -%}
+            </span>
+            <span class="document-row__go" aria-hidden="true">{% render 'icon', icon: 'arrow-up-right' %}</span>
+            {%- if block.settings.link != blank -%}<span class="visually-hidden">(opens in a new tab)</span>{%- endif -%}
+          {%- if block.settings.link != blank -%}
+            </a>
+          {%- else -%}
+            </div>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% stylesheet %}
+  .document-list { display: grid; gap: var(--space-6); }
+  .document-list__intro { display: grid; gap: var(--space-4); align-content: start; justify-items: start; }
+  .document-list__heading { font-size: 30px; line-height: 1.1; margin: 0; }
+  .document-list__intro .rte { max-width: 440px; }
+  .document-list__items { display: grid; gap: var(--space-3); }
+  .document-row { display: flex; align-items: center; gap: var(--space-4); min-height: 76px; padding: var(--space-4) var(--space-5) var(--space-4) var(--space-4); border: 1px solid transparent; border-radius: var(--radius-panel); background: var(--color-surface-warm); color: inherit; text-decoration: none; transition: background var(--dur-mid) var(--ease), border-color var(--dur-mid) var(--ease); }
+  .document-list-section.scheme-sand .document-row { background: var(--color-surface); }
+  a.document-row:hover { background: var(--color-surface); border-color: var(--color-text); }
+  .document-row__icon { display: flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; border-radius: var(--radius-pill); background: var(--color-surface); }
+  .document-list-section.scheme-sand .document-row__icon { background: var(--color-surface-warm); }
+  .document-row__icon .icon { width: 22px; height: 22px; }
+  .document-row__text { display: grid; gap: 2px; flex: 1; min-width: 0; }
+  .document-row__title { font-size: 16px; font-weight: 500; line-height: 1.35; }
+  .document-row__meta { font-size: 14px; line-height: 1.4; color: var(--color-text-secondary); }
+  .document-row__go { display: flex; flex: none; }
+  .document-row__go .icon { width: 20px; height: 20px; transition: transform var(--dur-mid) var(--ease); }
+  a.document-row:hover .document-row__go .icon { transform: translate(2px, -2px); }
+  @media (min-width: 1024px) {
+    .document-list { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; }
+    .document-list__intro { position: sticky; top: calc(var(--header-height) + var(--space-5)); }
+    .document-list__heading { font-size: 40px; }
+    .document-row { padding-inline: var(--space-5); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Document list",
+  "tag": "div",
+  "class": "section-document-list",
+  "max_blocks": 30,
+  "settings": [
+    { "type": "select", "id": "scheme", "label": "Colour scheme", "default": "salt", "options": [{ "value": "salt", "label": "Salt" }, { "value": "sand", "label": "Sand" }, { "value": "cool", "label": "Cool" }] },
+    { "type": "checkbox", "id": "flush_top", "label": "Remove top spacing", "default": false, "info": "Tightens the gap when this follows another document list on the same colour." },
+    { "type": "text", "id": "eyebrow", "label": "Badge" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Documents" },
+    { "type": "richtext", "id": "text", "label": "Text" }
+  ],
+  "blocks": [
+    {
+      "type": "document",
+      "name": "Document",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "[Document title]" },
+        { "type": "text", "id": "kind", "label": "Detail line", "default": "PDF", "info": "Short line under the title, for example Lab report · PDF." },
+        { "type": "url", "id": "link", "label": "File link", "info": "Upload the PDF in Content > Files, copy its link and paste it here. Opens in a new tab." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Document list", "blocks": [{ "type": "document" }, { "type": "document" }, { "type": "document" }] }]
+}
+{% endschema %}
