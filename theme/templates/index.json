@@ -518,58 +518,6 @@
         "heading": "Two tablespoons. Three <em>easy</em> ways."
       }
     },
-    "ingredients": {
-      "type": "ingredients",
-      "blocks": {
-        "f1": {
-          "type": "fact",
-          "settings": {
-            "title": "Sea moss",
-            "text": "Ocean-harvested in St Lucia, then washed and sun-dried."
-          }
-        },
-        "f2": {
-          "type": "fact",
-          "settings": {
-            "title": "Alkaline filtered water",
-            "text": "Blended with the sea moss for that smooth gel texture."
-          }
-        },
-        "f3": {
-          "type": "fact",
-          "settings": {
-            "title": "Fresh lime juice",
-            "text": "Adds a crisp citrus note. Real lime, nothing artificial."
-          }
-        },
-        "f4": {
-          "type": "fact",
-          "settings": {
-            "title": "Organic monk fruit",
-            "text": "A plant-based sweetener, with no added sugar."
-          }
-        }
-      },
-      "block_order": [
-        "f1",
-        "f2",
-        "f3",
-        "f4"
-      ],
-      "settings": {
-        "design_image": "v7-raw-sea-moss-sand.webp",
-        "design_image_alt": "Raw sea moss on wet sand at the water’s edge",
-        "product": "sea-moss-gel-the-og-nz",
-        "product_title": "The OG",
-        "heading": "What’s <em>actually</em> in the jar",
-        "callout": "Lab tested for bacteria and heavy metals.",
-        "button_label": "See the lab report",
-        "button_link": "shopify://pages/lab-reports",
-        "text": "<p>The OG has four ingredients:</p>",
-        "footnote": "No fillers, preservatives or additives. Made in Queensland.",
-        "scheme": "salt"
-      }
-    },
     "recipes": {
       "type": "featured-blog",
       "settings": {
@@ -919,7 +867,6 @@
     "capsules",
     "routine",
     "steps",
-    "ingredients",
     "recipes",
     "faq",
     "instagram",
