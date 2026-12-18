@@ -1,6 +1,6 @@
 {%- comment -%}
   One product with a buy button, on any page. A full-width band of colour laid out like Highseller's image with text:
-  a small eyebrow, the heading with its italic phrase on a second line, a short text and a ticked list, beside a photo that fills its half of the band on desktop (a 4:3 card on mobile).
+  a small eyebrow, the heading with its italic phrase on a second line, a short text and a ticked list, beside a 4:3 photo: on desktop it fills its half of the band edge to edge, on mobile it is a rounded card.
   Compact: a button with the name and price next to it. Full: the complete product form with options and quantity.
 {%- endcomment -%}
 {%- liquid
@@ -115,7 +115,11 @@
     .featured-product { padding-block: 0; }
     .featured-product > .page-width { max-width: none; padding-inline: 0; }
     .featured-product__inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
-    .featured-product__media { aspect-ratio: auto; min-height: 560px; border-radius: 0; }
+    /* At least 4:3, from a spacer rather than aspect-ratio (which would stop the photo stretching):
+       when the words need more height, the photo grows with the band and crops instead of leaving a gap */
+    .featured-product__media { aspect-ratio: auto; position: relative; border-radius: 0; }
+    .featured-product__media::before { content: ''; display: block; padding-top: 75%; }
+    .featured-product__media img { position: absolute; inset: 0; }
     .featured-product__info { padding-block: var(--section-space); }
     .featured-product__inner--right .featured-product__info { padding-inline: max(var(--margin), calc(100% - var(--page-width) / 2)) var(--space-8); }
     .featured-product__inner--left .featured-product__info { padding-inline: var(--space-8) max(var(--margin), calc(100% - var(--page-width) / 2)); }
