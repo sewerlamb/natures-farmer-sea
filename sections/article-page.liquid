@@ -1,0 +1,139 @@
+{%- comment -%}
+  Long-form page laid out like a blog post (Highseller's article): centred badge, title and intro, a wide photo,
+  an "On this page" list, then a narrow reading column made of parts. Each part has a heading, text, an optional
+  checklist panel and an optional button. Reuses the blog post's .article classes so both read the same.
+{%- endcomment -%}
+{%- liquid
+  assign heading = section.settings.heading
+  if heading == blank
+    assign heading = page.title | escape
+  endif
+  assign part_count = 0
+  for block in section.blocks
+    if block.type == 'part' and block.settings.heading != blank
+      assign part_count = part_count | plus: 1
+    endif
+  endfor
+-%}
+<article class="section article article-page">
+  <div class="page-width">
+    <header class="article__header">
+      {%- if section.settings.show_breadcrumbs -%}{% render 'breadcrumbs' %}{%- endif -%}
+      {%- if section.settings.badge != blank -%}
+        <p class="pill article__tag article-page__badge">{{ section.settings.badge | escape }}</p>
+      {%- endif -%}
+      <h1>{{ heading }}</h1>
+      {%- if section.settings.intro != blank -%}<p class="article__excerpt">{{ section.settings.intro | escape }}</p>{%- endif -%}
+    </header>
+    {%- if section.settings.image != blank -%}
+      <div class="article__image article-page__image">
+        {% render 'image', image: section.settings.image, sizes: '(min-width: 1120px) 1008px, 100vw', priority: true, widths: '480, 828, 1008, 1200, 1600, 2000' %}
+      </div>
+    {%- endif -%}
+    {%- if section.settings.show_contents and part_count > 1 -%}
+      <details class="article__toc">
+        <summary><span>{{ 'blogs.article.contents' | t }}</span>{% render 'icon', icon: 'plus' %}</summary>
+        <nav aria-label="{{ 'blogs.article.contents' | t }}">
+          <ol>
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'part' and block.settings.heading != blank -%}
+                <li><a href="#{{ block.settings.heading | handleize }}">{{ block.settings.heading | escape }}</a></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ol>
+        </nav>
+      </details>
+    {%- endif -%}
+    <div class="article__content article-page__content">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'part' -%}
+            <section class="article-page__part" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}
+                <h2 id="{{ block.settings.heading | handleize }}">{{ block.settings.heading | escape }}</h2>
+              {%- endif -%}
+              {%- if block.settings.quote != blank -%}<blockquote>{{ block.settings.quote | escape }}</blockquote>{%- endif -%}
+              {%- if block.settings.text != blank -%}<div class="rte">{{ block.settings.text }}</div>{%- endif -%}
+              {%- assign items = block.settings.list | strip | newline_to_br | split: '<br />' -%}
+              {%- if block.settings.list != blank -%}
+                <div class="article-page__panel">
+                  {%- if block.settings.list_label != blank -%}<p class="article-page__panel-label">{{ block.settings.list_label | escape }}</p>{%- endif -%}
+                  <ul class="article-page__checks" role="list">
+                    {%- for item in items -%}
+                      {%- assign item = item | strip -%}
+                      {%- if item != blank -%}
+                        <li><span class="article-page__check" aria-hidden="true">{% render 'icon', icon: 'check' %}</span><span>{{ item | escape }}</span></li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              {%- endif -%}
+              {%- if block.settings.after_text != blank -%}<div class="rte">{{ block.settings.after_text }}</div>{%- endif -%}
+              {%- if block.settings.button_label != blank -%}
+                <p class="article-page__action">
+                  <a href="{{ block.settings.button_link }}" class="button button--outline">{{ block.settings.button_label | escape }}</a>
+                </p>
+              {%- endif -%}
+            </section>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</article>
+
+{% stylesheet %}
+  .article-page .article__header h1 { text-wrap: balance; }
+  .article-page__image { aspect-ratio: 4 / 3; }
+  .article-page__content { color: var(--color-text-secondary); }
+  .article-page__part + .article-page__part { margin-top: var(--article-gap); padding-top: var(--article-gap); border-top: 1px solid var(--color-border); }
+  .article-page__content .article-page__part > h2 { margin-top: 0; }
+  .article-page__part > * + * { margin-top: var(--space-5); }
+  .article-page__part .rte > * + * { margin-top: 1em; }
+  .article-page__panel { padding: var(--space-5); border-radius: var(--radius-panel); background: var(--color-surface-warm); color: var(--color-text); }
+  .article-page__panel-label { margin: 0 0 var(--space-4); font-weight: 500; }
+  .article-page__content .article-page__checks { display: grid; gap: var(--space-3); padding: 0; }
+  .article-page__content .article-page__part > blockquote { margin-block: var(--space-6); }
+  .article-page__content .article-page__checks li + li { margin-top: 0; }
+  .article-page__checks li { display: flex; align-items: flex-start; gap: var(--space-3); line-height: 1.45; }
+  .article-page__check { display: flex; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px; border-radius: var(--radius-pill); background: var(--color-surface-inverse); color: var(--color-text-inverse); }
+  .article-page__check .icon { width: 14px; height: 14px; stroke-width: 2.5; }
+  .article-page__action { margin-bottom: 0; }
+  .article-page__content .article-page__action a { color: var(--color-text); text-decoration: none; }
+  @media (min-width: 768px) {
+    .article-page__image { aspect-ratio: 2 / 1; }
+    .article-page__panel { padding: var(--space-6); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Article page",
+  "tag": "div",
+  "max_blocks": 20,
+  "settings": [
+    { "type": "checkbox", "id": "show_breadcrumbs", "label": "Show breadcrumbs", "default": false },
+    { "type": "text", "id": "badge", "label": "Badge" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "The page's main heading. Leave empty to use the page title." },
+    { "type": "textarea", "id": "intro", "label": "Intro" },
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "checkbox", "id": "show_contents", "label": "Show the \"On this page\" list", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "part",
+      "name": "Part",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "textarea", "id": "quote", "label": "Pull quote", "info": "Large line in the heading font, shown under the heading." },
+        { "type": "richtext", "id": "text", "label": "Text" },
+        { "type": "text", "id": "list_label", "label": "Checklist label", "info": "Bold line at the top of the checklist panel." },
+        { "type": "textarea", "id": "list", "label": "Checklist", "info": "One item per line. Shows in a panel with ticks." },
+        { "type": "richtext", "id": "after_text", "label": "Text after the checklist" },
+        { "type": "text", "id": "button_label", "label": "Button label" },
+        { "type": "url", "id": "button_link", "label": "Button link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Article page", "blocks": [{ "type": "part" }, { "type": "part" }] }]
+}
+{% endschema %}
