@@ -14,7 +14,10 @@
     <div class="featured-product__inner featured-product__inner--{{ section.settings.image_position }}">
       <div class="featured-product__media">
         {%- assign fp_image = section.settings.image | default: product.featured_media.preview_image -%}
-        {%- if fp_image != blank -%}
+        {%- if section.settings.design_image != blank -%}
+          {%- assign fp_alt = section.settings.design_image_alt | default: product.title -%}
+          <img src="{{ section.settings.design_image | asset_url }}" alt="{{ fp_alt | escape }}" width="1600" height="1200" loading="lazy" decoding="async">
+        {%- elsif fp_image != blank -%}
           {%- assign fp_alt = fp_image.alt | default: product.title -%}
           {% render 'image', image: fp_image, alt: fp_alt, sizes: '(min-width: 1024px) 45vw, 100vw', widths: '480, 720, 960, 1280, 1600' %}
         {%- else -%}
@@ -136,6 +139,8 @@
   "settings": [
     { "type": "product", "id": "product", "label": "Product" },
     { "type": "image_picker", "id": "image", "label": "Image", "info": "Falls back to the product's first image." },
+    { "type": "text", "id": "design_image", "label": "Design image file", "info": "Optional. A theme asset, for example sea-moss-capsules-bedside.webp. Wins over the image above; best at 4:3." },
+    { "type": "text", "id": "design_image_alt", "label": "Design image description", "info": "Alt text for the design image. Falls back to the product title." },
     { "type": "select", "id": "image_position", "label": "Image position on desktop", "default": "right", "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }] },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
     { "type": "select", "id": "eyebrow_icon", "label": "Eyebrow icon", "default": "leaf", "options": [{ "value": "none", "label": "None" }, { "value": "leaf", "label": "Leaf" }, { "value": "wave", "label": "Wave" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "drop", "label": "Drop" }, { "value": "jar", "label": "Jar" }] },
