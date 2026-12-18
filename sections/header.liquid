@@ -1,6 +1,15 @@
 {%- liquid
   assign menu = section.settings.menu.links
   assign sentence_case = section.settings.sentence_case
+  # Links listed in "Hide menu links" stay in the Shopify menu but don't show in this theme's dropdowns or drawer
+  assign hidden_nav = section.settings.hidden_nav_links | downcase | newline_to_br | split: '<br />'
+  assign hidden_nav_keys = '|'
+  for title in hidden_nav
+    assign title_key = title | strip
+    if title_key != blank
+      assign hidden_nav_keys = hidden_nav_keys | append: title_key | append: '|'
+    endif
+  endfor
   assign overlap = false
   if section.settings.overlap_home and template.name == 'index'
     assign overlap = true
@@ -90,6 +99,10 @@
                       <ul class="mega__links" role="list">
                         {%- for child in link.links -%}
                           {%- liquid
+                            assign child_key = child.title | downcase | strip | prepend: '|' | append: '|'
+                            if hidden_nav_keys contains child_key
+                              continue
+                            endif
                             assign child_has_pane = false
                             if child.links.size > 0
                               assign child_has_pane = true
@@ -292,6 +305,12 @@
                   {%- else -%}
                   <ul class="menu-drawer__sublist" role="list">
                     {%- for child in link.links -%}
+                      {%- liquid
+                        assign child_key = child.title | downcase | strip | prepend: '|' | append: '|'
+                        if hidden_nav_keys contains child_key
+                          continue
+                        endif
+                      -%}
                       <li>
                         <a href="{{ child.url }}" class="menu-drawer__sublink h4">{{ child.title | escape }}</a>
                         {%- if child.links.size > 0 -%}
@@ -346,6 +365,7 @@
     { "type": "text", "id": "design_logo", "label": "Design logo file", "default": "v7-logo-white.png", "info": "Shows until a logo is picked above. A file name from the theme's assets." },
     { "type": "checkbox", "id": "sentence_case", "label": "Show menu links in sentence case", "default": true, "info": "SHOP shows as Shop." },
     { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "textarea", "id": "hidden_nav_links", "label": "Hide menu links", "info": "One link title a line. These stay in the Shopify menu but don't show in this theme's dropdowns or mobile menu." },
     { "type": "checkbox", "id": "overlap_home", "label": "Float over the first section on the home page", "default": false },
     { "type": "header", "content": "Tabbed dropdown" },
     { "type": "paragraph", "content": "A menu item with Menu tab blocks (Shop) gets the tabbed dropdown. Its goal cards and quiz card are blocks too." },
