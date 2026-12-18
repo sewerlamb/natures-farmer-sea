@@ -256,6 +256,8 @@
       "type": "featured-product",
       "settings": {
         "product": "irish-sea-moss-capsules",
+        "design_image": "sea-moss-capsules-bedside.webp",
+        "design_image_alt": "A bottle of Irish Sea Moss Capsules on a sunlit bedside table, beside a glass of water and two capsules in a dish",
         "image_position": "right",
         "eyebrow": "Supplements",
         "eyebrow_icon": "leaf",
