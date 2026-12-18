@@ -1,0 +1,189 @@
+{%- comment -%}
+  Contact and support, after Highseller's Contact page: contact details on the left, the form in a soft panel on
+  the right. Posts through Shopify's contact form, so enquiries arrive by email as before. Field names match the
+  old hand-built page (contact[order_number], contact[enquiry_type] and so on), so the emails read the same.
+{%- endcomment -%}
+{%- assign form_id = 'ContactSupport-' | append: section.id -%}
+<section class="section contact-support">
+  <div class="page-width contact-support__grid">
+    <div class="contact-support__aside">
+      {%- if section.settings.heading != blank -%}<h2 class="contact-support__heading">{{ section.settings.heading }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<div class="rte text-secondary contact-support__text">{{ section.settings.text }}</div>{%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <dl class="contact-support__details">
+          {%- for block in section.blocks -%}
+            <div class="contact-support__detail" {{ block.shopify_attributes }}>
+              <dt>
+                {%- if block.settings.icon != 'none' -%}<span class="contact-support__detail-icon" aria-hidden="true">{% render 'icon', icon: block.settings.icon %}</span>{%- endif -%}
+                {{ block.settings.label | escape }}
+              </dt>
+              <dd class="rte">{{ block.settings.text }}</dd>
+            </div>
+          {%- endfor -%}
+        </dl>
+      {%- endif -%}
+    </div>
+
+    <div class="contact-support__panel" id="{{ form_id }}-panel">
+      {%- form 'contact', id: form_id, class: 'contact-support__form' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="contact-support__success" role="status" tabindex="-1" autofocus>
+            <span class="contact-support__success-icon" aria-hidden="true">{% render 'icon', icon: 'check' %}</span>
+            <h3>{{ section.settings.success_heading | escape }}</h3>
+            <p class="text-secondary">{{ section.settings.success_text | escape }}</p>
+          </div>
+        {%- else -%}
+          <div class="contact-support__form-intro">
+            {%- if section.settings.form_heading != blank -%}<h3 class="contact-support__form-heading">{{ section.settings.form_heading | escape }}</h3>{%- endif -%}
+            {%- if section.settings.form_text != blank -%}<p class="text-secondary">{{ section.settings.form_text | escape }}</p>{%- endif -%}
+          </div>
+          {%- if form.errors -%}
+            <div class="form-error contact-support__error" role="alert">
+              <p>{{ 'sections.contact.error' | t }}</p>
+              {{ form.errors | default_errors }}
+            </div>
+          {%- endif -%}
+          <div class="contact-support__trap" aria-hidden="true">
+            <label for="{{ form_id }}-website">Leave this field empty</label>
+            <input type="text" id="{{ form_id }}-website" name="contact[website]" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="contact-support__row">
+            <div class="field">
+              <label for="{{ form_id }}-name">Full name <span aria-hidden="true">*</span></label>
+              <input class="field__input" type="text" id="{{ form_id }}-name" name="contact[name]" autocomplete="name" placeholder="Your full name" required value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}">
+            </div>
+            <div class="field">
+              <label for="{{ form_id }}-email">Email address <span aria-hidden="true">*</span></label>
+              <input class="field__input" type="email" id="{{ form_id }}-email" name="contact[email]" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" required value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}">
+            </div>
+          </div>
+          <div class="contact-support__row">
+            <div class="field">
+              <label for="{{ form_id }}-phone">Phone number</label>
+              <input class="field__input" type="tel" id="{{ form_id }}-phone" name="contact[phone]" autocomplete="tel" placeholder="Optional" value="{{ form.phone }}">
+            </div>
+            <div class="field">
+              <label for="{{ form_id }}-order">Order number</label>
+              <input class="field__input" type="text" id="{{ form_id }}-order" name="contact[order_number]" placeholder="For example, #1234">
+            </div>
+          </div>
+          <div class="field">
+            <label for="{{ form_id }}-topic">What can we help with? <span aria-hidden="true">*</span></label>
+            <div class="contact-support__select">
+              <select class="field__input" id="{{ form_id }}-topic" name="contact[enquiry_type]" required>
+                <option value="">Select an enquiry type</option>
+                {%- assign topics = section.settings.topics | strip | newline_to_br | split: '<br />' -%}
+                {%- for topic in topics -%}
+                  {%- assign topic = topic | strip -%}
+                  {%- if topic != blank -%}
+                    {%- assign parts = topic | split: '|' -%}
+                    {%- assign topic_value = parts.first | strip -%}
+                    {%- assign topic_label = parts.last | strip -%}
+                    <option value="{{ topic_value | escape }}">{{ topic_label | escape }}</option>
+                  {%- endif -%}
+                {%- endfor -%}
+              </select>
+              {% render 'icon', icon: 'chevron' %}
+            </div>
+          </div>
+          <div class="field">
+            <label for="{{ form_id }}-message">Your message <span aria-hidden="true">*</span></label>
+            <textarea class="field__input" id="{{ form_id }}-message" name="contact[body]" rows="6" required placeholder="{{ section.settings.message_placeholder | escape }}">{% if form.body %}{{ form.body }}{% endif %}</textarea>
+          </div>
+          <div class="contact-support__submit">
+            <button type="submit" class="button contact-support__button">{{ section.settings.button_label | escape }} {% render 'icon', icon: 'arrow' %}</button>
+            {%- if section.settings.consent != blank -%}<p class="contact-support__consent">{{ section.settings.consent | escape }}</p>{%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .contact-support__grid { display: grid; gap: var(--space-6); }
+  .contact-support__aside { display: grid; gap: var(--space-4); align-content: start; }
+  .contact-support__heading { font-size: 30px; line-height: 1.1; margin: 0; }
+  .contact-support__text { max-width: 440px; }
+  .contact-support__details { display: grid; gap: var(--space-5); margin: var(--space-4) 0 0; }
+  .contact-support__detail { display: grid; gap: 6px; padding-top: var(--space-5); border-top: 1px solid var(--color-border); }
+  .contact-support__detail dt { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: var(--color-text); }
+  .contact-support__detail-icon { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: var(--radius-pill); background: var(--color-surface-warm); }
+  .contact-support__detail-icon .icon { width: 17px; height: 17px; }
+  .contact-support__detail dd { margin: 0; padding-left: 42px; max-width: 440px; font-size: 15px; line-height: 1.55; color: var(--color-text-secondary); }
+  .contact-support__detail dd a { color: var(--color-text); font-weight: 500; }
+
+  .contact-support__panel { padding: var(--space-5); border-radius: var(--radius-card); background: var(--color-surface-warm); scroll-margin-top: calc(var(--header-height) + var(--space-5)); }
+  .contact-support__form-intro { display: grid; gap: var(--space-2); margin-bottom: var(--space-5); }
+  .contact-support__form-heading { margin: 0; font-size: 24px; line-height: 1.2; }
+  .contact-support__form-intro p { margin: 0; font-size: 15px; }
+  .contact-support__row { display: grid; gap: 0 var(--space-4); }
+  .contact-support .field label { font-size: 14px; font-weight: 500; }
+  .contact-support .field label span { color: var(--color-text-secondary); }
+  .contact-support .field__input { min-height: 52px; border-color: var(--color-border); background: var(--color-surface); transition: border-color var(--dur-mid) var(--ease), box-shadow var(--dur-mid) var(--ease); }
+  .contact-support .field__input::placeholder { color: var(--color-text-secondary); opacity: 0.7; }
+  .contact-support .field__input:hover { border-color: var(--color-text-secondary); }
+  .contact-support .field__input:focus-visible { outline: none; border-color: var(--color-text); box-shadow: 0 0 0 3px rgb(0 38 51 / 10%); }
+  .contact-support textarea.field__input { min-height: 160px; resize: vertical; line-height: 1.5; }
+  .contact-support__select { position: relative; }
+  .contact-support__select select { appearance: none; padding-right: 44px; cursor: pointer; }
+  .contact-support__select .icon { position: absolute; right: 16px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); pointer-events: none; }
+  .contact-support__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .contact-support__submit { display: grid; gap: var(--space-3); margin-top: var(--space-2); }
+  .contact-support__button { width: 100%; min-height: 52px; font-size: 15px; }
+  .contact-support__button .icon { width: 18px; height: 18px; transition: transform var(--dur-mid) var(--ease); }
+  .contact-support__button:hover .icon { transform: translateX(4px); }
+  .contact-support__consent { margin: 0; font-size: 13px; line-height: 1.45; color: var(--color-text-secondary); text-align: center; }
+  .contact-support__error { margin-bottom: var(--space-4); }
+  .contact-support__success { display: grid; justify-items: center; gap: var(--space-3); padding: var(--space-7) var(--space-4); text-align: center; outline: none; }
+  .contact-support__success h3 { margin: 0; font-size: 26px; }
+  .contact-support__success p { margin: 0; max-width: 360px; }
+  .contact-support__success-icon { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: var(--radius-pill); background: var(--color-surface-inverse); color: var(--color-text-inverse); }
+  .contact-support__success-icon .icon { width: 26px; height: 26px; stroke-width: 2; }
+  @media (min-width: 768px) {
+    .contact-support__row { grid-template-columns: 1fr 1fr; }
+    .contact-support__panel { padding: var(--space-6); }
+    .contact-support__submit { grid-template-columns: auto 1fr; align-items: center; gap: var(--space-5); }
+    .contact-support__button { width: auto; padding-inline: 32px; }
+    .contact-support__consent { text-align: left; }
+  }
+  @media (min-width: 1024px) {
+    .contact-support__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; }
+    .contact-support__aside { position: sticky; top: calc(var(--header-height) + var(--space-5)); align-self: start; }
+    .contact-support__heading { font-size: 40px; }
+    .contact-support__panel { padding: var(--space-7) var(--space-7) var(--space-6); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Contact and support",
+  "tag": "div",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Contact details" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "header", "content": "Form" },
+    { "type": "text", "id": "form_heading", "label": "Form heading", "default": "Send us a message" },
+    { "type": "textarea", "id": "form_text", "label": "Form intro" },
+    { "type": "textarea", "id": "topics", "label": "Enquiry types", "info": "One per line. To store a shorter value than the label, write Value | Label.", "default": "General enquiry" },
+    { "type": "textarea", "id": "message_placeholder", "label": "Message hint" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Send Message" },
+    { "type": "textarea", "id": "consent", "label": "Note under the button" },
+    { "type": "text", "id": "success_heading", "label": "Heading after sending", "default": "Thank you, your enquiry has been sent" },
+    { "type": "textarea", "id": "success_text", "label": "Text after sending", "default": "Our team has received your message and will get back to you as soon as possible." }
+  ],
+  "blocks": [
+    {
+      "type": "detail",
+      "name": "Contact detail",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "mail", "label": "Mail" }, { "value": "clock", "label": "Clock" }, { "value": "info", "label": "Info" }, { "value": "pin", "label": "Pin" }, { "value": "return", "label": "Return" }, { "value": "truck", "label": "Truck" }, { "value": "heart", "label": "Heart" }, { "value": "verified", "label": "Verified" }, { "value": "jar", "label": "Jar" }, { "value": "link", "label": "Link" }, { "value": "focus", "label": "Focus" }] },
+        { "type": "text", "id": "label", "label": "Label", "default": "Email us" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>info@naturesfarmersea.com</p>" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Contact and support", "blocks": [{ "type": "detail" }] }]
+}
+{% endschema %}

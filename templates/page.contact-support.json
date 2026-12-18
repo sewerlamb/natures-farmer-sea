@@ -1,0 +1,165 @@
+{
+  "sections": {
+    "banner": {
+      "type": "hero",
+      "blocks": {
+        "slide": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Banner_-_We_are_Back_-_no_text.webp",
+            "image_mobile": "shopify://shop_images/Banner_-_We_are_Back_Mobile_-_no_text_cropped.webp",
+            "text_colour": "light",
+            "badge": "We’re here to help",
+            "heading": "Contact Our Team",
+            "text": "Have a question about an order, one of our sea moss blends or the recent change of ownership? Send us a message and our team will get back to you.",
+            "button_label": "",
+            "show_stars": false,
+            "proof": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide"
+      ],
+      "settings": {
+        "layout": "full",
+        "height": "fit",
+        "main_heading": true
+      }
+    },
+    "contact": {
+      "type": "contact-support",
+      "blocks": {
+        "email": {
+          "type": "detail",
+          "settings": {
+            "icon": "mail",
+            "label": "Email us",
+            "text": "<p>You can also contact our team directly by email.</p><p><a href=\"mailto:info@naturesfarmersea.com\">info@naturesfarmersea.com</a></p>"
+          }
+        },
+        "response": {
+          "type": "detail",
+          "settings": {
+            "icon": "clock",
+            "label": "Response times",
+            "text": "<p>We aim to respond to customer enquiries within two business days.</p><p>Response times may be slightly longer during weekends, public holidays and periods of high demand.</p>"
+          }
+        },
+        "previous": {
+          "type": "detail",
+          "settings": {
+            "icon": "return",
+            "label": "Previous orders",
+            "text": "<p>Contacting us about an order placed before the change of ownership? Please include your full name, email address and previous order number.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "email",
+        "response",
+        "previous"
+      ],
+      "settings": {
+        "heading": "Contact details",
+        "text": "",
+        "form_heading": "Send us a message",
+        "form_text": "Complete the form with as much information as possible. This helps us find your details and respond more quickly.",
+        "topics": "New order\nExisting order\nPrevious company order | Order placed before the change of ownership\nProduct question\nSubscription question\nWholesale enquiry\nGeneral enquiry",
+        "message_placeholder": "Please tell us how we can help. For order enquiries, include the email address used for the order and any relevant order details.",
+        "button_label": "Send Message",
+        "consent": "By submitting this form, you agree that we may use the information provided to respond to your enquiry.",
+        "success_heading": "Thank you — your enquiry has been sent",
+        "success_text": "Our team has received your message and will get back to you as soon as possible."
+      }
+    },
+    "quick_answers": {
+      "type": "multicolumn",
+      "blocks": {
+        "fresh_start": {
+          "type": "column",
+          "settings": {
+            "icon": "wave",
+            "title": "Our fresh start",
+            "text": "<p>Learn what happened, what has changed and what customers can expect from the new Nature’s Farmer Sea team.</p>",
+            "link_label": "Read our update",
+            "link": "/pages/a-fresh-start-for-nature-s-farmer-sea"
+          }
+        },
+        "delivery": {
+          "type": "column",
+          "settings": {
+            "icon": "truck",
+            "title": "Delivery information",
+            "text": "<p>Find information about processing times, shipping and receiving your order.</p>",
+            "link_label": "View delivery information",
+            "link": "/policies/shipping-policy"
+          }
+        },
+        "privacy": {
+          "type": "column",
+          "settings": {
+            "icon": "shield",
+            "title": "Privacy and customer data",
+            "text": "<p>Read about how we collect, store and use customer information.</p>",
+            "link_label": "Read our privacy policy",
+            "link": "/policies/privacy-policy"
+          }
+        }
+      },
+      "block_order": [
+        "fresh_start",
+        "delivery",
+        "privacy"
+      ],
+      "settings": {
+        "heading": "Looking for a quick answer?",
+        "text": "These pages may contain the information you need without having to wait for a response.",
+        "style": "cards",
+        "image_style": "icon",
+        "swipe_on_mobile": false,
+        "scheme": "sand"
+      }
+    },
+    "closing": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Back to what we love"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Our shelves are stocked, our team is ready, and our range of sea moss blends is available to order.</p>"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "label": "Explore Our Products",
+            "link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text",
+        "button"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/No-Claims-Web-Image02.webp",
+        "image_position": "right",
+        "scheme": "deep"
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "contact",
+    "quick_answers",
+    "closing"
+  ]
+}
