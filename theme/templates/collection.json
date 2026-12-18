@@ -87,9 +87,67 @@
             "line": "Sea moss skin care",
             "benefit_1": "sparkle: The newest addition to the Ocean range"
           }
+        },
+        "all_ocean_smooth": {
+          "type": "coming_soon",
+          "settings": {
+            "collection": "all",
+            "name": "Ocean Smooth",
+            "design_image": "skin-ocean-smooth-exfoliating-pads.webp",
+            "line": "Sea moss skin care",
+            "benefit_1": "sparkle: The newest addition to the Ocean range"
+          }
+        },
+        "all_ocean_dew": {
+          "type": "coming_soon",
+          "settings": {
+            "collection": "all",
+            "name": "Ocean Dew",
+            "design_image": "skin-ocean-dew-eye-cream.webp",
+            "line": "Sea moss skin care",
+            "benefit_1": "sparkle: The newest addition to the Ocean range"
+          }
+        },
+        "all_shampoo": {
+          "type": "coming_soon",
+          "settings": {
+            "collection": "all",
+            "name": "Sea Moss Fusion Shampoo",
+            "design_image": "hair-sea-moss-fusion-shampoo.webp",
+            "line": "Sea moss hair care",
+            "benefit_1": "sparkle: Gentle, non-stripping cleanse"
+          }
+        },
+        "all_conditioner": {
+          "type": "coming_soon",
+          "settings": {
+            "collection": "all",
+            "name": "Sea Moss Fusion Conditioner",
+            "design_image": "hair-sea-moss-fusion-conditioner.webp",
+            "line": "Sea moss hair care",
+            "benefit_1": "sparkle: Softness without the weight"
+          }
+        },
+        "all_hair_mask": {
+          "type": "coming_soon",
+          "settings": {
+            "collection": "all",
+            "name": "Ocean Silk",
+            "line": "Sea Moss Hair Gel Mask",
+            "benefit_1": "sparkle: A weekly drink for thirsty hair"
+          }
+        },
+        "all_sea_spray": {
+          "type": "coming_soon",
+          "settings": {
+            "collection": "all",
+            "name": "Sea Spray",
+            "line": "Sea moss hair care",
+            "benefit_1": "sparkle: Beach hair, without the beach"
+          }
         }
       },
-      "block_order": ["skincare", "ocean_smooth", "ocean_dew"],
+      "block_order": ["skincare", "ocean_smooth", "ocean_dew", "all_ocean_smooth", "all_ocean_dew", "all_shampoo", "all_conditioner", "all_hair_mask", "all_sea_spray"],
       "settings": {
         "products_per_page": 24,
         "columns_desktop": "4",
