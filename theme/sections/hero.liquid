@@ -32,7 +32,22 @@
 <section class="hero hero--{{ section.settings.layout }} hero--height-{{ section.settings.height | default: 'screen' }}" style="--hero-ratio: {{ hero_ratio }};" aria-label="{{ section.settings.label | escape }}">
   <div class="hero__rail{% if section.blocks.size > 1 %} hero__rail--multi{% endif %}">
     {%- for block in section.blocks -%}
-      <div class="hero__slide hero__slide--{{ block.settings.text_colour }}{% if block.settings.text_colour == 'light' %} scheme-deep{% endif %}" {{ block.shopify_attributes }}>
+      {%- liquid
+        # Phones can show their own photo. Its proportions set the photo's height under the words.
+        assign mobile_ratio = blank
+        if block.settings.image != blank
+          if block.settings.image_mobile != blank
+            assign mobile_ratio = block.settings.image_mobile.aspect_ratio
+          endif
+        elsif block.settings.design_image != blank and block.settings.design_image_mobile != blank
+          assign mobile_ratio = 1
+          if block.settings.design_image_mobile_size contains 'x'
+            assign mobile_parts = block.settings.design_image_mobile_size | split: 'x'
+            assign mobile_ratio = mobile_parts[0] | times: 1.0 | divided_by: mobile_parts[1]
+          endif
+        endif
+      -%}
+      <div class="hero__slide hero__slide--{{ block.settings.text_colour }}{% if block.settings.text_colour == 'light' %} scheme-deep{% endif %}{% if mobile_ratio != blank %} hero__slide--mobile-image{% endif %}"{% if mobile_ratio != blank %} style="--hero-mobile-ratio: {{ mobile_ratio }};"{% endif %} {{ block.shopify_attributes }}>
         {%- if block.settings.image != blank -%}
           <picture class="hero__media">
             {%- if block.settings.image_mobile != blank -%}
@@ -54,9 +69,21 @@
               assign design_h = size_parts[1] | strip
             endif
           -%}
-          <div class="hero__media">
+          <picture class="hero__media">
+            {%- if block.settings.design_image_mobile != blank -%}
+              {%- liquid
+                assign mobile_w = 1200
+                assign mobile_h = 1200
+                if block.settings.design_image_mobile_size contains 'x'
+                  assign mobile_parts = block.settings.design_image_mobile_size | split: 'x'
+                  assign mobile_w = mobile_parts[0] | strip
+                  assign mobile_h = mobile_parts[1] | strip
+                endif
+              -%}
+              <source media="(max-width: 767px)" srcset="{{ block.settings.design_image_mobile | asset_url }}" width="{{ mobile_w }}" height="{{ mobile_h }}">
+            {%- endif -%}
             <img src="{{ block.settings.design_image | asset_url }}" alt="{{ block.settings.design_image_alt | escape }}" width="{{ design_w }}" height="{{ design_h }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
-          </div>
+          </picture>
         {%- else -%}
           <div class="hero__media">{{ 'hero-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
         {%- endif -%}
@@ -161,6 +188,12 @@
     .hero--height-fit .hero__slide--dark .hero__media { order: 1; position: relative; inset: auto; top: auto; width: 100%; height: auto; aspect-ratio: 2 / 1; -webkit-mask-image: none; mask-image: none; }
     .hero--height-fit .hero__slide--dark .hero__media img { object-position: 100% 50%; }
   }
+  /* Phones with their own photo: it shows whole, at its own proportions, instead of the crop. */
+  @media (max-width: 767px) {
+    .hero__slide--mobile-image .hero__media img { object-position: 50% 50%; }
+    .hero--height-fit .hero__slide--dark.hero__slide--mobile-image .hero__media { aspect-ratio: var(--hero-mobile-ratio); }
+    .hero--height-fit .hero__slide--dark.hero__slide--mobile-image .hero__media img { object-position: 50% 50%; }
+  }
   /* Fit the photo, desktop: every slide takes the first slide's proportions, so the photo shows whole. If the
      words need more room than that, the slide grows and the photo crops a little top and bottom. */
   @media (min-width: 1024px) {
@@ -187,7 +220,7 @@
     { "type": "color", "id": "star_colour", "label": "Star colour", "info": "Leave empty for the text colour (Deep Sea)." },
     { "type": "text", "id": "label", "label": "Accessible name", "default": "Welcome" },
     { "type": "select", "id": "layout", "label": "Width", "default": "full", "options": [{ "value": "full", "label": "Full width" }, { "value": "inset", "label": "Inset card" }] },
-    { "type": "select", "id": "height", "label": "Height", "default": "screen", "options": [{ "value": "screen", "label": "Tall, photo cropped to fill" }, { "value": "fit", "label": "Fit the photo" }], "info": "Fit the photo uses the first slide's proportions on desktop. Phones show the words first, then a crop from the right of the photo." },
+    { "type": "select", "id": "height", "label": "Height", "default": "screen", "options": [{ "value": "screen", "label": "Tall, photo cropped to fill" }, { "value": "fit", "label": "Fit the photo" }], "info": "Fit the photo uses the first slide's proportions on desktop. Phones show the words first, then the slide's phone image whole, or a crop from the right of the photo when it has none." },
     { "type": "checkbox", "id": "main_heading", "label": "The first heading is the page's main heading", "default": false, "info": "Turn on when this is the top of the page and nothing else carries the page title." }
   ],
   "blocks": [
@@ -200,6 +233,8 @@
         { "type": "text", "id": "design_image", "label": "Design image file", "info": "Shows until an image is picked above. A file name from the theme's assets." },
         { "type": "text", "id": "design_image_alt", "label": "Design image description" },
         { "type": "text", "id": "design_image_size", "label": "Design image size", "info": "Width x height in pixels, for example 2172x724." },
+        { "type": "text", "id": "design_image_mobile", "label": "Design image file for phones", "info": "Optional. A theme asset shown on phones in place of the design image, whole and at its own proportions, for example a square crop." },
+        { "type": "text", "id": "design_image_mobile_size", "label": "Phone design image size", "info": "Width x height in pixels, for example 1200x1200." },
         { "type": "select", "id": "text_colour", "label": "Text colour", "default": "dark", "options": [{ "value": "dark", "label": "Deep Sea text on a light image" }, { "value": "light", "label": "White text on a dark image" }] },
         { "type": "text", "id": "badge", "label": "Badge" },
         { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Use italics for one or two words.", "default": "Daily gels, skincare and supplements, all made with sea moss." },
