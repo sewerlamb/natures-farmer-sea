@@ -540,56 +540,63 @@
           "type": "question",
           "settings": {
             "question": "What is sea moss?",
-            "answer": "<p>Sea moss is a type of red seaweed. Ours is ocean-harvested in St Lucia, washed and sun-dried, then blended with alkaline filtered water to make a smooth gel.</p>"
+            "answer": "<p>Sea moss is a red seaweed people have eaten for centuries, from Ireland to the Caribbean. It naturally contains fibre and minerals, including iodine.</p><p>Our gels use sea moss grown in the ocean off St Lucia, washed, sun-dried and blended fresh on the Gold Coast. Our capsules use Irish sea moss from the North Atlantic, and our skincare uses sea moss extract to hydrate your skin.</p>"
           }
         },
         "q2": {
           "type": "question",
           "settings": {
             "question": "Does it taste like the sea?",
-            "answer": "<p>All of our gels have zero ocean flavour. From citrus to a unique floral blend, there are subtle hints of the all-natural botanicals within our gels. We can't wait to hear how you enjoy your chosen flavour!</p>"
+            "answer": "<p>No. Our gels use a sea moss with no ocean taste, flavoured with real fruit and botanicals: fresh lime in The OG, lemon sherbet in Blue Tongue Wizard, ginger and turmeric in Ginger Ninja. The texture is like a soft, smooth jelly.</p><p>If you'd rather taste nothing at all, our capsules go down with a glass of water.</p>"
           }
         },
         "q3": {
           "type": "question",
           "settings": {
-            "question": "How do I have it?",
-            "answer": "<p>We recommend 2 tablespoons per day for best results. You can have your Sea Moss gel straight off the spoon, mix it in smoothies, dips, salads, ice blocks! Anything; get creative and tag us on social media @naturesfarmersea! We will reshare your stories! 🙌🏼</p>"
+            "question": "Which product should I start with?",
+            "answer": "<p>Most people start with a gel. <a href=\"/products/sea-moss-gel-the-og-nz\" title=\"The OG Sea Moss Gel\">The OG</a> is our original, with a light lime taste, and it's the easiest way in. If you have something in mind, shop by goal: gut health, skin health, more energy or daily wellness.</p><p>Capsules suit you if you travel a lot or don't want any taste. For your face, the <a href=\"/products/skin-care-bundle\" title=\"Skincare bundle\">skincare bundle</a> gives you all four products for $140, saving $28.</p>"
           }
         },
         "q4": {
           "type": "question",
           "settings": {
-            "question": "How long does a jar last?",
-            "answer": "<p>Our Sea Moss Gels have a <strong>4-week best-before date</strong> from the date they are manufactured and shipped.  All Gels are made fresh to order daily in our Queensland factory. </p><p>Here’s how long each size typically lasts with a daily serving of 2 tablespoons:</p><ul><li>375ml: 1 week</li><li>500ml: 2 weeks</li><li>1L: 4 weeks </li></ul><p><strong>Storage tips:</strong></p><ul><li>Keep refrigerated at all times</li><li>Take from your gels daily </li><li>Use a clean, dry spoon to prevent contamination, do not double dip.</li><li>Freeze gel in ice cube trays before the best-before date (do not freeze in the jar) to extend the shelf life by 2-3 months</li></ul>"
+            "question": "How do I have it?",
+            "answer": "<p>Have two tablespoons of gel a day, straight off the spoon or stirred into a smoothie, yoghurt, oats or a glass of water. Morning is easiest to remember. For capsules, follow the directions on the bottle.</p><p>Missed a day? Just pick it up again tomorrow.</p>"
           }
         },
         "q5": {
           "type": "question",
           "settings": {
-            "question": "How do I store it?",
-            "answer": "<p>Yes, our Sea Moss Gels should be <strong>refrigerated as soon as they arrive</strong>.</p><p>They’re <strong>shelf-stable during transit</strong>, so they stay safe and fresh while being delivered to you. Once received, just pop them in the fridge to maintain their freshness.</p><p>If you ever have questions about storage or delivery, our team is here to help - just reach out to <a href=\"mailto:info@naturesfarmersea.com\" title=\"info@naturesfarmersea.com\">info@naturesfarmersea.com</a>..</p>"
+            "question": "When will I notice a difference?",
+            "answer": "<p>Give it a fair go. Sea moss is a food, not a quick fix, so have a daily serve for four weeks before you judge it. Our skincare is quicker: you'll feel the hydration as soon as it's on.</p><p>Beauty Biome alone has more than 430 reviews, averaging 4.9 stars.</p>"
           }
         },
         "q6": {
           "type": "question",
           "settings": {
-            "question": "When will it ship, and what does it cost?",
-            "answer": "<p>Our Sea Moss Gels are made fresh to order and shipped Monday-Friday, which means your order could be with our kitchen team and in production within minutes! You will receive shipping confirmation via email along with your tracking details once it is on its way. Orders placed from Friday morning won't be shipped until the following Monday.</p><p>[Shipping cost]</p>"
+            "question": "How do I store it, and how long does it keep?",
+            "answer": "<p>Our gels are made fresh with no preservatives, so they're best within 4 weeks of being made. They're fine out of the fridge on the way to you. Put them in the fridge when they arrive and always use a clean, dry spoon. The 1 L size arrives as two 500 mL jars, so one stays sealed while you finish the first.</p><p>Won't finish a jar in time? Freeze portions in an ice cube tray, not the glass jar, for up to 3 months. Or subscribe so a fresh jar arrives when you need it, with 10% off, rising to 20% from your sixth order.</p>"
           }
         },
         "q7": {
           "type": "question",
           "settings": {
-            "question": "Can I have it while pregnant or breastfeeding?",
-            "answer": "<p>Most of our Sea Moss blends are suitable during pregnancy and breastfeeding, with two exceptions: <strong>Purple Butterfly</strong> and<strong> Glow State</strong>. Purple Butterfly contains butterfly pea flowers, and Glow State contains herbs that are not recommended during pregnancy.</p><p>Sea Moss itself is naturally rich in essential nutrients that can support both mum and baby during this important time.</p><p>As always, we recommend consulting your healthcare professional before use, especially if you have any existing health conditions, a known iodine sensitivity, or are taking medication, including thyroid supplements.</p>"
+            "question": "When will it arrive, and what does shipping cost?",
+            "answer": "<p>Gels are made to order and sent out Monday to Friday. Most orders arrive in 1 to 3 business days, a little longer for remote areas. You'll get tracking by email once your order is on its way.</p><p>Shipping is worked out at checkout based on your order and where you live. Gels ship within Australia only; capsules can go overseas.</p>"
           }
         },
         "q8": {
           "type": "question",
           "settings": {
-            "question": "Does it contain any allergens?",
-            "answer": "<p>[Answer]</p>"
+            "question": "Can I have it while pregnant or breastfeeding?",
+            "answer": "<p>Check with your doctor or midwife first. Sea moss naturally contains iodine, and the right amount changes during pregnancy.</p><p>Beauty Biome, Glow State and Purple Butterfly aren't suitable while pregnant or breastfeeding, and Hydrate &amp; Glow isn't suitable during pregnancy. The OG is a good swap. Please also check with your doctor first if you have a thyroid condition or take any medication.</p>"
+          }
+        },
+        "q9": {
+          "type": "question",
+          "settings": {
+            "question": "Is it vegan and gluten-free? Any allergens?",
+            "answer": "<p>Our gels are plant-based, with no dairy or preservatives. Green Warrior contains wheatgrass and barley grass, so it may not suit you if you avoid gluten. Our sea moss grows in the ocean alongside shellfish. It's thoroughly cleaned, but we can't rule out traces.</p><p>In our skincare, Ocean Embrace contains sweet almond oil, Ocean Fresh contains oat and avocado oil, and Ocean Glow contains hydrolysed collagen. Full ingredients are on every product page.</p>"
           }
         }
       },
@@ -601,7 +608,8 @@
         "q5",
         "q6",
         "q7",
-        "q8"
+        "q8",
+        "q9"
       ],
       "settings": {
         "heading": "New to sea moss? <em>Fair enough.</em>",
