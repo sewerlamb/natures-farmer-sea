@@ -1,6 +1,6 @@
 {%- comment -%}
   One product with a buy button, on any page. A full-width band of colour laid out like Highseller's image with text:
-  a small eyebrow, the heading with its italic phrase on a second line, a short text and a ticked list, beside a 4:3 photo.
+  a small eyebrow, the heading with its italic phrase on a second line, a short text and a ticked list, beside a photo that fills its half of the band on desktop (a 4:3 card on mobile).
   Compact: a button with the name and price next to it. Full: the complete product form with options and quantity.
 {%- endcomment -%}
 {%- liquid
@@ -108,8 +108,17 @@
   .featured-product__buy-title { max-width: none; font-family: var(--font-body); font-size: inherit; font-weight: 500; line-height: inherit; letter-spacing: 0; }
   .featured-product__buy-title a { text-underline-offset: 4px; }
   .featured-product__buy .price { display: inline-flex; }
+  /* Desktop: the band splits 50/50. The photo fills its half edge to edge and top to bottom,
+     while the words keep to the page width's edge on their side. A column's padding % is half the band,
+     so 100% - page-width / 2 lands the words on the same line as the rest of the page. */
   @media (min-width: 1024px) {
-    .featured-product__inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); }
+    .featured-product { padding-block: 0; }
+    .featured-product > .page-width { max-width: none; padding-inline: 0; }
+    .featured-product__inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+    .featured-product__media { aspect-ratio: auto; min-height: 560px; border-radius: 0; }
+    .featured-product__info { padding-block: var(--section-space); }
+    .featured-product__inner--right .featured-product__info { padding-inline: max(var(--margin), calc(100% - var(--page-width) / 2)) var(--space-8); }
+    .featured-product__inner--left .featured-product__info { padding-inline: var(--space-8) max(var(--margin), calc(100% - var(--page-width) / 2)); }
     .featured-product__inner--right .featured-product__media { order: 2; }
     .featured-product__info .featured-product__ticks { margin-top: var(--space-6); }
     .featured-product__buy { margin-top: var(--space-5); }
