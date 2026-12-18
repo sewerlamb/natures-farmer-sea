@@ -1,0 +1,118 @@
+{
+  "sections": {
+    "article": {
+      "type": "article-page",
+      "blocks": {
+        "what_happened": {
+          "type": "part",
+          "settings": {
+            "heading": "What happened",
+            "text": "<p>Over recent months, Nature’s Farmer Sea has been through a significant transition.</p><p>The former company entered liquidation, and the Nature’s Farmer Sea business and assets were subsequently purchased by a new ownership team.</p><p>During this process, there was a period of approximately two months when the website, customer service channels and social media accounts were unavailable to us. Although customers had previously been advised that operations would pause for maintenance, we understand that the extended silence caused uncertainty and frustration.</p><p>We are sincerely sorry that customers were left without clear answers.</p>"
+          }
+        },
+        "today": {
+          "type": "part",
+          "settings": {
+            "heading": "Where things stand today",
+            "text": "<p>Nature’s Farmer Sea is now operating under new ownership.</p><p>Our website is back online, our team is available, and we are accepting and fulfilling new orders again.</p><p>We currently have many of the most popular product lines available, including a selection of your favourite sea moss blends.</p><p>This is a fresh chapter for the brand, supported by a new team and a renewed commitment to clear communication, dependable service and high-quality products.</p>",
+            "button_label": "Shop Our Products",
+            "button_link": "shopify://collections/all"
+          }
+        },
+        "subscriptions": {
+          "type": "part",
+          "settings": {
+            "heading": "Existing subscriptions",
+            "text": "<p>All subscriptions created before the change of ownership were cancelled.</p><p>We are actively working on being able to reactivate these subscriptions and will communicate to our customers prior to subscriptions going live again.</p>",
+            "button_label": "View Available Products",
+            "button_link": "shopify://collections/all"
+          }
+        },
+        "customer_info": {
+          "type": "part",
+          "settings": {
+            "heading": "Customer information",
+            "text": "<p>As part of the liquidation and sale process, the liquidator contacted customers regarding the proposed transfer of relevant customer information to the new company.</p><p>Customers were given an opportunity to opt out of that transfer.</p><p>Any customer information received by the new company will be handled in accordance with our privacy policy and applicable data-protection requirements.</p>",
+            "button_label": "Read Our Privacy Policy",
+            "button_link": "/policies/privacy-policy"
+          }
+        },
+        "previous_orders": {
+          "type": "part",
+          "settings": {
+            "heading": "Previous orders and enquiries",
+            "text": "<p>The new ownership team may not have access to every message, order record or conversation that took place before the acquisition.</p><p>Customers with an unresolved matter from the previous company are welcome to contact us. We will review the information available and explain what assistance we are able to provide.</p>",
+            "list_label": "Please include:",
+            "list": "Your full name\nThe email address used for your order\nYour previous order number, where available\nA brief description of the issue",
+            "button_label": "Contact Our Team",
+            "button_link": "/pages/contact"
+          }
+        },
+        "commitment": {
+          "type": "part",
+          "settings": {
+            "heading": "Our commitment to you",
+            "quote": "We know that trust is earned through actions, not announcements.",
+            "list_label": "From this point forward, our priorities are simple:",
+            "list": "Clear and timely communication\nReliable order fulfilment\nResponsive customer support\nTransparency when circumstances change\nProducts we are proud to offer",
+            "after_text": "<p>Thank you for your patience and for giving Nature’s Farmer Sea the opportunity to begin again.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "what_happened",
+        "today",
+        "subscriptions",
+        "customer_info",
+        "previous_orders",
+        "commitment"
+      ],
+      "settings": {
+        "show_breadcrumbs": false,
+        "badge": "A message from our team",
+        "heading": "A Fresh Start for Nature’s Farmer Sea",
+        "intro": "What happened, what has changed, and what comes next for Nature’s Farmer Sea.",
+        "image": "shopify://shop_images/Rebrand-Web-Banner_70321ce3-e0c0-40e7-bb16-7203f7c213df.webp",
+        "show_contents": true
+      }
+    },
+    "back_to_it": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Back to what we love"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Our shelves are stocked, our team is ready, and your favourite sea moss blends are available once again.</p>"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "label": "Explore Products",
+            "link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text",
+        "button"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Rebrand-Web-Banner_copy_5.webp",
+        "image_position": "left",
+        "scheme": "deep"
+      }
+    }
+  },
+  "order": [
+    "article",
+    "back_to_it"
+  ]
+}
