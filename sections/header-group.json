@@ -50,13 +50,6 @@
         "account": {
           "type": "drawer_account"
         },
-        "promo": {
-          "type": "drawer_image",
-          "settings": {
-            "image": "shopify://shop_images/Mini_Taster_Pack.png",
-            "link": "shopify://products/mini-taster-pack"
-          }
-        },
         "social": {
           "type": "drawer_social"
         },
@@ -143,7 +136,6 @@
         "goal_daily",
         "shop_help",
         "account",
-        "promo",
         "social"
       ],
       "settings": {
