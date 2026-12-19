@@ -21,6 +21,7 @@
   assign wide_design_alt = nil
   assign wide_shade = true
   assign wide_text = 'white'
+  assign wide_focus = 78
   if collection.handle == 'all'
     assign hero_title = 'sections.collection.all_title' | t
     assign wide_image = section.settings.all_image
@@ -36,6 +37,7 @@
         assign wide_design_alt = block.settings.design_alt
         assign wide_shade = block.settings.shade
         assign wide_text = block.settings.text_color
+        assign wide_focus = block.settings.mobile_focus
         break
       endif
     endfor
@@ -74,7 +76,7 @@
   {%- if section.settings.show_hero -%}
   <div class="collection-hero collection-hero--{{ section.settings.height }}{% if has_photo %} collection-hero--image scheme-deep{% if show_range_photo %} collection-hero--range{% unless wide_shade %} collection-hero--clear{% endunless %}{% if wide_text == 'navy' %} collection-hero--navy-text{% endif %}{% endif %}{% else %} scheme-sand{% endif %}">
     {%- if show_range_photo -%}
-      <div class="collection-hero__media">
+      <div class="collection-hero__media" style="--wide-focus: {{ wide_focus }}%;">
         {%- if wide_image != blank -%}
           {% render 'image', image: wide_image, sizes: '(min-width: 768px) 100vw, 200vw', priority: true, widths: '828, 1200, 1600, 2000, 2400' %}
         {%- else -%}
@@ -164,7 +166,7 @@
   @media (max-width: 767px) {
     /* On phones the products fill the frame, so the photo sits on top and fades into Deep Sea, with the words below it. */
     .collection-hero--range { min-height: 360px; }
-    .collection-hero--range .collection-hero__media img { height: 260px; object-position: 78% 50%; }
+    .collection-hero--range .collection-hero__media img { height: 260px; object-position: var(--wide-focus, 78%) 50%; }
     .collection-hero--range .collection-hero__media::after { height: 261px; background: linear-gradient(to top, rgb(0 38 51), rgb(0 38 51 / 0%) 32%); }
     /* No fade: the photo ends on a clean edge, a little higher, so the breadcrumb has room under it. */
     .collection-hero--clear .collection-hero__media img { height: 244px; }
@@ -238,7 +240,8 @@
         { "type": "text", "id": "design_photo", "label": "Design photo file", "info": "Shows until a photo is picked above. A file name from the theme's assets." },
         { "type": "text", "id": "design_alt", "label": "Design photo description" },
         { "type": "checkbox", "id": "shade", "label": "Shade the photo", "default": false, "info": "Darkens the left side behind the title on desktop, and fades the bottom of the photo on phones." },
-        { "type": "select", "id": "text_color", "label": "Text colour on desktop", "default": "white", "options": [{ "value": "white", "label": "White" }, { "value": "navy", "label": "Navy" }], "info": "Navy suits pale photos. Phones always use white, on the navy panel under the photo." }
+        { "type": "select", "id": "text_color", "label": "Text colour on desktop", "default": "white", "options": [{ "value": "white", "label": "White" }, { "value": "navy", "label": "Navy" }], "info": "Navy suits pale photos. Phones always use white, on the navy panel under the photo." },
+        { "type": "range", "id": "mobile_focus", "label": "Phone crop position", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 78, "info": "0% keeps the left of the photo, 100% the right." }
       ]
     }
   ]
