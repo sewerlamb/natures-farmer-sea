@@ -26,9 +26,39 @@
             "design_photo": "sea-moss-capsules-banner-porch.webp",
             "design_alt": "Someone sitting on porch steps, holding a bottle of Irish Sea Moss Capsules and two capsules in their palm"
           }
+        },
+        "goal_gut": {
+          "type": "wide_photo",
+          "settings": {
+            "collection": "gut-health",
+            "design_photo": "gut-health-banner-studio.webp",
+            "design_alt": "A jar of The OG sea moss gel beside a glass of water with a spoonful of gel stirred in",
+            "text_color": "navy",
+            "mobile_focus": 100
+          }
+        },
+        "goal_skin": {
+          "type": "wide_photo",
+          "settings": {
+            "collection": "skin-health",
+            "design_photo": "skin-health-banner-studio.webp",
+            "design_alt": "A bottle of Ocean Glow facial serum with its dropper resting beside it",
+            "text_color": "navy",
+            "mobile_focus": 100
+          }
+        },
+        "goal_daily": {
+          "type": "wide_photo",
+          "settings": {
+            "collection": "daily-wellness",
+            "design_photo": "daily-wellness-banner-studio.webp",
+            "design_alt": "A jar of Green Warrior sea moss gel beside raw sea moss and half a lemon",
+            "text_color": "navy",
+            "mobile_focus": 100
+          }
         }
       },
-      "block_order": ["skincare", "hydrate_glow", "capsules"],
+      "block_order": ["skincare", "hydrate_glow", "capsules", "goal_gut", "goal_skin", "goal_daily"],
       "settings": {
         "show_image": true,
         "all_design_photo": "shop-all-shelf-hand.webp",
