@@ -14,7 +14,7 @@
         "hydrate_glow": {
           "type": "wide_photo",
           "settings": {
-            "collection": "hydration",
+            "collection": "hydrate-and-glow",
             "design_photo": "hydrate-glow-banner-towel.webp",
             "design_alt": "A tub of Hydrate & Glow on a towel at the beach, beside someone drinking it from a glass bottle"
           }
@@ -47,6 +47,16 @@
             "mobile_focus": 100
           }
         },
+        "goal_hydration": {
+          "type": "wide_photo",
+          "settings": {
+            "collection": "hydration",
+            "design_photo": "hydration-banner-studio.webp",
+            "design_alt": "A tub of Hydrate & Glow beside an iced watermelon drink and a slice of watermelon",
+            "text_color": "navy",
+            "mobile_focus": 100
+          }
+        },
         "goal_daily": {
           "type": "wide_photo",
           "settings": {
@@ -58,7 +68,7 @@
           }
         }
       },
-      "block_order": ["skincare", "hydrate_glow", "capsules", "goal_gut", "goal_skin", "goal_daily"],
+      "block_order": ["skincare", "hydrate_glow", "capsules", "goal_gut", "goal_skin", "goal_hydration", "goal_daily"],
       "settings": {
         "show_image": true,
         "all_design_photo": "shop-all-shelf-hand.webp",
@@ -68,7 +78,7 @@
         "height": "medium",
         "show_description": false,
         "collections": [
-          "hydration",
+          "hydrate-and-glow",
           "skin-care-range",
           "sea-moss-gels",
           "sea-moss-capsules",

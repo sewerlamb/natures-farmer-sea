@@ -10,7 +10,7 @@
         "a": {
           "type": "tile",
           "settings": {
-            "collection": "hydration",
+            "collection": "hydrate-and-glow",
             "design_photo": "menu-hydrate-glow.jpg"
           }
         },

@@ -372,7 +372,7 @@
           "type": "button",
           "settings": {
             "label": "Shop Hydrate & Glow",
-            "link": "shopify://collections/hydration"
+            "link": "shopify://collections/hydrate-and-glow"
           }
         }
       },
@@ -554,7 +554,7 @@
           "type": "question",
           "settings": {
             "question": "Which product should I start with?",
-            "answer": "<p>Most people start with a gel. <a href=\"/products/sea-moss-gel-the-og-nz\" title=\"The OG Sea Moss Gel\">The OG</a> is our original, with a light lime taste, and it's the easiest way in. If you have something in mind, shop by goal: gut health, skin health, more energy or daily wellness.</p><p>Capsules suit you if you travel a lot or don't want any taste. For your face, the <a href=\"/products/skin-care-bundle\" title=\"Skincare bundle\">skincare bundle</a> gives you all four products for $140, saving $28.</p>"
+            "answer": "<p>Most people start with a gel. <a href=\"/products/sea-moss-gel-the-og-nz\" title=\"The OG Sea Moss Gel\">The OG</a> is our original, with a light lime taste, and it's the easiest way in. If you have something in mind, shop by goal: gut health, skin health, hydration or daily wellness.</p><p>Capsules suit you if you travel a lot or don't want any taste. For your face, the <a href=\"/products/skin-care-bundle\" title=\"Skincare bundle\">skincare bundle</a> gives you all four products for $140, saving $28.</p>"
           }
         },
         "q4": {
