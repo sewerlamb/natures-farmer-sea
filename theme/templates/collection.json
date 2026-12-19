@@ -31,8 +31,10 @@
       "block_order": ["skincare", "hydrate_glow", "capsules"],
       "settings": {
         "show_image": true,
-        "all_design_photo": "shop-all-full-range.webp",
-        "all_design_alt": "Sea moss gels, Hydrate & Glow, capsules and skincare on a rock beside the water",
+        "all_design_photo": "shop-all-shelf-hand.webp",
+        "all_design_alt": "A hand reaching for a jar of Glow State on a wooden shelf, beside Blue Tongue Wizard, Hydrate & Glow, capsules and Ocean Glow serum",
+        "all_shade": false,
+        "all_text_color": "navy",
         "height": "medium",
         "show_description": false,
         "collections": [

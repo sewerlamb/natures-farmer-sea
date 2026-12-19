@@ -26,6 +26,8 @@
     assign wide_image = section.settings.all_image
     assign wide_design_photo = section.settings.all_design_photo | strip
     assign wide_design_alt = section.settings.all_design_alt
+    assign wide_shade = section.settings.all_shade
+    assign wide_text = section.settings.all_text_color
   else
     for block in section.blocks
       if block.settings.collection != blank and block.settings.collection.handle == collection.handle
@@ -214,6 +216,8 @@
     { "type": "image_picker", "id": "all_image", "label": "Shop All photo", "info": "Shows on the Shop All page only, in place of the collection's own image. Best at 3:1 with the products on the right." },
     { "type": "text", "id": "all_design_photo", "label": "Shop All design photo file", "info": "Shows until a photo is picked above. A file name from the theme's assets." },
     { "type": "text", "id": "all_design_alt", "label": "Shop All design photo description" },
+    { "type": "checkbox", "id": "all_shade", "label": "Shade the Shop All photo", "default": false, "info": "Darkens the left side behind the title on desktop, and fades the bottom of the photo on phones." },
+    { "type": "select", "id": "all_text_color", "label": "Shop All text colour on desktop", "default": "white", "options": [{ "value": "white", "label": "White" }, { "value": "navy", "label": "Navy" }], "info": "Navy suits pale photos. Phones always use white, on the navy panel under the photo." },
     { "type": "select", "id": "height", "label": "Height", "default": "medium", "options": [{ "value": "small", "label": "Small" }, { "value": "medium", "label": "Medium" }, { "value": "large", "label": "Large" }] },
     { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": false },
     { "type": "header", "content": "Collection cards" },
