@@ -253,7 +253,7 @@ li:has(> .card-product) { container-type: inline-size; }
 /* Photos run edge to edge across the top of the card, square-cornered apart from the card's own corners, as on Highseller. */
 .card-product__slide:has(> .card-product__image--photo) { padding: 0; }
 /* Tightly cropped photos on a see-through background, such as the Sorted cans, sit smaller so the product matches the others. */
-.card-product--small-photo .card-product__image--photo { object-fit: contain; padding: 17% 0 15%; }
+.card-product--small-photo .card-product__image--photo { object-fit: contain; padding: 24% 0 22%; }
 .card-product__badges { z-index: 1; }
 .card-product__arrows { --arrow: 24px; position: absolute; z-index: 2; top: calc(50% - var(--arrow) / 2); left: 0; right: 0; display: flex; justify-content: space-between; pointer-events: none; }
 .card-product__arrow {
