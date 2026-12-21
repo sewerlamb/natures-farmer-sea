@@ -326,8 +326,7 @@ li:has(> .card-product) { container-type: inline-size; }
 }
 @media (prefers-reduced-motion: reduce) { .card-product__quick-view-button { transition: background-color 300ms ease; } }
 /* Notify me: the small email signup a coming-soon card's Notify me button opens (snippets/notify-me-dialog.liquid).
-   Centred; it rises and fades in, and sinks and fades out. Sending shows a spinner in the button; the thanks
-   fades up in place of the form, a tick pops onto the product picture, and the popup eases to its new height. */
+   Centred; it rises and fades in, and sinks and fades out. Sending shows a spinner in the button. */
 .notify-me {
   --qv-line: rgb(11 55 75 / 22%); --nm-ease: cubic-bezier(0.22, 1, 0.36, 1);
   position: fixed; inset: 0; margin: auto; width: min(100% - 32px, 420px); height: fit-content; max-height: calc(100dvh - 32px);
@@ -335,7 +334,7 @@ li:has(> .card-product) { container-type: inline-size; }
   box-shadow: 0 24px 64px rgb(0 38 51 / 22%); text-align: center; overscroll-behavior: contain;
 }
 .notify-me[open] { animation: notify-me-in 480ms var(--nm-ease); }
-.notify-me:focus, .notify-me:focus-visible { outline: none; box-shadow: none; }
+.notify-me:focus, .notify-me:focus-visible { outline: none; box-shadow: 0 24px 64px rgb(0 38 51 / 22%); }
 .notify-me.is-closing { animation: notify-me-out 220ms ease-in forwards; }
 .notify-me::backdrop { background: rgb(0 38 51 / 40%); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); animation: quick-view-scrim 400ms ease; }
 .notify-me.is-closing::backdrop { animation: quick-view-scrim-out 220ms ease-in forwards; }
@@ -343,22 +342,10 @@ li:has(> .card-product) { container-type: inline-size; }
 @keyframes notify-me-out { to { opacity: 0; transform: translateY(12px) scale(0.98); } }
 html:has(.notify-me[open]) { overflow: hidden; }
 .notify-me .notify-me__close { position: absolute; z-index: 1; top: 14px; right: 14px; }
-
-.notify-me__product { position: relative; display: grid; place-items: center; width: 104px; height: 104px; margin: 0 auto 18px; border-radius: 50%; background: var(--color-surface-warm); }
+.notify-me__product { display: grid; place-items: center; width: 104px; height: 104px; margin: 0 auto 18px; border-radius: 50%; background: var(--color-surface-warm); }
 .notify-me__image { width: 76px; height: 76px; object-fit: contain; }
 .notify-me__icon { display: grid; color: var(--color-text); }
 .notify-me__icon .icon { width: 36px; height: 36px; }
-.notify-me__badge {
-  position: absolute; right: 2px; bottom: 2px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
-  background: var(--color-action); color: var(--color-action-inverse); box-shadow: 0 0 0 3px var(--color-surface);
-  opacity: 0; transform: scale(0.4);
-}
-.notify-me__badge svg { width: 16px; height: 16px; }
-.notify-me__badge path { stroke-dasharray: 1; stroke-dashoffset: 1; }
-/* Only the way in is animated, so reopening the form doesn't show the tick fading away */
-.notify-me[data-state="done"] .notify-me__badge { opacity: 1; transform: none; transition: opacity 200ms ease, transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1); }
-.notify-me[data-state="done"] .notify-me__badge path { stroke-dashoffset: 0; transition: stroke-dashoffset 380ms var(--nm-ease) 220ms; }
-
 .notify-me__heading { margin: 0 auto 8px; }
 .notify-me__text { max-width: 32ch; margin: 0 auto 24px; color: var(--color-text-secondary); text-wrap: pretty; }
 .notify-me__form { display: grid; gap: 12px; }
@@ -367,7 +354,7 @@ html:has(.notify-me[open]) { overflow: hidden; }
 .notify-me__input[aria-invalid] { border-color: var(--color-error); }
 .notify-me__error { margin: 0; padding-inline: 22px; color: var(--color-error); font-size: 13px; line-height: 1.4; }
 .notify-me__error:not(:empty) { margin-top: 8px; animation: notify-me-fade-up 260ms var(--nm-ease); }
-
+@keyframes notify-me-fade-up { from { opacity: 0; transform: translateY(6px); } }
 .notify-me__submit { position: relative; width: 100%; min-height: 52px; }
 .notify-me__submit:disabled { opacity: 1; cursor: progress; }
 .notify-me__submit-label { transition: opacity 150ms ease; }
@@ -379,17 +366,70 @@ html:has(.notify-me[open]) { overflow: hidden; }
 .notify-me[data-state="sending"] .notify-me__spinner { opacity: 1; animation: notify-me-spin 700ms linear infinite; }
 @keyframes notify-me-spin { to { transform: rotate(1turn); } }
 .notify-me__fine-print { margin: 4px 0 0; font-size: 13px; color: var(--color-text-secondary); }
-
-.notify-me__done { display: none; }
-.notify-me__done-button { width: 100%; min-height: 52px; }
-.notify-me[data-state="done"] .notify-me__form { display: none; }
-.notify-me[data-state="done"] .notify-me__done { display: block; animation: notify-me-fade-up 420ms var(--nm-ease) 80ms backwards; }
-.notify-me[data-state="done"] .notify-me__heading, .notify-me[data-state="done"] .notify-me__text { animation: notify-me-fade-up 420ms var(--nm-ease) backwards; }
-@keyframes notify-me-fade-up { from { opacity: 0; transform: translateY(6px); } }
 @media (max-width: 575px) { .notify-me { padding: 36px 20px 20px; } }
+
+/* The thanks: a Deep Sea toast that springs up from the bottom centre, with the product in a warm circle and a tick
+   that pops on and draws itself. It leaves after 6 seconds (the thin bar shows how long is left; hovering pauses it)
+   or when closed. */
+.notify-toast {
+  --toast-ease: cubic-bezier(0.34, 1.4, 0.64, 1);
+  position: fixed; z-index: 2147483600; left: 50%; bottom: max(20px, calc(env(safe-area-inset-bottom) + 12px));
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px;
+  width: min(100% - 24px, 420px); padding: 12px 10px 12px 12px; overflow: hidden;
+  border-radius: 20px; background: var(--color-surface-inverse); color: var(--color-text-inverse);
+  box-shadow: 0 18px 48px rgb(0 38 51 / 30%), 0 2px 6px rgb(0 38 51 / 18%);
+  transform: translateX(-50%);
+}
+.notify-toast.is-shown { animation: notify-toast-in 560ms var(--toast-ease) both; }
+.notify-toast.is-leaving { animation: notify-toast-out 260ms ease-in forwards; }
+@keyframes notify-toast-in { from { opacity: 0; transform: translate(-50%, 28px) scale(0.94); } }
+@keyframes notify-toast-out { to { opacity: 0; transform: translate(-50%, 16px) scale(0.97); } }
+.notify-toast__media { position: relative; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--color-surface-warm); color: var(--color-text); }
+.notify-toast__image { width: 42px; height: 42px; object-fit: contain; }
+.notify-toast__icon { display: grid; }
+.notify-toast__icon .icon { width: 24px; height: 24px; }
+.notify-toast__badge {
+  position: absolute; right: -3px; bottom: -3px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  background: #fff; color: var(--color-surface-inverse); box-shadow: 0 0 0 3px var(--color-surface-inverse);
+}
+.notify-toast__badge svg { width: 13px; height: 13px; }
+.notify-toast__badge path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.notify-toast.is-shown .notify-toast__badge { animation: notify-toast-pop 520ms var(--toast-ease) 200ms both; }
+.notify-toast.is-shown .notify-toast__badge path { animation: notify-toast-tick 360ms cubic-bezier(0.22, 1, 0.36, 1) 420ms both; }
+@keyframes notify-toast-pop { from { opacity: 0; transform: scale(0.3); } }
+@keyframes notify-toast-tick { from { stroke-dashoffset: 1; } }
+.notify-toast__copy { display: grid; gap: 2px; min-width: 0; text-align: left; }
+.notify-toast__heading { font-family: var(--font-heading); font-weight: 400; font-size: 19px; line-height: 1.2; letter-spacing: -0.1px; }
+.notify-toast__text { font-size: 14px; line-height: 1.4; color: var(--color-text-inverse-secondary); text-wrap: pretty; }
+.notify-toast__close {
+  display: grid; place-items: center; align-self: start; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%;
+  background: none; color: inherit; opacity: 0.7; cursor: pointer; transition: opacity var(--dur-fast) linear, background-color var(--dur-fast) linear;
+}
+.notify-toast__close:hover { opacity: 1; background: rgb(255 255 255 / 10%); }
+.notify-toast__close .icon { width: 14px; height: 14px; stroke-width: 2.25; }
+.notify-toast :focus-visible { outline-color: var(--color-text-inverse); box-shadow: none; }
+.notify-toast__timer { position: absolute; left: 20px; right: 20px; bottom: 0; height: 2px; border-radius: 2px; background: rgb(255 255 255 / 28%); transform-origin: left; }
+.notify-toast.is-shown .notify-toast__timer { animation: notify-toast-timer 6s linear 500ms forwards; }
+.notify-toast.is-paused .notify-toast__timer { animation-play-state: paused; }
+@keyframes notify-toast-timer { to { transform: scaleX(0); } }
+
+/* Phones: the chat bubble sits bottom right, so the toast drops in from the top instead */
+@media (max-width: 575px) {
+  .notify-toast { top: max(12px, calc(env(safe-area-inset-top) + 8px)); bottom: auto; }
+  .notify-toast__heading { font-size: 17px; }
+  .notify-toast__text { font-size: 13px; }
+  @keyframes notify-toast-in { from { opacity: 0; transform: translate(-50%, -28px) scale(0.94); } }
+  @keyframes notify-toast-out { to { opacity: 0; transform: translate(-50%, -16px) scale(0.97); } }
+}
+
+/* A card's Notify me button once this device is signed up: a tick and "On the list" */
+.card-product__quick-view-button .icon-check { display: none; }
+.card-product__quick-view-button.is-signed-up .icon-bell { display: none; }
+.card-product__quick-view-button.is-signed-up .icon-check { display: block; stroke-width: 2.25; }
+
 @media (prefers-reduced-motion: reduce) {
-  .notify-me[open], .notify-me.is-closing, .notify-me::backdrop, .notify-me * { animation: none !important; }
-  .notify-me[data-state="done"] .notify-me__badge, .notify-me[data-state="done"] .notify-me__badge path { transition: none; }
+  .notify-me[open], .notify-me.is-closing, .notify-me::backdrop, .notify-me *,
+  .notify-toast.is-shown, .notify-toast.is-leaving, .notify-toast.is-shown .notify-toast__badge, .notify-toast.is-shown .notify-toast__badge path { animation: none !important; }
   .notify-me[data-state="sending"] .notify-me__spinner { animation: notify-me-spin 1.4s linear infinite !important; }
 }
 /* Badges sit in the corners, inset by the card padding */

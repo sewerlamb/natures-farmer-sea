@@ -46,16 +46,18 @@
   },
   "notify_me": {
     "heading": "Be the first to know",
-    "success_heading": "You're on the list",
     "text": "Leave your email and we'll let you know the moment {{ title }} is available.",
     "text_generic": "Leave your email and we'll let you know the moment it's available.",
     "button": "Notify me",
     "fine_print": "Unsubscribe anytime.",
-    "success": "We'll email you as soon as {{ title }} is available.",
-    "success_generic": "We'll email you as soon as it's available.",
-    "done": "Keep browsing",
     "invalid": "Please enter a valid email address.",
-    "error": "Something went wrong. Please try again."
+    "error": "Something went wrong. Please try again.",
+    "toast_heading": "You're on the list",
+    "toast_heading_again": "You're already on the list",
+    "toast_text": "We'll email you the moment {{ title }} launches.",
+    "toast_text_generic": "We'll email you the moment it launches.",
+    "signed_up": "On the list",
+    "signed_up_named": "You're on the list for {{ title }}"
   },
   "sections": {
     "announcement": {

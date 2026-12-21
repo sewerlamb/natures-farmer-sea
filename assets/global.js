@@ -587,27 +587,27 @@
 
   /*
     Notify me (snippets/notify-me-dialog.liquid): a coming-soon card's [data-notify-me="handle"] button opens a small
-    email signup for that product. The customer is tagged notify-me and notify-me-<handle>.
+    email signup for that product. The customer is tagged notify-me and notify-me-<handle>. On success the popup
+    closes, a toast confirms it, and every button for that product turns into "On the list" (kept in localStorage).
 
     Shopify guards customer forms with an invisible hCaptcha. Its script binds the form when the email field gets
     focus, and from then on it catches the submit, fetches a token, then calls the form's own submit(). So submit()
     is replaced here, before Shopify binds the form, with one that sends the form (token included) in the
     background: the page never moves. If Shopify still answers with a visible challenge, the form goes the normal
-    way, and the popup reopens with the thanks at the same scroll position when the shopper comes back.
+    way, and the toast shows at the same scroll position when the shopper comes back.
   */
   class NotifyMeDialog extends HTMLElement {
     connectedCallback() {
       this.dialog = this.querySelector('dialog');
-      this.body = this.querySelector('[data-notify-body]');
       this.form = this.querySelector('[data-notify-form]');
       this.email = this.form.querySelector('input[type="email"]');
       this.tags = this.querySelector('[data-notify-tags]');
-      this.heading = this.querySelector('[data-notify-heading]');
       this.text = this.querySelector('[data-notify-text]');
       this.error = this.querySelector('[data-notify-error]');
-      this.icon = this.querySelector('[data-notify-icon]');
-      this.image = this.querySelector('[data-notify-image]');
+      this.image = this.dialog.querySelector('[data-notify-image]');
+      this.icon = this.dialog.querySelector('[data-notify-icon]');
       this.submitButton = this.querySelector('[data-notify-submit]');
+      this.toast = this.querySelector('[data-notify-toast]');
       this.action = this.form.getAttribute('action').split('#')[0];
       this.form.setAttribute('action', this.action);
 
@@ -618,60 +618,90 @@
         const trigger = event.target.closest('[data-notify-me]');
         if (!trigger) return;
         event.preventDefault();
-        this.open(trigger.dataset);
+        const product = this.productFrom(trigger.dataset);
+        if (this.isSignedUp(product.handle)) this.showToast(product, { again: true });
+        else this.open(product);
       });
       this.form.addEventListener('submit', (event) => this.onSubmit(event));
       this.email.addEventListener('input', () => this.showError(''));
       onDismiss(this.dialog, () => this.close());
+
+      this.toast.querySelector('[data-toast-close]').addEventListener('click', () => this.hideToast());
+      this.toast.addEventListener('pointerenter', () => this.toast.classList.add('is-paused'));
+      this.toast.addEventListener('pointerleave', () => this.toast.classList.remove('is-paused'));
+      this.toast.querySelector('.notify-toast__timer').addEventListener('animationend', () => this.hideToast());
+
+      this.markButtons();
+      let queued = false;
+      new MutationObserver(() => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => { queued = false; this.markButtons(); });
+      }).observe(document.body, { childList: true, subtree: true });
       this.resumeAfterChallenge();
     }
-    open({ notifyMe: handle, notifyTitle: title, notifyImage: image }) {
-      this.handle = handle;
-      this.title = title;
-      this.tags.value = `notify-me, notify-me-${handle}`;
-      this.image.hidden = !image;
-      this.icon.hidden = Boolean(image);
-      if (image) this.image.src = image;
+    productFrom({ notifyMe: handle, notifyTitle: title, notifyImage: image }) {
+      return { handle, title, image };
+    }
+    open(product) {
+      this.product = product;
+      this.tags.value = `notify-me, notify-me-${product.handle}`;
+      this.image.hidden = !product.image;
+      this.icon.hidden = Boolean(product.image);
+      if (product.image) this.image.src = product.image;
+      this.text.textContent = product.title ? this.text.dataset.named.replace('[title]', product.title) : this.text.dataset.generic;
       this.showError('');
-      this.setState(this.isSignedUp(handle) ? 'done' : 'form');
+      this.setSending(false);
       this.dialog.classList.remove('is-closing');
       this.dialog.showModal();
-      if (this.state === 'form') this.email.focus();
-      else this.dialog.focus();
+      this.email.focus();
     }
-    close() {
-      slideShut(this.dialog);
+    close(done) {
+      slideShut(this.dialog, { done });
     }
-    fill(key) {
-      const template = this.title ? this.text.dataset[key] : this.text.dataset[`${key}Generic`];
-      return template.replace('[title]', this.title || '');
-    }
-    setState(state) {
-      this.state = state;
-      this.dialog.dataset.state = state;
-      const done = state === 'done';
-      this.heading.textContent = done ? this.heading.dataset.done : this.heading.dataset.form;
-      this.text.textContent = this.fill(done ? 'done' : 'form');
-      this.submitButton.disabled = state === 'sending';
-      this.submitButton.setAttribute('aria-busy', state === 'sending');
-      this.email.readOnly = state === 'sending';
+    setSending(sending) {
+      this.sending = sending;
+      this.dialog.dataset.state = sending ? 'sending' : 'form';
+      this.submitButton.disabled = sending;
+      this.submitButton.setAttribute('aria-busy', sending);
+      this.email.readOnly = sending;
     }
     showError(message) {
       this.error.textContent = message;
       this.email.toggleAttribute('aria-invalid', Boolean(message));
     }
+    signedUp() {
+      try { return JSON.parse(localStorage.getItem('notify-me')) || []; } catch { return []; }
+    }
     isSignedUp(handle) {
-      try { return (JSON.parse(localStorage.getItem('notify-me')) || []).includes(handle); } catch { return false; }
+      return this.signedUp().includes(handle);
     }
     remember(handle) {
       try {
-        const list = JSON.parse(localStorage.getItem('notify-me')) || [];
+        const list = this.signedUp();
         if (!list.includes(handle)) localStorage.setItem('notify-me', JSON.stringify([...list, handle]));
       } catch {}
+      this.markButtons();
+    }
+    /* Buttons for products this device has signed up for read "On the list", with a tick in place of the bell. */
+    markButtons() {
+      const list = this.signedUp();
+      if (!list.length) return;
+      document.querySelectorAll('[data-notify-me]:not(.is-signed-up)').forEach((button) => {
+        if (!list.includes(button.dataset.notifyMe)) return;
+        button.classList.add('is-signed-up');
+        button.setAttribute('aria-label', this.dataset.signedUpNamed.replace('[title]', button.dataset.notifyTitle || ''));
+        button.removeAttribute('aria-haspopup');
+        const label = button.querySelector('.card-product__quick-view-label');
+        if (label) {
+          label.textContent = this.dataset.signedUpLabel;
+          window.rollButtonLabel?.(label);
+        }
+      });
     }
     onSubmit(event) {
       event.preventDefault();
-      if (this.state === 'sending') return;
+      if (this.sending) return;
       this.email.value = this.email.value.trim();
       if (!this.email.checkValidity()) {
         this.showError(this.error.dataset.invalid);
@@ -680,10 +710,10 @@
         return;
       }
       this.showError('');
-      this.setState('sending');
+      this.setSending(true);
       /* If the spam check never answers, don't leave the shopper waiting on a spinner. */
       clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => this.state === 'sending' && this.fail(), 20000);
+      this.timeout = setTimeout(() => this.sending && this.fail(), 20000);
       /* Bound by hCaptcha: its own submit listener runs next and calls this.form.submit() with a token. */
       if (this.form.hasAttribute('data-hcaptcha-bound')) return;
       /* Shopify's captcha script is on the page but hasn't bound the form yet: give it a moment. */
@@ -698,7 +728,7 @@
       wait();
     }
     async send() {
-      if (this.state !== 'sending') this.setState('sending');
+      if (!this.sending) this.setSending(true);
       try {
         const response = await fetch(this.action, { method: 'POST', body: new FormData(this.form), headers: { Accept: 'text/html' } });
         if (response.url.includes('/challenge')) return this.sendWithChallenge();
@@ -710,27 +740,48 @@
     }
     fail() {
       clearTimeout(this.timeout);
-      this.setState('form');
+      this.setSending(false);
       this.showError(this.error.dataset.failed);
     }
     succeed() {
       clearTimeout(this.timeout);
-      this.remember(this.handle);
-      this.morph(() => this.setState('done'));
-      this.dialog.focus({ preventScroll: true });
-      announce(`${this.heading.textContent}. ${this.text.textContent}`);
+      const product = this.product;
+      this.remember(product.handle);
+      this.close(() => {
+        this.setSending(false);
+        this.form.reset();
+      });
+      this.showToast(product);
     }
-    /* Changes the popup's content and eases its height from the old size to the new one. */
-    morph(change) {
-      const from = this.dialog.offsetHeight;
-      change();
-      const to = this.dialog.offsetHeight;
-      if (reducedMotion.matches || from === to) return;
-      this.dialog.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+    showToast(product, { again = false } = {}) {
+      const toast = this.toast;
+      const heading = toast.querySelector('[data-toast-heading]');
+      const text = toast.querySelector('[data-toast-text]');
+      const image = toast.querySelector('[data-toast-image]');
+      heading.textContent = again ? heading.dataset.again : heading.dataset.new;
+      text.textContent = product.title ? text.dataset.named.replace('[title]', product.title) : text.dataset.generic;
+      image.hidden = !product.image;
+      toast.querySelector('[data-toast-icon]').hidden = Boolean(product.image);
+      if (product.image) image.src = product.image;
+      clearTimeout(this.toastHide);
+      toast.hidden = false;
+      toast.classList.remove('is-leaving', 'is-shown', 'is-paused');
+      /* Restart the entrance and the timer bar, so a second toast plays from the start */
+      void toast.offsetWidth;
+      toast.classList.add('is-shown');
+    }
+    hideToast() {
+      const toast = this.toast;
+      if (toast.hidden || toast.classList.contains('is-leaving')) return;
+      toast.classList.add('is-leaving');
+      this.toastHide = setTimeout(() => {
+        toast.hidden = true;
+        toast.classList.remove('is-leaving', 'is-shown');
+      }, reducedMotion.matches ? 0 : 260);
     }
     sendWithChallenge() {
       try {
-        sessionStorage.setItem('notify-me-pending', JSON.stringify({ handle: this.handle, title: this.title, image: this.image.hidden ? '' : this.image.src, scroll: window.scrollY, path: window.location.pathname }));
+        sessionStorage.setItem('notify-me-pending', JSON.stringify({ ...this.product, scroll: window.scrollY, path: window.location.pathname }));
       } catch {}
       HTMLFormElement.prototype.submit.call(this.form);
     }
@@ -746,10 +797,8 @@
       history.replaceState(null, '', window.location.pathname + (params.size ? `?${params}` : '') + window.location.hash);
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       window.scrollTo({ top: pending.scroll, behavior: 'instant' });
-      this.open({ notifyMe: pending.handle, notifyTitle: pending.title, notifyImage: pending.image });
       this.remember(pending.handle);
-      this.setState('done');
-      this.dialog.focus({ preventScroll: true });
+      this.showToast(pending);
     }
   }
   customElements.define('notify-me-dialog', NotifyMeDialog);
