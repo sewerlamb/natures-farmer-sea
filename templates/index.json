@@ -7,8 +7,10 @@
           "type": "slide",
           "settings": {
             "heading": "Let the <em>ocean</em> look after your skin and health.",
-            "button_label": "Shop all",
-            "button_link": "shopify://collections/all",
+            "button_label": "Shop Sea Moss Gels",
+            "button_link": "shopify://collections/sea-moss-gels",
+            "button_2_label": "Shop Skincare",
+            "button_2_link": "shopify://collections/skin-care-range",
             "show_stars": true,
             "proof": "",
             "design_image": "hero-beach-range-towel.webp",
