@@ -34,6 +34,9 @@ summary::-webkit-details-marker { display: none; }
 .header__bar :focus-visible { outline-color: #000; box-shadow: 0 0 0 4px #fff; }
 .scheme-deep :focus-visible, .announcement-bar :focus-visible { outline-color: var(--color-text-inverse); box-shadow: 0 0 0 4px var(--color-surface-inverse); }
 main:focus { outline: none; }
+/* Text fields and dropdowns never get the focus ring (Wes's call, for a cleaner look). Checkboxes, radios and
+   buttons keep it. */
+:is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="button"], [type="reset"], [type="image"]), textarea, select):focus-visible { outline: none; box-shadow: none; }
 /* Clicking a blank part of a drawer or popup focuses the whole panel, which is no control, so it gets no ring */
 :where(dialog):focus-visible { outline: none; box-shadow: none; }
 
@@ -361,7 +364,6 @@ html:has(.notify-me[open]) { overflow: hidden; }
 .notify-me__form { display: grid; gap: 12px; }
 .notify-me__field { display: grid; text-align: left; }
 .notify-me__input { min-height: 52px; border-radius: var(--radius-pill); padding-inline: 22px; transition: border-color var(--dur-mid) ease; }
-.notify-me__input:focus, .notify-me__input:focus-visible { outline: none; box-shadow: none; }
 .notify-me__input[aria-invalid] { border-color: var(--color-error); }
 .notify-me__error { margin: 0; padding-inline: 22px; color: var(--color-error); font-size: 13px; line-height: 1.4; }
 .notify-me__error:not(:empty) { margin-top: 8px; animation: notify-me-fade-up 260ms var(--nm-ease); }
