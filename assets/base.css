@@ -335,6 +335,8 @@ li:has(> .card-product) { container-type: inline-size; }
 .notify-me__text { margin: 0 auto 24px; color: var(--color-text-secondary); }
 .notify-me__row { display: grid; gap: 12px; }
 .notify-me__input { border-radius: var(--radius-pill); padding-inline: 20px; text-align: left; }
+/* No focus ring: the field looks the same selected as not (Wes's call). */
+.notify-me__input:focus, .notify-me__input:focus-visible { outline: none; box-shadow: none; }
 .notify-me__submit { width: 100%; min-height: 48px; }
 .notify-me__submit[aria-busy="true"] { cursor: progress; opacity: 0.7; }
 .notify-me__success { margin: 0; font-weight: 500; outline: none; }
