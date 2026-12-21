@@ -1,0 +1,20 @@
+{%- comment -%}
+  The Notify me pill on a coming-soon card, in the place and style of the Quick view pill: it rises in when the card is
+  hovered, and is a round bell button on phones. It opens the email signup (snippets/notify-me-dialog.liquid), which
+  tags the customer "notify-me-<handle>".
+  Accepts: handle (required; the product's handle, or a stand-in card's name made into one), title (as shown in the
+  signup), image_url (optional small picture for the signup).
+{%- endcomment -%}
+<div class="card-product__quick-view">
+  <button
+    type="button"
+    class="button card-product__quick-view-button"
+    data-notify-me="{{ handle | escape }}"
+    data-notify-title="{{ title | escape }}"
+    {%- if image_url != blank %} data-notify-image="{{ image_url }}"{% endif %}
+    aria-haspopup="dialog"
+    aria-label="{{ 'products.product.notify_me_named' | t: title: title | escape }}"
+  >
+    {% render 'icon', icon: 'bell' %}<span class="card-product__quick-view-label">{{ 'products.product.notify_me' | t }}</span>
+  </button>
+</div>
