@@ -1,122 +1,435 @@
 {
   "sections": {
-    "promotion_banner": {
-      "type": "hero",
+    "faq": {
+      "type": "faq-page",
       "blocks": {
-        "slide": {
-          "type": "slide",
+        "topic_sea_moss_101": {
+          "type": "topic",
           "settings": {
-            "image": "shopify://shop_images/Rebrand-Web-Banner_copy_d996e0f8-f0e5-4a3b-a483-4a02f780fc1a.webp",
-            "image_mobile": "shopify://shop_images/Rebrand-Mobile-Banner_4_copy.webp",
-            "heading": "FAQ's",
-            "show_stars": false,
-            "proof": "",
-            "button_label": "",
-            "text_colour": "light"
+            "title": "Sea moss 101",
+            "text": "What it is, where ours comes from and what to expect."
+          }
+        },
+        "q_what_is_sea_moss": {
+          "type": "question",
+          "settings": {
+            "question": "What is sea moss?",
+            "answer": "<p>Sea moss is a red seaweed people have eaten for centuries, from Ireland to the Caribbean. It naturally contains fibre and minerals, including iodine.</p><p>Our gels use sea moss grown in the ocean off St Lucia, washed, sun-dried and blended fresh on the Gold Coast. Our capsules use Irish sea moss from the North Atlantic, and our skincare uses sea moss extract to hydrate your skin.</p>"
+          }
+        },
+        "q_does_it_taste_like_the_sea": {
+          "type": "question",
+          "settings": {
+            "question": "Does it taste like the sea?",
+            "answer": "<p>No. Our gels use a sea moss with no ocean taste, flavoured with real fruit and botanicals: fresh lime in The OG, lemon sherbet in Blue Tongue Wizard, ginger and turmeric in Ginger Ninja. The texture is like a soft, smooth jelly.</p><p>If you'd rather taste nothing at all, our capsules go down with a glass of water.</p>"
+          }
+        },
+        "q_why_do_people_take_sea_moss": {
+          "type": "question",
+          "settings": {
+            "question": "Why do people take sea moss?",
+            "answer": "<p>Sea moss is a whole food that naturally contains fibre and a range of minerals. The reasons we hear most are gut health, skin, hydration and everyday wellness, so we've grouped our range by those goals.</p><p>Everyone's different, and sea moss is a food, not a medicine. Read more on our <a href=\"/pages/about-sea-moss\">About sea moss</a> page.</p>"
+          }
+        },
+        "q_is_your_sea_moss_tested": {
+          "type": "question",
+          "settings": {
+            "question": "Is your sea moss tested?",
+            "answer": "<p>Yes. Our sea moss is lab tested for microbes and heavy metals. You can read the reports, along with published research on sea moss, on our <a href=\"/pages/lab-reports\">Lab reports</a> page.</p>"
+          }
+        },
+        "q_when_will_i_notice_a_difference": {
+          "type": "question",
+          "settings": {
+            "question": "When will I notice a difference?",
+            "answer": "<p>Give it a fair go. Sea moss is a food, not a quick fix, so have a daily serve for four weeks before you judge it. Many customers tell us they notice a change within two to four weeks of having it every day.</p><p>Our skincare is quicker: you'll feel the hydration as soon as it's on.</p>"
+          }
+        },
+        "topic_choosing_and_using": {
+          "type": "topic",
+          "settings": {
+            "title": "Choosing and using",
+            "text": "Finding your gel and fitting it into your day."
+          }
+        },
+        "q_which_product_should_i_start_with": {
+          "type": "question",
+          "settings": {
+            "question": "Which product should I start with?",
+            "answer": "<p>Most people start with a gel. <a href=\"/products/sea-moss-gel-the-og-nz\">The OG</a> is our original, with a light lime taste, and it's the easiest way in.</p><p>If you have something in mind, shop by goal: <a href=\"/collections/gut-health\">gut health</a>, <a href=\"/collections/skin-health\">skin health</a>, <a href=\"/collections/hydration\">hydration</a> or <a href=\"/collections/daily-wellness\">daily wellness</a>.</p>"
+          }
+        },
+        "q_gel_or_capsules_what_s_the_difference": {
+          "type": "question",
+          "settings": {
+            "question": "Gel or capsules: what's the difference?",
+            "answer": "<p><strong>Gels</strong> are made fresh to order, flavoured with real fruit and botanicals, and kept in the fridge. Have two tablespoons a day.</p><p><strong>Capsules</strong> have no taste and keep in the cupboard, so they suit travel. Each bottle holds 60 capsules, and each capsule is a 50% sea moss blend with 400 mg of Irish sea moss, plus nori and burdock root. Follow the directions on the bottle.</p>"
+          }
+        },
+        "q_how_do_i_have_it": {
+          "type": "question",
+          "settings": {
+            "question": "How do I have it?",
+            "answer": "<p>Have two tablespoons of gel a day, straight off the spoon or stirred into a smoothie, yoghurt, oats or a glass of water. It also works in dips, dressings and ice blocks. Morning is easiest to remember.</p><p>Always use a clean, dry spoon, and don't double dip.</p>"
+          }
+        },
+        "q_what_if_i_forget_a_day": {
+          "type": "question",
+          "settings": {
+            "question": "What if I forget a day?",
+            "answer": "<p>It happens to all of us. Just pick it up again tomorrow. Having it most days over time matters more than any single day.</p>"
+          }
+        },
+        "q_how_long_does_a_jar_last": {
+          "type": "question",
+          "settings": {
+            "question": "How long does a jar last?",
+            "answer": "<p>At two tablespoons a day, a 500 mL jar lasts about two weeks and a 1 L order about four weeks. The 1 L size arrives as two 500 mL jars, so one stays sealed while you finish the first.</p>"
+          }
+        },
+        "topic_skincare": {
+          "type": "topic",
+          "settings": {
+            "title": "Skincare",
+            "text": "Our four-step sea moss skincare range."
+          }
+        },
+        "q_what_s_in_the_skincare_range": {
+          "type": "question",
+          "settings": {
+            "question": "What's in the skincare range?",
+            "answer": "<p>Four products: Ocean Fresh cleanser (160 mL), Ocean Glow serum (60 mL), Ocean Embrace moisturiser (60 g) and Ocean Me Time gel mask (120 g).</p><p>The <a href=\"/products/skin-care-bundle\">skincare bundle</a> gives you all four full sizes for less than buying them one by one. <a href=\"/collections/skin-care-range\">See the range</a>.</p>"
+          }
+        },
+        "q_what_order_do_i_use_them_in": {
+          "type": "question",
+          "settings": {
+            "question": "What order do I use them in?",
+            "answer": "<p>Morning and evening, cleanse with Ocean Fresh, hydrate with Ocean Glow and finish with Ocean Embrace.</p><p>Once or twice a week, use Ocean Me Time after cleansing, then follow with serum and moisturiser.</p>"
+          }
+        },
+        "q_should_i_patch_test_first": {
+          "type": "question",
+          "settings": {
+            "question": "Should I patch test first?",
+            "answer": "<p>Yes. Patch test on your inner forearm before first use. The range is for external use only, so avoid contact with your eyes, and stop using it if irritation occurs.</p>"
+          }
+        },
+        "q_how_do_i_store_my_skincare": {
+          "type": "question",
+          "settings": {
+            "question": "How do I store my skincare?",
+            "answer": "<p>Store it below 30°C and keep it out of reach of children.</p>"
+          }
+        },
+        "topic_health_and_dietary_needs": {
+          "type": "topic",
+          "settings": {
+            "title": "Health and dietary needs",
+            "text": "Pregnancy, kids, allergens and medication."
+          }
+        },
+        "q_can_i_have_sea_moss_while_pregnant_or_": {
+          "type": "question",
+          "settings": {
+            "question": "Can I have sea moss while pregnant or breastfeeding?",
+            "answer": "<p>Check with your doctor or midwife first. Sea moss naturally contains iodine, and the right amount changes during pregnancy.</p><p>Beauty Biome, Glow State and Purple Butterfly aren't suitable while pregnant or breastfeeding, and Hydrate &amp; Glow isn't suitable during pregnancy. The OG is a good swap.</p>"
+          }
+        },
+        "q_can_children_have_sea_moss": {
+          "type": "question",
+          "settings": {
+            "question": "Can children have sea moss?",
+            "answer": "<p>Yes, our gels suit children from 3 years old. Start with 1 teaspoon a day from age 3, and 1 to 2 teaspoons from age 4. Introduce it gradually and check with your GP if you're unsure.</p><p>Kids tend to love <a href=\"/products/sea-moss-gel-blue-tongue-wizard-nz\">Blue Tongue Wizard</a> for its bright colour and lemon sherbet taste. Our capsules aren't recommended for children.</p>"
+          }
+        },
+        "q_i_have_a_thyroid_condition_or_take_med": {
+          "type": "question",
+          "settings": {
+            "question": "I have a thyroid condition or take medication. Is sea moss OK?",
+            "answer": "<p>Please check with your doctor first. Sea moss naturally contains iodine, which can affect the thyroid and some medications, including thyroid medication. The same goes if you know you're sensitive to iodine.</p>"
+          }
+        },
+        "q_are_your_gels_vegan_and_gluten_free_an": {
+          "type": "question",
+          "settings": {
+            "question": "Are your gels vegan and gluten-free? Any allergens?",
+            "answer": "<p>Our gels are plant-based, with no dairy or preservatives. Green Warrior contains wheatgrass and barley grass, so it may not suit you if you avoid gluten. Our sea moss grows in the ocean alongside shellfish. It's thoroughly cleaned, but we can't rule out traces.</p><p>In our skincare, Ocean Embrace contains sweet almond oil, Ocean Fresh contains oat and avocado oil, and Ocean Glow contains hydrolysed collagen. Full ingredients are on every product page.</p>"
+          }
+        },
+        "q_do_your_gels_contain_sugar": {
+          "type": "question",
+          "settings": {
+            "question": "Do your gels contain sugar?",
+            "answer": "<p>We sweeten our gels with organic monk fruit, a plant-based sweetener, not added sugar. The flavour comes from real fruit and botanicals. Each product page lists the full ingredients. See <a href=\"/pages/our-ingredients\">our ingredients</a> for why we use each one.</p>"
+          }
+        },
+        "topic_freshness_and_storage": {
+          "type": "topic",
+          "settings": {
+            "title": "Freshness and storage",
+            "text": "Keeping your gel at its best."
+          }
+        },
+        "q_how_long_do_the_gels_keep": {
+          "type": "question",
+          "settings": {
+            "question": "How long do the gels keep?",
+            "answer": "<p>Our gels are made fresh to order on the Gold Coast with no preservatives, so each jar has a best-before date 4 weeks from when it's made.</p>"
+          }
+        },
+        "q_do_the_gels_need_to_go_in_the_fridge": {
+          "type": "question",
+          "settings": {
+            "question": "Do the gels need to go in the fridge?",
+            "answer": "<p>Yes, as soon as they arrive. They're fine out of the fridge while they travel to you, then keep them chilled and use a clean, dry spoon each time.</p>"
+          }
+        },
+        "q_can_i_freeze_sea_moss_gel": {
+          "type": "question",
+          "settings": {
+            "question": "Can I freeze sea moss gel?",
+            "answer": "<p>Yes. If you won't finish a jar in time, spoon portions into an ice cube tray before the best-before date and freeze them for up to 3 months. Don't freeze the glass jar.</p>"
+          }
+        },
+        "q_can_i_have_the_gel_after_the_best_befo": {
+          "type": "question",
+          "settings": {
+            "question": "Can I have the gel after the best-before date?",
+            "answer": "<p>We don't recommend it. If you're unsure about a jar, check its look, smell and taste, and email photos to <a href=\"mailto:info@naturesfarmersea.com\">info@naturesfarmersea.com</a>. We're happy to take a look for you.</p>"
+          }
+        },
+        "topic_orders_and_delivery": {
+          "type": "topic",
+          "settings": {
+            "title": "Orders and delivery",
+            "text": "Shipping times, tracking and anything that goes wrong."
+          }
+        },
+        "q_when_will_my_order_ship": {
+          "type": "question",
+          "settings": {
+            "question": "When will my order ship?",
+            "answer": "<p>Our gels are made fresh to order and sent out Monday to Friday, not on weekends or public holidays. Very busy periods can add a day or two. You'll get an email with tracking as soon as your order is on its way.</p>"
+          }
+        },
+        "q_how_long_does_delivery_take_and_what_d": {
+          "type": "question",
+          "settings": {
+            "question": "How long does delivery take, and what does it cost?",
+            "answer": "<p>Most orders within Australia arrive 1 to 3 business days after they're sent. Remote areas can take a little longer.</p><p>Shipping is worked out at checkout based on your order and where you live.</p>"
+          }
+        },
+        "q_how_do_i_track_my_order": {
+          "type": "question",
+          "settings": {
+            "question": "How do I track my order?",
+            "answer": "<p>Your shipping confirmation email has your tracking number, which starts working within 24 hours. Every order within Australia is tracked. If something looks stuck, email <a href=\"mailto:info@naturesfarmersea.com\">info@naturesfarmersea.com</a> with your order number.</p>"
+          }
+        },
+        "q_do_you_ship_overseas": {
+          "type": "question",
+          "settings": {
+            "question": "Do you ship overseas?",
+            "answer": "<p>Our capsules can ship overseas. Our gels ship within Australia only, as they're fresh food with a 4-week life.</p><p>In New Zealand? <a href=\"/pages/new-zealand-info\">Sign up</a> to hear first when our gels reach you.</p>"
+          }
+        },
+        "q_can_i_change_or_cancel_my_order": {
+          "type": "question",
+          "settings": {
+            "question": "Can I change or cancel my order?",
+            "answer": "<p>Email <a href=\"mailto:info@naturesfarmersea.com\">info@naturesfarmersea.com</a> with your order number as soon as you can. Gels go into production quickly once you order, so we can't always change an order after it's been made, but we'll do our best.</p>"
+          }
+        },
+        "q_my_order_arrived_damaged_what_do_i_do": {
+          "type": "question",
+          "settings": {
+            "question": "My order arrived damaged. What do I do?",
+            "answer": "<p>Sorry about that. Email <a href=\"mailto:info@naturesfarmersea.com\">info@naturesfarmersea.com</a> right away with your order number and a photo, and we'll send a free replacement.</p><p>As our gels are fresh food, we can't take change-of-mind returns. See our <a href=\"/policies/refund-policy\">refund policy</a> for the details.</p>"
+          }
+        },
+        "topic_offers_and_subscriptions": {
+          "type": "topic",
+          "settings": {
+            "title": "Offers and subscriptions",
+            "text": "Bundle deals and subscribe and save."
+          }
+        },
+        "q_how_does_buy_3_get_1_free_work": {
+          "type": "question",
+          "settings": {
+            "question": "How does Buy 3 Get 1 Free work?",
+            "answer": "<p>Add 4 gels to your cart and you get one free. Add 7 and you get two free with Buy 5 Get 2 Free. The discount shows in your cart automatically, with no code needed.</p><p>Mix any flavours you like, including Hydrate &amp; Glow. The offer doesn't cover skincare or subscription orders.</p>"
+          }
+        },
+        "q_how_does_subscribe_and_save_work": {
+          "type": "question",
+          "settings": {
+            "question": "How does subscribe and save work?",
+            "answer": "<p>Choose subscribe on any gel's page and pick how often you'd like it. You save 10% from your first order, 15% from your third and 20% from your sixth, and a fresh jar arrives when you need it.</p>"
+          }
+        },
+        "q_can_i_pause_skip_or_cancel_my_subscrip": {
+          "type": "question",
+          "settings": {
+            "question": "Can I pause, skip or cancel my subscription?",
+            "answer": "<p>Yes, any time, with no penalties. <a href=\"/account\">Log in to your account</a> and choose Manage subscription to skip a delivery, change the date, swap flavours, change quantities or update your address. You can cancel there too.</p>"
+          }
+        },
+        "q_i_had_a_subscription_before_the_change": {
+          "type": "question",
+          "settings": {
+            "question": "I had a subscription before the change of ownership. Is it still active?",
+            "answer": "<p>No. All subscriptions created before the change of ownership were cancelled. We're working on bringing them back and will contact you before they go live again. You're welcome to start a new subscription in the meantime.</p><p>Read <a href=\"/pages/a-fresh-start-for-nature-s-farmer-sea\">A fresh start</a> for the full story.</p>"
+          }
+        },
+        "topic_about_us": {
+          "type": "topic",
+          "settings": {
+            "title": "About us",
+            "text": "Who we are, where to find us and how to reach us."
+          }
+        },
+        "q_has_nature_s_farmer_sea_changed_hands": {
+          "type": "question",
+          "settings": {
+            "question": "Has Nature's Farmer Sea changed hands?",
+            "answer": "<p>Yes. Nature's Farmer Sea is now run by a new ownership team, and we're taking and sending orders again. If you have an order or question from before the change, email <a href=\"mailto:info@naturesfarmersea.com\">info@naturesfarmersea.com</a> with your full name, the email you ordered with and your order number, and we'll see what we can do.</p><p>Read <a href=\"/pages/a-fresh-start-for-nature-s-farmer-sea\">A fresh start</a> for what happened and what's changed.</p>"
+          }
+        },
+        "q_can_i_buy_your_gels_in_stores": {
+          "type": "question",
+          "settings": {
+            "question": "Can I buy your gels in stores?",
+            "answer": "<p>Yes. Many health food stores and cafés across Australia stock our gels. Find one near you on our <a href=\"/pages/retail-locations\">stockists</a> page, or shop the full range online, made fresh to order and sent to your door.</p>"
+          }
+        },
+        "q_do_you_sell_wholesale": {
+          "type": "question",
+          "settings": {
+            "question": "Do you sell wholesale?",
+            "answer": "<p>Yes. If you run a store, café or clinic, <a href=\"/pages/wholesale\">apply to become a stockist</a> and our team will be in touch.</p>"
+          }
+        },
+        "q_how_do_i_contact_you": {
+          "type": "question",
+          "settings": {
+            "question": "How do I contact you?",
+            "answer": "<p>Email <a href=\"mailto:info@naturesfarmersea.com\">info@naturesfarmersea.com</a> or use our <a href=\"/pages/contact-us-support\">contact form</a>. We aim to reply within two business days, a little longer on weekends, public holidays and busy periods.</p>"
           }
         }
       },
       "block_order": [
-        "slide"
+        "topic_sea_moss_101",
+        "q_what_is_sea_moss",
+        "q_does_it_taste_like_the_sea",
+        "q_why_do_people_take_sea_moss",
+        "q_is_your_sea_moss_tested",
+        "q_when_will_i_notice_a_difference",
+        "topic_choosing_and_using",
+        "q_which_product_should_i_start_with",
+        "q_gel_or_capsules_what_s_the_difference",
+        "q_how_do_i_have_it",
+        "q_what_if_i_forget_a_day",
+        "q_how_long_does_a_jar_last",
+        "topic_skincare",
+        "q_what_s_in_the_skincare_range",
+        "q_what_order_do_i_use_them_in",
+        "q_should_i_patch_test_first",
+        "q_how_do_i_store_my_skincare",
+        "topic_health_and_dietary_needs",
+        "q_can_i_have_sea_moss_while_pregnant_or_",
+        "q_can_children_have_sea_moss",
+        "q_i_have_a_thyroid_condition_or_take_med",
+        "q_are_your_gels_vegan_and_gluten_free_an",
+        "q_do_your_gels_contain_sugar",
+        "topic_freshness_and_storage",
+        "q_how_long_do_the_gels_keep",
+        "q_do_the_gels_need_to_go_in_the_fridge",
+        "q_can_i_freeze_sea_moss_gel",
+        "q_can_i_have_the_gel_after_the_best_befo",
+        "topic_orders_and_delivery",
+        "q_when_will_my_order_ship",
+        "q_how_long_does_delivery_take_and_what_d",
+        "q_how_do_i_track_my_order",
+        "q_do_you_ship_overseas",
+        "q_can_i_change_or_cancel_my_order",
+        "q_my_order_arrived_damaged_what_do_i_do",
+        "topic_offers_and_subscriptions",
+        "q_how_does_buy_3_get_1_free_work",
+        "q_how_does_subscribe_and_save_work",
+        "q_can_i_pause_skip_or_cancel_my_subscrip",
+        "q_i_had_a_subscription_before_the_change",
+        "topic_about_us",
+        "q_has_nature_s_farmer_sea_changed_hands",
+        "q_can_i_buy_your_gels_in_stores",
+        "q_do_you_sell_wholesale",
+        "q_how_do_i_contact_you"
       ],
       "settings": {
-        "main_heading": true
+        "eyebrow": "Help centre",
+        "heading": "Questions? <em>We've got answers.</em>",
+        "text": "<p>Everything about our sea moss, your order and your subscription. Can't find it? Our team is happy to help.</p>",
+        "show_search": true,
+        "search_label": "Search questions",
+        "help_heading": "Still need a hand?",
+        "help_text": "<p>Our team replies within two business days. Email <a href=\"mailto:info@naturesfarmersea.com\">info@naturesfarmersea.com</a> or send us a message.</p>",
+        "help_button_label": "Contact us",
+        "help_button_link": "/pages/contact-us-support",
+        "structured_data": false
       }
     },
-    "faq": {
-      "type": "faq",
+    "help_cards": {
+      "type": "multicolumn",
       "blocks": {
-        "frequently_asked_question_EQTRh8": {
-          "type": "question",
+        "fresh": {
+          "type": "column",
           "settings": {
-            "question": "Can I take Sea Moss while pregnant or breastfeeding?",
-            "answer": "<p>Most of our Sea Moss blends are suitable during pregnancy and breastfeeding, with two exceptions: <strong>Purple Butterfly</strong> and<strong> Glow State</strong>. Purple Butterfly contains butterfly pea flowers, and Glow State contains herbs that are not recommended during pregnancy.</p><p>Sea Moss itself is naturally rich in essential nutrients that can support both mum and baby during this important time.</p><p>As always, we recommend consulting your healthcare professional before use, especially if you have any existing health conditions, a known iodine sensitivity, or are taking medication, including thyroid supplements.</p>"
+            "icon": "jar",
+            "title": "Made <em>fresh</em> to order",
+            "text": "<p>Every gel is blended on the Gold Coast after you order, with no preservatives.</p>",
+            "link_label": "Shop gels",
+            "link": "shopify://collections/sea-moss-gels"
           }
         },
-        "frequently_asked_question_mKHeNr": {
-          "type": "question",
+        "tested": {
+          "type": "column",
           "settings": {
-            "question": "Do you have stockists in my area?",
-            "answer": "<p>We have <strong>over 400 stockists across Australia that stock our 375ml and 500ml range</strong>. To find your nearest one, email us at info@naturesfarmersea.com with your suburb and postcode. </p><p>You can also shop our full range online which includes our 1 Litre jar - all products are made fresh to order and delivered directly to your door.</p>"
+            "icon": "verified",
+            "title": "Lab <em>tested</em>",
+            "text": "<p>Our sea moss is tested for microbes and heavy metals. Read the reports yourself.</p>",
+            "link_label": "Lab reports",
+            "link": "/pages/lab-reports"
           }
         },
-        "frequently_asked_question_neqXrQ": {
-          "type": "question",
+        "care": {
+          "type": "column",
           "settings": {
-            "question": "What are the benefits of Sea Moss?",
-            "answer": "<p>Sea Moss is a nutrient-rich superfood packed with essential minerals, vitamins, soluble fibre, and prebiotics.</p><p>Benefits vary depending on individual needs, but common feedback from customers includes:</p><ul><li>Increased energy</li><li>Better sleep</li><li>Improved gut health</li><li>Mood and immune support</li><li>Muscle recovery</li><li>Respiratory relief</li><li>Reduced inflammation and joint pain</li><li>Support for skin, hair, and nails</li><li>Relief from reflux and bloating</li><li>Increased Libido</li></ul><p>For more, visit our<a href=\"https://www.naturesfarmersea.com/pages/about-sea-moss\"> <span style=\"text-decoration:underline\">About Sea Moss</span></a> page.</p>"
-          }
-        },
-        "frequently_asked_question_xmdKzn": {
-          "type": "question",
-          "settings": {
-            "question": "Is Sea Moss suitable for children?",
-            "answer": "<p>Yes, our Sea Moss Gels are suitable for children. They’re gluten free, dairy free, preservative free, and completely natural.</p><p>Suggested serving sizes:</p><ul><li>6 months – 1 year: ½ teaspoon</li><li>1 – 5 years: 1 teaspoon</li><li>5 – 10 years: 2 teaspoons</li><li>10 – 15 years: 1 tablespoon</li><li>15+ years: 2 tablespoons</li></ul><p>Many kids prefer the <strong>Blue Tongue Wizard</strong> Sea Moss Gel due to its bright colour and lemon sherbet flavour.</p>"
-          }
-        },
-        "frequently_asked_question_DxhzC6": {
-          "type": "question",
-          "settings": {
-            "question": "Do you ship internationally?",
-            "answer": "<p>Yes - with some limitations. We’re based on the Gold Coast, QLD, Australia.</p><p>We offer international shipping for:</p><ul><li><strong>Raw Sea Moss</strong> (for making your own gel)</li><li><strong>Irish Sea Moss Capsules</strong> (50% Irish Sea Moss, blended with nori and burdock root)</li></ul><p>We do <strong>not</strong> ship our Sea Moss Gels internationally, as they have a 4-week shelf life and may be in transit too long.</p>"
-          }
-        },
-        "frequently_asked_question_68gx7M": {
-          "type": "question",
-          "settings": {
-            "question": "How do I get the 15% discount?",
-            "answer": "<p>To receive 15% off your orders, set up a subscription by choosing the <strong>“Subscribe & save 15%”</strong> option on the product page. This sets up a recurring order at your chosen frequency. </p>"
-          }
-        },
-        "frequently_asked_question_3xKpRD": {
-          "type": "question",
-          "settings": {
-            "question": "How long do the gels last?",
-            "answer": "<p>Our Sea Moss Gels have a <strong>4-week best-before date</strong> from the date they are manufactured and shipped.  All Gels are made fresh to order daily in our Queensland factory. </p><p>Here’s how long each size typically lasts with a daily serving of 2 tablespoons:</p><ul><li>375ml: 1 week</li><li>500ml: 2 weeks</li><li>1L: 4 weeks </li></ul><p><strong>Storage tips:</strong></p><ul><li>Keep refrigerated at all times</li><li>Take from your gels daily </li><li>Use a clean, dry spoon to prevent contamination, do not double dip.</li><li>Freeze gel in ice cube trays before the best-before date (do not freeze in the jar) to extend the shelf life by 2-3 months</li></ul>"
-          }
-        },
-        "frequently_asked_question_LgGnAp": {
-          "type": "question",
-          "settings": {
-            "question": "Can I consume the gel after the best-before date?",
-            "answer": "<p>We do not recommend consuming the gel past the best-before date, but it is at your discretion.</p><p>If you’re unsure, check the gel’s look, smell, and taste, and contact us at info@naturesfarmersea.com with photos - we’re happy to review it for you.</p><p>To avoid waste, freeze any unused gel into ice cube trays before the best-before date (don’t freeze in the glass jar). This will extend the shelf life by 2–3 months.</p>"
-          }
-        },
-        "frequently_asked_question_VxNdYd": {
-          "type": "question",
-          "settings": {
-            "question": "How long does shipping take?",
-            "answer": "<p>Shipping within Australia typically takes 1–3 business days, though remote locations or carrier delays may add 1–2 extra days. </p><p>Our Sea Moss Gels are <strong>shelf-stable during transit</strong>, and only require refrigeration once delivered. If you have concerns about a delivery delay, contact us at info@naturesfarmersea.com so we can assist you as soon as possible. </p>"
-          }
-        },
-        "frequently_asked_question_hh9F8U": {
-          "type": "question",
-          "settings": {
-            "question": "Do Sea Moss Gels need to be refrigerated? How long can they stay out?",
-            "answer": "<p>Yes, our Sea Moss Gels should be <strong>refrigerated as soon as they arrive</strong>.</p><p>They’re <strong>shelf-stable during transit</strong>, so they stay safe and fresh while being delivered to you. Once received, just pop them in the fridge to maintain their freshness.</p><p>If you ever have questions about storage or delivery, our team is here to help - just reach out to <a href=\"mailto:info@naturesfarmersea.com\" title=\"info@naturesfarmersea.com\">info@naturesfarmersea.com</a>..</p>"
+            "icon": "heart",
+            "title": "Here to <em>help</em>",
+            "text": "<p>Damaged on the way? We'll send a free replacement. Just email us a photo.</p>",
+            "link_label": "Contact us",
+            "link": "/pages/contact-us-support"
           }
         }
       },
       "block_order": [
-        "frequently_asked_question_EQTRh8",
-        "frequently_asked_question_mKHeNr",
-        "frequently_asked_question_neqXrQ",
-        "frequently_asked_question_xmdKzn",
-        "frequently_asked_question_DxhzC6",
-        "frequently_asked_question_68gx7M",
-        "frequently_asked_question_3xKpRD",
-        "frequently_asked_question_LgGnAp",
-        "frequently_asked_question_VxNdYd",
-        "frequently_asked_question_hh9F8U"
+        "fresh",
+        "tested",
+        "care"
       ],
       "settings": {
-        "heading": "Frequently Asked Questions",
-        "use_product_faqs": false
+        "heading": "",
+        "text": "",
+        "style": "cards",
+        "image_style": "icon",
+        "swipe_on_mobile": false,
+        "scheme": "sand"
       }
     }
   },
   "order": [
-    "promotion_banner",
-    "faq"
+    "faq",
+    "help_cards"
   ]
 }

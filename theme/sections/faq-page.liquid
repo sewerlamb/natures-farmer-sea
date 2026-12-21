@@ -1,0 +1,349 @@
+{%- comment -%}
+  FAQ page. A sand head with a search box, then the questions grouped by topic.
+  Desktop: a sticky list of topics on the left (with a "still need help" card), the questions on the right as soft
+  filled cards (Highseller's FAQ style). Phones: topic pills under the search box, the help card after the questions.
+  Blocks run in order: a Topic block starts a group and the Question blocks after it belong to that group.
+  Questions are native details elements, so they open without JavaScript; the script only adds search and
+  highlights the topic in view.
+{%- endcomment -%}
+{%- liquid
+  assign topic_count = 0
+  for block in section.blocks
+    if block.type == 'topic'
+      assign topic_count = topic_count | plus: 1
+    endif
+  endfor
+  assign first_is_question = false
+  if section.blocks.first.type == 'question'
+    assign first_is_question = true
+  endif
+-%}
+<faq-page class="faq-page" data-section="{{ section.id }}">
+  <div class="faq-page__head scheme-sand">
+    <div class="page-width faq-page__head-inner">
+      <div class="faq-page__intro">
+        {%- if section.settings.eyebrow != blank -%}<p class="label faq-page__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        <h1 class="faq-page__title">{{ section.settings.heading }}</h1>
+        {%- if section.settings.text != blank -%}<div class="rte faq-page__text">{{ section.settings.text }}</div>{%- endif -%}
+      </div>
+      {%- if section.settings.show_search -%}
+        <div class="faq-page__search" role="search">
+          <label class="visually-hidden" for="FaqSearch-{{ section.id }}">{{ section.settings.search_label | escape }}</label>
+          {% render 'icon', icon: 'search' %}
+          <input class="faq-page__search-input" id="FaqSearch-{{ section.id }}" type="search" autocomplete="off" spellcheck="false" placeholder="{{ section.settings.search_label | escape }}" data-faq-search>
+          <button type="button" class="faq-page__search-clear" aria-label="Clear search" data-faq-clear hidden>{% render 'icon', icon: 'close' %}</button>
+        </div>
+      {%- endif -%}
+      {%- if topic_count > 1 -%}
+        <nav class="faq-page__pills" aria-label="Question topics">
+          <ul role="list">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'topic' -%}
+                <li><a class="pill pill--select faq-page__pill" href="#{{ block.settings.title | handleize }}">{{ block.settings.title | escape }}</a></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="page-width faq-page__body">
+    <aside class="faq-page__aside">
+      {%- if topic_count > 1 -%}
+        <nav class="faq-page__nav" aria-label="Question topics">
+          <p class="label faq-page__nav-label">Topics</p>
+          <ul role="list">
+            {%- liquid
+              assign current_title = ''
+              assign current_count = 0
+            -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'topic' -%}
+                {%- if current_title != '' -%}
+                  <li><a class="faq-page__nav-link" href="#{{ current_title | handleize }}" data-faq-nav="{{ current_title | handleize }}"><span>{{ current_title | escape }}</span><span class="faq-page__nav-count">{{ current_count }}</span></a></li>
+                {%- endif -%}
+                {%- assign current_title = block.settings.title -%}
+                {%- assign current_count = 0 -%}
+              {%- elsif block.type == 'question' -%}
+                {%- assign current_count = current_count | plus: 1 -%}
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if current_title != '' -%}
+              <li><a class="faq-page__nav-link" href="#{{ current_title | handleize }}" data-faq-nav="{{ current_title | handleize }}"><span>{{ current_title | escape }}</span><span class="faq-page__nav-count">{{ current_count }}</span></a></li>
+            {%- endif -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+      {%- if section.settings.help_heading != blank -%}
+        <div class="faq-page__help">
+          <h2 class="h5">{{ section.settings.help_heading | escape }}</h2>
+          {%- if section.settings.help_text != blank -%}<div class="rte faq-page__help-text">{{ section.settings.help_text }}</div>{%- endif -%}
+          {%- if section.settings.help_button_label != blank -%}
+            <a href="{{ section.settings.help_button_link | default: '#' }}" class="button button--small">{{ section.settings.help_button_label | escape }}</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </aside>
+
+    <div class="faq-page__groups">
+      <p class="faq-page__status" role="status" aria-live="polite" data-faq-status></p>
+      {%- if first_is_question -%}
+        <section class="faq-page__group" data-faq-group>
+          <div class="faq-page__list">
+            {%- for question in section.blocks -%}
+              {%- if question.type == 'topic' -%}{%- break -%}{%- endif -%}
+              {% render 'faq-page-question', block: question %}
+            {%- endfor -%}
+          </div>
+        </section>
+      {%- endif -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'topic' -%}
+          {%- assign next_index = forloop.index -%}
+          <section class="faq-page__group" id="{{ block.settings.title | handleize }}" data-faq-group aria-labelledby="FaqTopic-{{ block.id }}" {{ block.shopify_attributes }}>
+            <div class="faq-page__group-head">
+              <h2 class="faq-page__group-title" id="FaqTopic-{{ block.id }}">{{ block.settings.title | escape }}</h2>
+              {%- if block.settings.text != blank -%}<p class="faq-page__group-text text-secondary">{{ block.settings.text | escape }}</p>{%- endif -%}
+            </div>
+            <div class="faq-page__list">
+              {%- for question in section.blocks offset: next_index -%}
+                {%- if question.type == 'topic' -%}{%- break -%}{%- endif -%}
+                {% render 'faq-page-question', block: question %}
+              {%- endfor -%}
+            </div>
+          </section>
+        {%- endif -%}
+      {%- endfor -%}
+      <div class="faq-page__empty" data-faq-empty hidden>
+        <h2 class="h4">Nothing matches that yet</h2>
+        <p class="text-secondary">Try a shorter word, or ask us directly. We're happy to help.</p>
+        {%- if section.settings.help_button_label != blank -%}
+          <a href="{{ section.settings.help_button_link | default: '#' }}" class="button button--small">{{ section.settings.help_button_label | escape }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</faq-page>
+
+{%- if section.settings.structured_data -%}
+  {%- liquid
+    assign faq_count = 0
+    for block in section.blocks
+      if block.type == 'question'
+        assign faq_count = faq_count | plus: 1
+      endif
+    endfor
+  -%}
+  {%- if faq_count > 0 -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {%- assign printed = 0 -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'question' -%}
+              {%- assign printed = printed | plus: 1 -%}
+              { "@type": "Question", "name": {{ block.settings.question | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | strip | json }} } }{% if printed < faq_count %},{% endif %}
+            {%- endif -%}
+          {%- endfor -%}
+        ]
+      }
+    </script>
+  {%- endif -%}
+{%- endif -%}
+
+<script>
+  if (!customElements.get('faq-page')) {
+    customElements.define('faq-page', class extends HTMLElement {
+      connectedCallback() {
+        this.input = this.querySelector('[data-faq-search]');
+        this.clear = this.querySelector('[data-faq-clear]');
+        this.status = this.querySelector('[data-faq-status]');
+        this.empty = this.querySelector('[data-faq-empty]');
+        this.groups = [...this.querySelectorAll('[data-faq-group]')];
+        this.items = [...this.querySelectorAll('[data-faq-item]')].map((item) => ({ item, text: item.textContent.toLowerCase().replace(/\s+/g, ' ') }));
+        if (this.input) {
+          this.input.addEventListener('input', () => this.filter());
+          this.clear.addEventListener('click', () => { this.input.value = ''; this.filter(); this.input.focus(); });
+        }
+        this.openFromHash();
+        window.addEventListener('hashchange', () => this.openFromHash());
+        this.watchTopics();
+      }
+
+      filter() {
+        const query = this.input.value.trim().toLowerCase();
+        const words = query.split(/\s+/).filter(Boolean);
+        let shown = 0;
+        this.items.forEach(({ item, text }) => {
+          const match = words.every((word) => text.includes(word));
+          item.hidden = !match;
+          if (match) shown += 1;
+        });
+        this.groups.forEach((group) => { group.hidden = !group.querySelector('[data-faq-item]:not([hidden])'); });
+        /* A short list of matches opens, so the answer shows without another tap */
+        if (query && shown <= 3) this.items.forEach(({ item }) => { if (!item.hidden) item.open = true; });
+        this.clear.hidden = !query;
+        this.empty.hidden = !query || shown > 0;
+        this.classList.toggle('is-searching', Boolean(query));
+        this.status.textContent = query ? (shown === 1 ? '1 answer' : `${shown} answers`) + ` for "${this.input.value.trim()}"` : '';
+      }
+
+      openFromHash() {
+        const id = decodeURIComponent(window.location.hash.slice(1));
+        if (!id) return;
+        const target = document.getElementById(id);
+        if (target && target.matches('[data-faq-item]')) target.open = true;
+      }
+
+      watchTopics() {
+        const links = [...this.querySelectorAll('[data-faq-nav]')];
+        if (!links.length || !('IntersectionObserver' in window)) return;
+        const visible = new Map();
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => visible.set(entry.target.id, entry.isIntersecting));
+          const current = this.groups.find((group) => visible.get(group.id));
+          if (!current) return;
+          links.forEach((link) => {
+            if (link.dataset.faqNav === current.id) link.setAttribute('aria-current', 'true');
+            else link.removeAttribute('aria-current');
+          });
+        }, { rootMargin: '-30% 0px -60% 0px' });
+        this.groups.forEach((group) => { if (group.id) observer.observe(group); });
+      }
+    });
+  }
+</script>
+
+{% stylesheet %}
+  /* Head: full-width sand band, like the plain collection headers */
+  /* minmax(0, 1fr) stops the swipeable pill row from widening the column on phones */
+  .faq-page__head-inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); padding-block: var(--space-6) var(--space-5); }
+  .faq-page__intro { display: grid; gap: var(--space-3); justify-items: start; }
+  .faq-page__eyebrow { color: var(--color-text-secondary); }
+  .faq-page__title { max-width: 16ch; }
+  .faq-page__title em { font-style: italic; }
+  .faq-page__text { max-width: 560px; color: var(--color-text-secondary); }
+  .faq-page__search { position: relative; display: flex; align-items: center; max-width: 560px; }
+  .faq-page__search > .icon { position: absolute; left: 20px; width: 20px; height: 20px; pointer-events: none; }
+  .faq-page__search-input { width: 100%; min-height: 52px; padding: 12px 52px 12px 52px; border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-text); font: inherit; font-size: 16px; -webkit-appearance: none; appearance: none; }
+  .faq-page__search-input::-webkit-search-cancel-button { display: none; }
+  .faq-page__search-input:focus { outline: none; border-color: var(--color-text); }
+  .faq-page__search-input:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
+  .faq-page__search-clear { position: absolute; right: 6px; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 0; border-radius: var(--radius-pill); background: none; }
+  .faq-page__search-clear:hover { background: var(--color-surface-warm); }
+  .faq-page__search-clear .icon { width: 18px; height: 18px; }
+  .faq-page__search-clear[hidden] { display: none; }
+  /* Topic pills: one swipeable row on phones and tablets; the sticky list takes over on desktop */
+  .faq-page__pills { margin-inline: calc(var(--margin) * -1); }
+  .faq-page__pills ul { display: flex; gap: var(--space-2); margin: 0; padding: 0 var(--margin) 2px; list-style: none; overflow-x: auto; scrollbar-width: none; }
+  .faq-page__pills ul::-webkit-scrollbar { display: none; }
+  .faq-page__pill { text-decoration: none; background: var(--color-surface); border-color: transparent; }
+  .faq-page__pill:hover { border-color: var(--color-text); }
+  .is-searching .faq-page__pills { display: none; }
+
+  /* Body */
+  .faq-page__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7); padding-block: var(--space-6) var(--section-space); }
+  .faq-page__groups { display: grid; gap: var(--space-7); align-content: start; min-width: 0; }
+  .faq-page__status:empty { display: none; }
+  .faq-page__status { margin: 0 0 calc(var(--space-5) * -1); font-weight: 500; }
+  .faq-page__group { display: grid; gap: var(--space-4); scroll-margin-top: calc(var(--header-height) + var(--space-5)); }
+  .faq-page__group[hidden] { display: none; }
+  .faq-page__group-head { display: grid; gap: var(--space-2); }
+  .faq-page__group-title { font-size: 28px; }
+  .faq-page__group-text { margin: 0; max-width: 560px; }
+  .faq-page__list { display: grid; gap: var(--space-2); }
+
+  /* Question cards (Highseller): soft sand fill, no borders, plus turns into a close cross */
+  .faq-page__item { border-radius: var(--radius-panel); background: var(--color-surface-warm); scroll-margin-top: calc(var(--header-height) + var(--space-5)); }
+  .faq-page__item[hidden] { display: none; }
+  .faq-page__item summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 60px; padding: 14px var(--space-5); cursor: pointer; list-style: none; }
+  .faq-page__item summary::-webkit-details-marker { display: none; }
+  .faq-page__question { margin: 0; max-width: none; font-family: var(--font-body); font-size: 16px; line-height: 1.4; font-weight: 500; letter-spacing: 0; text-wrap: pretty; }
+  .faq-page__toggle { display: flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; border-radius: var(--radius-pill); transition: background-color var(--dur-fast) linear; }
+  .faq-page__toggle .icon { width: 20px; height: 20px; transition: transform var(--dur-mid) var(--ease); }
+  .faq-page__item summary:hover .faq-page__toggle { background: var(--color-surface); }
+  .faq-page__item[open] .faq-page__toggle .icon { transform: rotate(45deg); }
+  .faq-page__answer { padding: 0 var(--space-5) var(--space-5); margin-top: -4px; max-width: 680px; font-size: 15px; color: var(--color-text-secondary); }
+  .faq-page__answer ul, .faq-page__answer ol { padding-left: 1.2em; }
+  .faq-page__answer li + li { margin-top: 4px; }
+  .faq-page__answer strong { color: var(--color-text); font-weight: 600; }
+
+  /* Aside: help card after the questions on phones; sticky topic list and card on desktop */
+  .faq-page__aside { order: 2; display: grid; gap: var(--space-6); align-content: start; }
+  .faq-page__nav { display: none; }
+  .faq-page__help { display: grid; gap: var(--space-3); justify-items: start; padding: var(--space-5); border-radius: var(--radius-panel); background: var(--color-surface-cool); }
+  .faq-page__help h2 { margin: 0; }
+  .faq-page__help-text { font-size: 15px; color: var(--color-text-secondary); }
+  .faq-page__help .button { margin-top: var(--space-2); }
+  .faq-page__empty { display: grid; gap: var(--space-3); justify-items: start; padding: var(--space-6) 0; }
+  .faq-page__empty[hidden] { display: none; }
+  .faq-page__empty p { margin: 0; }
+
+  @media (min-width: 768px) {
+    .faq-page__head-inner { padding-block: var(--space-7) var(--space-6); }
+    .faq-page__item summary { padding-inline: var(--space-6); }
+    .faq-page__answer { padding-inline: var(--space-6); }
+  }
+  @media (min-width: 1024px) {
+    .faq-page__title { font-size: 56px; letter-spacing: -1.12px; }
+    .faq-page__pills { display: none; }
+    .faq-page__body { grid-template-columns: 280px minmax(0, 1fr); gap: 80px; padding-block: var(--space-8) var(--space-8); }
+    .faq-page__aside { order: 0; align-self: start; position: sticky; top: calc(var(--header-height) + var(--space-5)); }
+    .faq-page__groups { gap: var(--space-8); }
+    .faq-page__group-title { font-size: 32px; letter-spacing: -0.32px; }
+    .faq-page__nav { display: grid; gap: var(--space-3); }
+    .faq-page__nav-label { color: var(--color-text-secondary); }
+    .faq-page__nav ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+    .faq-page__nav-link { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 40px; padding: 8px 14px; border-radius: var(--radius-pill); text-decoration: none; font-weight: 500; transition: background-color var(--dur-fast) linear; }
+    .faq-page__nav-link:hover { background: var(--color-surface-warm); }
+    .faq-page__nav-link[aria-current='true'] { background: var(--color-action); color: var(--color-action-inverse); }
+    .faq-page__nav-count { font-size: 13px; font-weight: 400; opacity: 0.7; }
+    .is-searching .faq-page__nav { opacity: 0.4; pointer-events: none; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "FAQ page",
+  "tag": "div",
+  "class": "faq-page-section",
+  "max_blocks": 50,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Help centre" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Questions? <em>We've got answers.</em>" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "checkbox", "id": "show_search", "label": "Show search", "default": true },
+    { "type": "text", "id": "search_label", "label": "Search placeholder", "default": "Search questions" },
+    { "type": "header", "content": "Help card" },
+    { "type": "text", "id": "help_heading", "label": "Heading", "default": "Still need a hand?" },
+    { "type": "richtext", "id": "help_text", "label": "Text" },
+    { "type": "text", "id": "help_button_label", "label": "Button label", "default": "Contact us" },
+    { "type": "url", "id": "help_button_link", "label": "Button link" },
+    { "type": "header", "content": "Search engines" },
+    { "type": "checkbox", "id": "structured_data", "label": "Add FAQ structured data", "default": false, "info": "Leave off if your SEO app already adds FAQ data to this page." }
+  ],
+  "blocks": [
+    {
+      "type": "topic",
+      "name": "Topic",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Topic" },
+        { "type": "text", "id": "text", "label": "Short line under the title" },
+        { "type": "paragraph", "content": "The questions after this block, up to the next topic, sit under it." }
+      ]
+    },
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "[Question]" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>[Answer]</p>" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "FAQ page", "blocks": [{ "type": "topic" }, { "type": "question" }, { "type": "question" }] }]
+}
+{% endschema %}

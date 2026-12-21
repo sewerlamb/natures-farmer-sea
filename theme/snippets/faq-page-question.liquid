@@ -1,0 +1,5 @@
+{%- comment -%} One question card on the FAQ page (sections/faq-page.liquid). Pass block: a Question block. {%- endcomment -%}
+<details class="faq-page__item" id="q-{{ block.settings.question | handleize | truncate: 60, '' }}" data-faq-item {{ block.shopify_attributes }}>
+  <summary><h3 class="faq-page__question">{{ block.settings.question | escape }}</h3><span class="faq-page__toggle" aria-hidden="true">{% render 'icon', icon: 'plus' %}</span></summary>
+  <div class="faq-page__answer rte">{{ block.settings.answer }}</div>
+</details>
