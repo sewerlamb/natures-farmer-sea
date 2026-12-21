@@ -984,6 +984,33 @@ html.menu-drawer-open { overflow: hidden; }
 .quick-view .product-form__buy .quantity__button { height: 46px; }
 .quick-view .product-form__buy .button { min-height: 48px; padding-inline: 12px; }
 .quick-view .advisory, .quick-view__note { margin: 16px 0 0; }
+/* One-time or Subscribe & save (snippets/purchase-options.liquid): two cards, the picked one outlined in Deep Sea.
+   Picking Subscribe & save opens its frequency, perks and a link to the full page inside the same card. */
+.purchase-options { display: block; margin-top: 24px; }
+.purchase-options__set { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.purchase-options__option { border: 1px solid var(--qv-line, rgb(11 55 75 / 22%)); border-radius: 12px; background: var(--color-surface); transition: border-color var(--dur-fast) linear, box-shadow var(--dur-fast) linear; }
+.purchase-options__option:has(.purchase-options__radio:checked) { border-color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-text); }
+@media (hover: hover) { .purchase-options__option:hover { border-color: var(--color-text); } }
+.purchase-options__choice { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 14px 16px; cursor: pointer; }
+.purchase-options__radio { appearance: none; -webkit-appearance: none; display: grid; place-content: center; width: 18px; height: 18px; margin: 0; border: 1.5px solid var(--qv-line, rgb(11 55 75 / 35%)); border-radius: 50%; background: var(--color-surface); cursor: pointer; }
+.purchase-options__radio::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--color-text); transform: scale(0); transition: transform var(--dur-fast) var(--ease); }
+.purchase-options__radio:checked { border-color: var(--color-text); }
+.purchase-options__radio:checked::before { transform: scale(1); }
+.purchase-options__radio:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
+.purchase-options__name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 14px; font-weight: 500; line-height: 1.3; }
+.purchase-options__badge { display: inline-flex; align-items: center; min-height: 22px; padding: 2px 8px; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-surface-inverse); font-size: 11px; font-weight: 500; line-height: 1; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }
+.purchase-options__price { font-size: 14px; font-weight: 500; line-height: 1.3; text-align: right; }
+.purchase-options__price .price { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.purchase-options__price .price__compare { font-size: 12px; font-weight: 400; }
+.purchase-options__panel { display: grid; gap: 14px; padding: 0 16px 16px; }
+.purchase-options__panel[hidden] { display: none; }
+.purchase-options .pdp-select__input { min-height: 44px; padding-block: 10px; border-color: var(--qv-line, rgb(11 55 75 / 22%)); border-radius: 8px; font-size: 14px; font-weight: 500; }
+@media (max-width: 1023px) { .purchase-options .pdp-select__input { font-size: 16px; } }
+.purchase-options__perks { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; color: var(--color-text-secondary); font-size: 13px; line-height: 1.4; }
+.purchase-options__perks li { display: flex; align-items: flex-start; gap: 8px; }
+.purchase-options__perks .icon { flex: none; width: 16px; height: 16px; margin-top: 1px; color: var(--color-success); }
+.purchase-options__link { justify-self: start; font-size: 13px; font-weight: 600; line-height: 1.3; }
+.quick-view .purchase-options + .quick-view__details { margin-top: 24px; }
 @media (prefers-reduced-motion: reduce) {
   .quick-view[open], .quick-view.is-closing, .quick-view::backdrop, .quick-view.is-closing::backdrop { animation: none; }
   .quick-view__close-ring circle + circle, .quick-view__details .icon { transition: none; }

@@ -1,0 +1,119 @@
+{%- comment -%}
+  One-time or Subscribe & save, for the quick view drawer, where Appstle's own widget doesn't load.
+  Accepts: product.
+  Offers the same plans Appstle's widget shows on the product page: the Appstle group named
+  "Loyalty Based Discounts" (every month, 3 weeks, 2 weeks, week), else the first Appstle group.
+  Its plans take 10% off orders one and two and 15% after; Appstle's loyalty rules add 20% from the fifth order.
+  The radios and the frequency dropdown aren't sent: the one hidden selling_plan field is, switched off for a
+  one-time purchase, so the cart gets exactly what the visible choice says. One-time purchase starts selected, as on the product page.
+  <purchase-options> (assets/global.js) keeps the prices here and the price under the title in step with the
+  choice and the size.
+{%- endcomment -%}
+{%- liquid
+  assign plan_group = blank
+  for group in product.selling_plan_groups
+    if group.app_id == 'appstle' and group.name == 'Loyalty Based Discounts'
+      assign plan_group = group
+      break
+    endif
+  endfor
+  if plan_group == blank
+    for group in product.selling_plan_groups
+      if group.app_id == 'appstle'
+        assign plan_group = group
+        break
+      endif
+    endfor
+  endif
+  assign current_variant = product.selected_or_first_available_variant
+-%}
+{%- if plan_group != blank and plan_group.selling_plans.size > 0 -%}
+  {%- liquid
+    assign first_plan = plan_group.selling_plans.first
+    assign one_time = current_variant.price
+    if current_variant.compare_at_price > one_time
+      assign one_time = current_variant.compare_at_price
+    endif
+    assign plan_price = blank
+    for allocation in current_variant.selling_plan_allocations
+      if allocation.selling_plan.id == first_plan.id
+        assign plan_price = allocation.price
+      endif
+    endfor
+    assign field_id = 'PurchaseOptions-' | append: product.id
+  -%}
+  <purchase-options class="purchase-options" data-first-plan="{{ first_plan.id }}">
+    <input type="hidden" name="selling_plan" value="{{ first_plan.id }}" disabled data-plan-field>
+    <fieldset class="purchase-options__set">
+      <legend class="pdp__label">{{ 'products.subscription.purchase_options' | t }}</legend>
+
+      <div class="purchase-options__option">
+        <label class="purchase-options__choice">
+          <input type="radio" class="purchase-options__radio" name="{{ field_id }}" value="once" checked>
+          <span class="purchase-options__name">{{ 'products.subscription.one_time' | t }}</span>
+          <span class="purchase-options__price" data-once-price>{% render 'price', product: product, variant: current_variant %}</span>
+        </label>
+      </div>
+
+      <div class="purchase-options__option purchase-options__option--subscribe">
+        <label class="purchase-options__choice">
+          <input type="radio" class="purchase-options__radio" name="{{ field_id }}" value="subscribe">
+          <span class="purchase-options__name">
+            {{ 'products.subscription.subscribe' | t }}
+            <span class="purchase-options__badge">{{ 'products.subscription.save_up_to' | t }}</span>
+          </span>
+          <span class="purchase-options__price" data-plan-price>
+            {%- if plan_price != blank -%}
+              <span class="price{% if one_time > plan_price %} price--sale{% endif %}">
+                <span class="price__current">{{ plan_price | money }}</span>
+                {%- if one_time > plan_price -%}<s class="price__compare">{{ one_time | money }}</s>{%- endif -%}
+              </span>
+            {%- endif -%}
+          </span>
+        </label>
+        <div class="purchase-options__panel" data-plan-panel hidden>
+          {%- if plan_group.selling_plans.size > 1 -%}
+            <label class="visually-hidden" for="{{ field_id }}-frequency">{{ 'products.subscription.frequency' | t }}</label>
+            <div class="pdp-select purchase-options__frequency">
+              <select id="{{ field_id }}-frequency" class="pdp-select__input" data-plan-select>
+                {%- for plan in plan_group.selling_plans -%}
+                  <option value="{{ plan.id }}">{{ plan.name | escape }}</option>
+                {%- endfor -%}
+              </select>
+              {% render 'icon', icon: 'chevron' %}
+            </div>
+          {%- endif -%}
+          <ul class="purchase-options__perks" role="list">
+            <li>{% render 'icon', icon: 'check' %}{{ 'products.subscription.tiers' | t }}</li>
+            <li>{% render 'icon', icon: 'check' %}{{ 'products.subscription.control' | t }}</li>
+          </ul>
+          <a href="{{ product.url }}" class="purchase-options__link">{{ 'products.subscription.learn_more' | t }}</a>
+        </div>
+      </div>
+    </fieldset>
+
+    {%- comment -%} Each size's one-time price and plan prices, for when the size changes {%- endcomment -%}
+    <script type="application/json" data-plan-prices>
+      {
+        {%- for variant in product.variants -%}
+          {%- assign variant_one_time = variant.price -%}
+          {%- if variant.compare_at_price > variant_one_time -%}{%- assign variant_one_time = variant.compare_at_price -%}{%- endif -%}
+          "{{ variant.id }}": {
+            "price": {{ variant.price | money | json }},
+            "compare": {% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | json }}{% else %}null{% endif %},
+            "plans": {
+              {%- assign first_allocation = true -%}
+              {%- for allocation in variant.selling_plan_allocations -%}
+                {%- if allocation.selling_plan_group_id == plan_group.id -%}
+                  {%- unless first_allocation -%},{%- endunless -%}
+                  {%- assign first_allocation = false -%}
+                  "{{ allocation.selling_plan.id }}": { "price": {{ allocation.price | money | json }}, "compare": {% if variant_one_time > allocation.price %}{{ variant_one_time | money | json }}{% else %}null{% endif %} }
+                {%- endif -%}
+              {%- endfor -%}
+            }
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      }
+    </script>
+  </purchase-options>
+{%- endif -%}

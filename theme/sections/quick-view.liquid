@@ -1,8 +1,9 @@
 {%- comment -%}
   Rendered on demand at /products/handle?section_id=quick-view and placed in the quick view drawer (layout/theme.liquid).
   Laid out after Highseller's quick view: an image carousel on the product's tile colour with the sale tag, then
-  rating, name, price, short description, stock, the option dropdowns, a link to the full page, and quantity beside
-  add to cart, pinned to the bottom of the drawer (base.css). The link sits inside the form (extra_fields) so it lands between the dropdowns and the buttons.
+  rating, name, price, short description, stock, the option dropdowns, one-time or Subscribe & save (snippets/purchase-options.liquid),
+  a link to the full page, and quantity beside add to cart, pinned to the bottom of the drawer (base.css). The purchase options and
+  the link sit inside the form (extra_fields) so they land between the dropdowns and the buttons.
   The first slide is the same packshot the product card shows; the product's photos follow.
 {%- endcomment -%}
 {%- liquid
@@ -179,6 +180,7 @@
         {%- endif -%}
       </div>
       {%- capture details_link -%}
+        {% render 'purchase-options', product: product %}
         <a href="{{ product.url }}" class="quick-view__details">{{ 'products.product.view_details' | t }} {% render 'icon', icon: 'arrow', weight: 'bold' %}</a>
       {%- endcapture -%}
       <div class="quick-view__form">
