@@ -266,7 +266,7 @@
           "type": "question",
           "settings": {
             "question": "How does subscribe and save work?",
-            "answer": "<p>Choose subscribe on any gel's page and pick how often you'd like it. You save 10% from your first order, 15% from your third and 20% from your sixth, and a fresh jar arrives when you need it.</p>"
+            "answer": "<p>Choose subscribe on any gel's page and pick how often you'd like it. You save 10% from your first order, 15% from your third and 20% from your fifth, and a fresh jar arrives when you need it.</p>"
           }
         },
         "q_can_i_pause_skip_or_cancel_my_subscrip": {
