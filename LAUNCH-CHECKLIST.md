@@ -21,6 +21,40 @@ Audited: the unpublished theme "NFS 2026 rebuild (review)" (id 181966536897) on 
 | About, Sustainability, landing pages | Working, still in the old theme's look |
 | Code health | 0 Liquid errors, 0 theme check errors (19 warnings), no sideways scroll |
 
+## Pre-launch sweep, Monday 21 December
+
+Second full pass of the review theme: 162 URLs fetched (whole sitemap plus cart, search, 404, policies and goal pages), every internal link followed, 29 page types rendered at 1728px and 17 at 375px, and add to cart, cart drawer and the first checkout step tried on a phone-sized screen. Theme check: 0 errors, 27 warnings (style only).
+
+**Clean:** no Liquid errors, no sideways scroll, no broken images and no script errors on any page checked. Add to cart, the drawer's offer bar and "Go to checkout" all work; checkout opens with the new logo. Homepage placeholders from the 15 Dec list no longer show.
+
+### Fixed in the theme today
+- [x] Every plain page (Privacy Policy, Terms, Shipping & Returns, Data Deletion, SMS Club) ended with "Wholesale ordering. Please sign in with your wholesale account". The order grid sits in the default page template; it now shows on Wholesale Quick Order only (section setting "Only show on"). The live theme has the same fault
+- [x] "Translation missing: en.Send" on the button of four landing page forms (both Welcome pages, Naturally Good Expo, Subscription magnet). The success message and the password page heading had the same fault
+- [x] Those four forms also showed the old theme's demo details, "+1234567890" and "75 9th Ave, New York". Removed
+- [x] 13 "How it works" and subscription links (homepage trust row, 12 product templates) went to `/pages/subscription`, which is a 404. They now open the FAQ at "Offers and subscriptions", and FAQ topic links from other pages now land on their topic
+- [x] Pages whose content starts with its own main heading (Sea Moss Skincare) no longer print a second `H1` above it
+- [x] The empty Instagram band on the homepage now closes up while Instafeed has nothing to show, and opens again when it does. Same for any other app section that renders nothing
+
+### New flags
+- [ ] **Footer "Make Your Own" link is dead on every page.** `/pages/create` is a 404. Restore the page or remove the link from the footer menu. `Wes`
+- [ ] **Blog posts link to nine retired product addresses that 404** (33 links in 20 or so articles), on the live site too. Add URL redirects in Online Store, Navigation, URL redirects: `/products/sea-moss-gel-the-og`, `/products/sea-moss-gel-ginger-ninja`, `/products/sea-moss-gel-green-warrior-immunity`, `/products/sea-moss-gel-purple-butterfly-mood`, `/products/100g-raw-irish-sea-moss`, and under `/collections/sea-moss-gels/products/`: `sea-moss-gel-the-og`, `sea-moss-gel-purple-butterfly`, `sea-moss-gel-blue-tongue-wizard`, `sea-moss-gel-green-warrior`, `sea-moss-gel-ginger-ninja`. `Wes`, or `Claude` with admin access
+- [ ] `/pages/contact-us` and `/pages/contact` now both redirect to Help Desk (on 15 Dec `/pages/contact-us` still worked). Contact Us / Support is the working contact page: point the two redirects there. `Wes`
+- [ ] `/pages/test` is published and in the sitemap (a copy of the extended shelf life page). Unpublish. `Wes`
+- [ ] The "SEA MOSS QUIZ" button on the New Zealand interest page goes to `/pages/sea-moss-quiz`, a 404. Restore the quiz page or say what the button should open. `Wes`
+- [ ] Empty or internal collections are public and in the sitemap: Launch 2026, Buy 1 Get 1 FREE OG, Plant Medicine, Gift Cards, Kids, Raw Sea Moss, Bundles (all 0 products), plus Home Page and "Choose Sea Moss Gels" (Oct 2025). Hide from the Online Store or redirect. `Wes`
+- [ ] No meta description on the four goal collections and Hydrate & Glow (new on 19 Dec), nor on Kids Range, Hydrate & Glow page, Welcome to Sea Moss, Wholesale interest and SMS Club. Adds to the 12 listed in section 3. `Wes`
+- [ ] Privacy policy: the "allaboutcookies.org" link is typed without `https://`, so it opens a 404 on this site. Both `/pages/privacy-policy` and `/policies/privacy-policy`. `Wes`
+- [ ] Checkout: "Email me with news and offers" is ticked by default. Under the Spam Act consent should be the shopper's own choice; set it to unticked in Settings, Checkout, Marketing options. `Owners`
+- [ ] Phone: the Gorgias chat button sits over the delivery card on product pages and over buttons on Sea Moss Skincare. Move it lower or shrink it in Gorgias (Chat, Appearance, position offset). `Wes`
+- [ ] Announcement bar still leads with Hydrate & Glow and has no Christmas last-order date (both open since 15 Dec). `Wes`
+- [ ] Nine photos in the theme's assets are no longer used (1.7 MB: three old hero shots, More energy goal tile, two help tiles, a Shop All banner, a Hydrate & Glow banner, a recipe loaf). Harmless; delete if none are coming back. `Wes` decides, `Claude` removes
+
+### Still not checked
+- A completed order, subscription sign-up and discount code (section 1, test orders)
+- Wholesale grid as a signed-in wholesale customer
+- Customer account pages (new customer accounts are hosted by Shopify, outside the theme)
+- Phone PageSpeed score (needs the theme published)
+
 ## 1. Blockers: must be fixed before publishing
 
 - [ ] **Link the gels' old reviews to the current products in Judge.me.** The reviews sit on the old gel listings, which were replaced by new ones (six gels: The OG, Glow State, Blue Tongue Wizard, Green Warrior, Purple Butterfly, Ginger Ninja). In Judge.me, Product Groups: put each old listing in a group with its current product. The old Glow State and Blue Tongue Wizard look to be in Beauty Biome's group already, and a product can only be in one group. Until then those pages show "Reviews for other products" (Judge.me's own setting, on since 17 Dec), which gives way by itself once a product has reviews. `Wes`
@@ -28,10 +62,10 @@ Audited: the unpublished theme "NFS 2026 rebuild (review)" (id 181966536897) on 
 - [ ] **Help and Contact pages are broken. Not a theme fault: the live theme shows the same.** `/pages/help-desk` and `/pages/contact` render "404 This page could not be found". The page loads the Gorgias help centre (id `elo1s5qh`) and Gorgias answers 404. Check in Gorgias that the help centre is published, or repoint "Help" at `/pages/faqs` and `/pages/contact-us`, which both work. `Wes`
 - [x] **Goal collections did not exist.** Created 19 Dec: Gut health (3 products), Skin health (8), Hydration (1) and Daily wellness (5), on the Online Store channel only. Each fills itself from the product tag of the same name, so tag a product to add it, then drag it into place in the collection. Hydration is `/collections/hydration`. The Hydrate & Glow product collection moved from that address to `/collections/hydrate-and-glow`
 - [x] **No search in the header.** Added 15 Dec: a search icon on desktop and phone opens a one-field sheet that goes to the results page. The larger search panel removed on 8 Dec was not brought back. Rebuilt 18 Dec with results as you type, after the live theme
-- [ ] **Homepage placeholders:**
-  - [ ] Four video review cards say `[Customer name]`. Supply names or drop the name line. `Wes`
-  - [ ] FAQ "Does it contain any allergens?" answer is `[Answer]`. `Wes`
-  - [ ] FAQ shipping answer contains `[Shipping cost]`. `Wes`
+- [x] **Homepage placeholders:**
+  - [x] Four video review cards say `[Customer name]`. Supply names or drop the name line. `Wes`. No longer on the page, 21 Dec
+  - [x] FAQ "Does it contain any allergens?" answer is `[Answer]`. `Wes`. No longer on the page, 21 Dec
+  - [x] FAQ shipping answer contains `[Shipping cost]`. `Wes`. No longer on the page, 21 Dec
 - [ ] **`/pages/create` (Make Your Own, linked in the footer)** shows three bracketed photo placeholders. `Wes` to supply photos or `Claude` to remove the tiles
 - [ ] **Instagram section is empty** on the homepage: a 160px blank band above the footer. Re-save Instafeed on this theme or remove the section. `Wes`
 - [ ] **Capsules are sold out** but have a full homepage section with a greyed "Sold out" button. Restock date, swap the feature, or hide until back. `Wes` decides

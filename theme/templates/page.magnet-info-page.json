@@ -256,8 +256,8 @@
       "settings": {
         "heading": "Have More Questions?",
         "text": "<p>Our friendly customer support team are here to help you on your Sea Moss journey! Please reach out with any questions either below or straight to <a href=\"mailto:info@naturesfarmersea.com\" title=\"mailto:info@naturesfarmersea.com\">info@naturesfarmersea.com</a> </p>",
-        "phone": "+1234567890",
-        "address": "75 9th Ave, New York, NY 10011-7006",
+        "phone": "",
+        "address": "",
         "button_label": "Send",
         "success_message": "Thanks for contacting us. We'll get back to you as soon as possible.",
         "show_details": true

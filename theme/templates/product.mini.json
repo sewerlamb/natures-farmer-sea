@@ -354,7 +354,7 @@
             "title": "Subscribe and <em>save</em>",
             "text": "<p>Save 10% from your first order, 15% after your second and 20% after your fifth.</p>",
             "link_label": "How it works",
-            "link": "shopify://pages/subscription"
+            "link": "/pages/faqs#offers-and-subscriptions"
           }
         }
       },
