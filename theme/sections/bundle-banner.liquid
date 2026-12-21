@@ -2,6 +2,9 @@
   Bundle banner. A photo band that showcases a bundle, with words on the left.
   Offer type "Timed offer" adds a countdown at the bottom right. When the countdown
   ends it falls back to the showcase version, or hides the section, per the settings.
+  With a bundle product picked, the words show its price and what it saves: against its compare-at price if it
+  has one, otherwise against the products in it bought one by one. Prices come from Shopify, so the saving
+  stays right when a price changes, and nothing shows when the bundle costs no less.
 {%- endcomment -%}
 {%- liquid
   assign timed = false
@@ -40,6 +43,30 @@
     endif
     if section.settings.button_link contains product.url
       assign off_product = true
+    endif
+  endif
+
+  # The saving: the bundle's compare-at price, else its products' prices added up
+  assign bundle = section.settings.bundle_product
+  assign show_offer = false
+  if bundle != blank and bundle.available
+    assign bundle_variant = bundle.selected_or_first_available_variant
+    assign bundle_price = bundle_variant.price
+    assign separate_price = 0
+    assign compare_is_separate = true
+    if bundle_variant.compare_at_price > bundle_price
+      assign separate_price = bundle_variant.compare_at_price
+      assign compare_is_separate = false
+    else
+      for item in section.settings.bundle_items
+        assign separate_price = separate_price | plus: item.selected_or_first_available_variant.price
+      endfor
+    endif
+    if separate_price > bundle_price
+      assign show_offer = true
+      assign saving = separate_price | minus: bundle_price
+      assign saving_money = saving | money_without_trailing_zeros
+      assign saving_percent = saving | times: 100.0 | divided_by: separate_price | floor
     endif
   endif
 
@@ -95,6 +122,26 @@
           {%- if section.settings.text != blank -%}
             <p class="bundle-banner__text{% if section.settings.timed_text != blank %} bundle-banner__showcase-only{% endif %}">{{ section.settings.text | escape }}</p>
           {%- endif -%}
+          {%- if show_offer -%}
+            <div class="bundle-banner__offer">
+              <span class="bundle-banner__save">
+                {%- if section.settings.saving_style == 'percent' -%}
+                  {{ section.settings.saving_label | replace: '[saving]', saving_percent | append: '%' | escape }}
+                {%- else -%}
+                  {{ section.settings.saving_label | replace: '[saving]', saving_money | escape }}
+                {%- endif -%}
+              </span>
+              <span class="bundle-banner__prices">
+                <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
+                <span class="bundle-banner__price">{{ bundle_price | money_without_trailing_zeros }}</span>
+                <span class="bundle-banner__separate">
+                  <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+                  <s>{{ separate_price | money_without_trailing_zeros }}</s>
+                  {%- if compare_is_separate and section.settings.separate_label != blank %} {{ section.settings.separate_label | escape }}{%- endif -%}
+                </span>
+              </span>
+            </div>
+          {%- endif -%}
           {%- if section.settings.button_label != blank -%}
             <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="button bundle-banner__button">
               <span>{{ section.settings.button_label | escape }}</span>
@@ -139,6 +186,13 @@
   .bundle-banner__text { max-width: 460px; margin: 0; font-size: 16px; line-height: 1.4; }
   .bundle-banner__button { margin-top: var(--space-3); }
 
+  /* The saving: a Shallows tag, then the bundle price with the separate total struck through beside it */
+  .bundle-banner__offer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-top: var(--space-2); }
+  .bundle-banner__save { display: inline-flex; align-items: center; min-height: 28px; padding: 4px 12px; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-surface-inverse); font-size: 13px; font-weight: 500; line-height: 1; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }
+  .bundle-banner__prices { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .bundle-banner__price { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 28px; line-height: 1; }
+  .bundle-banner__separate { font-size: 15px; line-height: 1.3; opacity: 0.8; }
+
   .bundle-banner__timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); }
   .bundle-banner__unit { display: grid; justify-items: center; gap: 2px; padding: 12px 6px 10px; border-radius: var(--radius-thumb); background: var(--color-surface); color: var(--color-text); }
   .bundle-banner__value { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 28px; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -152,6 +206,7 @@
     .bundle-banner__body { grid-template-columns: 1fr auto; align-items: end; padding: var(--space-7) var(--space-7) var(--space-7); }
     .bundle-banner__heading { line-height: 1.05; letter-spacing: -0.01em; font-size: 41px; }
     .bundle-banner__text { font-size: 18px; line-height: 1.3; letter-spacing: -0.2px; }
+    .bundle-banner__price { font-size: 32px; }
     .bundle-banner__timer { grid-template-columns: repeat(4, 76px); }
     .bundle-banner__unit { padding: 14px 6px 12px; }
     .bundle-banner__value { font-size: 32px; }
@@ -258,6 +313,15 @@
     { "type": "textarea", "id": "text", "label": "Text", "default": "Cleanser, serum, moisturiser and gel mask, all made with sea moss. Four everyday essentials, morning to night, together in one bundle." },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop the bundle" },
     { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "header", "content": "Saving" },
+    { "type": "product", "id": "bundle_product", "label": "Bundle product", "info": "Shows the bundle's price and how much it saves. Leave empty for no price." },
+    { "type": "product_list", "id": "bundle_items", "label": "Products in the bundle", "limit": 12, "info": "Their prices are added up to work out the saving. Not needed if the bundle has a compare-at price, which is used instead." },
+    {
+      "type": "select", "id": "saving_style", "label": "Show the saving as", "default": "amount",
+      "options": [{ "value": "amount", "label": "Dollars, for example Save $28" }, { "value": "percent", "label": "Percent, for example Save 16%" }]
+    },
+    { "type": "text", "id": "saving_label", "label": "Saving tag", "default": "Save [saving]", "info": "[saving] becomes the amount or percent." },
+    { "type": "text", "id": "separate_label", "label": "After the struck-through total", "default": "if bought separately", "info": "Shown when the saving is worked out from the products in the bundle." },
     { "type": "header", "content": "Timed offer" },
     { "type": "text", "id": "timed_eyebrow", "label": "Timed eyebrow", "default": "Limited-time offer" },
     { "type": "textarea", "id": "timed_text", "label": "Timed text", "info": "Replaces the text above while the countdown runs. Leave empty to keep the same text.", "default": "All four sea moss essentials, together for less. Your full routine, morning to night, in one bundle, for a short time only." },

@@ -496,6 +496,8 @@
         "text": "Cleanser, serum, moisturiser and gel mask, all made with sea moss. Four everyday essentials, morning to night, together in one bundle.",
         "button_label": "Shop the bundle",
         "button_link": "shopify://products/skin-care-bundle",
+        "bundle_product": "skin-care-bundle",
+        "bundle_items": ["sea-moss-hydrating-cleanser", "sea-moss-facial-serum", "sea-moss-face-gel-moisturizer", "sea-moss-gel-mask"],
         "design_image": "bundle-skincare-rockpool.webp",
         "design_image_alt": "Ocean Fresh cleanser, Ocean Glow serum, Ocean Me Time gel mask and Ocean Embrace moisturiser on a wet rock beside a rock pool, with a folded towel",
         "mobile_focus": 95,
