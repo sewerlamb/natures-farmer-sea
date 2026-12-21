@@ -386,7 +386,7 @@
           "settings": {
             "icon": "return",
             "title": "Subscribe and <em>save</em>",
-            "text": "<p>Save 10% from your first order, 15% after your second and 20% after your fifth.</p>",
+            "text": "<p>Save 10% from your first order, 15% from your third and 20% from your fifth.</p>",
             "link_label": "How it works",
             "link": "/pages/faqs#offers-and-subscriptions"
           }
