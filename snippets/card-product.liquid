@@ -74,6 +74,16 @@
       endif
     endfor
 
+    # Brands whose photos are tight crops on a see-through background show them smaller, to match the others
+    assign small_photo = false
+    assign small_photo_vendors = settings.card_small_photo_vendors | split: ','
+    for vendor_text in small_photo_vendors
+      assign small_vendor = vendor_text | strip
+      if small_vendor != blank and card_product.vendor == small_vendor
+        assign small_photo = true
+      endif
+    endfor
+
     # Photos to skip after the packshot: the first one, unless it is the product's only photo and the card
     # shows a separate packshot
     assign media_offset = 1
@@ -94,7 +104,7 @@
   </div>
 {%- else -%}
   {%- capture coming_soon -%}{% render 'is-coming-soon', product: card_product %}{%- endcapture -%}
-  <div class="card-product" data-product-card{% if tile_colour != blank %} style="--tile: {{ tile_colour }}"{% endif %}>
+  <div class="card-product{% if small_photo %} card-product--small-photo{% endif %}" data-product-card{% if tile_colour != blank %} style="--tile: {{ tile_colour }}"{% endif %}>
     {%- liquid
       assign extra_slides = 0
       for media in card_product.media offset: media_offset
