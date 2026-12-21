@@ -175,7 +175,7 @@
           "type": "question",
           "settings": {
             "question": "How long do the gels keep?",
-            "answer": "<p>Our gels are made fresh in Queensland with no preservatives, so each jar has a best-before date 4 weeks from when it's made.</p>"
+            "answer": "<p>Our gels are made fresh in Queensland with no preservatives, so each jar has a best-before date 10 to 12 weeks from when it's made.</p>"
           }
         },
         "q_do_the_gels_need_to_go_in_the_fridge": {
@@ -231,7 +231,7 @@
           "type": "question",
           "settings": {
             "question": "Do you ship overseas?",
-            "answer": "<p>Our capsules can ship overseas. Our gels ship within Australia only, as they're fresh food with a 4-week life.</p><p>In New Zealand? <a href=\"/pages/new-zealand-info\">Sign up</a> to hear first when our gels reach you.</p>"
+            "answer": "<p>Our capsules can ship overseas. Our gels ship within Australia only, as they're fresh food with a 10 to 12 week life.</p><p>In New Zealand? <a href=\"/pages/new-zealand-info\">Sign up</a> to hear first when our gels reach you.</p>"
           }
         },
         "q_can_i_change_or_cancel_my_order": {
