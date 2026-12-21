@@ -36,7 +36,8 @@
     --color-error: {{ settings.color_error }};
     --color-success: {{ settings.color_success }};
     --shadow-overlay: 0 16px 48px rgb({{ settings.color_surface_inverse.red }} {{ settings.color_surface_inverse.green }} {{ settings.color_surface_inverse.blue }} / 18%);
-    /* One translucent black scrim behind every overlay: nav menu, drawers, dialogs */
+    /* One translucent black scrim behind every overlay: nav menu, drawers, dialogs. Neutral black on purpose:
+       never tint it with the brand navy or blur it. */
     --scrim: rgb(0 0 0 / 50%);
 
     --page-width: {{ settings.page_width }}px;
