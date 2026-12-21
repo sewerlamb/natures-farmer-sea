@@ -540,7 +540,7 @@
           "type": "question",
           "settings": {
             "question": "What is sea moss?",
-            "answer": "<p>Sea moss is a red seaweed people have eaten for centuries, from Ireland to the Caribbean. It naturally contains fibre and minerals, including iodine.</p><p>Our gels use sea moss grown in the ocean off St Lucia, washed, sun-dried and blended fresh on the Gold Coast. Our capsules use Irish sea moss from the North Atlantic, and our skincare uses sea moss extract to hydrate your skin.</p>"
+            "answer": "<p>Sea moss is a red seaweed people have eaten for centuries, from Ireland to the Caribbean. It naturally contains fibre and minerals, including iodine.</p><p>Our gels use sea moss grown in the ocean off St Lucia, washed, sun-dried and blended fresh in Queensland. Our capsules use Irish sea moss from the North Atlantic, and our skincare uses sea moss extract to hydrate your skin.</p>"
           }
         },
         "q2": {
@@ -582,7 +582,7 @@
           "type": "question",
           "settings": {
             "question": "When will it arrive, and what does shipping cost?",
-            "answer": "<p>Gels are made to order and sent out Monday to Friday. Most orders arrive in 1 to 3 business days, a little longer for remote areas. You'll get tracking by email once your order is on its way.</p><p>Shipping is worked out at checkout based on your order and where you live. Gels ship within Australia only; capsules can go overseas.</p>"
+            "answer": "<p>Gels are sent out Monday to Friday. Most orders arrive in 1 to 3 business days, a little longer for remote areas. You'll get tracking by email once your order is on its way.</p><p>Shipping is worked out at checkout based on your order and where you live. Gels ship within Australia only; capsules can go overseas.</p>"
           }
         },
         "q8": {
@@ -822,7 +822,7 @@
           "settings": {
             "icon": "truck",
             "title": "Shipped <em>Monday to Friday</em>",
-            "text": "<p>Made fresh to order and sent every weekday.</p>",
+            "text": "<p>Made fresh in Queensland and sent every weekday.</p>",
             "link_label": "Delivery information",
             "link": "/policies/shipping-policy"
           }
