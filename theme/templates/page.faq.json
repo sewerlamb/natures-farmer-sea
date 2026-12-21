@@ -14,7 +14,7 @@
           "type": "question",
           "settings": {
             "question": "What is sea moss?",
-            "answer": "<p>Sea moss is a red seaweed people have eaten for centuries, from Ireland to the Caribbean. It naturally contains fibre and minerals, including iodine.</p><p>Our gels use sea moss grown in the ocean off St Lucia, washed, sun-dried and blended fresh on the Gold Coast. Our capsules use Irish sea moss from the North Atlantic, and our skincare uses sea moss extract to hydrate your skin.</p>"
+            "answer": "<p>Sea moss is a red seaweed people have eaten for centuries, from Ireland to the Caribbean. It naturally contains fibre and minerals, including iodine.</p><p>Our gels use sea moss grown in the ocean off St Lucia, washed, sun-dried and blended fresh in Queensland. Our capsules use Irish sea moss from the North Atlantic, and our skincare uses sea moss extract to hydrate your skin.</p>"
           }
         },
         "q_does_it_taste_like_the_sea": {
@@ -63,7 +63,7 @@
           "type": "question",
           "settings": {
             "question": "Gel or capsules: what's the difference?",
-            "answer": "<p><strong>Gels</strong> are made fresh to order, flavoured with real fruit and botanicals, and kept in the fridge. Have two tablespoons a day.</p><p><strong>Capsules</strong> have no taste and keep in the cupboard, so they suit travel. Each bottle holds 60 capsules, and each capsule is a 50% sea moss blend with 400 mg of Irish sea moss, plus nori and burdock root. Follow the directions on the bottle.</p>"
+            "answer": "<p><strong>Gels</strong> are made fresh in Queensland, flavoured with real fruit and botanicals, and kept in the fridge. Have two tablespoons a day.</p><p><strong>Capsules</strong> have no taste and keep in the cupboard, so they suit travel. Each bottle holds 60 capsules, and each capsule is a 50% sea moss blend with 400 mg of Irish sea moss, plus nori and burdock root. Follow the directions on the bottle.</p>"
           }
         },
         "q_how_do_i_have_it": {
@@ -175,7 +175,7 @@
           "type": "question",
           "settings": {
             "question": "How long do the gels keep?",
-            "answer": "<p>Our gels are made fresh to order on the Gold Coast with no preservatives, so each jar has a best-before date 4 weeks from when it's made.</p>"
+            "answer": "<p>Our gels are made fresh in Queensland with no preservatives, so each jar has a best-before date 4 weeks from when it's made.</p>"
           }
         },
         "q_do_the_gels_need_to_go_in_the_fridge": {
@@ -210,7 +210,7 @@
           "type": "question",
           "settings": {
             "question": "When will my order ship?",
-            "answer": "<p>Our gels are made fresh to order and sent out Monday to Friday, not on weekends or public holidays. Very busy periods can add a day or two. You'll get an email with tracking as soon as your order is on its way.</p>"
+            "answer": "<p>Our gels are made fresh in Queensland and sent out Monday to Friday, not on weekends or public holidays. Very busy periods can add a day or two. You'll get an email with tracking as soon as your order is on its way.</p>"
           }
         },
         "q_how_long_does_delivery_take_and_what_d": {
@@ -238,7 +238,7 @@
           "type": "question",
           "settings": {
             "question": "Can I change or cancel my order?",
-            "answer": "<p>Email <a href=\"mailto:info@naturesfarmersea.com\">info@naturesfarmersea.com</a> with your order number as soon as you can. Gels go into production quickly once you order, so we can't always change an order after it's been made, but we'll do our best.</p>"
+            "answer": "<p>Email <a href=\"mailto:info@naturesfarmersea.com\">info@naturesfarmersea.com</a> with your order number as soon as you can. Orders are packed and sent quickly, so we can't always change one after it's on its way, but we'll do our best.</p>"
           }
         },
         "q_my_order_arrived_damaged_what_do_i_do": {
@@ -301,7 +301,7 @@
           "type": "question",
           "settings": {
             "question": "Can I buy your gels in stores?",
-            "answer": "<p>Yes. Many health food stores and cafés across Australia stock our gels. Find one near you on our <a href=\"/pages/retail-locations\">stockists</a> page, or shop the full range online, made fresh to order and sent to your door.</p>"
+            "answer": "<p>Yes. Many health food stores and cafés across Australia stock our gels. Find one near you on our <a href=\"/pages/retail-locations\">stockists</a> page, or shop the full range online, made fresh in Queensland and sent to your door.</p>"
           }
         },
         "q_do_you_sell_wholesale": {
@@ -386,8 +386,8 @@
           "type": "column",
           "settings": {
             "icon": "jar",
-            "title": "Made <em>fresh</em> to order",
-            "text": "<p>Every gel is blended on the Gold Coast after you order, with no preservatives.</p>",
+            "title": "Made <em>fresh</em> in Queensland",
+            "text": "<p>Every gel is blended in Queensland, with no preservatives.</p>",
             "link_label": "Shop gels",
             "link": "shopify://collections/sea-moss-gels"
           }

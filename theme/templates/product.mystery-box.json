@@ -227,7 +227,7 @@
           "settings": {
             "icon": "truck",
             "title": "Shipped <em>Monday to Friday</em>",
-            "text": "<p>Made fresh to order and sent every weekday.</p>",
+            "text": "<p>Made fresh in Queensland and sent every weekday.</p>",
             "link_label": "Delivery information",
             "link": "/policies/shipping-policy"
           }

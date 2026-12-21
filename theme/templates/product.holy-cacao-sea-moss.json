@@ -242,7 +242,7 @@
           "type": "question",
           "settings": {
             "question": "When will my order be shipped?",
-            "answer": "<p>Our Sea Moss Gels are made fresh to order and shipped Monday-Friday, which means your order could be with our kitchen team and in production within minutes! You will receive shipping confirmation via email along with your tracking details once it is on its way. Orders placed from Friday morning won't be shipped until the following Monday. </p>"
+            "answer": "<p>Our Sea Moss Gels are made fresh in Queensland and shipped Monday to Friday. You will receive shipping confirmation via email along with your tracking details once your order is on its way. Orders placed from Friday morning won't be shipped until the following Monday. </p>"
           }
         }
       },
@@ -289,7 +289,7 @@
           "settings": {
             "icon": "truck",
             "title": "Shipped <em>Monday to Friday</em>",
-            "text": "<p>Made fresh to order and sent every weekday.</p>",
+            "text": "<p>Made fresh in Queensland and sent every weekday.</p>",
             "link_label": "Delivery information",
             "link": "/policies/shipping-policy"
           }
@@ -335,7 +335,7 @@
           "type": "item",
           "settings": {
             "icon": "sparkle",
-            "text": "Made fresh to order"
+            "text": "Made fresh in Queensland"
           }
         },
         "t2": {
@@ -423,7 +423,7 @@
             "design_image": "help-taster-pack.jpg",
             "alt": "Three sea moss gel jars",
             "heading": "Shipped <em>Monday to Friday</em>",
-            "text": "Made fresh to order, then sent straight to you."
+            "text": "Made fresh in Queensland, then sent straight to you."
           }
         }
       },
@@ -438,7 +438,7 @@
         "eyebrow_icon": "sparkle",
         "eyebrow": "Thoughtfully made",
         "heading": "Every <em>spoonful</em> counts",
-        "text": "Real ingredients, made fresh to order and sent out the same week.",
+        "text": "Real ingredients, made fresh in Queensland and sent out every weekday.",
         "start": 2,
         "scheme": "salt"
       }
