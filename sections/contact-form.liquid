@@ -15,7 +15,7 @@
     {%- assign form_id = 'Contact-' | append: section.id -%}
     {%- form 'contact', id: form_id, class: 'contact__form' -%}
       {%- if form.posted_successfully? -%}
-        <p class="contact__success" role="status" tabindex="-1" autofocus>{{ section.settings.success_message | default: 'sections.contact.success' | t }}</p>
+        <p class="contact__success" role="status" tabindex="-1" autofocus>{%- if section.settings.success_message != blank -%}{{ section.settings.success_message | escape }}{%- else -%}{{ 'sections.contact.success' | t }}{%- endif -%}</p>
       {%- elsif form.errors -%}
         <div class="form-error" role="alert">
           <p>{{ 'sections.contact.error' | t }}</p>
@@ -48,7 +48,7 @@
         <label for="{{ form_id }}-body">{{ 'sections.contact.message' | t }}</label>
         <textarea class="field__input" id="{{ form_id }}-body" name="contact[body]" rows="6" required>{% if form.body %}{{ form.body }}{% endif %}</textarea>
       </div>
-      <button type="submit" class="button"><span>{{ section.settings.button_label | default: 'sections.contact.send' | t }}</span></button>
+      <button type="submit" class="button"><span>{%- if section.settings.button_label != blank -%}{{ section.settings.button_label | escape }}{%- else -%}{{ 'sections.contact.send' | t }}{%- endif -%}</span></button>
     {%- endform -%}
   </div>
 </section>

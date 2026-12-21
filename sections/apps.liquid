@@ -20,7 +20,28 @@
       </script>
     {%- endif -%}
   </div>
+  {%- if section.settings.heading == blank -%}
+    {%- comment -%}
+      An app that has nothing to show (Instafeed not connected on this theme, an upsell with no offer) left a blank
+      band the height of the section's spacing. Drop the spacing while the app's content is empty, and bring it
+      back the moment the app draws something.
+    {%- endcomment -%}
+    <script>
+      (function () {
+        var section = document.currentScript.closest('section');
+        var inner = section.firstElementChild;
+        if (!inner || !('ResizeObserver' in window)) return;
+        new ResizeObserver(function () {
+          section.classList.toggle('section--app-empty', inner.offsetHeight < 2);
+        }).observe(inner);
+      })();
+    </script>
+  {%- endif -%}
 </section>
+
+{% stylesheet %}
+  .section.section--app-empty { padding-block: 0; margin-block: 0; }
+{% endstylesheet %}
 
 {% schema %}
 {

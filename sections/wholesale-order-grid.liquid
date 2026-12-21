@@ -1,3 +1,9 @@
+{%- comment -%}
+  Wholesale quick-order grid. It sits in the default page template, so "Only show on" keeps it to the wholesale
+  ordering page: without that, every plain page (privacy policy, terms, shipping) ended with a wholesale sign-in prompt.
+{%- endcomment -%}
+{%- assign only_page = section.settings.only_page -%}
+{%- if only_page == blank or only_page.handle == page.handle -%}
 {% assign order_collection = section.settings.collection %}
 
 {% if customer.b2b? %}
@@ -565,6 +571,7 @@
     loadCartQuantities();
   })();
 </script>
+{%- endif -%}
 
 {% schema %}
 {
@@ -574,6 +581,12 @@
       "type": "collection",
       "id": "collection",
       "label": "Wholesale collection"
+    },
+    {
+      "type": "page",
+      "id": "only_page",
+      "label": "Only show on",
+      "info": "The grid and its sign-in prompt show on this page alone. Leave empty to show them on every page that uses this template."
     }
   ],
   "presets": [

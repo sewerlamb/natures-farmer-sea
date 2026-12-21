@@ -168,7 +168,7 @@
           this.input.addEventListener('input', () => this.filter());
           this.clear.addEventListener('click', () => { this.input.value = ''; this.filter(); this.input.focus(); });
         }
-        this.openFromHash();
+        this.openFromHash(true);
         window.addEventListener('hashchange', () => this.openFromHash());
         this.watchTopics();
       }
@@ -191,11 +191,15 @@
         this.status.textContent = query ? (shown === 1 ? '1 answer' : `${shown} answers`) + ` for "${this.input.value.trim()}"` : '';
       }
 
-      openFromHash() {
+      openFromHash(arriving) {
         const id = decodeURIComponent(window.location.hash.slice(1));
         if (!id) return;
         const target = document.getElementById(id);
-        if (target && target.matches('[data-faq-item]')) target.open = true;
+        if (!target || !this.contains(target)) return;
+        if (target.matches('[data-faq-item]')) target.open = true;
+        /* Links from other pages (product pages, the homepage) land on a topic. Jump there once the page has
+           settled, since a redirect or late-loading content can leave the browser at the top. */
+        if (arriving) window.addEventListener('load', () => target.scrollIntoView({ behavior: 'instant', block: 'start' }), { once: true });
       }
 
       watchTopics() {

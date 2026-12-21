@@ -1,7 +1,8 @@
 <section class="section">
   <div class="page-width main-page main-page--{{ section.settings.width }}">
     {% render 'breadcrumbs' %}
-    {%- if section.settings.show_title -%}<h1>{{ page.title | escape }}</h1>{%- endif -%}
+    {%- comment -%} Pages whose own content starts with a main heading keep that one: two H1s confuse search engines and screen readers {%- endcomment -%}
+    {%- if section.settings.show_title -%}{%- unless page.content contains '<h1' -%}<h1>{{ page.title | escape }}</h1>{%- endunless -%}{%- endif -%}
     <div class="rte">{{ page.content }}</div>
   </div>
 </section>
