@@ -211,6 +211,26 @@
               {%- if coming_soon == 'true' -%}{%- continue -%}{%- endif -%}
               <div class="pdp__b pdp__price{{ top }}" {{ block.shopify_attributes }}>
                 <div data-price>{% render 'price', product: product, variant: current_variant %}</div>
+                {%- if product.selling_plan_groups.size > 0 -%}
+                  {%- comment -%}
+                    Subscription prices for each variant and plan, so the price above can switch to the
+                    subscription price when a plan is picked in the subscription widget (script below).
+                    The one-time price is shown struck through beside it.
+                  {%- endcomment -%}
+                  <script type="application/json" data-plan-prices>
+                    {
+                      {%- for variant in product.variants -%}
+                        {%- assign one_time = variant.price -%}
+                        {%- if variant.compare_at_price > one_time -%}{%- assign one_time = variant.compare_at_price -%}{%- endif -%}
+                        "{{ variant.id }}": {
+                          {%- for allocation in variant.selling_plan_allocations -%}
+                            "{{ allocation.selling_plan.id }}": { "price": {{ allocation.price | money | json }}, "compare": {% if one_time > allocation.price %}{{ one_time | money | json }}{% else %}null{% endif %} }{% unless forloop.last %},{% endunless %}
+                          {%- endfor -%}
+                        }{% unless forloop.last %},{% endunless %}
+                      {%- endfor -%}
+                    }
+                  </script>
+                {%- endif -%}
                 {%- if block.settings.show_tax_note and cart.taxes_included -%}
                   <p class="caption text-secondary">{{ 'products.product.tax_included' | t }}</p>
                 {%- endif -%}
@@ -543,6 +563,58 @@
         var email = fields.querySelector('[type="email"]');
         if (email) email.required = toggle.checked;
       });
+    }
+
+    /* Subscription price. When a plan is picked in the subscription widget (Appstle), the price under the
+       title shows that plan's price with the one-time price struck through; one-time purchase brings the
+       normal price back. The sticky add to cart mirrors this price on its own. */
+    var planData = root.querySelector('[data-plan-prices]');
+    var form = document.getElementById('{{ form_id }}');
+    var priceBox = root.querySelector('.pdp__price [data-price]');
+    if (planData && form && priceBox) {
+      var plans = JSON.parse(planData.textContent);
+      var oneTimeHtml = priceBox.innerHTML;
+      var showingPlan = false;
+      var priceObserver;
+      /* Our own rewrites are dropped from the observer's queue, so only outside re-renders reach it. */
+      var write = function (html) {
+        if (priceBox.innerHTML === html) return;
+        priceBox.innerHTML = html;
+        if (priceObserver) priceObserver.takeRecords();
+      };
+      var applyPlan = function () {
+        var planId = new FormData(form).getAll('selling_plan').filter(Boolean)[0];
+        var idInput = form.querySelector('[data-variant-id]');
+        var plan = planId && idInput && plans[idInput.value] ? plans[idInput.value][planId] : null;
+        if (plan) {
+          if (!showingPlan) oneTimeHtml = priceBox.innerHTML;
+          showingPlan = true;
+          var html = '<span class="price' + (plan.compare ? ' price--sale' : '') + '">';
+          if (plan.compare) html += '<span class="visually-hidden">{{ 'products.product.price.sale_price' | t | escape }}</span>';
+          html += '<span class="price__current">' + plan.price + '</span>';
+          if (plan.compare) html += '<span class="visually-hidden">{{ 'products.product.price.regular_price' | t | escape }}</span><s class="price__compare">' + plan.compare + '</s>';
+          write(html + '</span>');
+        } else if (showingPlan) {
+          showingPlan = false;
+          write(oneTimeHtml);
+        }
+      };
+      /* The widget updates its own fields a moment after the click, so look again shortly after. */
+      var queue = function () { [60, 300, 800].forEach(function (delay) { setTimeout(applyPlan, delay); }); };
+      form.addEventListener('change', queue);
+      form.addEventListener('click', queue);
+      /* It also turns its hidden selling_plan field on and off as the choice changes. */
+      new MutationObserver(queue).observe(form, { subtree: true, attributes: true, attributeFilter: ['disabled', 'value', 'checked'] });
+      /* A variant change re-renders the price as the one-time price: take that as the new one-time price,
+         then put the plan price back if a plan is still picked. */
+      priceObserver = new MutationObserver(function () {
+        showingPlan = false;
+        oneTimeHtml = priceBox.innerHTML;
+        queue();
+      });
+      priceObserver.observe(priceBox, { childList: true, subtree: true, characterData: true });
+      /* The widget loads after the page and can start on a subscription. */
+      [500, 1500, 3000].forEach(function (delay) { setTimeout(applyPlan, delay); });
     }
   })();
 </script>
