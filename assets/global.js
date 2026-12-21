@@ -586,6 +586,96 @@
   customElements.define('quick-view-dialog', QuickViewDialog);
 
   /*
+    Notify me (snippets/notify-me-dialog.liquid): a coming-soon card's [data-notify-me="handle"] button opens a small
+    email signup for that product. Shopify's customer form is sent in the background and the customer is tagged
+    notify-me and notify-me-<handle>. If Shopify answers with a captcha, the form is sent the normal way so the
+    shopper can pass it; the page then comes back with #NotifyMeForm and the thanks opens again.
+  */
+  class NotifyMeDialog extends HTMLElement {
+    connectedCallback() {
+      this.dialog = this.querySelector('dialog');
+      this.form = this.querySelector('[data-notify-form]');
+      this.tags = this.querySelector('[data-notify-tags]');
+      this.fields = this.querySelector('[data-notify-fields]');
+      this.text = this.querySelector('[data-notify-text]');
+      this.error = this.querySelector('[data-notify-error]');
+      this.success = this.querySelector('[data-notify-success]');
+      this.product = this.querySelector('[data-notify-product]');
+      this.image = this.querySelector('[data-notify-image]');
+      this.submit = this.form.querySelector('[type="submit"]');
+      this.heading = this.querySelector('[data-notify-heading]');
+      this.generic = { text: this.text.textContent, success: this.success.textContent, heading: this.heading.textContent };
+      document.addEventListener('click', (event) => {
+        const trigger = event.target.closest('[data-notify-me]');
+        if (!trigger) return;
+        event.preventDefault();
+        this.open(trigger);
+      });
+      this.form.addEventListener('submit', (event) => this.send(event));
+      const params = new URLSearchParams(window.location.search);
+      if (window.location.hash === '#NotifyMeForm' && params.get('customer_posted') === 'true') {
+        const title = sessionStorage.getItem('notify-me-title');
+        sessionStorage.removeItem('notify-me-title');
+        this.showSuccess(title);
+        this.dialog.showModal();
+        history.replaceState(null, '', window.location.pathname);
+      }
+    }
+    fill(template, title) {
+      return template.replace('[title]', title);
+    }
+    open(trigger) {
+      const { notifyMe: handle, notifyTitle: title, notifyImage: image } = trigger.dataset;
+      this.title = title;
+      this.tags.value = `notify-me, notify-me-${handle}`;
+      this.text.textContent = title ? this.fill(this.text.dataset.template, title) : this.generic.text;
+      this.product.hidden = !image;
+      this.image.hidden = !image;
+      if (image) this.image.src = image;
+      this.heading.textContent = this.generic.heading;
+      this.fields.hidden = false;
+      this.success.hidden = true;
+      this.error.hidden = true;
+      this.submit.removeAttribute('aria-busy');
+      this.submit.disabled = false;
+      this.dialog.showModal();
+      this.form.querySelector('input[type="email"]').focus();
+    }
+    showSuccess(title) {
+      this.fields.hidden = true;
+      this.heading.textContent = this.heading.dataset.success;
+      this.success.textContent = title ? this.fill(this.success.dataset.template, title) : this.generic.success;
+      this.success.hidden = false;
+      this.success.focus();
+    }
+    async send(event) {
+      if (this.form.dataset.native) return;
+      event.preventDefault();
+      this.error.hidden = true;
+      this.submit.disabled = true;
+      this.submit.setAttribute('aria-busy', 'true');
+      try {
+        const response = await fetch(this.form.action, { method: 'POST', body: new FormData(this.form), headers: { Accept: 'text/html' } });
+        if (response.url.includes('/challenge')) {
+          if (this.title) sessionStorage.setItem('notify-me-title', this.title);
+          this.form.dataset.native = 'true';
+          this.form.submit();
+          return;
+        }
+        if (!response.ok || !response.url.includes('customer_posted=true')) throw new Error('Not saved');
+        this.showSuccess(this.title);
+        announce(this.success.textContent);
+      } catch (error) {
+        this.error.hidden = false;
+      } finally {
+        this.submit.disabled = false;
+        this.submit.removeAttribute('aria-busy');
+      }
+    }
+  }
+  customElements.define('notify-me-dialog', NotifyMeDialog);
+
+  /*
     Header navigation, matching the Deck the Halls header:
     - Desktop (wide screens with a mouse): a dropdown opens as soon as the pointer rests on its menu
       item and closes 150ms after the pointer leaves it, unless it comes back. The item label is a link;

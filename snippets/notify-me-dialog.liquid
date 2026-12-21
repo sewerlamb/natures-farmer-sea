@@ -1,0 +1,42 @@
+{%- comment -%}
+  Notify me: the email signup a coming-soon product card's Notify me button opens (NotifyMeDialog in global.js).
+  It is Shopify's own customer form, so each signup becomes a customer subscribed to email, tagged
+  "notify-me" and "notify-me-<product handle>". In Klaviyo, a segment on that tag gives the list to email at launch.
+  The script fills in the product and sends the form in the background. If Shopify asks for a captcha, the form is
+  sent the normal way instead, and the page comes back with #NotifyMeForm, which opens this again with the thanks.
+{%- endcomment -%}
+<notify-me-dialog>
+  <dialog class="notify-me" aria-labelledby="NotifyMeHeading">
+    <button type="button" class="quick-view__close notify-me__close" data-close aria-label="{{ 'accessibility.close' | t }}">
+      {% render 'icon', icon: 'close' %}
+      <svg class="quick-view__close-ring" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15.5"/><circle cx="16" cy="16" r="15.5" pathLength="100"/></svg>
+    </button>
+    <div class="notify-me__product" data-notify-product hidden>
+      <img alt="" width="200" height="200" class="notify-me__image" data-notify-image hidden>
+    </div>
+    <h2 class="notify-me__heading h3" id="NotifyMeHeading" data-notify-heading data-success="{{ 'notify_me.success_heading' | t }}">{{ 'notify_me.heading' | t }}</h2>
+    {%- form 'customer', id: 'NotifyMeForm', class: 'notify-me__form', data-notify-form: '' -%}
+      <input type="hidden" name="contact[tags]" value="notify-me" data-notify-tags>
+      <div data-notify-fields>
+        <p class="notify-me__text" data-notify-text data-template="{{ 'notify_me.text' | t: title: '[title]' }}">{{ 'notify_me.text_generic' | t }}</p>
+        <div class="notify-me__row">
+          <label class="visually-hidden" for="NotifyMeEmail">{{ 'newsletter.label' | t }}</label>
+          <input
+            type="email"
+            name="contact[email]"
+            id="NotifyMeEmail"
+            class="field__input notify-me__input"
+            autocomplete="email"
+            autocapitalize="off"
+            required
+            placeholder="{{ 'newsletter.placeholder' | t }}"
+            aria-describedby="NotifyMeError"
+          >
+          <button type="submit" class="button notify-me__submit">{{ 'notify_me.button' | t }}</button>
+        </div>
+        <p class="form__error" id="NotifyMeError" role="alert" data-notify-error hidden>{{ 'notify_me.error' | t }}</p>
+      </div>
+      <p class="notify-me__success" role="status" tabindex="-1" data-notify-success data-template="{{ 'notify_me.success' | t: title: '[title]' }}" hidden>{{ 'notify_me.success_generic' | t }}</p>
+    {%- endform -%}
+  </dialog>
+</notify-me-dialog>

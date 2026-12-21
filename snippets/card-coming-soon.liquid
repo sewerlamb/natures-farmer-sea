@@ -1,6 +1,8 @@
 {%- comment -%}
   A stand-in product card for something that isn't on sale yet, made from a Coming soon card block's own text
-  and not from a Shopify product. Same layout as card-product, with the Coming soon tag, and nothing to buy.
+  and not from a Shopify product. Same layout as card-product, with the Coming soon tag, and nothing to buy: hovering
+  the image brings up Notify me in place of Quick view, which signs the shopper up for an email when it launches
+  (tagged notify-me-<the card's name as a handle>, such as notify-me-sea-moss-fusion-shampoo).
   Accepts: block (settings: name, line, benefit_1, benefit_2, image, design_image, pill, price, link, colour).
 {%- endcomment -%}
 {%- liquid
@@ -10,6 +12,7 @@
   endif
 -%}
 <div class="card-product"{% if card_colour != blank %} style="--tile: {{ card_colour }}"{% endif %}>
+  <div class="card-product__top">
   <div class="card-product__media">
     {%- if block.settings.image != blank -%}
       {% render 'image', image: block.settings.image, sizes: '(min-width: 1024px) 25vw, 50vw', class: 'card-product__image', alt: '', widths: '240, 360, 480, 640' %}
@@ -22,6 +25,19 @@
       <span><span class="pill pill--inverse">{{ settings.coming_soon_label | escape }}</span></span>
       {%- if block.settings.pill != blank -%}<span class="pill pill--surface">{{ block.settings.pill | escape }}</span>{%- endif -%}
     </span>
+  </div>
+  {%- liquid
+    assign notify_image = blank
+    if block.settings.image != blank
+      assign notify_image = block.settings.image | image_url: width: 200
+    elsif block.settings.design_image != blank
+      assign notify_image = block.settings.design_image | asset_url
+    endif
+    if block.settings.name != blank
+      assign notify_handle = block.settings.name | handleize
+      render 'notify-me-button', handle: notify_handle, title: block.settings.name, image_url: notify_image
+    endif
+  -%}
   </div>
   <div class="card-product__info">
     <div class="card-product__heading">

@@ -44,6 +44,16 @@
     "success": "Thanks, you're on the list.",
     "error": "Enter a valid email address, like name@example.com."
   },
+  "notify_me": {
+    "heading": "Be the first to know",
+    "success_heading": "You're on the list",
+    "text": "Leave your email and we'll let you know as soon as {{ title }} is available.",
+    "text_generic": "Leave your email and we'll let you know as soon as it's available.",
+    "button": "Notify me",
+    "success": "Thanks, we'll email you as soon as {{ title }} is available.",
+    "success_generic": "Thanks, we'll email you as soon as it's available.",
+    "error": "That didn't go through. Check your email address and try again."
+  },
   "sections": {
     "announcement": {
       "label": "Announcements",
@@ -158,6 +168,8 @@
       "view_details": "View full details",
       "quick_view": "Quick view",
       "quick_view_named": "Quick view {{ title }}",
+      "notify_me": "Notify me",
+      "notify_me_named": "Notify me when {{ title }} is available",
       "quantity": "Quantity",
       "decrease": "Decrease quantity",
       "increase": "Increase quantity",

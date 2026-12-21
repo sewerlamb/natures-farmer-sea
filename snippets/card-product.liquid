@@ -1,7 +1,8 @@
 {%- comment -%}
   Product card used by every range. Laid out after Highseller's bestseller cards, in NFS colours: the
   whole card is tinted; a sale or sold-out tag top left and the benefit tag top right; the product small
-  and centred; name and claim; a ruled list of benefits; then the price. Hovering the image brings up Quick view.
+  and centred; name and claim; a ruled list of benefits; then the price. Hovering the image brings up Quick view,
+  or Notify me on a product tagged coming-soon.
   Accepts: card_product (required), sizes, priority, heading_tag (default h3), show_badge, badge_label.
   Data: custom.tile_colour, custom.tile_image, custom.hover_image, custom.taste,
         custom.selling_proposition, custom.primary_benefit, custom.advisory_note.
@@ -176,7 +177,18 @@
       Quick view, after Highseller: a frosted pill that rises from the bottom edge of the image when the card is
       hovered, and a round eye button that always shows on phones. It opens the product in the quick view drawer.
     {%- endcomment -%}
-    {%- if settings.card_show_quick_add -%}
+    {%- if coming_soon == 'true' -%}
+      {%- comment -%}
+        A product tagged coming-soon can't be bought, so the same pill says Notify me and opens the email signup.
+      {%- endcomment -%}
+      {%- liquid
+        assign notify_image = blank
+        if card_product.featured_image != blank
+          assign notify_image = card_product.featured_image | image_url: width: 200
+        endif
+        render 'notify-me-button', handle: card_product.handle, title: title, image_url: notify_image
+      -%}
+    {%- elsif settings.card_show_quick_add -%}
       <div class="card-product__quick-view">
         <button
           type="button"
