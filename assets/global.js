@@ -460,6 +460,66 @@
   customElements.define('product-info', ProductInfo);
 
   /*
+    One-time or Subscribe & save in the quick view (snippets/purchase-options.liquid). Picking Subscribe & save
+    turns the hidden selling_plan field on, opens the frequency and perks, and shows the plan price under the
+    title with the one-time price struck through. A size change re-prices both options; the title price is
+    re-rendered by <product-info> as the one-time price, so the plan price is put back once that lands.
+  */
+  class PurchaseOptions extends HTMLElement {
+    connectedCallback() {
+      this.prices = JSON.parse(this.querySelector('[data-plan-prices]').textContent);
+      this.field = this.querySelector('[data-plan-field]');
+      this.select = this.querySelector('[data-plan-select]');
+      this.panel = this.querySelector('[data-plan-panel]');
+      this.form = this.closest('form');
+      this.titlePrice = this.closest('product-info')?.querySelector('.quick-view__price[data-price]');
+      this.oneTimeHtml = this.titlePrice?.innerHTML;
+      this.addEventListener('change', () => this.update());
+      this.form?.querySelector('[data-variant-id]')?.addEventListener('change', () => this.update());
+      if (this.titlePrice) {
+        this.observer = new MutationObserver(() => {
+          this.oneTimeHtml = this.titlePrice.innerHTML;
+          this.update();
+        });
+        this.observer.observe(this.titlePrice, { childList: true, subtree: true, characterData: true });
+      }
+      this.update();
+    }
+    disconnectedCallback() {
+      this.observer?.disconnect();
+    }
+    static priceHtml(price, compare) {
+      let html = `<span class="price${compare ? ' price--sale' : ''}">`;
+      if (compare) html += `<span class="visually-hidden">${strings.salePrice}</span>`;
+      html += `<span class="price__current">${price}</span>`;
+      if (compare) html += `<span class="visually-hidden">${strings.regularPrice}</span><s class="price__compare">${compare}</s>`;
+      return `${html}</span>`;
+    }
+    update() {
+      const variantId = this.form?.querySelector('[data-variant-id]')?.value;
+      const variant = this.prices[variantId];
+      const planId = this.select ? this.select.value : this.dataset.firstPlan;
+      const plan = variant?.plans[planId];
+      const subscribing = this.querySelector('input[value="subscribe"]').checked && Boolean(plan);
+      this.field.value = planId;
+      this.field.disabled = !subscribing;
+      this.panel.hidden = !this.querySelector('input[value="subscribe"]').checked;
+      if (variant) {
+        this.querySelector('[data-once-price]').innerHTML = PurchaseOptions.priceHtml(variant.price, variant.compare);
+        this.querySelector('[data-plan-price]').innerHTML = plan ? PurchaseOptions.priceHtml(plan.price, plan.compare) : '';
+      }
+      if (!this.titlePrice) return;
+      const html = subscribing ? PurchaseOptions.priceHtml(plan.price, plan.compare) : this.oneTimeHtml;
+      if (this.titlePrice.innerHTML !== html) {
+        this.titlePrice.innerHTML = html;
+        /* Our own write isn't a re-render, so it mustn't be taken as the new one-time price. */
+        this.observer?.takeRecords();
+      }
+    }
+  }
+  customElements.define('purchase-options', PurchaseOptions);
+
+  /*
     Quick view drawer, after Highseller: any [data-quick-view="/products/handle"] (the card's Quick view button,
     upsell chips) loads the product's quick-view section into a drawer that slides in from the right, and slides
     back out when closed. The section is fetched as soon as the pointer reaches the button, so it usually opens

@@ -189,6 +189,16 @@
       "tax_included": "Tax included.",
       "previous_image": "Previous image",
       "next_image": "Next image"
+    },
+    "subscription": {
+      "purchase_options": "Purchase options",
+      "one_time": "One-time purchase",
+      "subscribe": "Subscribe & save",
+      "save_up_to": "Save up to 20%",
+      "frequency": "Delivery frequency",
+      "tiers": "Save 10% from your first order, 15% from your third and 20% from your fifth",
+      "control": "Skip, pause or cancel anytime",
+      "learn_more": "How subscriptions work"
     }
   },
   "cart": {
