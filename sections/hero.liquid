@@ -168,7 +168,10 @@
   .hero__slide--light .hero__count { color: var(--color-text-inverse-secondary); }
   .hero__note { margin: 0; font-size: 14px; }
   @media (min-width: 768px) {
-    .hero__cta { flex-direction: row; align-items: center; gap: 20px; }
+    /* Two buttons stay on one line; the review proof drops under them when the row runs out of room, so it never
+       squeezes into a narrow column or runs onto the photo's products. */
+    .hero__cta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 16px 20px; }
+    .hero__actions { flex-wrap: nowrap; }
     .hero__heading { line-height: 1.05; letter-spacing: -0.01em; font-size: 41px; }
   }
   @media (min-width: 1024px) {
