@@ -36,14 +36,20 @@ Second full pass of the review theme: 162 URLs fetched (whole sitemap plus cart,
 - [x] The empty Instagram band on the homepage now closes up while Instafeed has nothing to show, and opens again when it does. Same for any other app section that renders nothing
 
 ### New flags
-- [ ] **Footer "Make Your Own" link is dead on every page.** `/pages/create` is a 404. Restore the page or remove the link from the footer menu. `Wes`
+- [x] **Footer "Make Your Own" link was dead on every page.** Removed from the LEARN 25 menu, 21 Dec. `/pages/create` is still a 404, and the live theme's header still links to it through "CREATE" in Main menu 23: that goes away when the new theme is published, or remove it from that menu now. `Wes`
 - [x] **Blog posts linked to ten retired product addresses that 404'd** (33 links in 20 or so articles), on the live site too. Ten URL redirects added in Shopify on 21 Dec; every old address now lands on the current product (the raw sea moss one on Shop All, as raw sea moss is no longer sold). Three of the old addresses already had a redirect pointing at another retired address, so those got a second hop (`/products/sea-moss-gel-green-warrior`, `/products/sea-moss-gel-purple-butterfly`, `/products/raw-sea-moss-irish`) and the old ones were left as they were
-- [ ] `/pages/contact-us` and `/pages/contact` now both redirect to Help Desk (on 15 Dec `/pages/contact-us` still worked). Contact Us / Support is the working contact page: point the two redirects there. `Wes`
-- [ ] `/pages/test` is published and in the sitemap (a copy of the extended shelf life page). Unpublish. `Wes`
+- [x] `/pages/contact-us` and `/pages/contact` both redirected to Help Desk. The `/pages/contact` redirect now points at Contact Us / Support (21 Dec), and `/pages/contact-us` follows it
+- [x] `/pages/test` was published and in the sitemap. Set to hidden, 21 Dec
 - [ ] The "SEA MOSS QUIZ" button on the New Zealand interest page goes to `/pages/sea-moss-quiz`, a 404. Restore the quiz page or say what the button should open. `Wes`
-- [ ] Empty or internal collections are public and in the sitemap: Launch 2026, Buy 1 Get 1 FREE OG, Plant Medicine, Gift Cards, Kids, Raw Sea Moss, Bundles (all 0 products), plus Home Page and "Choose Sea Moss Gels" (Oct 2025). Hide from the Online Store or redirect. `Wes`
+- [x] Six internal collections taken off the Online Store, 21 Dec: Launch 2026, Buy 1 Get 1 FREE OG, Plant Medicine, Gift Cards, Home Page and "Choose Sea Moss Gels". Nothing links to them and neither theme uses them; they still exist in admin, so discounts and apps that use them keep working
+- [ ] Kids, Raw Sea Moss and Bundles collections are still public with 0 products. Left alone: three blog posts link to Raw Sea Moss, both themes' templates point at Raw Sea Moss and Bundles, and Kids is in the shared Shop menu. Hide them (with a redirect to Shop All) or leave until the ranges return. `Wes` decides
 - [ ] No meta description on the four goal collections and Hydrate & Glow (new on 19 Dec), nor on Kids Range, Hydrate & Glow page, Welcome to Sea Moss, Wholesale interest and SMS Club. Adds to the 12 listed in section 3. `Wes`
-- [ ] Privacy policy: the "allaboutcookies.org" link is typed without `https://`, so it opens a 404 on this site. Both `/pages/privacy-policy` and `/policies/privacy-policy`. `Wes`
+- [x] Privacy policy page (`/pages/privacy-policy`): the allaboutcookies.org link pointed into Shopify admin. Fixed, 21 Dec
+- [ ] The same link in the store policy (`/policies/privacy-policy`, Settings, Policies) is still broken: Wes's login cannot open that policy. Change the link to `https://www.allaboutcookies.org`. `Owners`
+- [ ] Settings, Policies marks two policies "Required" with none set: Contact information and Purchase options cancellation policy (the one shown to subscription buyers). `Owners`
+- [ ] `/pages/kids-range` shows empty product slots ("Product title $0.00, Product description will appear here") now the kids gels are gone. Hide the page or say what it should show. `Wes`
+- [ ] `/pages/wholesale-interest-form` shows the Hydrate & Glow teaser ("A year in the making and it's nearly time...") instead of a wholesale form, and `/pages/hydrate-glow` still carries that pre-launch teaser though the product is on sale. Check which template each page is on. `Wes`
+- [ ] `/pages/sms-club-registration` is an empty page. `Wes`
 - [ ] Checkout: "Email me with news and offers" is ticked by default. Under the Spam Act consent should be the shopper's own choice; set it to unticked in Settings, Checkout, Marketing options. `Owners`
 - [ ] Phone: the Gorgias chat button sits over the delivery card on product pages and over buttons on Sea Moss Skincare. Move it lower or shrink it in Gorgias (Chat, Appearance, position offset). `Wes`
 - [ ] Announcement bar still leads with Hydrate & Glow and has no Christmas last-order date (both open since 15 Dec). `Wes`
