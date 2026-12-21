@@ -3,79 +3,81 @@
   It is Shopify's own customer form, so each signup becomes a customer subscribed to email, tagged
   "notify-me" and "notify-me-<product handle>". In Klaviyo, a segment on that tag gives the list to email at launch.
 
-  It all happens inside the popup: the script waits for Shopify's invisible spam check (hCaptcha) to add its token,
-  sends the form in the background, then turns the popup into the thanks. Only if Shopify asks for a visible
-  captcha does the page go to Shopify's check; it comes back to the same scroll position with the thanks open.
-  States, on the dialog's data-state: form, sending, done.
+  It all happens on the page: the script waits for Shopify's invisible spam check (hCaptcha) to add its token and
+  sends the form in the background. On success the popup closes, a toast confirms it, and the card's button turns
+  into "On the list" (remembered on this device). Only if Shopify asks for a visible captcha does the page go to
+  Shopify's check; it comes back to the same scroll position with the toast.
 {%- endcomment -%}
-<notify-me-dialog>
+<notify-me-dialog
+  data-signed-up-label="{{ 'notify_me.signed_up' | t }}"
+  data-signed-up-named="{{ 'notify_me.signed_up_named' | t: title: '[title]' }}"
+>
   <dialog class="notify-me" tabindex="-1" data-animated-close data-state="form" aria-labelledby="NotifyMeHeading" aria-describedby="NotifyMeText">
     <button type="button" class="quick-view__close notify-me__close" data-close aria-label="{{ 'accessibility.close' | t }}">
       {% render 'icon', icon: 'close' %}
       <svg class="quick-view__close-ring" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15.5"/><circle cx="16" cy="16" r="15.5" pathLength="100"/></svg>
     </button>
-    <div class="notify-me__body" data-notify-body>
-      <div class="notify-me__product">
-        <img alt="" width="200" height="200" class="notify-me__image" data-notify-image hidden>
-        <span class="notify-me__icon" data-notify-icon>{% render 'icon', icon: 'bell' %}</span>
-        <span class="notify-me__badge" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 12.500l4 4L18 8" pathLength="1"/></svg>
-        </span>
-      </div>
-      <h2
-        class="notify-me__heading h3"
-        id="NotifyMeHeading"
-        data-notify-heading
-        data-form="{{ 'notify_me.heading' | t }}"
-        data-done="{{ 'notify_me.success_heading' | t }}"
-      >{{ 'notify_me.heading' | t }}</h2>
-      <p
-        class="notify-me__text"
-        id="NotifyMeText"
-        data-notify-text
-        data-form="{{ 'notify_me.text' | t: title: '[title]' }}"
-        data-form-generic="{{ 'notify_me.text_generic' | t }}"
-        data-done="{{ 'notify_me.success' | t: title: '[title]' }}"
-        data-done-generic="{{ 'notify_me.success_generic' | t }}"
-      >{{ 'notify_me.text_generic' | t }}</p>
-
-      {%- form 'customer', id: 'NotifyMeForm', class: 'notify-me__form', novalidate: 'novalidate', data-notify-form: '' -%}
-        <input type="hidden" name="contact[tags]" value="notify-me" data-notify-tags>
-        <div class="notify-me__field">
-          <label class="visually-hidden" for="NotifyMeEmail">{{ 'newsletter.label' | t }}</label>
-          <input
-            type="email"
-            name="contact[email]"
-            id="NotifyMeEmail"
-            class="field__input notify-me__input"
-            autocomplete="email"
-            autocapitalize="off"
-            spellcheck="false"
-            inputmode="email"
-            enterkeyhint="send"
-            required
-            placeholder="{{ 'newsletter.placeholder' | t }}"
-            aria-describedby="NotifyMeError"
-          >
-          <p
-            class="notify-me__error"
-            id="NotifyMeError"
-            aria-live="polite"
-            data-notify-error
-            data-invalid="{{ 'notify_me.invalid' | t }}"
-            data-failed="{{ 'notify_me.error' | t }}"
-          ></p>
-        </div>
-        <button type="submit" class="button notify-me__submit" data-notify-submit>
-          <span class="notify-me__submit-label">{{ 'notify_me.button' | t }}</span>
-          <span class="notify-me__spinner" aria-hidden="true"></span>
-        </button>
-        <p class="notify-me__fine-print">{{ 'notify_me.fine_print' | t }}</p>
-      {%- endform -%}
-
-      <div class="notify-me__done">
-        <button type="button" class="button button--outline notify-me__done-button" data-close>{{ 'notify_me.done' | t }}</button>
-      </div>
+    <div class="notify-me__product">
+      <img alt="" width="200" height="200" class="notify-me__image" data-notify-image hidden>
+      <span class="notify-me__icon" data-notify-icon>{% render 'icon', icon: 'bell' %}</span>
     </div>
+    <h2 class="notify-me__heading h3" id="NotifyMeHeading">{{ 'notify_me.heading' | t }}</h2>
+    <p
+      class="notify-me__text"
+      id="NotifyMeText"
+      data-notify-text
+      data-named="{{ 'notify_me.text' | t: title: '[title]' }}"
+      data-generic="{{ 'notify_me.text_generic' | t }}"
+    >{{ 'notify_me.text_generic' | t }}</p>
+
+    {%- form 'customer', id: 'NotifyMeForm', class: 'notify-me__form', novalidate: 'novalidate', data-notify-form: '' -%}
+      <input type="hidden" name="contact[tags]" value="notify-me" data-notify-tags>
+      <div class="notify-me__field">
+        <label class="visually-hidden" for="NotifyMeEmail">{{ 'newsletter.label' | t }}</label>
+        <input
+          type="email"
+          name="contact[email]"
+          id="NotifyMeEmail"
+          class="field__input notify-me__input"
+          autocomplete="email"
+          autocapitalize="off"
+          spellcheck="false"
+          inputmode="email"
+          enterkeyhint="send"
+          required
+          placeholder="{{ 'newsletter.placeholder' | t }}"
+          aria-describedby="NotifyMeError"
+        >
+        <p
+          class="notify-me__error"
+          id="NotifyMeError"
+          aria-live="polite"
+          data-notify-error
+          data-invalid="{{ 'notify_me.invalid' | t }}"
+          data-failed="{{ 'notify_me.error' | t }}"
+        ></p>
+      </div>
+      <button type="submit" class="button notify-me__submit" data-notify-submit>
+        <span class="notify-me__submit-label">{{ 'notify_me.button' | t }}</span>
+        <span class="notify-me__spinner" aria-hidden="true"></span>
+      </button>
+      <p class="notify-me__fine-print">{{ 'notify_me.fine_print' | t }}</p>
+    {%- endform -%}
   </dialog>
+
+  <div class="notify-toast" role="status" aria-live="polite" aria-atomic="true" data-notify-toast hidden>
+    <span class="notify-toast__media">
+      <img alt="" width="96" height="96" class="notify-toast__image" data-toast-image hidden>
+      <span class="notify-toast__icon" data-toast-icon>{% render 'icon', icon: 'bell' %}</span>
+      <span class="notify-toast__badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 12.500l4 4L18 8" pathLength="1"/></svg>
+      </span>
+    </span>
+    <span class="notify-toast__copy">
+      <strong class="notify-toast__heading" data-toast-heading data-new="{{ 'notify_me.toast_heading' | t }}" data-again="{{ 'notify_me.toast_heading_again' | t }}"></strong>
+      <span class="notify-toast__text" data-toast-text data-named="{{ 'notify_me.toast_text' | t: title: '[title]' }}" data-generic="{{ 'notify_me.toast_text_generic' | t }}"></span>
+    </span>
+    <button type="button" class="notify-toast__close" data-toast-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', icon: 'close' %}</button>
+    <span class="notify-toast__timer" aria-hidden="true"></span>
+  </div>
 </notify-me-dialog>
