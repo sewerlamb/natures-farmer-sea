@@ -41,7 +41,7 @@
           "type": "icon_text",
           "settings": {
             "icon": "check",
-            "text": "<p>Your gel is made fresh in Queensland with a healthy 4 week shelf life.</p>",
+            "text": "<p>Your gel is made fresh in Queensland with a healthy 10 to 12 week shelf life.</p>",
             "style": "panel"
           }
         },
@@ -49,7 +49,7 @@
           "type": "icon_text",
           "settings": {
             "icon": "check",
-            "text": "<p>Hand-crafted daily in Queensland.</p>",
+            "text": "<p>Hand-crafted in Queensland.</p>",
             "style": "panel"
           }
         },
@@ -511,7 +511,7 @@
             "design_image": "range-gels.jpg",
             "alt": "A spoonful of sea moss gel",
             "heading": "Made <em>fresh</em>",
-            "text": "Your gel is made fresh and hand-crafted daily in Queensland."
+            "text": "Your gel is made fresh and hand-crafted in Queensland."
           }
         },
         "w2": {
