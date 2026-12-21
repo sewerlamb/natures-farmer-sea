@@ -1,8 +1,8 @@
 {%- comment -%}
   PRE-LAUNCH ONLY. Shopify stores a page's template choice once for the whole shop, so giving a page a template
   the live theme lacks would affect the live site. Until launch, this switches the pages below to their new
-  templates in this theme only, by reloading them with ?view=<template>. Only on the default page template, so
-  the reloaded view never loops.
+  templates in this theme only, by reloading them with ?view=<template>. Skipped once the page shows its new
+  template, so the reload never loops. help-desk is where the /pages/faqs redirect lands, so it gets the FAQ page.
   AT LAUNCH: assign each template in Shopify admin (Online Store > Pages > the page > Theme template), then delete
   this snippet and its render in layout/theme.liquid.
   One pair per line, page handle then template suffix.
@@ -11,12 +11,13 @@
 contact-us-support:contact-support
 a-fresh-start-for-nature-s-farmer-sea:fresh-start
 retail-locations:retail-locations
+help-desk:faq
 {%- endcapture -%}
-{%- if template.name == 'page' and template.suffix == blank and page -%}
+{%- if template.name == 'page' and page -%}
   {%- assign lines = page_templates | strip | newline_to_br | split: '<br />' -%}
   {%- for line in lines -%}
     {%- assign pair = line | strip | split: ':' -%}
-    {%- if pair.first == page.handle and pair.last != blank -%}
+    {%- if pair.first == page.handle and pair.last != blank and template.suffix != pair.last -%}
       <script>
         (function () {
           var url = new URL(window.location.href);
