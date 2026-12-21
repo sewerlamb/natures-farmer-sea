@@ -43,7 +43,8 @@ Second full pass of the review theme: 162 URLs fetched (whole sitemap plus cart,
 - [ ] The "SEA MOSS QUIZ" button on the New Zealand interest page goes to `/pages/sea-moss-quiz`, a 404. Restore the quiz page or say what the button should open. `Wes`
 - [x] Six internal collections taken off the Online Store, 21 Dec: Launch 2026, Buy 1 Get 1 FREE OG, Plant Medicine, Gift Cards, Home Page and "Choose Sea Moss Gels". Nothing links to them and neither theme uses them; they still exist in admin, so discounts and apps that use them keep working
 - [ ] Kids, Raw Sea Moss and Bundles collections are still public with 0 products. Left alone: three blog posts link to Raw Sea Moss, both themes' templates point at Raw Sea Moss and Bundles, and Kids is in the shared Shop menu. Hide them (with a redirect to Shop All) or leave until the ranges return. `Wes` decides
-- [ ] No meta description on the four goal collections and Hydrate & Glow (new on 19 Dec), nor on Kids Range, Hydrate & Glow page, Welcome to Sea Moss, Wholesale interest and SMS Club. Adds to the 12 listed in section 3. `Wes`
+- [x] Meta descriptions added to the four goal collections, the Hydrate & Glow collection and Welcome to Sea Moss, 21 Dec
+- [ ] Still no meta description on Kids Range, the Hydrate & Glow page, Wholesale interest and SMS Club: each has a content problem to fix first (see the page flags above). Adds to the 12 listed in section 3. `Wes`
 - [x] Privacy policy page (`/pages/privacy-policy`): the allaboutcookies.org link pointed into Shopify admin. Fixed, 21 Dec
 - [ ] The same link in the store policy (`/policies/privacy-policy`, Settings, Policies) is still broken: Wes's login cannot open that policy. Change the link to `https://www.allaboutcookies.org`. `Owners`
 - [ ] Settings, Policies marks two policies "Required" with none set: Contact information and Purchase options cancellation policy (the one shown to subscription buyers). `Owners`
