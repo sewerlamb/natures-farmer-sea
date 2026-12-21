@@ -61,15 +61,14 @@
   }
   #appstleSubscriptionCustomerPortal .as-magic-link-input::placeholder { color: var(--color-text-secondary); opacity: 0.7; }
   /* Appstle paints a focused field coral with !important (an empty required field counts as invalid), so the
-     states below need !important too. Focus is navy with a soft ring; red only once Appstle flags a real error. */
+     states below need !important too. Focus is a navy border, no ring; red only once Appstle flags a real error. */
   #appstleSubscriptionCustomerPortal .as-magic-link-input:hover { border-color: var(--color-text-secondary) !important; }
   #appstleSubscriptionCustomerPortal .as-magic-link-input:focus,
   #appstleSubscriptionCustomerPortal .as-magic-link-input:focus:invalid {
-    outline: none !important; border-color: var(--color-text) !important; box-shadow: 0 0 0 4px rgb(0 38 51 / 10%) !important;
+    outline: none !important; border-color: var(--color-text) !important; box-shadow: none !important;
   }
   #appstleSubscriptionCustomerPortal .as-magic-link-input:not(:focus):invalid:not([aria-invalid='true']) { border-color: var(--color-border) !important; box-shadow: none !important; }
   #appstleSubscriptionCustomerPortal .as-magic-link-input[aria-invalid='true'] { border-color: var(--color-error) !important; }
-  #appstleSubscriptionCustomerPortal .as-magic-link-input[aria-invalid='true']:focus { box-shadow: 0 0 0 4px rgb(193 39 45 / 12%) !important; }
   #appstleSubscriptionCustomerPortal .as-magic-link-submit-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 52px; margin-top: var(--space-4);
     border: 0; border-radius: var(--radius-pill); background: var(--color-action) !important; color: var(--color-action-inverse) !important;
