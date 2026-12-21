@@ -749,6 +749,8 @@
         "text": "Cleanser, serum, moisturiser and gel mask, all made with sea moss. Four everyday essentials, morning to night, together in one bundle.",
         "button_label": "Shop the bundle",
         "button_link": "shopify://products/skin-care-bundle",
+        "bundle_product": "skin-care-bundle",
+        "bundle_items": ["sea-moss-hydrating-cleanser", "sea-moss-facial-serum", "sea-moss-face-gel-moisturizer", "sea-moss-gel-mask"],
         "timed_eyebrow": "Limited-time offer",
         "timed_text": "All four sea moss essentials, together for less. Your full routine, morning to night, in one bundle, for a short time only.",
         "end_date": "2026-12-31",
