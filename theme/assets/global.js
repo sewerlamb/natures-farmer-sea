@@ -587,90 +587,169 @@
 
   /*
     Notify me (snippets/notify-me-dialog.liquid): a coming-soon card's [data-notify-me="handle"] button opens a small
-    email signup for that product. Shopify's customer form is sent in the background and the customer is tagged
-    notify-me and notify-me-<handle>. If Shopify answers with a captcha, the form is sent the normal way so the
-    shopper can pass it; the page then comes back with #NotifyMeForm and the thanks opens again.
+    email signup for that product. The customer is tagged notify-me and notify-me-<handle>.
+
+    Shopify guards customer forms with an invisible hCaptcha. Its script binds the form when the email field gets
+    focus, and from then on it catches the submit, fetches a token, then calls the form's own submit(). So submit()
+    is replaced here, before Shopify binds the form, with one that sends the form (token included) in the
+    background: the page never moves. If Shopify still answers with a visible challenge, the form goes the normal
+    way, and the popup reopens with the thanks at the same scroll position when the shopper comes back.
   */
   class NotifyMeDialog extends HTMLElement {
     connectedCallback() {
       this.dialog = this.querySelector('dialog');
+      this.body = this.querySelector('[data-notify-body]');
       this.form = this.querySelector('[data-notify-form]');
+      this.email = this.form.querySelector('input[type="email"]');
       this.tags = this.querySelector('[data-notify-tags]');
-      this.fields = this.querySelector('[data-notify-fields]');
+      this.heading = this.querySelector('[data-notify-heading]');
       this.text = this.querySelector('[data-notify-text]');
       this.error = this.querySelector('[data-notify-error]');
-      this.success = this.querySelector('[data-notify-success]');
-      this.product = this.querySelector('[data-notify-product]');
+      this.icon = this.querySelector('[data-notify-icon]');
       this.image = this.querySelector('[data-notify-image]');
-      this.submit = this.form.querySelector('[type="submit"]');
-      this.heading = this.querySelector('[data-notify-heading]');
-      this.generic = { text: this.text.textContent, success: this.success.textContent, heading: this.heading.textContent };
+      this.submitButton = this.querySelector('[data-notify-submit]');
+      this.action = this.form.getAttribute('action').split('#')[0];
+      this.form.setAttribute('action', this.action);
+
+      /* Shopify's hCaptcha keeps whatever submit() the form has when it binds, and calls it once it has a token. */
+      this.form.submit = () => this.send();
+
       document.addEventListener('click', (event) => {
         const trigger = event.target.closest('[data-notify-me]');
         if (!trigger) return;
         event.preventDefault();
-        this.open(trigger);
+        this.open(trigger.dataset);
       });
-      this.form.addEventListener('submit', (event) => this.send(event));
-      const params = new URLSearchParams(window.location.search);
-      if (window.location.hash === '#NotifyMeForm' && params.get('customer_posted') === 'true') {
-        const title = sessionStorage.getItem('notify-me-title');
-        sessionStorage.removeItem('notify-me-title');
-        this.showSuccess(title);
-        this.dialog.showModal();
-        history.replaceState(null, '', window.location.pathname);
-      }
+      this.form.addEventListener('submit', (event) => this.onSubmit(event));
+      this.email.addEventListener('input', () => this.showError(''));
+      onDismiss(this.dialog, () => this.close());
+      this.resumeAfterChallenge();
     }
-    fill(template, title) {
-      return template.replace('[title]', title);
-    }
-    open(trigger) {
-      const { notifyMe: handle, notifyTitle: title, notifyImage: image } = trigger.dataset;
+    open({ notifyMe: handle, notifyTitle: title, notifyImage: image }) {
+      this.handle = handle;
       this.title = title;
       this.tags.value = `notify-me, notify-me-${handle}`;
-      this.text.textContent = title ? this.fill(this.text.dataset.template, title) : this.generic.text;
-      this.product.hidden = !image;
       this.image.hidden = !image;
+      this.icon.hidden = Boolean(image);
       if (image) this.image.src = image;
-      this.heading.textContent = this.generic.heading;
-      this.fields.hidden = false;
-      this.success.hidden = true;
-      this.error.hidden = true;
-      this.submit.removeAttribute('aria-busy');
-      this.submit.disabled = false;
+      this.showError('');
+      this.setState(this.isSignedUp(handle) ? 'done' : 'form');
+      this.dialog.classList.remove('is-closing');
       this.dialog.showModal();
-      this.form.querySelector('input[type="email"]').focus();
+      if (this.state === 'form') this.email.focus();
+      else this.dialog.focus();
     }
-    showSuccess(title) {
-      this.fields.hidden = true;
-      this.heading.textContent = this.heading.dataset.success;
-      this.success.textContent = title ? this.fill(this.success.dataset.template, title) : this.generic.success;
-      this.success.hidden = false;
-      this.success.focus();
+    close() {
+      slideShut(this.dialog);
     }
-    async send(event) {
-      if (this.form.dataset.native) return;
-      event.preventDefault();
-      this.error.hidden = true;
-      this.submit.disabled = true;
-      this.submit.setAttribute('aria-busy', 'true');
+    fill(key) {
+      const template = this.title ? this.text.dataset[key] : this.text.dataset[`${key}Generic`];
+      return template.replace('[title]', this.title || '');
+    }
+    setState(state) {
+      this.state = state;
+      this.dialog.dataset.state = state;
+      const done = state === 'done';
+      this.heading.textContent = done ? this.heading.dataset.done : this.heading.dataset.form;
+      this.text.textContent = this.fill(done ? 'done' : 'form');
+      this.submitButton.disabled = state === 'sending';
+      this.submitButton.setAttribute('aria-busy', state === 'sending');
+      this.email.readOnly = state === 'sending';
+    }
+    showError(message) {
+      this.error.textContent = message;
+      this.email.toggleAttribute('aria-invalid', Boolean(message));
+    }
+    isSignedUp(handle) {
+      try { return (JSON.parse(localStorage.getItem('notify-me')) || []).includes(handle); } catch { return false; }
+    }
+    remember(handle) {
       try {
-        const response = await fetch(this.form.action, { method: 'POST', body: new FormData(this.form), headers: { Accept: 'text/html' } });
-        if (response.url.includes('/challenge')) {
-          if (this.title) sessionStorage.setItem('notify-me-title', this.title);
-          this.form.dataset.native = 'true';
-          this.form.submit();
-          return;
-        }
-        if (!response.ok || !response.url.includes('customer_posted=true')) throw new Error('Not saved');
-        this.showSuccess(this.title);
-        announce(this.success.textContent);
-      } catch (error) {
-        this.error.hidden = false;
-      } finally {
-        this.submit.disabled = false;
-        this.submit.removeAttribute('aria-busy');
+        const list = JSON.parse(localStorage.getItem('notify-me')) || [];
+        if (!list.includes(handle)) localStorage.setItem('notify-me', JSON.stringify([...list, handle]));
+      } catch {}
+    }
+    onSubmit(event) {
+      event.preventDefault();
+      if (this.state === 'sending') return;
+      this.email.value = this.email.value.trim();
+      if (!this.email.checkValidity()) {
+        this.showError(this.error.dataset.invalid);
+        this.email.focus();
+        event.stopImmediatePropagation();
+        return;
       }
+      this.showError('');
+      this.setState('sending');
+      /* If the spam check never answers, don't leave the shopper waiting on a spinner. */
+      clearTimeout(this.timeout);
+      this.timeout = setTimeout(() => this.state === 'sending' && this.fail(), 20000);
+      /* Bound by hCaptcha: its own submit listener runs next and calls this.form.submit() with a token. */
+      if (this.form.hasAttribute('data-hcaptcha-bound')) return;
+      /* Shopify's captcha script is on the page but hasn't bound the form yet: give it a moment. */
+      const started = Date.now();
+      const wait = () => {
+        if (this.form.hasAttribute('data-hcaptcha-bound') || !window.Shopify?.captcha || Date.now() - started > 4000) {
+          this.form.submit();
+        } else {
+          setTimeout(wait, 100);
+        }
+      };
+      wait();
+    }
+    async send() {
+      if (this.state !== 'sending') this.setState('sending');
+      try {
+        const response = await fetch(this.action, { method: 'POST', body: new FormData(this.form), headers: { Accept: 'text/html' } });
+        if (response.url.includes('/challenge')) return this.sendWithChallenge();
+        if (!response.ok || !response.url.includes('customer_posted=true')) throw new Error('Not saved');
+        this.succeed();
+      } catch (error) {
+        this.fail();
+      }
+    }
+    fail() {
+      clearTimeout(this.timeout);
+      this.setState('form');
+      this.showError(this.error.dataset.failed);
+    }
+    succeed() {
+      clearTimeout(this.timeout);
+      this.remember(this.handle);
+      this.morph(() => this.setState('done'));
+      this.dialog.focus({ preventScroll: true });
+      announce(`${this.heading.textContent}. ${this.text.textContent}`);
+    }
+    /* Changes the popup's content and eases its height from the old size to the new one. */
+    morph(change) {
+      const from = this.dialog.offsetHeight;
+      change();
+      const to = this.dialog.offsetHeight;
+      if (reducedMotion.matches || from === to) return;
+      this.dialog.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+    }
+    sendWithChallenge() {
+      try {
+        sessionStorage.setItem('notify-me-pending', JSON.stringify({ handle: this.handle, title: this.title, image: this.image.hidden ? '' : this.image.src, scroll: window.scrollY, path: window.location.pathname }));
+      } catch {}
+      HTMLFormElement.prototype.submit.call(this.form);
+    }
+    resumeAfterChallenge() {
+      let pending;
+      try {
+        pending = JSON.parse(sessionStorage.getItem('notify-me-pending'));
+        sessionStorage.removeItem('notify-me-pending');
+      } catch {}
+      const params = new URLSearchParams(window.location.search);
+      if (!pending || pending.path !== window.location.pathname || params.get('customer_posted') !== 'true') return;
+      params.delete('customer_posted');
+      history.replaceState(null, '', window.location.pathname + (params.size ? `?${params}` : '') + window.location.hash);
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      window.scrollTo({ top: pending.scroll, behavior: 'instant' });
+      this.open({ notifyMe: pending.handle, notifyTitle: pending.title, notifyImage: pending.image });
+      this.remember(pending.handle);
+      this.setState('done');
+      this.dialog.focus({ preventScroll: true });
     }
   }
   customElements.define('notify-me-dialog', NotifyMeDialog);
