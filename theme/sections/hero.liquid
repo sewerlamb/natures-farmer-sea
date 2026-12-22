@@ -29,7 +29,7 @@
     endif
   endif
 -%}
-<section class="hero hero--{{ section.settings.layout }} hero--height-{{ section.settings.height | default: 'screen' }}" style="--hero-ratio: {{ hero_ratio }};" aria-label="{{ section.settings.label | escape }}">
+<section class="hero hero--{{ section.settings.layout }} hero--height-{{ section.settings.height | default: 'screen' }}{% if section.settings.narrow_words %} hero--narrow-words{% endif %}" style="--hero-ratio: {{ hero_ratio }};" aria-label="{{ section.settings.label | escape }}">
   <div class="hero__rail{% if section.blocks.size > 1 %} hero__rail--multi{% endif %}">
     {%- for block in section.blocks -%}
       {%- liquid
@@ -47,7 +47,7 @@
           endif
         endif
       -%}
-      <div class="hero__slide hero__slide--{{ block.settings.text_colour }}{% if block.settings.text_colour == 'light' %} scheme-deep{% endif %}{% if mobile_ratio != blank %} hero__slide--mobile-image{% endif %}"{% if mobile_ratio != blank %} style="--hero-mobile-ratio: {{ mobile_ratio }};"{% endif %} {{ block.shopify_attributes }}>
+      <div class="hero__slide hero__slide--{{ block.settings.text_colour }}{% if block.settings.text_colour == 'light' %} scheme-deep{% endif %}{% if mobile_ratio != blank %} hero__slide--mobile-image{% unless block.settings.mobile_fade %} hero__slide--mobile-clear{% endunless %}{% endif %}"{% if mobile_ratio != blank %} style="--hero-mobile-ratio: {{ mobile_ratio }};"{% endif %} {{ block.shopify_attributes }}>
         {%- if block.settings.image != blank -%}
           <picture class="hero__media">
             {%- if block.settings.image_mobile != blank -%}
@@ -101,6 +101,7 @@
           {%- if block.settings.text != blank -%}
             <p class="hero__text">{{ block.settings.text | escape | newline_to_br }}</p>
           {%- endif -%}
+          {% render 'bundle-offer', bundle: block.settings.offer_product, items: block.settings.offer_items %}
           {%- comment -%} The button and the review proof sit side by side; phones stack them. {%- endcomment -%}
           <div class="hero__cta">
             <div class="hero__actions">
@@ -199,6 +200,11 @@
     .hero--height-fit .hero__slide--dark.hero__slide--mobile-image .hero__media { aspect-ratio: var(--hero-mobile-ratio); margin-top: -80px; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 32%); mask-image: linear-gradient(180deg, transparent 0%, #000 32%); }
     .hero--height-fit .hero__slide--dark.hero__slide--mobile-image .hero__media img { object-position: 50% 50%; }
   }
+  /* No fade: for a photo with a face or product near its top edge */
+  @media (max-width: 1023px) { .hero__slide--mobile-clear { background: var(--color-surface); } }
+  @media (max-width: 767px) {
+    .hero.hero--height-fit .hero__slide--dark.hero__slide--mobile-clear .hero__media { margin-top: 0; -webkit-mask-image: none; mask-image: none; }
+  }
   /* Phones, white words: the photo sits on top and the words on Deep Sea below it, as on the collection banners, so
      they never run across the products. A slide with no words is just its photo. */
   @media (max-width: 767px) {
@@ -222,6 +228,12 @@
     .hero--height-fit .hero__content > * { max-width: min(520px, 36vw); }
     .hero--height-fit .hero__heading { font-size: clamp(27px, 2.55vw, 48px); }
   }
+  /* Narrow words: the column stops 36% of the way across the photo, for a photo whose products start left of centre */
+  @media (min-width: 1024px) {
+    .hero--narrow-words.hero--height-fit .hero__content > * { max-width: max(280px, calc(36vw - max(var(--margin), (100vw - var(--page-width)) / 2) - 30px)); }
+    .hero--narrow-words .hero__actions { flex-wrap: wrap; }
+    .hero--narrow-words .hero__text { font-size: 18px; }
+  }
 {% endstylesheet %}
 
 {% schema %}
@@ -237,6 +249,7 @@
     { "type": "text", "id": "label", "label": "Accessible name", "default": "Welcome" },
     { "type": "select", "id": "layout", "label": "Width", "default": "full", "options": [{ "value": "full", "label": "Full width" }, { "value": "inset", "label": "Inset card" }] },
     { "type": "select", "id": "height", "label": "Height", "default": "screen", "options": [{ "value": "screen", "label": "Tall, photo cropped to fill" }, { "value": "fit", "label": "Fit the photo" }], "info": "Fit the photo uses the first slide's proportions on desktop. Phones show the words first, then the slide's phone image whole, or a crop from the right of the photo when it has none." },
+    { "type": "checkbox", "id": "narrow_words", "label": "Narrow words on desktop", "default": false, "info": "For Fit the photo, when the products start left of the middle." },
     { "type": "checkbox", "id": "main_heading", "label": "The first heading is the page's main heading", "default": false, "info": "Turn on when this is the top of the page and nothing else carries the page title." }
   ],
   "blocks": [
@@ -251,10 +264,13 @@
         { "type": "text", "id": "design_image_size", "label": "Design image size", "info": "Width x height in pixels, for example 2172x724." },
         { "type": "text", "id": "design_image_mobile", "label": "Design image file for phones", "info": "Optional. A theme asset shown on phones in place of the design image, whole and at its own proportions, for example a square crop." },
         { "type": "text", "id": "design_image_mobile_size", "label": "Phone design image size", "info": "Width x height in pixels, for example 1200x1200." },
+        { "type": "checkbox", "id": "mobile_fade", "label": "Fade the top of the phone image into the page", "default": true, "info": "Turn off when a face or product sits near the top of the photo." },
         { "type": "select", "id": "text_colour", "label": "Text colour", "default": "dark", "options": [{ "value": "dark", "label": "Deep Sea text on a light image" }, { "value": "light", "label": "White text on a dark image" }] },
         { "type": "text", "id": "badge", "label": "Badge" },
         { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Use italics for one or two words.", "default": "Daily gels, skincare and supplements, all made with sea moss." },
         { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "product", "id": "offer_product", "label": "Bundle to price", "info": "Optional. Shows the bundle's price and saving above the buttons." },
+        { "type": "product_list", "id": "offer_items", "label": "Products in the bundle", "limit": 12, "info": "Their prices are added up to work out the saving." },
         { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop the Range" },
         { "type": "url", "id": "button_link", "label": "Button link" },
         { "type": "text", "id": "button_2_label", "label": "Second button label" },

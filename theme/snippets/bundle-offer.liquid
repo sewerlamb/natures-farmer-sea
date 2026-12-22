@@ -1,0 +1,44 @@
+{%- comment -%}
+  A bundle's saving: a tag, its price, and the total for the same products bought one by one, struck through.
+  Uses the bundle's compare-at price if it has one, else the separate total. All of it comes from Shopify, so it
+  stays right when a price changes, and nothing shows when the bundle is unavailable or costs no less.
+  Accepts: bundle (product), items (product list) or separate_total (cents), saving_style ('amount' or 'percent'),
+           saving_label (with [saving]), separate_label. Styles in base.css (.bundle-offer).
+{%- endcomment -%}
+{%- if bundle != blank and bundle.available -%}
+  {%- liquid
+    assign bundle_variant = bundle.selected_or_first_available_variant
+    assign bundle_price = bundle_variant.price
+    assign separate_price = separate_total | default: 0
+    assign compare_is_separate = true
+    if bundle_variant.compare_at_price > bundle_price
+      assign separate_price = bundle_variant.compare_at_price
+      assign compare_is_separate = false
+    elsif items != blank
+      assign separate_price = 0
+      for item in items
+        assign separate_price = separate_price | plus: item.selected_or_first_available_variant.price
+      endfor
+    endif
+    assign saving = separate_price | minus: bundle_price
+    assign saving_text = saving | money_without_trailing_zeros
+    if saving_style == 'percent' and separate_price > 0
+      assign saving_text = saving | times: 100.0 | divided_by: separate_price | floor | append: '%'
+    endif
+    assign tag_label = saving_label | default: 'Save [saving]'
+  -%}
+  {%- if saving > 0 -%}
+    <div class="bundle-offer">
+      <span class="bundle-offer__save">{{ tag_label | replace: '[saving]', saving_text | escape }}</span>
+      <span class="bundle-offer__prices">
+        <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
+        <span class="bundle-offer__price">{{ bundle_price | money_without_trailing_zeros }}</span>
+        <span class="bundle-offer__separate">
+          <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+          <s>{{ separate_price | money_without_trailing_zeros }}</s>
+          {%- if compare_is_separate and separate_label != blank %} {{ separate_label | escape }}{%- endif -%}
+        </span>
+      </span>
+    </div>
+  {%- endif -%}
+{%- endif -%}

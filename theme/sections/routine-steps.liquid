@@ -1,0 +1,144 @@
+{%- comment -%}
+  A routine you can shop: one card per step, each with a photo of the step, how to do it, and the product's live
+  price and buy button. Desktop: a row of four. Phones and tablets: cards that swipe (slide-rail in global.js).
+  With a bundle picked, a bar under the cards offers all of them together and shows the saving.
+{%- endcomment -%}
+{%- liquid
+  assign bundle = section.settings.bundle_product
+  assign separate_total = 0
+  for block in section.blocks
+    assign separate_total = separate_total | plus: block.settings.product.selected_or_first_available_variant.price
+  endfor
+-%}
+<section class="section routine scheme-{{ section.settings.scheme }}"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize }}"{% endif %}>
+  <div class="page-width">
+    {% render 'section-intro', eyebrow: section.settings.eyebrow, eyebrow_icon: section.settings.eyebrow_icon, heading: section.settings.heading, text: section.settings.text %}
+  </div>
+  <slide-rail class="routine__rail page-width">
+    <ol class="routine__track" role="list" data-rail-track>
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign product = block.settings.product
+          assign name = block.settings.name | default: product.title
+        -%}
+        <li class="routine__card" {{ block.shopify_attributes }}>
+          <div class="routine__media">
+            {%- if block.settings.image != blank -%}
+              {% render 'image', image: block.settings.image, sizes: '(min-width: 1024px) 25vw, 80vw', widths: '360, 480, 720, 960' %}
+            {%- elsif block.settings.design_image != blank -%}
+              <img src="{{ block.settings.design_image | asset_url }}" alt="{{ block.settings.alt | escape }}" loading="lazy" width="1086" height="1448">
+            {%- else -%}
+              <div class="design-placeholder">Add an image</div>
+            {%- endif -%}
+            <p class="routine__step">Step {{ forloop.index }}{% if block.settings.when != blank %} <span aria-hidden="true">·</span> {{ block.settings.when | escape }}{% endif %}</p>
+          </div>
+          <div class="routine__body">
+            <h3 class="routine__name">
+              {%- if block.settings.action != blank -%}<em>{{ block.settings.action | escape }}</em> {% endif -%}
+              <a href="{{ product.url }}">{{ name | escape }}</a>
+            </h3>
+            {%- if block.settings.detail != blank -%}<p class="routine__detail">{{ block.settings.detail | escape }}</p>{%- endif -%}
+            {%- if block.settings.text != blank -%}<p class="routine__text">{{ block.settings.text | escape }}</p>{%- endif -%}
+            {%- if product != blank -%}
+              <div class="routine__buy">
+                {% render 'price', product: product, show_from: true %}
+                {% render 'add-button', product: product, name: name, class: 'button--outline' %}
+              </div>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ol>
+    <div class="slide-rail__controls routine__controls">
+      <button type="button" class="slide-rail__arrow slide-rail__arrow--prev" data-rail-prev aria-label="{{ 'sections.slider.previous' | t }}">{% render 'icon', icon: 'arrow' %}</button>
+      <div class="slide-rail__dots" data-rail-dots></div>
+      <button type="button" class="slide-rail__arrow" data-rail-next aria-label="{{ 'sections.slider.next' | t }}">{% render 'icon', icon: 'arrow' %}</button>
+    </div>
+  </slide-rail>
+  {%- if bundle != blank -%}
+    <div class="page-width">
+      <div class="routine__bundle">
+        {%- if section.settings.bundle_heading != blank -%}<p class="routine__bundle-heading">{{ section.settings.bundle_heading }}</p>{%- endif -%}
+        {% render 'bundle-offer', bundle: bundle, separate_total: separate_total %}
+        {% render 'add-button', product: bundle %}
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% stylesheet %}
+  .routine { overflow: hidden; scroll-margin-top: var(--header-height); }
+  .routine__rail { container-type: inline-size; }
+  /* Phones and tablets: starts at the page margin, then runs edge to edge of the screen */
+  .routine .routine__track { --bleed: calc((100vw - 100cqw) / 2); display: flex; gap: var(--gutter); margin-inline: calc(var(--bleed) * -1); padding-inline: var(--bleed); scroll-padding-inline: var(--bleed); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .routine__track::-webkit-scrollbar { display: none; }
+  /* Positioned, so the hidden screen-reader words inside stay in the track and never widen the page */
+  .routine__card { position: relative; flex: none; display: flex; flex-direction: column; width: 80cqw; scroll-snap-align: start; border-radius: var(--radius-panel); overflow: hidden; background: var(--color-surface-warm); }
+  .routine.scheme-sand .routine__card { background: var(--color-surface); }
+  .routine__media { position: relative; aspect-ratio: 10 / 11; }
+  .routine__media img, .routine__media .design-placeholder { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+  .routine__step { position: absolute; bottom: 12px; left: 12px; margin: 0; padding: 6px 12px; border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-text); font-size: 13px; line-height: 1.3; font-weight: 500; white-space: nowrap; }
+  .routine__body { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 20px; }
+  .routine__name { font-size: 22px; line-height: 1.2; letter-spacing: -0.2px; }
+  .routine__name a { text-decoration: none; }
+  .routine__name a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .routine__detail { margin: 0; font-size: 14px; line-height: 1.4; font-weight: 500; }
+  .routine__text { margin: 0; font-size: 14px; line-height: 1.5; color: var(--color-text-secondary); }
+  /* Pinned to the bottom, so prices and buttons line up across the row */
+  .routine__buy { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: auto; padding-top: var(--space-4); }
+  .routine__buy .price { font-weight: 600; }
+  .routine__bundle { display: grid; justify-items: center; gap: var(--space-4); margin-top: var(--space-6); padding: var(--space-5); border-radius: var(--radius-panel); background: var(--color-surface-warm); text-align: center; }
+  .routine.scheme-sand .routine__bundle { background: var(--color-surface); }
+  .routine__bundle .bundle-offer { justify-content: center; margin-top: 0; }
+  .routine__bundle-heading { margin: 0; font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 22px; line-height: 1.2; }
+  @media (min-width: 768px) {
+    .routine__card { width: calc((100cqw - var(--gutter) * 2) / 2.3); }
+    .routine__bundle { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); padding: 20px var(--space-5); text-align: left; }
+    .routine__bundle .bundle-offer { margin-left: auto; }
+  }
+  @media (min-width: 1024px) {
+    .routine .routine__track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-inline: 0; padding-inline: 0; overflow: visible; }
+    .routine__card { width: auto; }
+    .routine__step { padding-inline: 10px; font-size: 12px; }
+    .routine .routine__controls { display: none; }
+    .routine__bundle { margin-top: var(--gutter); }
+  }
+  @media (min-width: 1280px) { .routine__step { padding-inline: 12px; font-size: 13px; } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Routine steps",
+  "tag": "div",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Link name", "info": "Lets a button on the page jump here, for example routine for #routine." },
+    { "type": "select", "id": "eyebrow_icon", "label": "Eyebrow icon", "default": "drop", "options": [{ "value": "none", "label": "None" }, { "value": "drop", "label": "Drop" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "leaf", "label": "Leaf" }, { "value": "wave", "label": "Wave" }, { "value": "clock", "label": "Clock" }] },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Your routine, <em>step by step</em>" },
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "select", "id": "scheme", "label": "Colour scheme", "default": "salt", "options": [{ "value": "salt", "label": "Salt" }, { "value": "sand", "label": "Sand" }] },
+    { "type": "header", "content": "Bundle bar" },
+    { "type": "product", "id": "bundle_product", "label": "Bundle", "info": "Shows a bar under the steps. The saving is worked out from the steps' own prices." },
+    { "type": "inline_richtext", "id": "bundle_heading", "label": "Bundle heading", "default": "All four, <em>together for less</em>" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "action", "label": "Action", "info": "In italics before the name, for example Cleanse with." },
+        { "type": "text", "id": "name", "label": "Product name", "info": "Falls back to the product title." },
+        { "type": "text", "id": "detail", "label": "Type and size" },
+        { "type": "text", "id": "when", "label": "When to use it" },
+        { "type": "textarea", "id": "text", "label": "How to use it" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "design_image", "label": "Design image file", "info": "Shows until an image is picked above. A file name from the theme's assets." },
+        { "type": "text", "id": "alt", "label": "Design image description" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Routine steps", "blocks": [{ "type": "step" }, { "type": "step" }, { "type": "step" }, { "type": "step" }] }]
+}
+{% endschema %}

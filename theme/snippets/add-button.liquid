@@ -1,0 +1,22 @@
+{%- comment -%}
+  One buy button for one product, for use outside a product page. One variant: adds it to the cart and opens the
+  drawer. More than one: opens Quick view to choose. Coming soon: a disabled button.
+  Accepts: product (required), class (extra button classes), name (short product name for screen readers).
+{%- endcomment -%}
+{%- capture coming_soon -%}{% render 'is-coming-soon', product: product %}{%- endcapture -%}
+{%- assign variant = product.selected_or_first_available_variant -%}
+{%- assign button_name = name | default: product.title -%}
+{%- if coming_soon == 'true' -%}
+  <button type="button" class="button {{ class }}" disabled><span>{{ settings.coming_soon_label | escape }}</span></button>
+{%- elsif product.variants.size > 1 -%}
+  <button type="button" class="button {{ class }}" data-quick-view="{{ product.url }}" aria-haspopup="dialog" aria-label="{{ 'products.product.choose_options_named' | t: title: button_name | escape }}"><span>{{ 'products.product.choose_options' | t }}</span></button>
+{%- else -%}
+  {%- capture label -%}{% render 'buy-button-label', product: product, variant: variant %}{%- endcapture -%}
+  <product-form>
+    {%- form 'product', product, id: null, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+      <input type="hidden" name="id" value="{{ variant.id }}">
+      <button type="submit" class="button {{ class }}" aria-label="{{ label | strip }}: {{ button_name | escape }}"{% unless variant.available %} disabled{% endunless %}><span>{{ label | strip }}</span></button>
+      <p class="form-error" data-form-error role="alert" hidden></p>
+    {%- endform -%}
+  </product-form>
+{%- endif -%}

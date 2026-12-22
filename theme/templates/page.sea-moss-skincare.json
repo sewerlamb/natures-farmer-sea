@@ -1,0 +1,354 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "blocks": {
+        "s1": {
+          "type": "slide",
+          "settings": {
+            "design_image": "hero-ocean-embrace-banner.jpg",
+            "design_image_size": "2172x724",
+            "design_image_alt": "A woman with moisturiser on her cheek resting on a beach towel, beside Ocean Embrace daily moisturiser and Ocean Glow facial serum",
+            "design_image_mobile": "hero-ocean-glow-seaside-mobile.jpg",
+            "design_image_mobile_size": "1052x941",
+            "mobile_fade": false,
+            "text_colour": "dark",
+            "heading": "Soft, hydrated skin, <em>made simple.</em>",
+            "text": "A cleanser, serum, moisturiser and weekly gel mask, all made with sea moss extract.",
+            "offer_product": "skin-care-bundle",
+            "offer_items": [
+              "sea-moss-hydrating-cleanser",
+              "sea-moss-facial-serum",
+              "sea-moss-face-gel-moisturizer",
+              "sea-moss-gel-mask"
+            ],
+            "button_label": "Get the full routine",
+            "button_link": "#bundle",
+            "button_2_label": "Shop each step",
+            "button_2_link": "#routine",
+            "show_stars": false
+          }
+        }
+      },
+      "block_order": [
+        "s1"
+      ],
+      "settings": {
+        "label": "Sea moss skincare",
+        "height": "fit",
+        "narrow_words": true,
+        "main_heading": true
+      }
+    },
+    "trust": {
+      "type": "trust-strip",
+      "blocks": {
+        "t1": {
+          "type": "item",
+          "settings": {
+            "icon": "leaf",
+            "label": "Sea moss extract in every formula"
+          }
+        },
+        "t2": {
+          "type": "item",
+          "settings": {
+            "icon": "heart",
+            "label": "Loved by 250,000+ Australians"
+          }
+        },
+        "t3": {
+          "type": "item",
+          "settings": {
+            "icon": "australia",
+            "label": "Australian owned"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "settings": {
+        "label": "Why Nature's Farmer Sea",
+        "scheme": "sand"
+      }
+    },
+    "routine": {
+      "type": "routine-steps",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "product": "sea-moss-hydrating-cleanser",
+            "action": "Cleanse with",
+            "name": "Ocean Fresh",
+            "detail": "Facial cleanser · 160 mL",
+            "when": "Morning and evening",
+            "text": "Massage onto wet skin, then rinse and pat dry. With sea moss extract and chamomile water.",
+            "design_image": "routine-ocean-fresh.webp",
+            "alt": "Woman washing her face with Ocean Fresh sea moss facial cleanser, the bottle beside her"
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "product": "sea-moss-facial-serum",
+            "action": "Hydrate with",
+            "name": "Ocean Glow",
+            "detail": "Facial serum · 60 mL",
+            "when": "Morning and evening",
+            "text": "Pat 3–4 drops onto your face and neck. Sodium hyaluronate and hydrolysed collagen help hydrate and plump the look of skin.",
+            "design_image": "routine-ocean-glow.webp",
+            "alt": "Woman applying Ocean Glow sea moss facial serum to her cheek with the dropper"
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "product": "sea-moss-face-gel-moisturizer",
+            "action": "Finish with",
+            "name": "Ocean Embrace",
+            "detail": "Daily moisturiser · 60 g",
+            "when": "Morning and evening",
+            "text": "Smooth on a pea-sized amount. Sea moss extract and aloe vera help leave skin feeling soft and hydrated.",
+            "design_image": "routine-ocean-embrace.webp",
+            "alt": "Woman smoothing Ocean Embrace sea moss daily moisturiser onto her cheek, holding the open jar"
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "product": "sea-moss-gel-mask",
+            "action": "Mask with",
+            "name": "Ocean Me Time",
+            "detail": "Gel mask · 120 g",
+            "when": "Once or twice a week",
+            "text": "Leave on for 10–15 minutes after cleansing, then rinse. Glycerin and aloe vera for extra hydration.",
+            "design_image": "routine-ocean-me-time.webp",
+            "alt": "Woman relaxing with Ocean Me Time sea moss gel mask on her face, the open jar in front of her"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {
+        "anchor": "routine",
+        "eyebrow_icon": "drop",
+        "eyebrow": "Morning and evening",
+        "heading": "Your new routine, <em>in 4 easy steps</em>",
+        "text": "Three quick steps a day, and a mask once or twice a week.",
+        "scheme": "salt",
+        "bundle_product": "skin-care-bundle",
+        "bundle_heading": "All four, <em>together for less</em>"
+      }
+    },
+    "ingredients": {
+      "type": "ingredients",
+      "blocks": {
+        "i1": {
+          "type": "fact",
+          "settings": {
+            "title": "Sea moss extract",
+            "text": "Our conditioning ingredient, in all four products."
+          }
+        },
+        "i2": {
+          "type": "fact",
+          "settings": {
+            "title": "Sodium hyaluronate",
+            "text": "Helps attract water to the skin, in Ocean Glow and Ocean Me Time."
+          }
+        },
+        "i3": {
+          "type": "fact",
+          "settings": {
+            "title": "Aloe vera",
+            "text": "Helps skin feel soft, in Ocean Embrace and Ocean Me Time."
+          }
+        },
+        "i4": {
+          "type": "fact",
+          "settings": {
+            "title": "Chamomile water",
+            "text": "In Ocean Fresh, our gentle rinse-off cleanser."
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3",
+        "i4"
+      ],
+      "settings": {
+        "design_image": "v7-raw-sea-moss-sand.webp",
+        "design_image_alt": "Golden sea moss on wet sand at the edge of the ocean",
+        "heading": "Why sea moss <em>belongs in your skincare</em>",
+        "callout": "",
+        "button_label": "",
+        "text": "<p>Sea moss is a red seaweed rich in polysaccharides, natural compounds that can bind water. In skincare, its extract helps skin feel hydrated, soft and smooth.</p>",
+        "scheme": "salt"
+      }
+    },
+    "breakdown": {
+      "type": "bundle-breakdown",
+      "blocks": {
+        "i1": {
+          "type": "item",
+          "settings": {
+            "product": "sea-moss-hydrating-cleanser",
+            "name": "Ocean Fresh",
+            "detail": "Facial cleanser · 160 mL",
+            "design_image": "skin-ocean-fresh.webp"
+          }
+        },
+        "i2": {
+          "type": "item",
+          "settings": {
+            "product": "sea-moss-facial-serum",
+            "name": "Ocean Glow",
+            "detail": "Facial serum · 60 mL",
+            "design_image": "skin-ocean-glow.webp"
+          }
+        },
+        "i3": {
+          "type": "item",
+          "settings": {
+            "product": "sea-moss-face-gel-moisturizer",
+            "name": "Ocean Embrace",
+            "detail": "Daily moisturiser · 60 g",
+            "design_image": "skin-ocean-embrace.webp"
+          }
+        },
+        "i4": {
+          "type": "item",
+          "settings": {
+            "product": "sea-moss-gel-mask",
+            "name": "Ocean Me Time",
+            "detail": "Gel mask · 120 g",
+            "design_image": "skin-ocean-me-time.webp"
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3",
+        "i4"
+      ],
+      "settings": {
+        "anchor": "bundle",
+        "eyebrow": "The skincare bundle",
+        "heading": "Everything your skin needs, <em>in one box</em>",
+        "text": "Four full-size essentials: three for every day, and a mask for a little extra hydration.",
+        "bundle_product": "skin-care-bundle",
+        "separate_label": "if bought separately",
+        "ticks": "Four full-size products\nTracked delivery\nSecure checkout",
+        "design_image": "menu-skin-care-range.jpg",
+        "design_image_alt": "Ocean Fresh cleanser, Ocean Glow serum, Ocean Me Time gel mask and Ocean Embrace moisturiser beside a folded towel",
+        "scheme": "sand"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "I've never had a routine. Is this complicated?",
+            "answer": "<p>Start with Ocean Fresh, follow with 3–4 drops of Ocean Glow, then apply Ocean Embrace. Once or twice a week, use Ocean Me Time after cleansing, rinse, then follow with serum and moisturiser.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Will it suit my skin type?",
+            "answer": "<p>Check the ingredient list on each product page and patch test on your inner forearm before first use, especially if your skin is sensitive.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Any allergens I should know about?",
+            "answer": "<p>Ocean Embrace contains sweet almond oil, Ocean Fresh contains oat and avocado oil, and Ocean Glow contains hydrolysed collagen. Full ingredients are on every product page.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "How often should I use the mask?",
+            "answer": "<p>Use the mask once or twice a week. Leave it on for 10–15 minutes, avoiding the eye area, then rinse thoroughly.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "What's included in the bundle, and how long will it last?",
+            "answer": "<p>Four full-size products: Ocean Fresh Facial Cleanser (160 mL), Ocean Glow Facial Serum (60 mL), Ocean Embrace Daily Moisturiser (60 g) and Ocean Me Time Gel Mask (120 g). How long they last depends on how much you apply and how often you use the mask.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "How should I store it?",
+            "answer": "<p>Store it below 30°C and keep it out of reach of children.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "heading": "New to sea moss skincare? <em>Fair enough.</em>",
+        "button_label": "View all",
+        "button_link": "shopify://pages/faqs",
+        "layout": "cards",
+        "scheme": "salt",
+        "open_first": true
+      }
+    },
+    "closing": {
+      "type": "bundle-banner",
+      "settings": {
+        "mode": "showcase",
+        "eyebrow": "The skincare bundle",
+        "heading": "Your new favourite routine <em>starts tonight</em>",
+        "text": "All four full-size products, morning to night, together in one bundle.",
+        "button_label": "Shop the bundle",
+        "button_link": "shopify://products/skin-care-bundle",
+        "bundle_product": "skin-care-bundle",
+        "bundle_items": [
+          "sea-moss-hydrating-cleanser",
+          "sea-moss-facial-serum",
+          "sea-moss-face-gel-moisturizer",
+          "sea-moss-gel-mask"
+        ],
+        "design_image": "bundle-skincare-rockpool.webp",
+        "design_image_alt": "Ocean Fresh cleanser, Ocean Glow serum, Ocean Me Time gel mask and Ocean Embrace moisturiser on a wet rock beside a rock pool, with a folded towel",
+        "mobile_focus": 95,
+        "width": "full",
+        "text_colour": "light"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "trust",
+    "routine",
+    "ingredients",
+    "breakdown",
+    "faq",
+    "closing"
+  ]
+}

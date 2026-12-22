@@ -1,0 +1,123 @@
+{%- comment -%}
+  What's in a bundle: a photo beside an itemised list of its products with their own prices, then the bundle price,
+  what it saves and the buy button. Every price comes from Shopify.
+{%- endcomment -%}
+{%- liquid
+  assign bundle = section.settings.bundle_product
+  assign ticks = section.settings.ticks | newline_to_br | split: '<br />'
+  assign separate_total = 0
+  for block in section.blocks
+    assign separate_total = separate_total | plus: block.settings.product.selected_or_first_available_variant.price
+  endfor
+-%}
+<section class="section breakdown scheme-{{ section.settings.scheme }}"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize }}"{% endif %}>
+  <div class="page-width breakdown__inner">
+    <div class="breakdown__media">
+      {%- if section.settings.image != blank -%}
+        {% render 'image', image: section.settings.image, sizes: '(min-width: 1024px) 50vw, 100vw', widths: '480, 720, 960, 1280' %}
+      {%- elsif section.settings.design_image != blank -%}
+        <img src="{{ section.settings.design_image | asset_url }}" alt="{{ section.settings.design_image_alt | escape }}" width="1000" height="1000" loading="lazy">
+      {%- else -%}
+        <div class="design-placeholder">Add an image</div>
+      {%- endif -%}
+    </div>
+    <div class="breakdown__body">
+      {% render 'section-intro', align: 'left', eyebrow: section.settings.eyebrow, eyebrow_icon: 'gift', heading: section.settings.heading, text: section.settings.text %}
+      <ul class="breakdown__list" role="list">
+        {%- for block in section.blocks -%}
+          {%- assign product = block.settings.product -%}
+          <li class="breakdown__item" {{ block.shopify_attributes }}>
+            <span class="breakdown__thumb">
+              {%- if block.settings.design_image != blank -%}
+                <img src="{{ block.settings.design_image | asset_url }}" alt="" width="56" height="56" loading="lazy">
+              {%- elsif product.featured_media -%}
+                {{ product.featured_media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+              {%- endif -%}
+            </span>
+            <span class="breakdown__words">
+              <a href="{{ product.url }}" class="breakdown__name">{{ block.settings.name | default: product.title | escape }}</a>
+              {%- if block.settings.detail != blank -%}<span class="breakdown__detail">{{ block.settings.detail | escape }}</span>{%- endif -%}
+            </span>
+            {%- if product != blank -%}<span class="breakdown__price">{{ product.selected_or_first_available_variant.price | money_without_trailing_zeros }}</span>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+      {%- if bundle != blank -%}
+        <div class="breakdown__buy">
+          {% render 'bundle-offer', bundle: bundle, separate_total: separate_total, separate_label: section.settings.separate_label %}
+          {% render 'add-button', product: bundle, class: 'button--full' %}
+        </div>
+      {%- endif -%}
+      {%- if section.settings.ticks != blank -%}
+        <ul class="breakdown__ticks" role="list">
+          {%- for tick in ticks -%}
+            {%- assign line = tick | strip -%}
+            {%- if line != blank -%}<li>{% render 'icon', icon: 'check' %}<span>{{ line | escape }}</span></li>{%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .breakdown { scroll-margin-top: var(--header-height); }
+  .breakdown__inner { display: grid; gap: var(--space-6); }
+  .breakdown__media { position: relative; aspect-ratio: 1; border-radius: var(--radius-card); overflow: hidden; }
+  .breakdown__media img, .breakdown__media .design-placeholder { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .breakdown__body { display: grid; align-content: center; gap: var(--space-5); }
+  .breakdown__body .section-intro { margin-bottom: 0; }
+  .breakdown__item { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: var(--space-4); padding-block: var(--space-3); border-bottom: 1px solid var(--color-border); }
+  .breakdown__item:first-child { border-top: 1px solid var(--color-border); }
+  .breakdown__thumb { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: var(--radius-thumb); background: var(--color-surface); overflow: hidden; }
+  .breakdown__thumb img { width: 100%; height: 100%; padding: 6px; object-fit: contain; }
+  .breakdown__words { display: grid; gap: 2px; }
+  .breakdown__name { font-family: var(--font-heading); font-size: 18px; line-height: 1.25; text-decoration: none; }
+  .breakdown__name:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .breakdown__detail { font-size: 14px; line-height: 1.4; color: var(--color-text-secondary); }
+  .breakdown__price { font-weight: 500; font-variant-numeric: tabular-nums; }
+  .breakdown__buy { display: grid; gap: var(--space-4); }
+  .breakdown__buy .bundle-offer { margin-top: 0; }
+  .breakdown__buy .button { min-height: 48px; }
+  .breakdown__ticks { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
+  .breakdown__ticks li { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1.4; }
+  .breakdown__ticks .icon { flex: none; width: 16px; height: 16px; }
+  @media (min-width: 1024px) {
+    .breakdown__inner { grid-template-columns: 1fr 1fr; gap: 64px; }
+    .breakdown__media { aspect-ratio: auto; min-height: 600px; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Bundle breakdown",
+  "tag": "div",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Link name", "info": "Lets a button on the page jump here, for example bundle for #bundle." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "What's inside" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Everything you need, <em>in one box</em>" },
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "product", "id": "bundle_product", "label": "Bundle" },
+    { "type": "text", "id": "separate_label", "label": "After the struck-through total", "default": "if bought separately" },
+    { "type": "textarea", "id": "ticks", "label": "Ticked points", "info": "One per line, under the button." },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "design_image", "label": "Design image file", "info": "Shows until an image is picked above. A file name from the theme's assets." },
+    { "type": "text", "id": "design_image_alt", "label": "Design image description" },
+    { "type": "select", "id": "scheme", "label": "Colour scheme", "default": "sand", "options": [{ "value": "salt", "label": "Salt" }, { "value": "sand", "label": "Sand" }, { "value": "cool", "label": "Cool" }] }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Product",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "name", "label": "Name", "info": "Falls back to the product title." },
+        { "type": "text", "id": "detail", "label": "Type and size" },
+        { "type": "text", "id": "design_image", "label": "Design packshot file", "info": "Falls back to the product's first photo." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Bundle breakdown", "blocks": [{ "type": "item" }, { "type": "item" }] }]
+}
+{% endschema %}
