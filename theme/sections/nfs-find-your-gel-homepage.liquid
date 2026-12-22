@@ -512,7 +512,7 @@
                   data-variant-id="{{ variant.id }}"
                   data-name="{{ card_name | escape }}"
                   aria-label="Add {{ card_name | escape }} to cart"
-                >{{ section.settings.atc_label | default: 'Add to cart' | escape }}</button>
+                ><span>{{ section.settings.atc_label | default: 'Add to cart' | escape }}</span></button>
               </div>
             </div>
           {%- endif -%}
@@ -586,8 +586,9 @@
       e.stopPropagation();
       var variantId = parseInt(this.dataset.variantId, 10);
       if (!variantId) return;
-      var originalLabel = this.textContent;
-      btn.textContent = '...';
+      var label = btn.querySelector('span');
+      var originalLabel = label.textContent;
+      window.theme.setAdding(btn, true);
       btn.disabled = true;
       fetch('/cart/add.js', {
         method: 'POST',
@@ -599,7 +600,8 @@
         return res.json();
       })
       .then(function () {
-        btn.textContent = '\u2713 Added';
+        window.theme.setAdding(btn, false);
+        label.textContent = '\u2713 Added';
         btn.classList.add('fyg-added');
         showToast(productName + ' added to cart');
         // ── FIXED: Reload drawer contents then open (confirmed on live site) ──
@@ -608,15 +610,16 @@
           setTimeout(function () { Alpine.store('xMiniCart').openCart(); }, 100);
         }
         setTimeout(function () {
-          btn.textContent = originalLabel;
+          label.textContent = originalLabel;
           btn.classList.remove('fyg-added');
           btn.disabled = false;
         }, 2200);
       })
       .catch(function () {
-        btn.textContent = 'Error \u2014 retry';
+        window.theme.setAdding(btn, false);
+        label.textContent = 'Error \u2014 retry';
         btn.disabled = false;
-        setTimeout(function () { btn.textContent = originalLabel; }, 2000);
+        setTimeout(function () { label.textContent = originalLabel; }, 2000);
       });
     });
   });

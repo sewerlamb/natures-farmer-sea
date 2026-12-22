@@ -349,6 +349,19 @@
   }
   customElements.define('cart-drawer', CartDrawer);
 
+  /* Add to cart spinner: from the press until the cart opens, a ring stands in for the button's label or icon.
+     The label only fades, so the button keeps its size and its name (.is-adding in base.css). */
+  const setAdding = (button, adding) => {
+    if (!button) return;
+    if (adding && !button.querySelector('.add-spinner')) {
+      button.insertAdjacentHTML('beforeend', '<svg class="add-spinner" viewBox="0 0 66 66" aria-hidden="true" focusable="false"><circle cx="33" cy="33" r="30" fill="none" stroke="currentColor" stroke-width="5"/></svg>');
+    }
+    button.classList.toggle('is-adding', adding);
+    if (adding) button.setAttribute('aria-disabled', 'true');
+    else button.removeAttribute('aria-disabled');
+  };
+  window.theme.setAdding = setAdding;
+
   class ProductForm extends HTMLElement {
     connectedCallback() {
       this.form = this.querySelector('form');
@@ -357,10 +370,18 @@
       this.errorEl = this.form.querySelector('[data-form-error]');
       this.form.addEventListener('submit', (event) => this.submit(event));
     }
+    /* The product page's floating buy button submits this same form, so it spins too. */
+    setAdding(adding) {
+      setAdding(this.button, adding);
+      document.querySelectorAll('sticky-atc').forEach((bar) => {
+        if (this.contains(document.querySelector(bar.dataset.target))) setAdding(bar.querySelector('[data-sticky-add]'), adding);
+      });
+    }
     async submit(event) {
       event.preventDefault();
       if (this.button.getAttribute('aria-disabled') === 'true') return;
-      this.button.setAttribute('aria-disabled', 'true');
+      this.setAdding(true);
+      let leaving = false;
       if (this.errorEl) this.errorEl.hidden = true;
       try {
         const response = await fetch(routes.cartAdd, {
@@ -370,12 +391,15 @@
         });
         const data = await response.json();
         if (!response.ok) throw new Error(data.description || data.message || strings.addError);
-        this.closest('quick-view-dialog')?.close({ instant: true });
         if (window.theme.cartType === 'page' && !document.querySelector('cart-items')) {
+          /* Keep spinning until the cart page loads; clear it if the shopper comes back with the back button. */
+          leaving = true;
+          window.addEventListener('pageshow', () => this.setAdding(false), { once: true });
           window.location.href = routes.cart;
           return;
         }
         await Cart.refresh();
+        this.closest('quick-view-dialog')?.close({ instant: true });
         announce(strings.added);
         document.dispatchEvent(new CustomEvent('cart:open'));
       } catch (error) {
@@ -386,7 +410,7 @@
           announce(error.message);
         }
       } finally {
-        this.button.removeAttribute('aria-disabled');
+        if (!leaving) this.setAdding(false);
       }
     }
   }
