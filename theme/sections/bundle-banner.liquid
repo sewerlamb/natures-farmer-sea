@@ -46,28 +46,22 @@
     endif
   endif
 
-  # The saving: the bundle's compare-at price, else its products' prices added up
-  assign bundle = section.settings.bundle_product
-  assign show_offer = false
-  if bundle != blank and bundle.available
-    assign bundle_variant = bundle.selected_or_first_available_variant
-    assign bundle_price = bundle_variant.price
-    assign separate_price = 0
-    assign compare_is_separate = true
-    if bundle_variant.compare_at_price > bundle_price
-      assign separate_price = bundle_variant.compare_at_price
-      assign compare_is_separate = false
-    else
-      for item in section.settings.bundle_items
-        assign separate_price = separate_price | plus: item.selected_or_first_available_variant.price
+  # On collection pages: one template serves many collections, so each banner can be kept to some or left off others
+  assign off_collection = false
+  if collection and request.page_type == 'collection'
+    if section.settings.only_collections.count > 0
+      assign off_collection = true
+      for item in section.settings.only_collections
+        if item.handle == collection.handle
+          assign off_collection = false
+        endif
       endfor
     endif
-    if separate_price > bundle_price
-      assign show_offer = true
-      assign saving = separate_price | minus: bundle_price
-      assign saving_money = saving | money_without_trailing_zeros
-      assign saving_percent = saving | times: 100.0 | divided_by: separate_price | floor
-    endif
+    for item in section.settings.hide_collections
+      if item.handle == collection.handle
+        assign off_collection = true
+      endif
+    endfor
   endif
 
   # The countdown as rendered on the server; the script corrects it on load, since pages are cached
@@ -76,7 +70,10 @@
   assign minutes = seconds_left | modulo: 3600 | divided_by: 60
   assign seconds = seconds_left | modulo: 60
 -%}
-{%- if off_product -%}
+{%- if off_collection -%}
+  {%- comment -%} Tells the footer to look past this one for the banner it should sit against {%- endcomment -%}
+  <div class="bundle-banner-off" hidden></div>
+{%- elsif off_product -%}
 {%- elsif hide_section and request.design_mode -%}
   <div class="page-width bundle-banner-note">
     <p>The bundle banner's countdown has ended, so the section is hidden on the store. Change the end date or the offer type to show it again.</p>
@@ -122,26 +119,7 @@
           {%- if section.settings.text != blank -%}
             <p class="bundle-banner__text{% if section.settings.timed_text != blank %} bundle-banner__showcase-only{% endif %}">{{ section.settings.text | escape }}</p>
           {%- endif -%}
-          {%- if show_offer -%}
-            <div class="bundle-banner__offer">
-              <span class="bundle-banner__save">
-                {%- if section.settings.saving_style == 'percent' -%}
-                  {{ section.settings.saving_label | replace: '[saving]', saving_percent | append: '%' | escape }}
-                {%- else -%}
-                  {{ section.settings.saving_label | replace: '[saving]', saving_money | escape }}
-                {%- endif -%}
-              </span>
-              <span class="bundle-banner__prices">
-                <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
-                <span class="bundle-banner__price">{{ bundle_price | money_without_trailing_zeros }}</span>
-                <span class="bundle-banner__separate">
-                  <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
-                  <s>{{ separate_price | money_without_trailing_zeros }}</s>
-                  {%- if compare_is_separate and section.settings.separate_label != blank %} {{ section.settings.separate_label | escape }}{%- endif -%}
-                </span>
-              </span>
-            </div>
-          {%- endif -%}
+          {% render 'bundle-offer', bundle: section.settings.bundle_product, items: section.settings.bundle_items, saving_style: section.settings.saving_style, saving_label: section.settings.saving_label, separate_label: section.settings.separate_label %}
           {%- if section.settings.button_label != blank -%}
             <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="button bundle-banner__button">
               <span>{{ section.settings.button_label | escape }}</span>
@@ -186,13 +164,6 @@
   .bundle-banner__text { max-width: 460px; margin: 0; font-size: 16px; line-height: 1.4; }
   .bundle-banner__button { margin-top: var(--space-3); }
 
-  /* The saving: a Shallows tag, then the bundle price with the separate total struck through beside it */
-  .bundle-banner__offer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-top: var(--space-2); }
-  .bundle-banner__save { display: inline-flex; align-items: center; min-height: 28px; padding: 4px 12px; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-surface-inverse); font-size: 13px; font-weight: 500; line-height: 1; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }
-  .bundle-banner__prices { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
-  .bundle-banner__price { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 28px; line-height: 1; }
-  .bundle-banner__separate { font-size: 15px; line-height: 1.3; opacity: 0.8; }
-
   .bundle-banner__timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); }
   .bundle-banner__unit { display: grid; justify-items: center; gap: 2px; padding: 12px 6px 10px; border-radius: var(--radius-thumb); background: var(--color-surface); color: var(--color-text); }
   .bundle-banner__value { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 28px; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -206,7 +177,6 @@
     .bundle-banner__body { grid-template-columns: 1fr auto; align-items: end; padding: var(--space-7) var(--space-7) var(--space-7); }
     .bundle-banner__heading { line-height: 1.05; letter-spacing: -0.01em; font-size: 41px; }
     .bundle-banner__text { font-size: 18px; line-height: 1.3; letter-spacing: -0.2px; }
-    .bundle-banner__price { font-size: 32px; }
     .bundle-banner__timer { grid-template-columns: repeat(4, 76px); }
     .bundle-banner__unit { padding: 14px 6px 12px; }
     .bundle-banner__value { font-size: 32px; }
@@ -299,6 +269,8 @@
   "tag": "div",
   "settings": [
     { "type": "text", "id": "product_tag", "label": "Only on products tagged", "info": "On product pages, hides this section unless the product has this tag, for example Skincare. It is always hidden on the product the button leads to. Leave empty to show it on every product." },
+    { "type": "collection_list", "id": "only_collections", "label": "Only on these collections", "limit": 12, "info": "On collection pages. Leave empty to show it on every collection that uses this template." },
+    { "type": "collection_list", "id": "hide_collections", "label": "Not on these collections", "limit": 12, "info": "On collection pages, hides this section on the collections picked here." },
     {
       "type": "select", "id": "mode", "label": "Offer type", "default": "showcase",
       "options": [

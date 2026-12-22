@@ -139,6 +139,9 @@
   /* The same when it ends in a full-width bundle banner, which also drops its own space below. */
   #MainContent:has(> .shopify-section:last-child .bundle-banner--full) ~ .shopify-section > .footer { margin-top: 0; }
   #MainContent > .shopify-section:last-child > .bundle-banner-section:has(> .bundle-banner--full) { padding-bottom: 0; }
+  /* The same when the last banner is switched off for this collection and the one before it shows instead */
+  #MainContent:has(> .shopify-section > .bundle-banner-section > .bundle-banner--full):has(> .shopify-section:last-child > .bundle-banner-off) ~ .shopify-section > .footer { margin-top: 0; }
+  #MainContent > .shopify-section:has(+ .shopify-section:last-child > .bundle-banner-off) > .bundle-banner-section:has(> .bundle-banner--full) { padding-bottom: 0; }
   .footer__inner { position: relative; z-index: 1; }
   .footer__watermark { position: absolute; z-index: 0; pointer-events: none; width: 407px; height: auto; right: -80px; bottom: -60px; opacity: 0.05; }
   .footer__top { display: grid; gap: 48px; }
