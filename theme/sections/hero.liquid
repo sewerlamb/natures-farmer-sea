@@ -192,6 +192,8 @@
     .hero--height-fit .hero__slide--dark .hero__media { order: 1; position: relative; inset: auto; top: auto; width: 100%; height: auto; aspect-ratio: 2 / 1; -webkit-mask-image: none; mask-image: none; }
     .hero--height-fit .hero__slide--dark .hero__media img { object-position: 100% 50%; }
   }
+  /* The same photos on tablets: the 2:1 crop starts a little further left, so the first product isn't clipped */
+  @media (max-width: 1023px) { .hero--narrow-words.hero--height-fit .hero__slide--dark .hero__media img { object-position: 94% 50%; } }
   /* Phones with their own photo: it shows whole, at its own proportions, instead of the crop. */
   @media (max-width: 767px) {
     .hero__slide--mobile-image .hero__media img { object-position: 50% 50%; }
@@ -228,9 +230,11 @@
     .hero--height-fit .hero__content > * { max-width: min(520px, 36vw); }
     .hero--height-fit .hero__heading { font-size: clamp(27px, 2.55vw, 48px); }
   }
-  /* Narrow words: the column stops 36% of the way across the photo, for a photo whose products start left of centre */
+  /* Narrow words: the column stops 31% of the way across the photo, for a photo whose products start left of centre */
   @media (min-width: 1024px) {
-    .hero--narrow-words.hero--height-fit .hero__content > * { max-width: max(280px, calc(36vw - max(var(--margin), (100vw - var(--page-width)) / 2) - 30px)); }
+    .hero--narrow-words.hero--height-fit .hero__content > * { max-width: max(270px, calc(31vw - max(var(--margin), (100vw - var(--page-width)) / 2) - 30px)); }
+    /* The heading sits above the front jar, so it can run a little wider and stay on two lines */
+    .hero--narrow-words.hero--height-fit .hero__heading { max-width: max(280px, calc(36vw - max(var(--margin), (100vw - var(--page-width)) / 2) - 30px)); }
     .hero--narrow-words .hero__actions { flex-wrap: wrap; }
     .hero--narrow-words .hero__text { font-size: 18px; }
   }

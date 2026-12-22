@@ -6,11 +6,11 @@
         "s1": {
           "type": "slide",
           "settings": {
-            "design_image": "hero-ocean-embrace-banner.jpg",
+            "design_image": "hero-skincare-four-products.jpg",
             "design_image_size": "2172x724",
-            "design_image_alt": "A woman with moisturiser on her cheek resting on a beach towel, beside Ocean Embrace daily moisturiser and Ocean Glow facial serum",
-            "design_image_mobile": "hero-ocean-glow-seaside-mobile.jpg",
-            "design_image_mobile_size": "1052x941",
+            "design_image_alt": "A woman with moisturiser on her cheek resting on a beach towel, beside the Ocean Fresh cleanser, Ocean Glow serum, Ocean Embrace moisturiser and Ocean Me Time gel mask",
+            "design_image_mobile": "hero-skincare-four-products-mobile.jpg",
+            "design_image_mobile_size": "1330x724",
             "mobile_fade": false,
             "text_colour": "dark",
             "heading": "Soft, hydrated skin, <em>made simple.</em>",
